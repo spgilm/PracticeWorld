@@ -1,9 +1,14 @@
 [
-  {"picture":"town-before","open":"tile:explore-town"},
-  {"picture":"square-before","open":"town:street","width":1280,"height":900},
-  {"picture":"downtown-before","open":"tile:downtown"},
-  {"picture":"shops-before","open":"fn:openMainStreet"},
-  {"picture":"walk-before","open":"fn:openStreet","width":1280,"height":900},
-  {"picture":"kitchen-before","open":"in:openApartment:kitchen","width":320,"larger":true},
-  {"picture":"visit-before","open":"in:openTownPlace:restaurant","dark":true}
+  {"picture":"day-first-then","open":"fn:openMyDay","press":["First, then"]},
+  {"picture":"day-steps","open":"fn:openMyDay","press":["Show steps"]},
+  {"picture":"day-change","open":"fn:openMyDay","press":["Change my day"]},
+  {"picture":"my-tools","open":"fn:openMyDay","press":["My tools",".mt-tool"]},
+  {"picture":"academy","open":"academy"},
+  {"picture":"academy-dark","open":"academy","dark":true},
+  {"picture":"town-map","open":"tile:explore-town"},
+  {"picture":"cafe-chat","open":"in:openLearnerChat:cafe"},
+  {"picture":"kitchen","open":"in:openDaily:tidy"},
+  {"picture":"homes-compare","open":"deep:kit-compare"},
+  {"picture":"avatar","open":"fn:openAvatarEditor","width":1280,"height":900},
+  {"picture":"money","open":"fn:openMoneyPractice","dark":true}
 ]

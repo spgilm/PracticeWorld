@@ -96,7 +96,7 @@ test("the page box rules are as strong as the older look's, so they win by loadi
 
 test("never a box in a box: a page box that holds cards goes flat, and a card inside a card goes flat",()=>{
   // My day showed why the outer box goes flat: flattening the activity cards instead ran them together.
-  const holder=rules.find(([s])=>s==="body:not(.high-contrast-play) .panel:not(.world-home):has(:is(.panel,.big-card,.vs-card))");
+  const holder=rules.find(([s])=>s==="body:not(.high-contrast-play) .panel:not(.world-home):has(:is(.panel,.big-card,.vs-card,.vs-now,.vs-step-card,.vs-group,.mt-panel,.explore-section))");
   assert.ok(holder,"the flat page box rule must be at least as strong as 03's page box rule");
   assert.match(holder[1],/background:transparent/);
   assert.match(holder[1],/border-color:transparent/);
@@ -200,4 +200,41 @@ test("Talk: a fold inside Say it my way is a line, a sticker note leaves room un
   assert.match(ruleIn(play,"dialog[open]:has(>.sticker-card),body:has(>.sticker-card)"),/padding-bottom:11rem/);
   assert.match(ruleIn(play,".chat-bubble.is-mine"),/background:var\(--look-main-soft\)/);
   assert.match(ruleIn(play,".talk-message"),/border:2px solid var\(--look-ink\)/);
+});
+
+// Every rule in styles/, as [selector, declarations], without the comments. Rules inside @media count too.
+const everyRule=[...require("../scripts/styles.js").read(root).replace(/\/\*[\s\S]*?\*\//g,"").matchAll(/([^{}]+)\{([^{}]*)\}/g)].map(m=>[m[1].trim().replace(/\s+/g," "),m[2]]);
+
+test("a picked control is never a dark fill: dark means where I am",()=>{
+  // Tabs and steps show where I am. The song pads and the ballot are the thing itself. Plain game boards and the other themes have their own look.
+  const fine=/avatar-editor-tabs|comic-steps|page-choices|main-menu|song-pad|ballot|high-contrast-play |theme-|body\.high-contrast/;
+  // Two older fills stay in 09 for Plain game boards. 12-one-look.css covers them everywhere else.
+  const covered=['.pw-workspace .pick-chip[aria-pressed="true"]','.quiet-picks button[aria-pressed="true"]'];
+  const dark=everyRule.filter(([s,b])=>/\[aria-pressed="?true"?\]$|:has\(input:checked\)$/.test(s)&&/background:\s*var\(--look-(ink|main)\)|background:\s*#[0-4]/.test(b)&&!fine.test(s)&&!covered.includes(s)).map(([s])=>s);
+  assert.deepEqual(dark,[]);
+});
+
+test("the older color names hold the shared values, so a rule that still uses one matches",()=>{
+  const all=require("../scripts/styles.js").read(root), value=name=>new RegExp("(?:[{;\\s])"+name+":\\s*(#[0-9a-f]{6})").exec(all)[1];
+  for(const [old,now] of [["--ink","--look-ink"],["--pw-ink","--look-ink"],["--world-ink","--look-ink"],["--muted","--look-calm"],["--sea","--look-main"],["--pw-sea","--look-main"],["--pw-line","--look-line"]])
+    assert.equal(value(old),value(now),old+" and "+now);
+});
+
+test("no hard colored edge under a box, and no answer colored by its place in the row",()=>{
+  // The older look put a thick colored line under boxes and buttons (0 3px 0). The shared shadow is soft. Drawings may keep theirs.
+  const scenes=/cafe-counter|cafe-plate|picnic|market-container|daily|kitchen|avatar|scene|perspective|sprite|personal|leisure|object-card|memory-card|high-contrast-play |followup|letter-paper/;
+  const hard=everyRule.filter(([s,b])=>/box-shadow:\s*0 [2-9]px 0 (#|var)/.test(b)&&!scenes.test(s)).map(([s])=>s);
+  assert.deepEqual(hard,[]);
+  assert.deepEqual(everyRule.filter(([s,b])=>/(choice-response|symbol-board|spoken-choice)/.test(s)&&/nth-child/.test(s)&&/background/.test(b)).map(([s])=>s),[]);
+});
+
+test("My day and My tools: the step I am on, and a picked tool, show without color",()=>{
+  const day=fs.readFileSync(path.join(root,"styles/04-my-day-and-staff.css"),"utf8");
+  const rule=selector=>{ const at=everyRule.find(([s])=>s===selector); assert.ok(at,selector); return at[1]; };
+  assert.match(rule(".vs-checklist li.is-current"),/border-color:var\(--look-main\)/);
+  assert.match(rule(".vs-checklist li"),/border:3px solid transparent/,"the row doesn't move when it becomes the current one");
+  assert.match(rule('button.mt-tool[aria-pressed="true"],button.mt-choice[aria-pressed="true"]'),/border:3px solid var\(--look-main\)/);
+  assert.match(rule(".vs-now"),/background:var\(--look-warm-soft\)/);
+  assert.match(rule(".mt-emergency"),/border:3px solid #b3261e/,"an emergency keeps its red");
+  assert.doesNotMatch(day,/linear-gradient\(160deg/);
 });

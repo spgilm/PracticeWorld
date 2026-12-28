@@ -7,7 +7,7 @@ html:has(.sticker-card),dialog[open]:has(.sticker-card){scroll-padding-bottom:13
 html:has(.tour-box[open]){scroll-padding-bottom:19rem}
 body:has(>.sticker-card),dialog[open]:has(>.sticker-card){padding-bottom:12rem}
 .only-heard{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-dialog:focus-visible{outline:4px solid #873600;outline-offset:-4px}
+dialog:focus-visible{outline:4px solid var(--look-focus);outline-offset:-4px}
 html.theme-calm .vs-primary,html.theme-calm button.primary:not(.world-tile,.picture-tile){color:#fff}
 /* Selected buttons in Windows contrast themes, where our own colors are replaced. */
 @media (forced-colors:active){
@@ -78,7 +78,7 @@ body.big-buttons .route-cell{min-height:44px;padding:0}
  body.large .lessons .lesson-entry{padding-inline:.6em}
  body.large dialog{padding-inline:10px}
 }
-.week-days button[aria-pressed="true"]{background:#163b63;border-color:#163b63;color:#fff}
+.week-days button[aria-pressed="true"]{background:var(--look-main-soft);border:3px solid var(--look-main);color:var(--look-ink)}
 @media(max-width:379px){
  body .lessons .lesson-entry .practice-thumbnail{width:62px;height:2.6em}
  .quiet-space button{padding-inline:.6rem}

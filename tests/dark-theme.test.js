@@ -7,6 +7,9 @@ const ratio=(a,b)=>{ const [x,y]=[a,b].map(c=>D.luminance(D.parse(c))).sort((p,q
 const flat=list=>list.flatMap(r=>r.rules?flat(r.rules):[r]);
 const get=(body,name)=>D.split(body,";").map(l=>[l.slice(0,l.indexOf(":")).trim(),l.slice(l.indexOf(":")+1).trim()]).filter(([p])=>p===name).map(([,v])=>v.replace(/\s*!important$/,"")).pop();
 const plain=v=>/^(#[0-9a-f]{3,8}|white|black)$/i.test(v||"");
+// Most rules name a shared value, such as var(--look-ink). This finds the color behind the name, so those pairs are checked too.
+const named=Object.fromEntries([...light.matchAll(/(--[a-z-]+):\s*(#[0-9a-f]{3,8})\b/gi)].map(m=>[m[1],m[2]]));
+const solid=v=>named[/^var\((--[\w-]+)\)$/.exec(v||"")?.[1]]||v;
 
 test("light surfaces turn dark, dark words turn light, and white words stay white",()=>{
   const lum=(c,job)=>D.luminance(D.parse(D.turn(c,job)));
@@ -20,13 +23,13 @@ test("light surfaces turn dark, dark words turn light, and white words stay whit
 test("wherever a rule sets words and a surface together, the dark pair is as easy to read",()=>{
   let pairs=0; const low=[];
   for(const r of flat(D.tree(light))){
-    const words=get(r.body,"color"), surface=get(r.body,"background");
+    const words=solid(get(r.body,"color")), surface=solid(get(r.body,"background"));
     if(!plain(words)||!plain(surface)||D.parse(surface)[3]<1||ratio(words,surface)<4.5) continue;
     pairs++;
     const now=ratio(D.turn(words,"words"),D.turn(surface,"surface"));
     if(now<4.5) low.push(r.head.slice(0,60)+": "+now.toFixed(2)+" was "+ratio(words,surface).toFixed(2));
   }
-  assert.ok(pairs>60,pairs+" pairs");
+  assert.ok(pairs>150,pairs+" pairs");
   assert.deepEqual(low,[]);
 });
 

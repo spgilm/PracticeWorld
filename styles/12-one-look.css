@@ -124,8 +124,8 @@ dialog:is(.pw-workspace,.shared-aac,.audio-tools){
  box-shadow:var(--look-shadow);
 }
 /* Never a box in a box. A page box that holds cards goes flat, so the cards keep their edges and stay apart
-   (My day lists its activities this way). A card inside a card goes flat instead. */
-body:not(.high-contrast-play) .panel:not(.world-home):has(:is(.panel,.big-card,.vs-card)){background:transparent;border-color:transparent;box-shadow:none}
+   (My day, My tools and the town map list their cards this way). A card inside a card goes flat instead. */
+body:not(.high-contrast-play) .panel:not(.world-home):has(:is(.panel,.big-card,.vs-card,.vs-now,.vs-step-card,.vs-group,.mt-panel,.explore-section)){background:transparent;border-color:transparent;box-shadow:none}
 :is(.big-card,.vs-card) :is(.panel,.big-card,.vs-card){border-color:transparent;box-shadow:none}
 
 /* The X that closes a window is a light button with an edge, like the other buttons. 03 keeps its size and round shape. */

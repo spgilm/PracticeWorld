@@ -3,80 +3,81 @@
 
 /* My day visual schedule (AccessFlow merge): Now/Next, picture cards and one step at a time. Large targets, no overflow at 320px. */
 .vs-pic {font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;font-size:1.6em;line-height:1;flex:none;display:inline-grid;place-items:center}
-.vs-pic-lg {font-size:2.6rem;width:4.2rem;height:4.2rem;border-radius:16px;background:#eef5f9}
-.vs-pic-xl {font-size:clamp(3.2rem,9vw,4.6rem);width:clamp(5.2rem,14vw,7rem);height:clamp(5.2rem,14vw,7rem);border-radius:22px;background:#ffffffcc}
+.vs-pic-lg {font-size:2.6rem;width:4.2rem;height:4.2rem;border-radius:var(--look-radius);background:var(--look-paper)}
+.vs-pic-xl {font-size:clamp(3.2rem,9vw,4.6rem);width:clamp(5.2rem,14vw,7rem);height:clamp(5.2rem,14vw,7rem);border-radius:var(--look-radius);background:var(--look-surface)}
 .vs-pic-xxl {font-size:clamp(5rem,22vw,8.5rem);line-height:1.1}
-.vs-badge {display:inline-block;margin:0 0 .5rem;padding:.2em .8em;border-radius:999px;background:#163b63;color:#fff;font-weight:800;font-size:1.05rem}
+.vs-badge {display:inline-block;margin:0 0 .5rem;padding:.2em .8em;border-radius:999px;background:var(--look-warm);color:var(--look-ink);font-weight:800;font-size:1.05rem}
 .vs-badge-small {font-size:.875rem;padding:.15em .6em;margin:0;vertical-align:.15em}
-.vs-now {margin:0 0 18px;padding:clamp(12px,2.5vw,20px);border-radius:22px;background:linear-gradient(160deg,#e8f4ff,#f6f1ff);border:1px solid #c7d8ea;box-shadow:var(--lift);min-width:0}
-button.vs-now-main {display:flex;align-items:center;gap:clamp(12px,3vw,24px);width:100%;margin:0 0 12px;padding:clamp(10px,2.4vw,18px);background:#fff;color:var(--ink);border:2px solid #9cc0de;border-radius:20px;text-align:left}
-button.vs-now-main:hover {background:#f3f9ff}
+/* What is happening now is warm, the same as on Home. */
+.vs-now {margin:0 0 18px;padding:clamp(12px,2.5vw,20px);border-radius:var(--look-radius);background:var(--look-warm-soft);border:1px solid var(--look-line);box-shadow:var(--look-shadow);min-width:0}
+button.vs-now-main {display:flex;align-items:center;gap:clamp(12px,3vw,24px);width:100%;margin:0 0 12px;padding:clamp(10px,2.4vw,18px);background:var(--look-surface);color:var(--look-ink);border:2px solid var(--look-line);border-radius:var(--look-radius);text-align:left}
+button.vs-now-main:hover {background:var(--look-main-soft);border-color:var(--look-main)}
 .vs-now-text {display:flex;flex-direction:column;gap:.25rem;min-width:0}
 .vs-now-text strong {font-size:clamp(1.45rem,4.6vw,2.2rem);line-height:1.15;overflow-wrap:anywhere}
-.vs-hint {font-weight:600;color:#245a8a}
+.vs-hint {font-weight:600;color:var(--look-calm)}
 .vs-empty {font-size:1.2rem;font-weight:700;margin:.25rem 0 .75rem}
 .vs-support {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 12px}
-button.vs-support-button {display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.3rem;margin:0;min-height:72px;padding:.5em .25em;text-align:center;border-width:2px;color:var(--ink)}
-button.vs-support-button.tone-sun {background:#fff3cf;border-color:#d9b65a}
-button.vs-support-button.tone-sky {background:#e1f0ff;border-color:#8db7e0}
-button.vs-support-button.tone-mint {background:#dcf5e3;border-color:#87c79a}
-.vs-next {display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin:0 0 10px;padding:.6rem .8rem;border-radius:14px;background:#f2ecff;font-weight:700;min-width:0}
+button.vs-support-button {display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.3rem;margin:0;min-height:72px;padding:.5em .25em;text-align:center;border:2px solid var(--look-line);background:var(--look-surface);color:var(--look-ink)}
+/* A break, help and other ways to talk are other buttons: each has a picture and words, so none needs a color of its own. */
+button.vs-support-button:hover {background:var(--look-main-soft);border-color:var(--look-main)}
+.vs-next {display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin:0 0 10px;padding:.6rem .8rem;border-radius:var(--look-radius);background:var(--look-paper);color:var(--look-ink);font-weight:700;min-width:0}
 .vs-next-label {overflow-wrap:anywhere;min-width:0}
 button.vs-open {width:100%;margin:0;text-align:center}
 .vs-page .vs-views {margin:0 0 14px}
-.vs-warning {padding:.6rem .8rem;border-radius:12px;background:#fff1d6;border:1px solid #d9a441;font-weight:600}
+.vs-warning {padding:.6rem .8rem;border-radius:var(--look-radius);background:var(--look-warm-soft);border:2px solid var(--look-warm);color:var(--look-ink);font-weight:600}
 .vs-list {display:grid;gap:12px;margin:0 0 14px}
-.vs-card {padding:12px;border-radius:18px;background:#fff;border:1px solid #c9d9e6;box-shadow:var(--lift);min-width:0;scroll-margin-block:1rem}
-.vs-card.is-done {background:#f1f6f3;border-color:#a9cdb6}
+.vs-card {padding:12px;border-radius:var(--look-radius);background:var(--look-surface);border:1px solid var(--look-line);box-shadow:var(--look-shadow);min-width:0;scroll-margin-block:1rem}
+/* Done: a line through the name and a quieter card. */
+.vs-card.is-done {background:var(--look-paper);box-shadow:none}
 .vs-card.is-done .vs-pic-lg {opacity:.6}
 .vs-card.is-done h3 {text-decoration:line-through;text-decoration-thickness:2px}
-.vs-card.is-next {background:#faf8ff}
 .vs-card-head {display:flex;align-items:center;gap:12px;min-width:0}
 .vs-card-text {min-width:0}
 .vs-card h3 {margin:0;font-size:clamp(1.15rem,3.6vw,1.4rem);overflow-wrap:anywhere}
 .vs-meta {margin:.15rem 0 0;color:var(--muted);font-weight:600}
 .vs-actions {display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
 .vs-actions > button {flex:1 1 8.5rem;margin:0;text-align:center;justify-content:center}
-.vs-page button.vs-primary,.vs-page button.vs-done:not(:disabled) {background:#0d6a61;border-color:#0b5a52;color:#fff}
-.vs-page button.vs-primary:hover,.vs-page button.vs-done:not(:disabled):hover {background:#095149}
-.vs-card.is-done button.vs-done {background:#fff;color:var(--ink);border-color:#9bafd0}
+/* Show steps is the main button and Done is a light one: both are in 12-one-look.css with the other buttons. */
 button.vs-edit-toggle {width:100%;margin:0 0 14px;text-align:center}
-.vs-edit {padding:14px;border-radius:18px;background:#f5f8fb;border:1px solid #cfdbe6;min-width:0}
+/* Changing my day: the groups in it are the boxes, so it isn't one itself. */
+.vs-edit {padding:0;border:0;background:transparent;min-width:0}
 .vs-edit h3 {margin:.4rem 0 .6rem}
 .vs-field {display:grid;gap:.3rem;margin:0 0 .75rem;font-weight:700;min-width:0}
-.vs-field :is(input,select) {font:inherit;min-height:48px;padding:.4em .6em;border:2px solid #9bafd0;border-radius:12px;background:#fff;min-width:0;max-width:100%}
+.vs-field :is(input,select) {font:inherit;min-height:48px;padding:.4em .6em;border:2px solid var(--look-line);border-radius:var(--look-radius);background:var(--look-surface);color:var(--look-ink);min-width:0;max-width:100%}
 .vs-note {color:var(--muted);font-weight:500}
-.vs-group {margin:0 0 8px;border:1px solid #cfdbe6;border-radius:14px;background:#fff}
+.vs-group {margin:0 0 8px;border:1px solid var(--look-line);border-radius:var(--look-radius);background:var(--look-surface)}
 .vs-group summary {padding:.75rem .9rem;font-weight:800;cursor:pointer;min-height:48px;box-sizing:border-box}
 .vs-library {display:grid;gap:6px;padding:0 .6rem .6rem}
-.vs-library-item {display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;padding:.35rem .4rem;border-radius:12px;background:#f7fafc;min-width:0}
+.vs-library-item {display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;padding:.35rem .4rem;border-radius:calc(var(--look-radius) - 4px);background:var(--look-paper);min-width:0}
 .vs-library-label {flex:1 1 8rem;font-weight:700;min-width:0;overflow-wrap:anywhere}
 .vs-library-item button {margin:0;min-width:5.5rem;text-align:center}
-.vs-make {margin:14px 0;padding:12px;border-radius:14px;background:#fff;border:1px solid #cfdbe6}
+.vs-make {margin:14px 0;padding:12px;border-radius:var(--look-radius);background:var(--look-surface);border:1px solid var(--look-line)}
 .vs-make-steps {padding-left:1.4rem;margin:0 0 .5rem}
 .vs-make-steps li {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:.5rem;margin:0 0 .4rem}
 .vs-make > button {width:100%;margin:.35rem 0 0;text-align:center}
 .vs-confirm {display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .vs-confirm > button {flex:1 1 9rem;margin:0;text-align:center}
 .vs-edit > button {width:100%;margin:8px 0 0;text-align:center}
-.vs-progress {margin:0 0 .4rem;font-weight:800;font-size:1.15rem;color:#163b63}
+.vs-progress {margin:0 0 .4rem;font-weight:800;font-size:1.15rem;color:var(--look-ink)}
+/* One dot for each step: filled for now, ringed for past, plain for later. The words above say the same. */
 .vs-dots {display:flex;gap:6px;margin:0 0 12px}
-.vs-dots span {flex:1;height:8px;border-radius:999px;background:#d7e2ec}
-.vs-dots .is-past {background:#7fb8a8}
-.vs-dots .is-current {background:#0d6a61}
-.vs-step-card {display:grid;justify-items:center;gap:.5rem;padding:clamp(14px,4vw,28px);border-radius:24px;background:#fff;border:2px solid #b9d1e4;box-shadow:var(--lift);text-align:center}
-.vs-step-label {margin:0;font-size:clamp(1.5rem,5.5vw,2.3rem);font-weight:800;line-height:1.2;overflow-wrap:anywhere;color:var(--ink)}
+.vs-dots span {flex:1;height:10px;box-sizing:border-box;border:1px solid var(--look-line);border-radius:999px;background:var(--look-surface)}
+.vs-dots .is-past {background:var(--look-main-soft);border:2px solid var(--look-main)}
+.vs-dots .is-current {background:var(--look-main);border-color:var(--look-main)}
+.vs-step-card {display:grid;justify-items:center;gap:.5rem;padding:clamp(14px,4vw,28px);border-radius:var(--look-radius);background:var(--look-surface);border:1px solid var(--look-line);box-shadow:var(--look-shadow);text-align:center}
+.vs-step-label {margin:0;font-size:clamp(1.5rem,5.5vw,2.3rem);font-weight:800;line-height:1.2;overflow-wrap:anywhere;color:var(--look-ink)}
 .vs-step-nav > button {min-height:60px;font-size:1.15rem}
-.vs-finish {margin:14px 0 0;padding:12px;border-radius:16px;background:#e4f5ec;border:2px solid #86c4a1;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.vs-finish {margin:14px 0 0;padding:12px;border-radius:var(--look-radius);background:var(--look-main-soft);border:0;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .vs-finish-question {flex:1 1 100%;margin:0;font-size:1.25rem;font-weight:800}
 .vs-finish > button {flex:1 1 9rem;margin:0;text-align:center}
 .vs-steps .vs-support {margin-top:12px}
 .vs-checklist {display:grid;gap:6px;padding:0;margin:12px 0 0;list-style:none}
-.vs-checklist li {display:flex;align-items:center;gap:.6rem;padding:.45rem .6rem;border-radius:12px;background:#fff;border:1px solid #d6e2ec;font-weight:600;overflow-wrap:anywhere;min-width:0}
-.vs-checklist li.is-current {border:2px solid #0d6a61;background:#e7f6f2}
+.vs-checklist li {display:flex;align-items:center;gap:.6rem;padding:.45rem .6rem;border-radius:calc(var(--look-radius) - 4px);border:3px solid transparent;font-weight:600;overflow-wrap:anywhere;min-width:0}
+/* The steps are rows, not boxes. The step I'm on has the soft fill and the thick edge. */
+.vs-checklist li.is-current {border-color:var(--look-main);background:var(--look-main-soft)}
 .vs-help-options {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9.5rem),1fr));gap:8px;margin:.5rem 0}
 button.vs-help-choice {display:flex;flex-direction:column;align-items:center;gap:.3rem;margin:0;text-align:center}
-.vs-help-message {font-size:clamp(1.3rem,5vw,1.8rem);font-weight:800;padding:.8rem;border-radius:14px;background:#fff6d8;border:2px solid #e0bd59;color:#3d2c00;overflow-wrap:anywhere}
+.vs-help-message {font-size:clamp(1.3rem,5vw,1.8rem);font-weight:800;padding:.8rem;border-radius:var(--look-radius);background:var(--look-warm-soft);border:2px solid var(--look-warm);color:var(--look-ink);overflow-wrap:anywhere}
 .high-contrast-play :is(.vs-now,.vs-card,.vs-step-card,.vs-edit,.vs-group,.vs-make,.vs-finish,.vs-next,.vs-help-message) {background:#fff;color:#000;border:2px solid #000;box-shadow:none}
 .high-contrast-play .vs-page button.vs-primary,.high-contrast-play .vs-page button.vs-done:not(:disabled) {background:#000;color:#fff;border-color:#000}
 .wide-controls .vs-actions > button {flex-basis:100%}
@@ -88,8 +89,8 @@ button.vs-help-choice {display:flex;flex-direction:column;align-items:center;gap
 /* My day pictures: bundled Mulberry AAC symbols (adult-appropriate, high-contrast line art) with emoji fallback. */
 .vs-pic.has-symbol {width:2em;height:2em;font-size:1em}
 .vs-pic.has-symbol img {display:block;width:100%;height:100%;object-fit:contain}
-.vs-pic-lg.has-symbol {width:4.2rem;height:4.2rem;padding:.3rem;box-sizing:border-box;background:#fff;border:1px solid #d6e2ec}
-.vs-pic-xl.has-symbol {width:clamp(5.2rem,14vw,7rem);height:clamp(5.2rem,14vw,7rem);padding:.4rem;box-sizing:border-box;background:#fff;border:1px solid #d6e2ec}
+.vs-pic-lg.has-symbol {width:4.2rem;height:4.2rem;padding:.3rem;box-sizing:border-box;background:var(--look-surface)}
+.vs-pic-xl.has-symbol {width:clamp(5.2rem,14vw,7rem);height:clamp(5.2rem,14vw,7rem);padding:.4rem;box-sizing:border-box;background:var(--look-surface)}
 .vs-pic-xxl.has-symbol {width:clamp(9rem,42vw,15rem);height:clamp(9rem,42vw,15rem)}
 button.vs-support-button .vs-pic.has-symbol {width:2.4rem;height:2.4rem}
 .vs-help-choice .vs-pic.has-symbol {width:3rem;height:3rem}
@@ -98,13 +99,13 @@ button.vs-support-button .vs-pic.has-symbol {width:2.4rem;height:2.4rem}
 @media (max-width:420px){ .vs-pic-lg.has-symbol {width:3.4rem;height:3.4rem} }
 /* Work and community practice: a second practice banner and scenario text. */
 .skills-practice .lesson-prompt,.staff-academy .lesson-prompt {font-size:1.15rem;font-weight:700;line-height:1.4;overflow-wrap:anywhere}
-.skills-practice .lesson-outcome {font-size:1.15rem;font-weight:700;line-height:1.4;padding:.8rem;border-radius:12px;background:#e4f5ec;border:2px solid #86c4a1;overflow-wrap:anywhere}
+.skills-practice .lesson-outcome {font-size:1.15rem;font-weight:700;line-height:1.4;padding:.8rem;border-radius:6px var(--look-radius) var(--look-radius) 6px;background:var(--look-main-soft);border-left:5px solid var(--look-main);color:var(--look-ink);overflow-wrap:anywhere}
 .skills-practice .lesson-choices {display:grid;gap:8px}
 .skills-practice .lesson-choices :is(.lesson-answer,.lesson-more) {width:100%;margin:0;text-align:center}
 dialog.pw-workspace .skills-groups {grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr))}
 /* Staff academy: key points, state rules with sources, and quick-check feedback. */
 .staff-academy .academy-points {display:grid;gap:.4rem;padding-left:1.2rem;line-height:1.45}
-.staff-academy .academy-state-rules {margin:12px 0;padding:12px;border-radius:14px;background:#eef6ff;border:2px solid #8db7e0}
+.staff-academy .academy-state-rules {margin:12px 0;padding:12px;border-radius:var(--look-radius);background:var(--look-paper);border:1px solid var(--look-line)}
 .staff-academy .academy-state-rules h4 {margin:0 0 .4rem}
 .staff-academy .academy-state-rules ul {display:grid;gap:.4rem;padding-left:1.2rem;line-height:1.45;overflow-wrap:anywhere}
 .staff-academy .academy-sources a {overflow-wrap:anywhere}
@@ -112,8 +113,8 @@ dialog.pw-workspace .skills-groups {grid-template-columns:repeat(auto-fit,minmax
 /* A question stands inside its box. On its own, a browser puts it on the border, with a line through a long one. */
 .staff-academy .academy-check legend {float:left;width:100%;padding:0;margin:0 0 .5rem}
 .staff-academy .academy-check legend+label {clear:both}
-.staff-academy .academy-why:not(:empty) {padding:.6rem;border-radius:10px;background:#dfedff;line-height:1.45}
-.staff-academy .academy-why[data-result="correct"] {background:#d4f5df}
+.staff-academy .academy-why:not(:empty) {padding:.6rem;border-radius:calc(var(--look-radius) - 4px);background:var(--look-warm-soft);line-height:1.45}
+.staff-academy .academy-why[data-result="correct"] {background:var(--look-main-soft)}
 .staff-academy .academy-result:not(:empty) {font-weight:800}
 .staff-academy .academy-check > button {width:100%}
 /* My tools (AccessFlow self-advocacy tools): picture tiles, single-choice groups, large messages, break timer, choice wheel. */
@@ -123,9 +124,10 @@ dialog.pw-workspace .skills-groups {grid-template-columns:repeat(auto-fit,minmax
 .mt-tools {display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,8.5rem),1fr));gap:8px;margin:0 0 14px}
 button.mt-tool {display:flex;flex-direction:column;align-items:center;gap:.35rem;margin:0;min-height:96px;text-align:center;justify-content:center}
 button.mt-tool .vs-pic.has-symbol {width:3rem;height:3rem}
-button.mt-tool[aria-pressed="true"],button.mt-choice[aria-pressed="true"] {background:#163b63;border-color:#163b63;color:#fff}
-button.mt-tool[aria-pressed="true"] .vs-pic.has-symbol,button.mt-choice[aria-pressed="true"] .vs-pic.has-symbol {background:#fff;border-radius:10px}
-.mt-panel {padding:14px;border-radius:18px;background:#fff;border:1px solid #c9d9e6;box-shadow:var(--lift);margin:0 0 14px;min-width:0}
+/* Picked: the shared chosen look, a soft fill and a thick edge, so it shows without color too. */
+button.mt-tool[aria-pressed="true"],button.mt-choice[aria-pressed="true"] {background:var(--look-main-soft);border:3px solid var(--look-main);color:var(--look-ink)}
+button.mt-tool[aria-pressed="true"] .vs-pic.has-symbol,button.mt-choice[aria-pressed="true"] .vs-pic.has-symbol {background:var(--look-surface);border-radius:calc(var(--look-radius) - 4px)}
+.mt-panel {padding:14px;border-radius:var(--look-radius);background:var(--look-surface);border:1px solid var(--look-line);box-shadow:var(--look-shadow);margin:0 0 14px;min-width:0}
 .mt-panel h3 {margin:0 0 .5rem}
 .mt-group h4 {margin:.8rem 0 .4rem}
 .mt-choices {display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,8rem),1fr));gap:8px}
@@ -133,20 +135,20 @@ button.mt-choice {margin:0;text-align:center;justify-content:center;overflow-wra
 .mt-choices.has-pictures button.mt-choice {display:flex;flex-direction:column;align-items:center;gap:.3rem;min-height:84px}
 .mt-choices.has-pictures .vs-pic.has-symbol {width:2.8rem;height:2.8rem}
 .mt-message-box {margin:12px 0 0;display:grid;gap:8px}
-.mt-message.is-empty {background:#f3f6f9;border-color:#d6e2ec;color:var(--muted);font-weight:600;font-size:1.1rem}
-.mt-emergency {margin:10px 0 0;padding:12px;border-radius:14px;background:#ffe1e1;border:3px solid #b3261e;color:#5c0c08;font-size:1.15rem}
+.mt-message.is-empty {background:var(--look-paper);border-color:var(--look-line);color:var(--look-calm);font-weight:600;font-size:1.1rem}
+.mt-emergency {margin:10px 0 0;padding:12px;border-radius:var(--look-radius);background:#ffe1e1;border:3px solid #b3261e;color:#5c0c08;font-size:1.15rem}
 .mt-emergency p {margin:.2rem 0 0}
 .mt-now {font-weight:800;font-size:1.15rem;margin:0 0 .4rem}
-.mt-timer {font-size:clamp(3rem,16vw,5.5rem);font-weight:800;text-align:center;margin:.3rem 0;font-variant-numeric:tabular-nums;color:#163b63}
+.mt-timer {font-size:clamp(3rem,16vw,5.5rem);font-weight:800;text-align:center;margin:.3rem 0;font-variant-numeric:tabular-nums;color:var(--look-ink)}
 .mt-wheel {display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,8rem),1fr));gap:8px;padding:0;list-style:none}
-.mt-wheel li {padding:.8rem;border-radius:14px;border:2px solid #c9d9e6;background:#f7fafc;text-align:center;font-weight:700;overflow-wrap:anywhere}
-.mt-wheel li.is-spinning {background:#fff3cf;border-color:#d9b65a}
-.mt-wheel li.is-picked {background:#0d6a61;border-color:#0b5a52;color:#fff}
+.mt-wheel li {padding:.8rem;border-radius:var(--look-radius);border:2px solid var(--look-line);background:var(--look-surface);text-align:center;font-weight:700;overflow-wrap:anywhere}
+.mt-wheel li.is-spinning {background:var(--look-warm-soft);border-color:var(--look-warm)}
+.mt-wheel li.is-picked {background:var(--look-main-soft);border:3px solid var(--look-main);color:var(--look-ink)}
 .mt-wheel-edit ol {padding-left:1.4rem}
 .mt-wheel-edit > button,.mt-about > button,.mt-panel > button {width:100%;margin:8px 0 0;text-align:center}
-.mt-about textarea {font:inherit;min-height:3.2em;padding:.4em .6em;border:2px solid #9bafd0;border-radius:12px;width:100%;box-sizing:border-box}
+.mt-about textarea {font:inherit;min-height:3.2em;padding:.4em .6em;border:2px solid var(--look-line);border-radius:var(--look-radius);width:100%;box-sizing:border-box}
 .mt-goals {display:grid;gap:8px;padding:0;list-style:none}
-.mt-goals li {display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:.5rem .7rem;border-radius:12px;background:#f7fafc;border:1px solid #d6e2ec}
+.mt-goals li {display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:.5rem .7rem;border-radius:calc(var(--look-radius) - 4px);background:var(--look-paper)}
 .mt-goals li label {display:flex;gap:.6rem;align-items:center;flex:1 1 12rem;font-weight:700;overflow-wrap:anywhere;min-width:0}
 .mt-goals li label input {width:1.6rem;height:1.6rem;flex:none}
 .mt-goals li.is-done span {text-decoration:line-through}
@@ -156,7 +158,7 @@ button.mt-choice {margin:0;text-align:center;justify-content:center;overflow-wra
 @media (prefers-reduced-motion:reduce){ .mt-wheel li {transition:none} }
 /* Compact welcome banner on phones so Now and the practice choices stay near the top. */
 /* Game and activity stages: a wide scene with people above the activity, keeping the art's 2:1 shape. */
-.game-stage{border-radius:16px;overflow:hidden;line-height:0;background:#d5e8e3}
+.game-stage{border-radius:var(--look-radius);overflow:hidden;line-height:0;background:#d5e8e3}
 .game-stage svg{display:block;width:100%;height:auto;aspect-ratio:2/1;max-height:min(30vh,280px)}
 :is(.world-panel,.play-spread)>.game-stage{margin:0 0 12px}
 .cafe-play-welcome.has-stage{flex-direction:column;align-items:stretch;gap:0;padding:0;overflow:hidden}
@@ -166,9 +168,8 @@ button.mt-choice {margin:0;text-align:center;justify-content:center;overflow-wra
 /* The snack is built on a wooden café counter top that matches the café scene above it. */
 body:not(.high-contrast-play) .cafe-counter{background:linear-gradient(180deg,#ede3d1 0 26%,#b77954 26% 31%,#d9b48c 31% 100%);box-shadow:0 4px 0 #9c6646}
 /* Town · Explore: grouped sections that read top to bottom (where you are, walking, things to do, where to go, your things). */
-.explore-section{margin:0 0 16px;padding:clamp(10px,2.4vw,18px);border-radius:18px;background:#f5f9f8;border:1px solid #d5e2de}
+.explore-section{margin:0 0 16px;padding:clamp(10px,2.4vw,18px);border-radius:var(--look-radius);background:var(--look-surface);border:1px solid var(--look-line);box-shadow:var(--look-shadow)}
 .explore-section>h3{margin:0 0 10px}
-.explore-hero{background:#edf5f2}
 .explore-where{font-size:clamp(1.15rem,3.4vw,1.45rem);font-weight:800;margin:0 0 4px}
 .explore-hero .avatar-location-preview{margin:10px 0 0}
 .explore-hero-actions{margin-top:12px}
@@ -181,14 +182,14 @@ body:not(.high-contrast-play) .cafe-counter{background:linear-gradient(180deg,#e
 .illustrated-town .map-tile.far .mode-art{filter:saturate(.55)}
 .explore-mine-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .explore-mine-row button{margin:0}
-.wallet-chip{margin:0;padding:8px 14px;border-radius:999px;background:#dff3e6;border:1px solid #9fcdb1;font-weight:700}
+.wallet-chip{margin:0;padding:8px 14px;border-radius:999px;background:var(--look-main-soft);color:var(--look-ink);font-weight:700}
 .explore-exit{margin:4px 0 0}
 .explore-walk .walk-status{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:space-between;margin:0 0 10px}
 .explore-walk .walk-status p{margin:0}
 .explore-walk .walk-pad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-areas:". n ." "w . e" ". s ." "adv adv adv";gap:8px;max-width:420px;margin:12px auto}
 .explore-walk .walk-pad button{margin:0;justify-content:center;text-align:center}
 .walk-pad .pad-north{grid-area:n}.walk-pad .pad-south{grid-area:s}.walk-pad .pad-west{grid-area:w}.walk-pad .pad-east{grid-area:e}.walk-pad .pad-advance{grid-area:adv}
-.explore-walk .room-objects{display:grid;gap:8px;margin:12px 0 0;padding:12px;border-radius:14px;background:#fff;border:1px solid #d5e2de}
+.explore-walk .room-objects{display:grid;gap:8px;margin:12px 0 0;padding:12px 0 0;border-top:1px solid var(--look-line)}
 .explore-walk .room-objects h4{margin:0}
 .room-object-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px}
 .room-object-row button{margin:0}
@@ -230,13 +231,13 @@ body:not(.high-contrast-play) .cafe-counter{background:linear-gradient(180deg,#e
 .life-tools{margin:14px 0}
 .life-tools h3{margin:0 0 10px}
 /* Job tracks. */
-.track-routine{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 12px;margin:0 0 12px;border-radius:14px;background:#eef6f2}
+.track-routine{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 12px;margin:0 0 12px;border-radius:var(--look-radius);background:var(--look-paper)}
 .track-routine p{margin:0;font-weight:700}
 .track-back{margin-top:12px}
 /* Interview studio. */
 .interview-questions{display:grid;gap:8px}
-.interview-questions .is-current{outline:3px solid #126961}
-.interview-card{margin-top:14px;padding:14px;border-radius:16px;background:#f5f9f8;border:1px solid #d5e2de}
+.interview-questions .is-current{outline:3px solid var(--look-main)}
+.interview-card{margin-top:14px;padding:14px;border-radius:var(--look-radius);background:var(--look-surface);border:1px solid var(--look-line)}
 .interview-card h4{margin:0 0 8px;font-size:1.15rem}
 .interview-starters{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
 .interview-starters button{margin:0}
@@ -245,19 +246,20 @@ body:not(.high-contrast-play) .cafe-counter{background:linear-gradient(180deg,#e
 .interview-feedback:empty{display:none}
 .interview-feedback ul{margin:6px 0 0}
 .interview-summary li{margin-bottom:12px}
-.interview-strengths fieldset{display:flex;flex-wrap:wrap;gap:8px;border:1px solid #d5e2de;border-radius:12px;margin:0 0 12px}
-.interview-check{display:inline-flex;align-items:center;gap:6px;padding:8px 10px;border-radius:10px;background:#fff;border:1px solid #c8d8d3;min-height:44px}
+.interview-strengths fieldset{display:flex;flex-wrap:wrap;gap:8px;border:1px solid var(--look-line);border-radius:var(--look-radius);margin:0 0 12px}
+.interview-check{display:inline-flex;align-items:center;gap:6px;padding:8px 10px;border-radius:calc(var(--look-radius) - 4px);background:var(--look-surface);border:2px solid var(--look-line);min-height:48px}
+.interview-check:has(input:checked){background:var(--look-main-soft);border-color:var(--look-main)}
 .interview-strengths textarea{width:100%;font:inherit}
 /* Money practice. */
 .money-price{font-size:1.4rem;font-weight:800;margin:10px 0}
 .money-bills{display:flex;flex-wrap:wrap;gap:6px;min-height:40px;margin:6px 0}
 .money-bill{display:inline-flex;align-items:center;justify-content:center;width:64px;height:32px;border-radius:5px;background:#9cc58f;border:2px solid #4f7a3f;color:#1f3d17;font-weight:800}
 .money-count{font-weight:700}
-.money-stub{border-collapse:collapse;width:100%;max-width:480px;margin:8px 0 16px;background:#fff}
+.money-stub{border-collapse:collapse;width:100%;max-width:480px;margin:8px 0 16px;background:var(--look-surface)}
 .money-stub caption{text-align:left;font-weight:700;padding:6px 0}
-.money-stub th,.money-stub td{border:1px solid #b9c9c4;padding:8px;text-align:left}
-.money-stub tr:last-child{font-weight:800;background:#eef6f2}
-.money-question{border:1px solid #d5e2de;border-radius:12px;margin:0 0 12px;display:flex;flex-wrap:wrap;gap:8px}
+.money-stub th,.money-stub td{border:1px solid var(--look-line);padding:8px;text-align:left}
+.money-stub tr:last-child{font-weight:800;background:var(--look-main-soft)}
+.money-question{border:1px solid var(--look-line);border-radius:var(--look-radius);margin:0 0 12px;display:flex;flex-wrap:wrap;gap:8px}
 .money-question legend{font-weight:700}
 .money-question .lesson-feedback{flex-basis:100%}
 .money-budget{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:10px}
@@ -265,7 +267,7 @@ body:not(.high-contrast-play) .cafe-counter{background:linear-gradient(180deg,#e
 .money-left{font-weight:800;font-size:1.1rem}
 .money-left.is-over{color:#9b1c1c}
 /* Travel training. */
-.travel-map-box{border-radius:16px;overflow:hidden;margin:8px 0}
+.travel-map-box{border-radius:var(--look-radius);overflow:hidden;margin:8px 0}
 .travel-map{display:block;width:100%;height:auto}
 .travel-stops{display:contents}
 .travel-fields{align-items:start;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:10px;margin:8px 0}
@@ -275,22 +277,23 @@ body:not(.high-contrast-play) .cafe-counter{background:linear-gradient(180deg,#e
 /* Two buses side by side (527), a missed connection (528) and the way back (530). */
 .travel-compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;margin:8px 0}
 .travel-compare>h4{grid-column:1/-1;margin:0}
-.travel-option{border:2px solid currentColor;border-radius:14px;padding:10px 12px}
+.travel-option{border:1px solid var(--look-line);border-radius:var(--look-radius);background:var(--look-surface);padding:10px 12px}
 .travel-option h4,.travel-option p{margin:0 0 6px}
-.travel-option button[aria-pressed=true]{outline:4px solid currentColor;outline-offset:2px;font-weight:800}
+.travel-option button[aria-pressed=true]{font-weight:800}
+.high-contrast-play .travel-option button[aria-pressed=true]{outline:4px solid currentColor;outline-offset:2px}
 .travel-missed,.travel-back{margin-top:12px}
 .travel-missed select,.travel-back select{display:block;width:100%;max-width:280px;font:inherit;min-height:44px;margin:4px 0 8px}
-.travel-table{border-collapse:collapse;margin:8px 0 14px;background:#fff}
+.travel-table{border-collapse:collapse;margin:8px 0 14px;background:var(--look-surface)}
 .travel-table caption{text-align:left;font-weight:700;padding:4px 0}
-.travel-table td{border:1px solid #b9c9c4;padding:8px 12px}
+.travel-table td{border:1px solid var(--look-line);padding:8px 12px}
 /* My meeting. */
 .meeting-part textarea,.meeting-part input{width:100%;font:inherit;margin-top:4px}
 .meeting-summary dt{font-weight:800;margin-top:10px}
 .meeting-summary dd{margin:2px 0 0}
 /* How do they feel? */
 .feelings-stage{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:10px;align-items:center}
-.feelings-practice .feelings-stage svg.practice-thumbnail{width:100%;height:auto;max-width:none;border-radius:14px}
-.feelings-face{width:100%;height:auto;max-height:220px;background:#eef5f3;border-radius:50%}
+.feelings-practice .feelings-stage svg.practice-thumbnail{width:100%;height:auto;max-width:none;border-radius:var(--look-radius)}
+.feelings-face{width:100%;height:auto;max-height:220px;background:var(--look-paper);border-radius:50%}
 .feelings-question{font-weight:800;font-size:1.15rem}
 .feelings-emoji{font-size:1.6rem;margin-right:6px}
 @media(max-width:520px){.feelings-stage{grid-template-columns:1fr}.feelings-face{max-width:200px;justify-self:center}}
@@ -298,7 +301,7 @@ body:not(.high-contrast-play) .cafe-counter{background:linear-gradient(180deg,#e
 .read-word.is-reading{background:#ffe27a;border-radius:4px;box-shadow:0 0 0 2px #ffe27a}
 /* Supporter setup lock: setup-only controls are hidden while locked. */
 body.setup-locked [data-setup]{display:none!important}
-.setup-unlock.is-holding{outline:4px solid #b86c08;background:#fff3dc}
+.setup-unlock.is-holding{outline:4px solid var(--look-focus);background:var(--look-warm-soft)}
 /* Reduce motion everywhere and bigger buttons. */
 body.reduce-motion *,body.reduce-motion *::before,body.reduce-motion *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 body.big-buttons button,body.big-buttons select{min-height:60px;font-size:1.1em;padding:.85em 1.15em}
@@ -313,16 +316,16 @@ html.theme-wait body{visibility:hidden}
 /* Staff academy tools: Note coach, Practice shift and My practice record */
 
 .coach-box{display:grid;gap:.6rem;margin:.75rem 0}
-.coach-box textarea{width:100%;min-height:7rem;font:inherit;padding:.6rem;border:2px solid #556685;border-radius:10px;box-sizing:border-box}
-.coach-preview{padding:.6rem .8rem;border-radius:10px;background:#f6f1e4;line-height:1.7}
-.coach-preview mark{background:#ffd59a;color:#3b2203;border-radius:4px;padding:0 .15em;text-decoration:underline wavy #b24d1f}
+.coach-box textarea{width:100%;min-height:7rem;font:inherit;padding:.6rem;border:2px solid var(--look-line);border-radius:var(--look-radius);box-sizing:border-box}
+.coach-preview{padding:.6rem .8rem;border-radius:var(--look-radius);background:var(--look-paper);line-height:1.7}
+.coach-preview mark{background:var(--look-warm);color:var(--look-ink);border-radius:4px;padding:0 .15em;text-decoration:underline wavy #b24d1f}
 .coach-flags,.coach-tips,.shift-facts{display:grid;gap:.4rem;padding-left:1.2rem}
-.coach-tip{display:block;color:#2b5b4a}
-.coach-ok{font-weight:700;color:#1f6b3c}
-.shift-progress{font-weight:700;color:#196c69;margin:.25rem 0}
+.coach-tip{display:block;color:var(--look-main)}
+.coach-ok{font-weight:700;color:var(--look-main)}
+.shift-progress{font-weight:700;color:var(--look-ink);margin:.25rem 0}
 .record-table{width:100%;border-collapse:collapse;margin:.75rem 0}
 .record-table caption{text-align:left;font-weight:700;padding:.4rem 0}
-.record-table th,.record-table td{border-bottom:1px solid #c9c1ad;padding:.45rem .3rem;text-align:left}
-.record-notice{border-left:4px solid #bf674c;padding:.4rem .7rem;background:#fff6df}
+.record-table th,.record-table td{border-bottom:1px solid var(--look-line);padding:.45rem .3rem;text-align:left}
+.record-notice{border-left:5px solid var(--look-warm);border-radius:6px;padding:.4rem .7rem;background:var(--look-warm-soft);color:var(--look-ink)}
 .academy-checked{margin-top:.5rem}
 #print-sheet .record-table{font-size:11pt}
