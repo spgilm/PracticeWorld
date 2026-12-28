@@ -8,11 +8,11 @@ Change a message, use it in a real activity and come back to the same choice. Sp
 
 Start with a message in progress. Try every edit silently, with one switch, and after a profile change. Never save a conversation by accident.
 
-**Claimed by ChatGPT · December 28.** See [Right now](../../TOGETHER.md#right-now). All twenty upgrades remain open.
+**Claimed by ChatGPT · December 28.** See [Right now](../../TOGETHER.md#right-now). 601–605 implemented. Actions and Claude’s live reading pending. Next up is My boards.
 
 ## Editing a sentence on Talk
 
-**Starting point for 601.** In [the Talk editor](../../../src/ui-aac.js), `change` skips any edit with the same number of entries. Using the core words, build “I want water and I want music.” Select the second “want” and replace it with “like.” Only that occurrence should change. Undo should restore the original message in one step. Keep the draft and undo history off disk. Check the 24-entry limit and test with speech turned off.
+**601–605 · ChatGPT · December 28.** Before this change, [the Talk editor](../../../src/ui-aac.js) skipped edits with the same number of entries. Now `aacBoards.edit` uses the selected positions and leaves no-op edits out of Undo. See the [rules checks](../../../tests/talk-edit.test.js) and [touch, keyboard, one-switch and profile checks](../../../browser-tests/talk-edit.spec.js). For the live reading, turn off tap speech. Using the core words, build “I want water and I want music.” Select the second “want” and replace it with “like.” Only that occurrence should change. Undo should restore the original message in one step. Keep the draft and undo history off disk. Check the 24-entry limit and test with speech turned off.
 
 [aac-boards.js](../../../src/aac-boards.js) · [ui-aac.js](../../../src/ui-aac.js)
 

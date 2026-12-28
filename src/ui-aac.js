@@ -11,13 +11,16 @@ const boardChoiceKey = "practiceworld.talk-board.v1";
 function switchPracticeBoard(previous, next) {
   if (previous === next) return;
   stopSpeech();
+  document.querySelector("dialog.talk-excerpt[open]")?.close();
+  const root = document.getElementById("shared-aac");
+  if (root?.open) root.close();
   inactiveBoards.set(previous, { personalWords, personalDraft, sharedDraft });
   const saved = inactiveBoards.get(next);
   personalWords = saved?.personalWords ?? [];
   personalDraft = saved?.personalDraft ?? [];
   sharedDraft = saved?.sharedDraft ?? [];
   inactiveBoards.delete(next);
-  document.getElementById("shared-aac")?.replaceChildren();
+  root?.replaceChildren();
 }
 /** Board choices for one schedule profile. */
 function boardChoices(profile) {
@@ -58,7 +61,10 @@ function installSharedAAC() {
   toggle.setAttribute("aria-expanded", "false");
   // A native dialog closes on Escape too, so the shared cleanup lives here rather than at each way of closing.
   root.addEventListener("close", () => {
+    // A new board may already have opened before the old close event runs.
+    if (root.open) return;
     stopSpeech();
+    root.replaceChildren();
     toggle.setAttribute("aria-expanded", "false");
     restoreDialogFocus(root, toggle);
   });
@@ -71,6 +77,7 @@ function installSharedAAC() {
  */
 function resetSharedAAC() {
   inactiveBoards.clear();
+  document.querySelector("dialog.talk-excerpt[open]")?.close();
   const root = document.getElementById("shared-aac");
   if (root) {
     root.open = false;
@@ -103,52 +110,8 @@ function refreshSharedAAC(startPage, near = null) {
     title = el("h2", "Talk board");
   title.tabIndex = -1;
   header.append(title, dialogExit(root, "Close talk board"));
-  const bar = el("p", undefined, "talk-message");
-  bar.setAttribute("role", "status");
-  bar.setAttribute("aria-label", "My message");
-  const body = el("div", undefined, "talk-page");
-  /** Shows the message being built, and whether Undo has anything to take back. */
-  const draw = () => {
-    bar.textContent = sharedDraft.length ? kit.sentence(sharedDraft) : "Tap words to build a message.";
-    bar.classList.toggle("is-empty", !sharedDraft.length);
-    undo.setAttribute("aria-disabled", String(!before.length));
-  };
-  /** Reads the words aloud, if there are any. */
-  const say = text => {
-    if (text) practiceAudio.readText(text);
-  };
-  /** Every change can be taken back, a cleared message too (item 255). The old messages go away with the board. */
-  const before = [],
-    undo = button("Undo", () => {
-      if (!before.length) return;
-      sharedDraft = before.pop();
-      draw();
-      announce(sharedDraft.length ? "Your message is back." : "Your message is empty.");
-    });
-  /** Changes the message, keeping the last 30 versions for Undo. */
-  const change = next => {
-    if (next.length === sharedDraft.length) return;
-    before.push(sharedDraft);
-    if (before.length > 30) before.shift();
-    sharedDraft = next;
-    draw();
-  };
-  const actions = el("div", undefined, "talk-actions");
-  actions.append(
-    button("Say it", () => (sharedDraft.length ? say(kit.sentence(sharedDraft)) : announce("Pick a word first.")), "talk-say"),
-    button("Delete last word", () => change(sharedDraft.slice(0, -1))),
-    button("Clear", () => change([])),
-    undo
-  );
-  /** Adds a word to the shared message, unless it already has 24. */
-  function tap(text) {
-    if (sharedDraft.length >= 24) {
-      announce("The message is full. Say it or clear it first.");
-      return;
-    }
-    change([...sharedDraft, text]);
-    if (choices.say) say(text);
-  }
+  const { message, tap } = talkComposer(choices),
+    body = el("div", undefined, "talk-page");
   /** Words as a grid. One Tab stop; arrow keys move between words. */
   function gridOf(cells, label) {
     const grid = el("div", undefined, "talk-grid");
@@ -400,7 +363,7 @@ function refreshSharedAAC(startPage, near = null) {
     return row;
   };
   // One tap to end a talk, with no reason given (item 256). The words can be changed.
-  const leave = button("I want to stop talking", () => say(choices.bye), "talk-break"),
+  const leave = button("I want to stop talking", () => practiceAudio.readText(choices.bye), "talk-break"),
     bye = el("input"),
     byeLabel = el("label", "What “I want to stop talking” says", "vs-field");
   bye.maxLength = 80;
@@ -433,8 +396,7 @@ function refreshSharedAAC(startPage, near = null) {
   );
   root.replaceChildren(
     header,
-    bar,
-    actions,
+    ...message,
     pages,
     body,
     leave,
@@ -443,5 +405,191 @@ function refreshSharedAAC(startPage, near = null) {
     ...manualScanControls(root)
   );
   size();
+}
+
+/** The editor belongs to this opening of Talk. Only the main message passes back to the current profile.
+ * A quick reply has its own Undo list. Closing Talk while replying leaves the original intact. */
+function talkComposer(choices) {
+  const kit = aacBoards,
+    bar = el("p", undefined, "talk-message"),
+    actions = el("div", undefined, "talk-actions"),
+    panel = el("section", undefined, "talk-editor"),
+    reply = el("div");
+  bar.setAttribute("role", "status");
+  bar.setAttribute("aria-label", "My message");
+  panel.setAttribute("aria-label", "Edit my message");
+  panel.hidden = true;
+  let words = sharedDraft,
+    before = [],
+    parked = null,
+    first = -1,
+    last = -1,
+    pending = "";
+  /** Include these controls in Talk's two-button mode as well as the automatic switch scan. */
+  function control(label, use) {
+    const b = button(label, use);
+    b.dataset.scan = "true";
+    return b;
+  }
+  const undo = button("Undo", () => {
+    if (!before.length) return;
+    words = before.pop();
+    finish();
+    announce(words.length ? "Your message is back." : "Your message is empty.");
+  });
+  const edit = control("Edit message", () => select(0));
+  edit.setAttribute("aria-expanded", "false");
+  const speak = button(
+    "Say it",
+    () => (words.length ? practiceAudio.readText(kit.sentence(words)) : announce("Pick a word first.")),
+    "talk-say"
+  );
+  actions.append(
+    speak,
+    button("Delete last word", () => change(words.slice(0, -1))),
+    button("Clear", () => change([])),
+    undo
+  );
+  /** Keep the live message and speech in the same order. A parked message cannot be overwritten by a reply. */
+  function draw() {
+    if (!parked) sharedDraft = words;
+    bar.textContent = words.length ? kit.sentence(words) : "Tap words to build a message.";
+    bar.classList.toggle("is-empty", !words.length);
+    undo.setAttribute("aria-disabled", String(!before.length));
+    undo.toggleAttribute("data-scan", Boolean(before.length));
+    if (!words.length) edit.remove();
+    else if (!edit.parentElement) actions.append(edit);
+  }
+  /** Leave the edit tools without changing the word board or the user's speech preference. */
+  function finish() {
+    first = last = -1;
+    pending = "";
+    panel.hidden = true;
+    panel.replaceChildren();
+    edit.setAttribute("aria-expanded", "false");
+    draw();
+  }
+  /** One Undo per edit, including deleting the entire message. */
+  function change(next, move = 0) {
+    if (next !== words && (next.length || words.length)) {
+      before.push(words);
+      if (before.length > 30) before.shift();
+      words = next;
+    }
+    if (move) {
+      draw();
+      select(first + move, last + move);
+    } else finish();
+  }
+  /** Only a normal tap can say a word automatically. Edits can be made silently even with tap speech on. */
+  function tap(text) {
+    if (pending) {
+      change(kit.edit(words, pending, first, last, text));
+      edit.focus();
+    } else if (words.length >= 24) announce("The message is full. You can replace or delete a word.");
+    else {
+      change([...words, text]);
+      if (choices.say) practiceAudio.readText(text);
+    }
+  }
+  /** Set aside the current message without showing its words during a short reply. */
+  function park() {
+    stopSpeech();
+    parked = before;
+    before = [];
+    words = [];
+    finish();
+    const row = el("div", undefined, "talk-actions");
+    /** End the reply with an explicit choice about which message to keep. */
+    function keep(original) {
+      stopSpeech();
+      if (original) {
+        words = sharedDraft;
+        before = parked;
+      }
+      parked = null;
+      reply.replaceChildren();
+      finish();
+      (words.length ? edit : speak).focus();
+    }
+    row.append(
+      control("Restore message", () => keep(true)),
+      control("Discard set-aside message", () => keep(false))
+    );
+    const tip = el("p", "Make a short reply. Closing Talk brings your first message back.", "vs-note");
+    tip.tabIndex = -1;
+    reply.replaceChildren(tip, row);
+    tip.focus();
+  }
+  /** Show only the selected words, without starting a voice or putting the rest of the draft on the card. */
+  function showPart(event) {
+    stopSpeech();
+    const opener = event.currentTarget,
+      card = dayWorkspace.open("My message", { tools: false });
+    card.classList.add("trip-card", "talk-excerpt");
+    const back = control("Go back", () => card.close());
+    back.classList.add("vs-primary");
+    card.append(el("p", kit.sentence(words.slice(first, last + 1)), "trip-phrase"), back);
+    // The backdrop is translucent. Tuck the board away too, including any typed words under My words.
+    const board = document.getElementById("shared-aac"),
+      hidden = el("div");
+    hidden.hidden = true;
+    hidden.append(...board.children);
+    board.append(hidden);
+    card.addEventListener(
+      "close",
+      () => {
+        if (!board.open || hidden.parentElement !== board) return;
+        hidden.replaceWith(...hidden.children);
+        opener.focus();
+      },
+      { once: true }
+    );
+  }
+  /** Choose a tile by its position. Extend the choice to move or show several words together. */
+  function select(start, end = start) {
+    first = start;
+    last = end;
+    pending = "";
+    edit.setAttribute("aria-expanded", "true");
+    const tiles = el("div", undefined, "talk-actions talk-selection"),
+      tools = el("div", undefined, "talk-actions"),
+      tip = el("p", "Pick a word. Add the next word to select a phrase.", "vs-note");
+    tiles.setAttribute("role", "group");
+    tiles.setAttribute("aria-label", "Words in my message");
+    // Name the position too so a repeated word can be found with a screen reader.
+    words.forEach((word, i) => {
+      const picked = i >= first && i <= last;
+      const b = control((picked ? "✓ " : "") + word, () => select(i));
+      b.setAttribute("aria-label", word + ", " + (i + 1) + " of " + words.length);
+      b.setAttribute("aria-pressed", String(picked));
+      tiles.append(b);
+    });
+    /** The next tap on any word board makes a single edit. Cancel never changes the draft. */
+    function choose(action) {
+      pending = action;
+      tip.textContent = action === "insert" ? "Pick a word to put before the selection." : "Pick a word to replace the selection.";
+      tools.replaceChildren(control("Cancel edit", () => select(first, last)));
+      tip.tabIndex = -1;
+      tip.focus();
+    }
+    if (last + 1 < words.length) tools.append(control("Include next word", () => select(first, last + 1)));
+    tools.append(control("Replace", () => choose("replace")));
+    if (words.length < 24) tools.append(control("Insert before", () => choose("insert")));
+    if (first > 0) tools.append(control("Move earlier", () => change(kit.edit(words, "earlier", first, last), -1)));
+    if (last + 1 < words.length) tools.append(control("Move later", () => change(kit.edit(words, "later", first, last), 1)));
+    tools.append(control("Show big", showPart));
+    if (!parked) tools.append(control("Set aside", park));
+    tools.append(
+      control("Done editing", () => {
+        finish();
+        edit.focus();
+      })
+    );
+    panel.hidden = false;
+    panel.replaceChildren(tiles, tip, tools);
+    tiles.children[last].focus();
+  }
   draw();
+  return { message: [bar, actions, reply, panel], tap };
 }

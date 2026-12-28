@@ -102,6 +102,8 @@ After adding, run `node scripts/story-list.js`, `search-list.js`, `story-manifes
 
 ## Easy to get wrong
 
+- **Talk editing.** In `src/ui-aac.js`, `talkComposer` keeps a reply and its Undo list inside one opening of Talk. While replying, `sharedDraft` still holds the original. Close restores it. Only Discard set-aside message promotes the reply. In `src/aac-boards.js`, edit by tile positions, never by matching text. Keep the whole board hidden behind the large-print card. A profile switch closes both windows.
+
 - **Pictures don't move during a visit.** `src/most-used.js` counts what gets opened, on the device only, and the order is worked out when the app opens. Don't sort by anything that changes while someone is looking. A test that needs an activity past the first four opens See more first (`seeMore` in `browser-tests/frame-kit.js`).
 - **The frame stays put.** Find, Listen, Quiet, Settings, the five menu buttons and Back never move, hide or change their words. `home()` goes back to the page an activity was opened from. `mainPages.show("home")` goes Home.
 - **Most browser tests start on the long list** ("See everything"), because their saved settings make it Home (`browser-tests/fixtures/catalog-open-state.json`). Tests for the menu and the short pages start clean: `browser-tests/pages.spec.js`.

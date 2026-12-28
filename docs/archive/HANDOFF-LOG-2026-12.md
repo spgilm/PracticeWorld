@@ -4,6 +4,11 @@
 
 This checkpoint covers the transfer from Claude through the Phase 8 Codex passes. [Current main](https://github.com/spgilm/PracticeWorld/commits/main/) and [GitHub Actions](https://github.com/spgilm/PracticeWorld/actions/workflows/test.yml?query=branch%3Amain) take priority over this snapshot. Read [CLAUDE.md](../../CLAUDE.md) for working preferences and [the full roadmap](../ROADMAP.md) for decisions.
 
+## Talk editor · December 28, 2026 (ChatGPT)
+
+- Added [601–605](../roadmap/next/31-my-words.md), including silent changes, a separate short reply and showing only selected words. Added two routes and checks for Actions. Live reading pending.
+- Read the approved [design](../superpowers/specs/2026-12-28-visual-overhaul-design.md). Claude has the shared styles and will post the screen groups.
+
 ## Shared handoff · December 28, 2026 (ChatGPT)
 
 - Claude finished [page 28](../roadmap/next/28-sharing-home.md) and Sofia’s close view. [Checks](https://github.com/spgilm/PracticeWorld/actions/runs/52319765768) and [Screenshots](https://github.com/spgilm/PracticeWorld/actions/runs/52319765673) passed on `c1db7aa`. I kept [page 31](../roadmap/next/31-my-words.md). The first edit to try is replacing the second occurrence of a word, then undoing it.

@@ -362,6 +362,19 @@ const aacBoards = (() => {
       localStorage.setItem(KEY, JSON.stringify(clean(boards)));
     } catch {}
   };
+  /** Edit by position, even when two tiles have the same words. A saved phrase is always one tile.
+   * Return the original array for a blocked or unchanged edit so it never consumes an Undo. */
+  function edit(words, action, first, last = first, text) {
+    if (!Number.isInteger(first) || !Number.isInteger(last) || first < 0 || first > last || last >= words.length) return words;
+    const next = words.slice();
+    if (action === "earlier" && first > 0) next.splice(last, 0, ...next.splice(first - 1, 1));
+    else if (action === "later" && last + 1 < words.length) next.splice(first, 0, ...next.splice(last + 1, 1));
+    else if (action === "replace" || action === "insert") {
+      if (typeof text !== "string" || !text.trim() || (action === "insert" && words.length >= 24)) return words;
+      next.splice(first, action === "replace" ? last - first + 1 : 0, text);
+    } else return words;
+    return next.length === words.length && next.every((word, i) => word === words[i]) ? words : next;
+  }
   /** Joins a message bar's words into a sentence: first letter capital, a period at the end. */
   function sentence(words) {
     const t = words.join(" ").replace(/\s+/g, " ").trim();
@@ -387,6 +400,7 @@ const aacBoards = (() => {
     clean,
     load,
     save,
+    edit,
     sentence
   };
 })();

@@ -35,6 +35,14 @@ Staff have [a guide of their own](STAFF_GUIDE.md).
 
 **Closing a window.** Press the ×, press Escape, or tap outside it.
 
+## Change a message in Talk
+
+Tap **Edit message**. Pick the word you mean, even if you used it twice. **Replace** changes it. **Insert before** puts a new word in front of it. Choose the new word on any board. **Undo** takes back one change.
+
+To move or show a phrase, pick its first word and press **Include next word** until you have the words you want. Choose **Move earlier**, **Move later** or **Show big**. Only the part you chose shows on the card. **Go back** keeps your place.
+
+**Set aside** gives you space for a quick reply. **Restore message** brings the first one back. Closing Talk brings it back too. **Discard set-aside message** keeps your reply instead. Messages clear when you start fresh or reload. To tap in silence, turn off **Say each word when I tap it** in Board settings.
+
 ## My day
 
 A plan for your day in pictures.

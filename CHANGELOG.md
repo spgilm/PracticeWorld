@@ -4,6 +4,8 @@ The short version for visitors is the [What's new](https://practiceworld.onrende
 
 ## December 28, 2026
 
+- **Change one word in Talk.** Pick a word to replace it, put something before it or move a phrase. Show just that part in large print. You can set a message aside, answer someone and come right back.
+
 - **Try it together on paper.** [Point to one or two activities](docs/Try_it_together.pdf), choose how to ask for help and stop whenever you like. You can skip every part. The paper stays with you.
 - **A wave before the swim.** At the pool, Sofia waves by the lift. The words now say what happens next, whether you wait for her or go to the desk together.
 
