@@ -178,3 +178,12 @@ test("games and hobbies: a picked choice has the shared chosen look and its chec
     assert.match(ruleIn(play,on),/border:3px solid var\(--look-main\)/,on);
   assert.match(ruleIn(play,".player-card.is-active"),/border:3px solid var\(--look-main\)/);
 });
+
+test("a picked chip and a picked quiet space setting have the chosen look, not a dark fill",()=>{
+  const picked=rules.find(([s])=>s==='body:not(.high-contrast-play) :is(.pw-workspace .pick-chip,.quiet-picks button)[aria-pressed="true"]');
+  assert.ok(picked,"the shared rule for picked chips");
+  assert.match(picked[1],/background:var\(--look-main-soft\)/);
+  assert.match(picked[1],/border:3px solid var\(--look-main\)/);
+  const newer=fs.readFileSync(path.join(root,"styles/09-newer-screens.css"),"utf8");
+  assert.match(newer,/\.pick-chip\[aria-pressed="true"\]::before\{content:"✓"/,"the check mark shows a picked chip without color");
+});
