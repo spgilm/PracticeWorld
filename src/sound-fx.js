@@ -56,6 +56,7 @@ const soundFx = (() => {
       return { on: false, volume: 0.6, off: [] };
     }
   };
+  /** Saves the sound settings. A browser that won't store them changes nothing. */
   const save = v => {
     try {
       localStorage.setItem(KEY, JSON.stringify(v));
@@ -67,6 +68,7 @@ const soundFx = (() => {
     generation = 0,
     ducked = false;
   const active = new Set();
+  /** Tells the page that the place sound started, stopped or was blocked, so its button can show it. */
   const changed = (blocked = false) => {
     if (typeof document !== "undefined" && typeof CustomEvent === "function")
       document.dispatchEvent(new CustomEvent("practice-place-sound", { detail: { blocked } }));
@@ -92,6 +94,7 @@ const soundFx = (() => {
     if (!c) return false;
     const owner = generation,
       requested = Date.now();
+    /** Plays the tone once audio is running, unless it was cancelled, the scene changed, Quiet is on or it waited too long. */
     function start() {
       if (signal?.aborted || owner !== generation || quiet() || c.state !== "running" || Date.now() - requested > 400) return false;
       if (!asked && (!settings().on || settings().off.includes(kindOf(name)))) return false;
@@ -124,11 +127,13 @@ const soundFx = (() => {
     gain.gain.linearRampToValueAtTime(peak * settings().volume * (ducked ? 0.3 : 1) * Math.min(busy, 1.6), now + 0.01);
     gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
     osc.connect(gain).connect(c.destination);
+    /** Stops this tone early. */
     const cancel = () => {
       try {
         osc.stop();
       } catch {}
     };
+    /** When a tone ends, forget it. */
     osc.onended = () => {
       active.delete(osc);
       signal?.removeEventListener("abort", cancel);
@@ -188,6 +193,7 @@ const soundFx = (() => {
   function startBed(c, recipe, busy, most, asked) {
     const buffer = c.createBuffer(1, c.sampleRate * 2, c.sampleRate),
       data = buffer.getChannelData(0);
+    // Fill two seconds of sound with random noise, the base of a place's background sound.
     for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
     const src = c.createBufferSource();
     src.buffer = buffer;
@@ -211,6 +217,7 @@ const soundFx = (() => {
       depth.gain.value = gain.gain.value * 0.3;
       lfo.connect(depth).connect(gain.gain);
       lfo.start();
+      /** Stops the slow wobble in the sound when the background ends. */
       timers.push(() => {
         try {
           lfo.stop();
@@ -220,6 +227,7 @@ const soundFx = (() => {
     /** Plays `tone` now and then: every few seconds (sooner when the place is busy), each time only by chance, until the scene’s sound stops. */
     const again = (tone, seconds, chance) => {
       const id = setInterval(
+        /** Each time, play the tone only by chance, so the place doesn't sound like a clock. */
         () => {
           if (Math.random() < chance) play(tone, { asked, busy });
         },
@@ -228,6 +236,7 @@ const soundFx = (() => {
       timers.push(() => clearInterval(id));
     };
     if (recipe.chirps) again("bird", 5.2, 0.5);
+    // Start each extra sound a place has, such as a bell or a bird, on its own timer.
     for (const [tone, seconds, chance] of recipe.extras || []) again(tone, seconds, chance);
     changed();
     return true;
@@ -238,6 +247,7 @@ const soundFx = (() => {
     const waiting = !!pending;
     if (pending) clearTimeout(pending.timer);
     pending = null;
+    // Stop every tone that is still playing.
     for (const osc of active) {
       try {
         osc.stop();
@@ -248,10 +258,12 @@ const soundFx = (() => {
     try {
       bed.src.stop();
     } catch {}
+    // Stop every timer of the background sound.
     for (const end of bed.timers) end();
     bed = null;
     return true;
   }
+  /** Stops the place sound and tells the page. */
   function stopAmbient() {
     if (endBed()) changed();
   }
@@ -283,10 +295,12 @@ const soundFx = (() => {
   if (typeof module !== "undefined") module.exports = api;
   globalThis.soundFx = api;
   if (typeof document !== "undefined") {
+    /** While someone is speaking, play sounds more quietly. */
     addEventListener("practice-speech-word", () => {
       if (!ducked) duck(true);
     });
     addEventListener("practice-speech-end", () => duck(false));
+    /** When the page is hidden, stop the place sound. */
     document.addEventListener("visibilitychange", () => {
       if (document.hidden) stopAmbient();
     });
@@ -306,17 +320,20 @@ const soundFx = (() => {
       label: "Gentle sounds (taps, chimes and place sounds)",
       type: "toggle",
       get: () => settings().on,
+      /** Turning gentle sounds off also stops the place sound. */
       set: on => {
         save({ ...settings(), on });
         if (!on) stopAmbient();
       }
     });
+    // A switch in Settings for each kind of sound.
     for (const [id, label] of kinds)
       practiceSettings.register({
         id: "sound-" + id,
         label: label + " (when gentle sounds are on)",
         type: "toggle",
         get: () => !settings().off.includes(id),
+        /** Turns one kind of sound on or off; turning place sounds off stops them now. */
         set: on => {
           const off = settings().off.filter(k => k !== id);
           save({ ...settings(), off: on ? off : [...off, id] });
@@ -333,6 +350,7 @@ const soundFx = (() => {
         ["1", "Loud"]
       ],
       get: () => String(settings().volume),
+      /** Changes the volume and applies it to what is playing. */
       set: v => {
         save({ ...settings(), volume: Number(v) });
         duck(ducked);

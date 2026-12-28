@@ -21,11 +21,13 @@ const myGarden = (() => {
   const find = id => kinds.find(x => x.id === id) || null;
   const pad = n => String(n).padStart(2, "0"),
     dayOf = d => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+  /** How many days from date `a` to date `b`, both written as year-month-day. */
   const daysBetween = (a, b) => {
     const [y, m, d] = a.split("-").map(Number),
       [Y, M, D] = b.split("-").map(Number);
     return Math.round((Date.UTC(Y, M - 1, D) - Date.UTC(y, m - 1, d)) / DAY);
   };
+  /** The season of a date, by its month. */
   const season = d =>
     ["winter", "winter", "spring", "spring", "spring", "summer", "summer", "summer", "fall", "fall", "fall", "winter"][d.getMonth()];
   /** How much a plant grows in one day: faster in a season it likes, slowly in winter, never backward. */
@@ -37,11 +39,14 @@ const myGarden = (() => {
     const s = fresh();
     if (!raw || typeof raw !== "object") return s;
     if (Array.isArray(raw.plots))
+      /** Keep each saved bed only if it holds a known plant with a sensible growth number. */
       raw.plots.slice(0, PLOTS).forEach((p, i) => {
         if (p && find(p.k) && Number.isFinite(p.g)) s.plots[i] = { k: p.k, g: Math.min(99, Math.max(0, p.g)), w: isDay(p.w) ? p.w : "" };
       });
+    // Keep a count for each kind of crop in the basket, as a whole number in range.
     for (const x of kinds)
       if (Number.isInteger(raw.basket?.[x.id]) && raw.basket[x.id] > 0) s.basket[x.id] = Math.min(999, raw.basket[x.id]);
+    // Keep the money in the jar and the number shared, as whole numbers in range.
     for (const f of ["jar", "shared"]) if (Number.isInteger(raw[f]) && raw[f] >= 0) s[f] = Math.min(1e7, raw[f]);
     if (isDay(raw.last)) s.last = raw.last;
     return s;
@@ -57,9 +62,11 @@ const myGarden = (() => {
       days = s.last ? daysBetween(s.last, today) : 0;
     if (!s.last || days < 0) return { state: { ...s, last: s.last && days < 0 ? s.last : today }, days: 0 };
     if (!days) return { state: s, days: 0 };
+    /** Grow each planted bed by the days that passed. */
     const plots = s.plots.map(p => {
       if (!p) return null;
       let g = p.g;
+      // Add one day of growth for each day since the last visit (at most MOST_DAYS), at the speed of that day's season.
       for (let i = Math.min(days, MOST_DAYS) - 1; i >= 0; i--)
         g += speed(find(p.k), season(new Date(date.getFullYear(), date.getMonth(), date.getDate() - i)));
       return { ...p, g: Math.min(99, g) };
@@ -102,12 +109,14 @@ const myGarden = (() => {
   /** 0 seed, 1 sprout, 2 small, 3 tall, 4 ready to pick. */
   const stage = p => (!p ? 0 : ready(p) ? 4 : Math.min(3, Math.floor((p.g / find(p.k).need) * 4)));
   const words = Object.freeze(["Just planted", "A small sprout", "Growing", "Almost there", "Ready to pick!"]);
+  /** Picks a ready plant: the bed is empty again and the basket gets what it gives. A plant that isn't ready stays. */
   function pick(s, i) {
     const p = s.plots[i];
     if (!ready(p)) return s;
     const x = find(p.k);
     return { ...set(s, i, null), basket: { ...s.basket, [p.k]: (s.basket[p.k] || 0) + x.gives } };
   }
+  /** The basket without one kind of crop. */
   const drop = (s, id) => {
     const basket = { ...s.basket };
     delete basket[id];
@@ -129,21 +138,26 @@ const myGarden = (() => {
     l = (p, c, w) => `<path d="${p}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
   const G = "#4f9a4b",
     G2 = "#2f7a3f",
+    /** One leaf at x, y, its size `s` and turned by `a` degrees. */
     leaf = (x, y, s, a) =>
       `<path d="M0 0Q-14 -14 0 -34Q14 -14 0 0Z" fill="${G}" transform="translate(${x} ${y}) rotate(${a}) scale(${s})"/>`;
   const grown = {
+    /** Lettuce at stage `n`: leaves around a pale head that grows. */
     lettuce: n =>
       [-60, -35, 35, 60].map(a => leaf(60, 100, 0.7 + n * 0.2, a)).join("") +
       e(60, 92, 10 + n * 5, 8 + n * 4, "#8fc46a") +
       e(60, 88, 6 + n * 3, 5 + n * 2, "#b4dd8e"),
+    /** Kale at stage `n`: six dark leaves. */
     kale: n =>
       [-70, -40, -12, 12, 40, 70]
         .map(a => leaf(60, 102, 0.8 + n * 0.24, a))
         .join("")
         .replaceAll(G, G2),
+    /** Radish at stage `n`: leaves, and the red root when it is ready. */
     radish: n =>
       [-30, 0, 30].map(a => leaf(60, 98, 0.6 + n * 0.18, a)).join("") +
       (n > 3 ? e(60, 102, 13, 11, "#d6336c") + d("M57 111L60 122L63 111Z", "#f7d1de") : ""),
+    /** Carrot at stage `n`: feathery stems, and the orange root when it is ready. */
     carrot: n =>
       [-34, -16, 0, 16, 34].map(a => l(`M60 98L${60 + a} ${88 - n * 11}`, G, 3 + n * 0.5)).join("") +
       (n > 3 ? d("M50 98H70L60 124Z", "#e8743b") : ""),

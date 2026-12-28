@@ -15,12 +15,14 @@ const playerProfiles = (() => {
   /** The keys in storage that belong to the current player, not to the device. */
   const liveKeys = storage => {
     const out = [];
+    // Go through every key in storage and keep the current player's, not the device's own.
     for (let i = 0; i < storage.length; i++) {
       const k = storage.key(i);
       if (k && k.startsWith(PREFIX) && !isDevice(k)) out.push(k);
     }
     return out.sort();
   };
+  /** A player's name made safe: text only, without angle brackets, and short. */
   const cleanName = v =>
     typeof v === "string"
       ? v
@@ -56,6 +58,7 @@ const playerProfiles = (() => {
     const state = list(storage);
     if (state.players.length >= MAX) throw new Error("This device has room for " + MAX + " players.");
     let n = 1;
+    // Find the lowest player number not taken yet.
     while (state.players.some(p => p.id === "p" + n)) n++;
     const player = {
       id: "p" + n,
@@ -71,6 +74,7 @@ const playerProfiles = (() => {
     const state = list(storage);
     if (id === state.active || !state.players.some(p => p.id === id)) return false;
     const mine = {};
+    // Copy the active player's saves, to put them away.
     for (const k of liveKeys(storage)) {
       mine[k] = storage.getItem(k);
     }
@@ -80,7 +84,9 @@ const playerProfiles = (() => {
       if (v && typeof v === "object" && !Array.isArray(v)) theirs = v;
     } catch {}
     storage.setItem(BUCKET + state.active, JSON.stringify(mine));
+    // Take the active player's saves out of storage.
     for (const k of Object.keys(mine)) storage.removeItem(k);
+    // Bring out the other player's saves, only PracticeWorld keys with text values.
     for (const [k, v] of Object.entries(theirs)) if (k.startsWith(PREFIX) && !isDevice(k) && typeof v === "string") storage.setItem(k, v);
     storage.removeItem(BUCKET + id);
     write(storage, { ...state, active: id });
@@ -94,6 +100,7 @@ const playerProfiles = (() => {
     write(storage, { ...state, players: state.players.filter(p => p.id !== id) });
     return true;
   }
+  /** The player whose things are out now. */
   const active = storage => {
     const s = list(storage);
     return s.players.find(p => p.id === s.active);

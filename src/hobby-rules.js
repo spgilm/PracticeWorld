@@ -16,6 +16,7 @@ const hobbyRules = (() => {
     /** A ball that is faster than this rolls over the cup. */
     CATCH = 7,
     FAR = 420;
+  /** A rectangle as its four corners, going around, for walls and blocks. */
   const box = (x, y, w, h) => [
     [x, y],
     [x + w, y],
@@ -91,6 +92,7 @@ const hobbyRules = (() => {
   const sides = shape => shape.map((p, i) => [p, shape[(i + 1) % shape.length]]);
   const wallsOf = hole => [hole.edge, ...(hole.blocks || [])].flatMap(sides);
   const inSand = (hole, x, y) => (hole.sand || []).some(([sx, sy, w, h]) => ((x - sx) / w) ** 2 + ((y - sy) / h) ** 2 < 1);
+  /** Whether a point is in the pond: inside one of the hole's water ovals. */
   function inWater(hole, x, y) {
     if (!hole.water) return false;
     const [wx, wy, w, h] = hole.water,
@@ -113,11 +115,13 @@ const hobbyRules = (() => {
     let vx = ((to[0] - x) / gap) * speed,
       vy = ((to[1] - y) / gap) * speed;
     const walls = wallsOf(hole);
+    // Roll the ball in up to 600 steps; it stops when it is slow enough, drops in the cup or falls in the water.
     for (let step = 0; step < 600; step++) {
       const fast = Math.hypot(vx, vy);
       if (fast < 0.12) break;
       // Small moves, so a fast ball never jumps through a wall.
       const parts = Math.ceil(fast / 3);
+      // Split each step into small moves, so a fast ball never jumps through a wall.
       for (let i = 0; i < parts; i++) {
         x += vx / parts;
         y += vy / parts;
@@ -130,7 +134,9 @@ const hobbyRules = (() => {
           vx = 0;
           break;
         }
+        // Bounce off any wall the ball is touching.
         for (const [a, b] of walls) bounce(...nearest(a, b, x, y), BALL);
+        // Bounce off any rock the ball is touching.
         for (const [rx, ry, size] of hole.rocks || []) bounce(rx, ry, size + BALL);
         if (Math.hypot(x - hole.cup[0], y - hole.cup[1]) < CUP && Math.hypot(vx, vy) < CATCH) {
           path.push([...hole.cup]);
@@ -161,6 +167,7 @@ const hobbyRules = (() => {
   /** Whether nothing solid or wet is between two points. */
   function clear(hole, from, to) {
     const n = 24;
+    // Check 24 points along the straight line between the two places.
     for (let i = 1; i <= n; i++) {
       const x = from[0] + ((to[0] - from[0]) * i) / n,
         y = from[1] + ((to[1] - from[1]) * i) / n;
@@ -173,6 +180,7 @@ const hobbyRules = (() => {
   /** A good place to tap next, for "Show me one way". It tries many and keeps the one that ends in the cup or closest to it. */
   function idea(hole, from) {
     let best = null;
+    /** Scores one place to aim at: how close the putt ends to the cup, with a small cost for long, bouncy paths. */
     const rate = to => {
       // Only places that someone can tap.
       if (to[0] < 14 || to[0] > 406 || to[1] < 14 || to[1] > 446) return;
@@ -185,6 +193,7 @@ const hobbyRules = (() => {
     };
     rate(hole.cup);
     if (hole.tunnel) rate([hole.tunnel.in[0], hole.tunnel.in[1] - 60]);
+    // Try aims all the way around, every 6 degrees, at five distances.
     for (let a = 0; a < 360; a += 6)
       for (const d of [90, 150, 210, 280, 350])
         rate([from[0] + d * Math.cos((a * Math.PI) / 180), from[1] + d * Math.sin((a * Math.PI) / 180)]);
@@ -225,6 +234,7 @@ const hobbyRules = (() => {
       a.vy -= (j / a.m) * ny;
       b.vx += (j / b.m) * nx;
       b.vy += (j / b.m) * ny;
+      // A pin or ball that is hit for the first time starts to fall: remember when, and which way it leans.
       for (const p of [a, b])
         if (p.at === null) {
           p.at = step;
@@ -233,7 +243,9 @@ const hobbyRules = (() => {
           p.r = 3.6;
         }
     };
+    // Move everything in up to 400 small steps, until the ball has passed and every pin is still.
     for (let step = 1; step < 400; step++) {
+      // Move the ball and every pin by its speed.
       for (const p of [ball, ...up]) {
         p.x += p.vx;
         p.y += p.vy;
@@ -243,8 +255,11 @@ const hobbyRules = (() => {
         ball.x = Math.sign(ball.x) * (LANE - BOWL);
         ball.vx *= -0.8;
       }
+      // The ball knocks any pin it touches.
       for (const p of up) meet(ball, p, step);
+      // Pins knock each other: check every pair once.
       for (let i = 0; i < up.length; i++) for (let k = i + 1; k < up.length; k++) meet(up[i], up[k], step);
+      // Pins slow down as they slide.
       for (const p of up) {
         p.vx *= 0.96;
         p.vy *= 0.96;
@@ -258,6 +273,7 @@ const hobbyRules = (() => {
   /** The best place to roll for the pins that are up, for "Aim for me". */
   function aimFor(standing) {
     let best = [0, -1];
+    // Try aims from far left to far right in half steps; keep the one that knocks down most, the straighter one when two tie.
     for (let aim = -16; aim <= 16; aim += 0.5) {
       const n = roll(standing, aim).down.length;
       if (n > best[1] || (n === best[1] && Math.abs(aim) < Math.abs(best[0]))) best = [aim, n];
@@ -345,10 +361,11 @@ const hobbyRules = (() => {
   /* ---- What is kept: who someone met, which holes they finished and how many strikes. ---- */
   const known = [...Object.keys(fish), "boot"];
   const count = n => (Number.isInteger(n) && n > 0 ? Math.min(n, 9999) : 0);
-  /** Saved hobby data made safe: only known people and choices. */
+  /** Saved hobby data made safe: the fish met, the holes finished and the strikes, kept only as whole numbers in range. */
   function clean(raw) {
     const d = raw && typeof raw === "object" && !Array.isArray(raw) ? raw : {},
       met = {};
+    // Keep the count for each kind of fish that was met.
     for (const id of known) if (count(d.fish?.[id])) met[id] = count(d.fish[id]);
     return {
       fish: met,
@@ -356,6 +373,7 @@ const hobbyRules = (() => {
       strikes: count(d.strikes)
     };
   }
+  /** The saved hobby data from storage, made safe. Anything broken gives a fresh start. */
   function load(storage) {
     try {
       return clean(JSON.parse(storage.getItem(KEY) || "null"));
@@ -363,6 +381,7 @@ const hobbyRules = (() => {
       return clean(null);
     }
   }
+  /** Saves the hobby data after cleaning it. Returns false when the browser won't store it. */
   function save(storage, data) {
     try {
       storage.setItem(KEY, JSON.stringify(clean(data)));

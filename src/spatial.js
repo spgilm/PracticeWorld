@@ -107,23 +107,29 @@
       npc: n.person ? { name: n.person, x: 5, y: 1, routine: routines[id] } : null
     };
   }
+  /** Whether two places are the same square. */
   function same(a, b) {
     return !!a && !!b && a.x === b.x && a.y === b.y;
   }
+  /** Whether a place is a square inside the room. */
   function inside(p) {
     return !!p && Number.isInteger(p.x) && Number.isInteger(p.y) && p.x >= 0 && p.y >= 0 && p.x < width && p.y < height;
   }
+  /** Whether a square can't be walked on: outside the room, or with a thing or the person on it. */
   function blocked(r, p) {
     return !inside(p) || r.props.some(o => same(o, p)) || same(r.npc, p);
   }
+  /** A player in a room, at the start square. Unknown rooms throw. */
   function start(role, id) {
     room(role, id);
     return { role, id, x: 0, y: 4, paused: false, notice: "Explore at your own pace.", inspected: [], npcPosition: null, sceneTurn: 0 };
   }
+  /** The room as it is now, with the person where they have moved to. */
   function current(s) {
     const r = room(s.role, s.id);
     return r.npc && s.npcPosition ? { ...r, npc: { ...r.npc, ...s.npcPosition } } : r;
   }
+  /** Moves one square in a direction, unless something is in the way or the game is paused. */
   function step(s, dir) {
     if (!Object.hasOwn(dirs, dir)) throw Error("Unknown direction");
     if (s.paused) return s;
@@ -136,9 +142,11 @@
     if (blocked(r, from) || blocked(r, to)) return null;
     const queue = [{ p: from, path: [] }],
       seen = new Set([from.x + "," + from.y]);
+    // Look at each square in the order they were found (a breadth-first search), so the first path to reach the goal is a shortest one.
     for (let i = 0; i < queue.length; i++) {
       const { p, path } = queue[i];
       if (same(p, to)) return path;
+      // Try the four squares next to this one.
       for (const [dx, dy] of Object.values(dirs)) {
         const n = { x: p.x + dx, y: p.y + dy },
           k = n.x + "," + n.y;
@@ -162,6 +170,7 @@
       notice: path.length ? "Moved to column " + (to.x + 1) + ", row " + (to.y + 1) + "." : "Already here."
     };
   }
+  /** Whether a thing or person is on a square right next to the player (not diagonal). */
   function near(s, p) {
     return !!p && Math.abs(s.x - p.x) + Math.abs(s.y - p.y) === 1;
   }
@@ -179,6 +188,7 @@
       .sort((a, b) => a.path.length - b.path.length);
     return paths.length ? walk(s, paths[0].p) : s;
   }
+  /** Looks at a thing in the room, if the player is next to it; otherwise says to move closer. */
   function inspect(s, id) {
     if (s.paused) return s;
     const o = current(s).props.find(x => x.id === id);
@@ -186,6 +196,7 @@
     if (!near(s, o)) return { ...s, notice: "Move closer to " + o.label + " to inspect it." };
     return { ...s, inspected: [...new Set([...s.inspected, id])], notice: o.label + ". You can look around or choose another activity." };
   }
+  /** Whether the player can talk to the person: next to them and not paused. */
   function canTalk(s) {
     return !s.paused && near(s, current(s).npc);
   }
@@ -204,9 +215,11 @@
     if (!options.length) return { ...s, sceneTurn: turn % 120, notice: r.npc.name + " is staying here for now." };
     return { ...s, sceneTurn: turn % 120, npcPosition: options[0], notice: r.npc.name + " moved nearby. " + r.npc.routine + "." };
   }
+  /** Pauses the room: nothing moves until it resumes. */
   function pause(s) {
     return { ...s, paused: true };
   }
+  /** Resumes the room. */
   function resume(s) {
     return { ...s, paused: false };
   }

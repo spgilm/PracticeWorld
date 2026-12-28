@@ -35,11 +35,13 @@ const mosaicKit = (() => {
       cy = H / 2,
       corner = (Math.atan2(cy, cx) * 180) / Math.PI,
       corners = [corner, 180 - corner, 180 + corner, 360 - corner],
+      /** Where a ray at angle `deg` from the middle meets the edge of the picture. */
       edge = deg => {
         const a = (deg * Math.PI) / 180,
           far = Math.min(cx / Math.abs(Math.cos(a) || 1e-9), cy / Math.abs(Math.sin(a) || 1e-9));
         return round(cx + far * Math.cos(a)) + " " + round(cy + far * Math.sin(a));
       };
+    /** Each of the twelve rays covers 30 degrees, and bends around any corner it passes. */
     return Array.from({ length: TILES }, (_, i) => {
       const from = i * 30,
         passed = corners.filter(c => c > from && c < from + 30);
@@ -58,14 +60,17 @@ const mosaicKit = (() => {
         [1, -1]
       ],
       out = [];
+    // The four small quarter circles in the middle.
     for (const [sx, sy] of quarters)
       out.push(`M${cx} ${cy}h${sx * small}A${small} ${small} 0 0 ${sx * sy > 0 ? 1 : 0} ${cx} ${cy + sy * small}Z`);
+    // The four rings around them, one in each quarter.
     for (const [sx, sy] of quarters) {
       const turn = sx * sy > 0 ? 1 : 0;
       out.push(
         `M${cx + sx * small} ${cy}H${cx + sx * big}A${big} ${big} 0 0 ${turn} ${cx} ${cy + sy * big}V${cy + sy * small}A${small} ${small} 0 0 ${1 - turn} ${cx + sx * small} ${cy}Z`
       );
     }
+    // The four outer corners, from the ring out to the edge.
     for (const [sx, sy] of quarters)
       out.push(
         `M${cx + sx * big} ${cy}H${cx + sx * cx}V${cy + sy * cy}H${cx}V${cy + sy * big}A${big} ${big} 0 0 ${sx * sy > 0 ? 0 : 1} ${cx + sx * big} ${cy}Z`
@@ -77,7 +82,9 @@ const mosaicKit = (() => {
     const out = [],
       w = W / 3,
       h = H / 2;
+    // Two rows of three boxes.
     for (let r = 0; r < 2; r++)
+      // Each box is cut corner to corner; the cut changes direction from box to box, so the cuts make diamonds.
       for (let c = 0; c < 3; c++) {
         const [l, t, right, b] = [c * w, r * h, (c + 1) * w, (r + 1) * h].map(round);
         if ((r + c) % 2) out.push(`M${l} ${t}H${right}V${b}Z`, `M${l} ${t}V${b}H${right}Z`);
@@ -121,6 +128,7 @@ const mosaicKit = (() => {
       [
         box(0, 0, 200, 300),
         box(200, 0, 200, 300),
+        /** The six petals around the middle, each an oval turned to point outward. */
         box(0, 258, W, 42),
         ...[0, 60, 120, 180, 240, 300].map(turn => {
           const a = ((turn - 90) * Math.PI) / 180;
@@ -143,6 +151,7 @@ const mosaicKit = (() => {
   /** Little stones: a grid with every corner moved a bit, always the same way. Lighter and darker stones make it look like stone. */
   const stones = (() => {
     const size = 25,
+      /** Where a grid corner goes: moved a little, always the same way, except on the outer edge. */
       at = (c, r) => {
         const wave = (c * 7 + r * 13) % 11,
           edge = c === 0 || r === 0 || c === W / size || r === H / size;
@@ -150,7 +159,9 @@ const mosaicKit = (() => {
       },
       shade = ["", "", ""],
       lines = [];
+    // Every row of stones.
     for (let r = 0; r < H / size; r++)
+      // Every stone in the row: its outline, and its shade, picked from where it is.
       for (let c = 0; c < W / size; c++) {
         const stone = `M${at(c, r)}L${at(c + 1, r)}L${at(c + 1, r + 1)}L${at(c, r + 1)}Z`,
           kind = (c * 3 + r * 5 + ((c * r) % 4)) % 5;
@@ -176,6 +187,7 @@ const mosaicKit = (() => {
     const out = fresh();
     if (!raw || typeof raw !== "object") return out;
     if (typeof raw.design === "string" && Object.hasOwn(designs, raw.design)) out.design = raw.design;
+    // Keep the tiles of each design only when they are valid colors.
     for (const id of names) {
       const one =
         raw.tiles && typeof raw.tiles === "object" && Object.hasOwn(raw.tiles, id) ? cleanOne({ design: id, tiles: raw.tiles[id] }) : null;
@@ -219,6 +231,7 @@ const mosaicKit = (() => {
   function draw({ design, tiles }, small = false) {
     const shapes = designs[design][1],
       first = design === "flower" ? 3 : design === "boat" ? 9 : shapes.length,
+      /** One tile of the design, colored with its chosen color. */
       tile = (d, i) =>
         `<path data-part="${i}" d="${d}" fill="${hex[tiles[i]]}" stroke="#4b4238" stroke-width="3.5" stroke-linejoin="round"/>`;
     return (
@@ -226,6 +239,7 @@ const mosaicKit = (() => {
       (small ? "" : `<g class="mosaic-stones" pointer-events="none">${stones}</g>`)
     );
   }
+  /** The saved mosaics from storage, made safe, or a fresh start. */
   function load(storage) {
     try {
       return clean(JSON.parse(storage.getItem(KEY) || "null"));

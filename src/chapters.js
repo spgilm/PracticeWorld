@@ -14,6 +14,7 @@ const storyChapters = (() => {
   /** Adds the branches in story-paths-chapters.js, and lists what each chapter reads from an earlier one (`carries`). */
   function withPaths(chapters) {
     const mine = Object.fromEntries(Object.entries(branches).filter(([id]) => chapters.some(ch => ch.id === id)));
+    // For each chapter (with its branches added): the facts it reads that none of its own choices set come from an earlier chapter.
     for (const ch of paths.apply(chapters, mine)) {
       const steps = Object.values(ch.nodes),
         choices = steps.flatMap(step => step.choices || []),
@@ -356,12 +357,14 @@ const storyChapters = (() => {
   function clean(raw) {
     const out = {};
     if (!raw || typeof raw !== "object") return out;
+    // Keep each known series' progress: chapters done in order, and only yes-or-no flags with simple names.
     for (const arc of arcs) {
       const v = raw[arc.id];
       if (!v || typeof v !== "object") continue;
       const done = Array.isArray(v.done) ? arc.chapters.map(ch => ch.id).filter(id => v.done.includes(id)) : [];
       const flags = {};
       if (v.flags && typeof v.flags === "object")
+        // Keep each flag that is true or false and has a simple name.
         for (const [k, x] of Object.entries(v.flags)) if (typeof x === "boolean" && /^[a-zA-Z]{1,30}$/.test(k)) flags[k] = x;
       out[arc.id] = { done, flags };
     }
@@ -470,6 +473,7 @@ const storyChapters = (() => {
       arc = arcOf(arcId);
     if (!arc || !now[arcId] || !(index > 0)) return restart(progress, arcId);
     const gone = arc.chapters.slice(index),
+      /** Every fact the gone chapters' choices can set, by any way they can go, is forgotten. */
       sets = gone.flatMap(ch =>
         Object.values(ch.nodes).flatMap(n => (n.choices || []).flatMap(c => [c, ...(c.or || [])].flatMap(r => Object.keys(r.sets || {}))))
       ),
@@ -482,6 +486,7 @@ const storyChapters = (() => {
   }
   /** The remembered line for a node: the first flag that is set wins. */
   function recall(node, flags) {
+    // The first flag that is true picks the line.
     for (const [flag, line] of Object.entries(node.recall || {})) if (flags?.[flag] === true) return line;
     return null;
   }
@@ -489,6 +494,7 @@ const storyChapters = (() => {
   function flagsFrom(chapter, history) {
     const out = {};
     let at = chapter.start;
+    // Follow the path from the start: find each choice taken, add what it set, and go to where it led.
     for (const step of history) {
       const choice = chapter.nodes[at]?.choices?.find(x => x.label === step.label);
       if (!choice) break;

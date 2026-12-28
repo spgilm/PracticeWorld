@@ -26,6 +26,7 @@ const syncKit = (() => {
   /** Small stable string hash (FNV-1a), enough to notice a change. */
   const hash = s => {
     let h = 0x811c9dc5;
+    // Mix each character's code into the number, the FNV-1a way.
     for (let i = 0; i < s.length; i++) {
       h ^= s.charCodeAt(i);
       h = Math.imul(h, 0x01000193);
@@ -49,8 +50,10 @@ const syncKit = (() => {
     if (key === "academy") return union(local, remote).sort();
     if (key === "stickers") {
       const seen = {};
+      // Join the stickers seen on both devices, kind by kind, up to 500 of each.
       for (const src of [local?.seen, remote?.seen])
         if (src && typeof src === "object")
+          // Each kind of sticker seen: the ids from both devices, once each.
           for (const [type, ids] of Object.entries(src)) seen[type] = union(seen[type], ids).slice(0, 500);
       return { earned: union(local?.earned, remote?.earned), seen };
     }
@@ -69,6 +72,7 @@ const syncKit = (() => {
       push = {},
       next = {},
       replaced = {};
+    // Decide for each kind of save: keep this device's copy, take the cloud's newer one, join the two, or send this one up.
     for (const key of Object.keys(KEYS)) {
       const raw = local[key] ?? null,
         m = meta[key] || {},
@@ -107,6 +111,7 @@ const syncKit = (() => {
   /** Total size of what would be in the cloud for this player. */
   function size(values) {
     let n = 0;
+    // Add up the size of every save.
     for (const v of Object.values(values)) n += bytes(JSON.stringify(v));
     return n;
   }
@@ -132,6 +137,7 @@ const practiceSync =
         const set = (s, n = "") => {
           state = s;
           note = n;
+          // Tell everything that shows the sync state. One that breaks doesn't stop the others.
           for (const f of listeners)
             try {
               f(s, n);
@@ -192,6 +198,7 @@ const practiceSync =
                 result = syncKit.plan({ local, remote, meta: all[slot] || {} });
               // Size guard: everything this player would keep in the cloud.
               const cloud = {};
+              // Start from what is in the cloud now, then add what would go up.
               for (const [k, r] of Object.entries(remote)) cloud[k] = r.value;
               Object.assign(cloud, result.push);
               if (syncKit.size(cloud) > syncKit.LIMIT) {
@@ -208,6 +215,7 @@ const practiceSync =
                     saves: Object.fromEntries(Object.entries(result.replaced).map(([k, v]) => [syncKit.KEYS[k], v]))
                   })
                 );
+              // Write each newer copy from the cloud into this device.
               for (const [k, text] of Object.entries(result.write)) localStorage.setItem(syncKit.KEYS[k], text);
               const rows = Object.entries(result.push).map(([key, value]) => ({ profile_id: id, key, value }));
               if (rows.length) {
@@ -216,6 +224,7 @@ const practiceSync =
                   .upsert(rows, { onConflict: "user_id,profile_id,key" })
                   .select("key,updated_at");
                 if (e2) throw e2;
+                // Remember the time the cloud gave each save that went up, to compare next time.
                 for (const r of up || []) if (result.meta[r.key]) result.meta[r.key].remote = r.updated_at;
               }
               all[slot] = result.meta;
@@ -269,6 +278,7 @@ const practiceSync =
             kept = JSON.parse(localStorage.getItem(KEPT) || "null");
           } catch {}
           if (!kept || kept.player !== player()) return false;
+          // Put back each kept copy, but only for keys that sync and only text.
           for (const [k, v] of Object.entries(kept.saves || {}))
             if (Object.values(syncKit.KEYS).includes(k) && typeof v === "string") localStorage.setItem(k, v);
           localStorage.removeItem(KEPT);
@@ -282,6 +292,7 @@ const practiceSync =
             return false;
           }
         };
+        /** Start syncing when someone signs in with sync on; stop when they sign out. */
         globalThis.practiceAccount?.onChange(s => {
           if (s.status === "signed-in" && enabled()) start();
           else if (s.status === "signed-out") {
@@ -292,12 +303,15 @@ const practiceSync =
         // This file loads on demand, often just after sign-in: start now if that already happened.
         if (globalThis.practiceAccount?.snapshot().status === "signed-in" && enabled()) setTimeout(start, 0);
         if (typeof window !== "undefined") {
+          /** Back online: sync now. */
           addEventListener("online", () => {
             if (enabled()) run();
           });
+          /** Gone offline: say so, and wait. */
           addEventListener("offline", () => {
             if (enabled()) set("offline", "You're offline. Changes will sync when you're back online.");
           });
+          /** When the page is hidden, sync what changed before it closes. */
           addEventListener("visibilitychange", () => {
             if (document.visibilityState === "hidden" && enabled()) run();
           });
@@ -312,6 +326,7 @@ const practiceSync =
           bringBack,
           hasKept,
           state: () => ({ state, note }),
+          /** Calls `f` whenever the sync state changes. Returns a function that stops it. */
           onChange: f => {
             listeners.add(f);
             return () => listeners.delete(f);
@@ -362,6 +377,7 @@ function syncPanel(acct) {
   const now = button("Sync now", () => practiceSync.run());
   const back = button(
     "Bring back what this device had before syncing",
+    /** Bring back: puts back what this device had before the last sync, then offers to reload. */
     () => {
       if (practiceSync.bringBack()) {
         back.hidden = true;
@@ -375,6 +391,7 @@ function syncPanel(acct) {
   back.hidden = !practiceSync.hasKept();
   const photos = globalThis.photoSyncPanel ? photoSyncPanel(acct) : null;
   if (photos) photos.hidden = !toggle.checked;
+  /** Turning sync on or off for this device, and showing photo sync only when it is on. */
   toggle.addEventListener("change", () => {
     practiceSync.setEnabled(toggle.checked);
     if (photos) photos.hidden = !toggle.checked;

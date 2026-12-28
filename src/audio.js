@@ -16,12 +16,14 @@
     const words = clean(value).split(" ").filter(Boolean),
       out = [];
     let part = "";
+    // Go through the words one by one, adding each to the current part until the next one would make it too long.
     for (const word of words) {
       if (word.length > limit) {
         if (part) {
           out.push(part);
           part = "";
         }
+        // A single word longer than the limit is cut into pieces of exactly `limit` characters.
         for (let i = 0; i < word.length; i += limit) out.push(word.slice(i, i + limit));
       } else if (part.length + word.length + (part ? 1 : 0) > limit) {
         out.push(part);
@@ -42,6 +44,7 @@
     );
   }
   const characters = Object.freeze({ Jordan: 0.94, Sam: 1.08, Alex: 0.88, Morgan: 1.12, Casey: 1.02, Riley: 0.98 });
+  /** How high a character's voice is pitched. Anyone not in the list speaks at the normal pitch, 1. */
   function profile(name) {
     return Object.hasOwn(characters, name) ? characters[name] : 1;
   }
@@ -69,6 +72,7 @@
       localVoice(available, english ? "en-US" : lang)
     );
   }
+  /** A sentence for Settings saying how many English voices this device has, or that it has none. */
   function voiceStatus(voices) {
     const count = voiceList(voices).length;
     return count
@@ -88,12 +92,14 @@
   /** Lines with blank ones and immediate repeats taken out. */
   function uniqueLines(lines) {
     const out = [];
+    // Keep each line once, skipping blanks and a line that repeats the one just before it.
     for (const value of lines) {
       const t = clean(value);
       if (t && out.at(-1) !== t) out.push(t);
     }
     return out;
   }
+  /** The device's own default English voice, used only for authored narration when no chosen local voice works. */
   function systemVoice(voices) {
     return (
       (Array.isArray(voices) ? voices : []).find(v => v && typeof v.lang === "string" && /^en(?:-|$)/i.test(v.lang) && v.default) ||
@@ -148,6 +154,7 @@
         // may retry private speech. Bound the number of distinct attempts, even with a long inventory.
         if (voice) {
           const seen = new Set([voice.voiceURI || voice]);
+          /** Other local voices to try if the chosen one never starts, each once, so one broken voice can't block speech. */
           alternatives = voiceList(voices, settings.lang || "en-US")
             .filter(v => {
               const key = v.voiceURI || v;
@@ -200,6 +207,7 @@
         u.rate = settings.authored === true && settings.tone === "clear" ? Math.max(0.6, rate * 0.9) : rate;
         u.pitch = profile(settings.character);
         u.volume = 1;
+        /** As each word is spoken, tell the page which word it is, so it can be highlighted. */
         u.onboundary = event => {
           if (owner === generation && (!event.name || event.name === "word"))
             globalThis.dispatchEvent?.(new CustomEvent("practice-speech-word", { detail: { text: parts[i], index: event.charIndex } }));
@@ -222,12 +230,14 @@
             if (!started && i === 0 && settings.authored === true) events.fallback?.(text, settings);
           }
         }
+        /** The voice really started: mark it, so a late start is not mistaken for a failure. */
         u.onstart = () => {
           if (owner === generation && !settled) {
             started = true;
             events.start?.(settings, !defaultRoute && voice?.localService === true ? voice : null);
           }
         };
+        /** This part finished: move on to the next part, once. */
         u.onend = () => {
           if (settled || owner !== generation) return;
           settled = true;
@@ -247,14 +257,17 @@
       next();
       return true;
     }
+    /** Sets how fast speech is. Only 0.6 to 1.4 times normal speed is allowed. */
     function setRate(v) {
       if (!Number.isFinite(v) || v < 0.6 || v > 1.4) throw Error("Invalid speech rate");
       rate = v;
     }
+    /** Remembers which voice the person chose, by its id. */
     function setVoice(id) {
       if (typeof id !== "string" || id.length > 512) throw Error("Invalid voice selection");
       voiceId = id;
     }
+    /** Allows or forbids the device's default voice for authored narration, and stops what is being said now. */
     function setSystemVoice(on) {
       allowSystem = on === true;
       stop();
@@ -280,11 +293,13 @@
   }
   const status = document.getElementById("audio-status"),
     quickStatus = document.getElementById("audio-quick-status"),
+    /** Shows a message about speech in Settings and in the quick audio bar. */
     notify = t => {
       status.textContent = t;
       quickStatus.textContent = t;
     };
   let watchdog = null;
+  /** Stops the timer that waits for speech to start, if one is running. */
   function clearWatch() {
     if (watchdog !== null) {
       clearTimeout(watchdog);
@@ -292,11 +307,13 @@
     }
   }
   const ctl = controller(window.speechSynthesis, window.SpeechSynthesisUtterance, notify, {
+    /** Speech was asked for: wait a few seconds for it to start, then retry (sooner when another local voice can be tried). */
     request(retry, anotherLocalVoice) {
       clearWatch();
       globalThis.characterSpeechState?.(null);
       watchdog = setTimeout(retry, anotherLocalVoice ? 3000 : 4500);
     },
+    /** Speech started: stop waiting, and make the speaking character's mouth move. */
     start(settings, voice) {
       clearWatch();
       // Some phone voices never send word boundaries.
@@ -304,14 +321,17 @@
       rememberRecoveredVoice(voice);
       globalThis.characterSpeechState?.(settings.authored === true ? settings.character : null);
     },
+    /** Speech finished normally: stop waiting and close the character's mouth. */
     complete() {
       clearWatch();
       globalThis.characterSpeechState?.(null);
     },
+    /** Speech was stopped: stop waiting and close the character's mouth. */
     stop() {
       clearWatch();
       globalThis.characterSpeechState?.(null);
     },
+    /** Speech could not start: play the line's recording instead, when there is one. */
     fallback(text, settings) {
       if (!settings.skipRecordingFallback && dialogueBank.lookup(clean(text), settings)) playDialogueRecording(clean(text), settings);
     }
@@ -320,23 +340,28 @@
   ctl.setSystemVoice(true);
   const recorded = recordedVoiceKit.player(src => new Audio(src), notify);
   const bank = dialogueBank.player(src => new Audio(src), {
+    /** A recorded line is loading. */
     loading() {
       notify("Loading voice…");
     },
+    /** A recorded line started: lower the background sounds and move the character's mouth. */
     start(name) {
       globalThis.soundFx?.duck?.(true);
       globalThis.characterSpeechState?.(name);
       notify("Recorded character voice playing.");
     },
+    /** A recorded line was stopped: bring the background sounds back up. */
     stop() {
       globalThis.soundFx?.duck?.(false);
       globalThis.characterSpeechState?.(null);
     },
+    /** A recorded line finished: bring the background sounds back up. */
     complete() {
       globalThis.soundFx?.duck?.(false);
       globalThis.characterSpeechState?.(null);
       notify("");
     },
+    /** A recorded line failed: bring the sounds back up and say what went wrong. */
     error(message, text, settings) {
       globalThis.soundFx?.duck?.(false);
       notify(message);
@@ -366,16 +391,19 @@
       (settings.recorded === true || preferRecordings.checked || !hasLocalSpeech())
     );
   }
+  /** Switching between recorded voices and the device voice stops anything playing now. */
   preferRecordings.addEventListener("change", () => {
     bank.stop();
     ctl.stop();
     notify(preferRecordings.checked ? "Bundled character voices preferred." : "Local synthesis preferred when available.");
   });
+  /** Test recorded voice: plays a known recording, to tell a sound problem from a speech problem. */
   document.getElementById("audio-recorded").addEventListener("click", () => {
     bank.stop();
     ctl.stop();
     recorded.play();
   });
+  /** Test the device's own voice. */
   document.getElementById("audio-system-test").addEventListener("click", () => {
     readAuthored("PracticeWorld system voice test.", { systemDefault: true });
   });
@@ -419,6 +447,7 @@
   /** Whether a node can be seen: not hidden, not inside a closed details, and not styled away. */
   function visible(n) {
     if (!n || n.closest("[hidden],[aria-hidden=true],script,style,template")) return false;
+    // Walk up from the node to the top of the page; a closed details or a hidden or invisible parent hides it.
     for (let p = n; p instanceof Element; p = p.parentElement) {
       if (p.parentElement?.matches("details:not([open])") && !p.matches("summary")) return false;
       const s = getComputedStyle(p);
@@ -431,6 +460,7 @@
     const w = document.createTreeWalker(n, NodeFilter.SHOW_TEXT);
     let t,
       parts = [];
+    // Collect the text of every visible piece of text inside the node.
     while ((t = w.nextNode())) {
       if (isVisible(t.parentElement)) parts.push(t.nodeValue);
     }
@@ -454,6 +484,7 @@
     }
     return clean(node.getAttribute("aria-label") || plain(node, isVisible));
   }
+  /** The control a click or key belongs to: the nearest button, link or field, or another readable element. */
   function targetFor(node) {
     if (!(node instanceof Element)) return null;
     return node.closest("button,a,input,textarea,select") || node.closest(selector);
@@ -470,6 +501,7 @@
     if (shouldRecord(t, settings)) return playDialogueRecording(t, settings);
     return ctl.speak(t, settings);
   }
+  /** Every line Read screen says, in page order: the visible text and each control's name, without repeats. */
   function screenLines() {
     // Reuse ancestor visibility within this traversal, including hidden/ARIA-hidden exclusions.
     const readVisible = practiceUI.visibilitySnapshot(
@@ -487,12 +519,14 @@
     );
     const result = [];
     const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, {
+      /** Skip hidden elements and everything inside them. */
       acceptNode(n) {
         if (n.nodeType === Node.ELEMENT_NODE && !readVisible(n)) return NodeFilter.FILTER_REJECT;
         return NodeFilter.FILTER_ACCEPT;
       }
     });
     let n;
+    // Visit each node in order: a control adds its name, and text outside controls adds its words.
     while ((n = walk.nextNode())) {
       if (n.nodeType === Node.ELEMENT_NODE && n.matches("button,a,input,textarea,select,summary")) {
         result.push(accessibleText(n, readVisible));
@@ -509,6 +543,7 @@
     }
     return uniqueLines(result);
   }
+  /** Read screen: says every visible line on the screen. */
   function readScreen() {
     say(screenLines().join(". "));
   }
@@ -547,9 +582,11 @@
       line: reply?.textContent
     };
   }
+  /** Says our own written text (not anything the person typed), which may use recordings and any voice. */
   function readAuthored(value, settings = {}) {
     return say(value, { ...settings, authored: true });
   }
+  /** Reads the dialogue on screen now, with the speaking character's voice and tone. */
   function readDialogue() {
     const d = dialogue(),
       settings = { authored: true, character: d.character, tone: d.tone };
@@ -565,6 +602,7 @@
       readAuthored(shouldRecord(clean(d.line), settings) ? d.line : d.text, settings);
     }
   }
+  /** Reads a status message aloud, unless it is the same one that was just read automatically. */
   function readStatus(t) {
     const value = clean(t);
     if (!value) return;
@@ -590,6 +628,7 @@
     const named = voices.filter(v => validVoiceId(v.voiceURI));
     const selected = chooseVoice(named, rememberedVoice || voiceSelect.value);
     voiceSelect.replaceChildren(new Option("Automatic local voice", ""));
+    // Add each named local voice to the voice menu.
     for (const v of named) voiceSelect.add(new Option(v.name || v.lang, v.voiceURI));
     // Android can report voices only after a gesture or after the first voiceschanged event.
     // When a named local voice appears, select it explicitly rather than leaving the automatic placeholder.
@@ -642,6 +681,7 @@
       }
     } else say("Choose the next control first.");
   }
+  /** Listen to text: while on, tapping a control reads its name instead of pressing it. */
   toggle.addEventListener("click", () => {
     listening = !listening;
     toggle.setAttribute("aria-pressed", String(listening));
@@ -651,6 +691,7 @@
   });
   document.getElementById("audio-screen").addEventListener("click", readScreen);
   const pictureView = document.getElementById("picture-view");
+  /** Picture view: shows pictures with less text. Turning it off also leaves game view. */
   pictureView.addEventListener("click", () => {
     const on = document.body.classList.toggle("picture-view");
     if (!on) document.body.classList.remove("game-view");
@@ -661,6 +702,7 @@
         : "Full text view."
     );
   });
+  /** Opens the audio settings window with the voice list up to date. */
   document.getElementById("audio-settings").addEventListener("click", () => {
     refreshVoices();
     toolbar.showModal();
@@ -672,6 +714,7 @@
   toolbar.addEventListener("close", () => restoreDialogFocus(toolbar, document.getElementById("audio-settings")));
   document.getElementById("audio-draft").addEventListener("click", readDraft);
   document.getElementById("audio-dialogue").addEventListener("click", readDialogue);
+  /** Read again: repeats the last thing said, or reads the dialogue if nothing was said yet. */
   document.getElementById("audio-replay").addEventListener("click", () => {
     if (last) say(last.text, last.settings);
     else readDialogue();
@@ -707,18 +750,22 @@
       listening: auto.checked || focusAudio.checked
     });
     const ended = () => changed(now());
+    /** Stops speech only if it is this trip's own prompt that is being read. */
     function cancel() {
       if (last?.settings.trip === owner) stop();
     }
+    /** Reads the trip's prompt aloud, unless the window is closed, hidden or paused. */
     function hear() {
       if (dialog.open && prompt && !document.hidden && !globalThis.isPracticePaused?.()) readAuthored(prompt, { trip: owner });
       ended();
     }
+    /** Takes the new prompt for the trip and reads it when Listen is on. */
     function update(words) {
       prompt = clean(words);
       if (auto.checked) hear();
       else cancel();
     }
+    /** When the page is hidden, stop reading this trip's prompt. */
     function hide() {
       if (document.hidden) cancel();
     }
@@ -726,6 +773,7 @@
     addEventListener("practice-speech-end", ended);
     dialog.addEventListener(
       "close",
+      /** When the trip window closes, stop listening for page events and stop its voice. */
       () => {
         document.removeEventListener("visibilitychange", hide);
         removeEventListener("practice-speech-end", ended);
@@ -740,6 +788,7 @@
     }
     return { hear, update, stop: stopListening, watch };
   }
+  /** The trip's Listen button: turns automatic reading on and reads now, or turns it off. */
   listen.addEventListener("click", () => {
     if (auto.checked || focusAudio.checked) return stopListening();
     auto.checked = true;
@@ -759,11 +808,13 @@
     openTools = practiceSettings.flag("practiceworld.sound-tools.v1", false);
   soundTools.open = openTools.get();
   soundTools.addEventListener("toggle", () => openTools.set(soundTools.open));
+  /** Check audio: lists the voices and says a test sentence, or explains that no voice was found. */
   document.getElementById("audio-check").addEventListener("click", () => {
     const voices = refreshVoices();
     if (voices.length) say("Audio is available. If you can hear this, your local speech voice is working.");
     else notify(voiceStatus(voices) + " Game narration can use the system voice.");
   });
+  /** Audio help: says what each audio control does. */
   document
     .getElementById("audio-help")
     .addEventListener("click", () =>
@@ -771,6 +822,7 @@
         "Audio controls. Read screen reads visible text. Listen to text lets you select a control to hear it without activating it. Turn listen mode off to play. Read my draft speaks your current message. Read focused controls speaks each control as you move to it. Automatic narration reads the current dialogue or instructions. Stop audio stops speech. Choose a speech speed. Replay repeats the last spoken message on this screen. Next control and activate control are manual scanning options."
       )
     );
+  /** Stop: stops every recording, narration and speech. */
   document.getElementById("audio-stop").addEventListener("click", () => {
     bank.stop();
     recorded.stop();
@@ -780,6 +832,7 @@
     globalThis.soundFx?.stopAmbient();
     notify("");
   });
+  /** Changes the speech speed and remembers it on this device. */
   document.getElementById("audio-rate").addEventListener("change", e => {
     ctl.setRate(Number(e.target.value));
     try {
@@ -794,6 +847,7 @@
       ctl.setRate(Number(savedRate));
     }
   } catch {}
+  /** Choosing another voice stops speech, uses the new voice and remembers it. */
   voiceSelect.addEventListener("change", () => {
     bank.stop();
     ctl.stop();
@@ -801,21 +855,25 @@
     rememberVoice(voiceSelect.value);
     say("Voice selected.");
   });
+  /** Some Android voices appear late without telling the page, so look again a few times over eight seconds. */
   window.speechSynthesis?.addEventListener?.("voiceschanged", refreshVoices);
   if (!refreshVoices().length) {
     // A few Android engines populate the inventory late without firing voiceschanged reliably.
     for (const delay of [500, 1500, 4000, 8000]) {
+      /** Wait this long, then fill the voice menu if it is still empty. */
       setTimeout(() => {
         if (voiceSelect.options.length === 1) refreshVoices();
       }, delay);
     }
   }
+  /** Turning automatic reading on reads the screen now; turning it off stops speech. */
   auto.addEventListener("change", () => {
     if (auto.checked) readFocus();
     else stop();
   });
   document.getElementById("audio-next-control").addEventListener("click", nextControl);
   document.getElementById("audio-activate-control").addEventListener("click", activateControl);
+  /** In Listen to text, a click on a control reads it instead of pressing it. The audio tools themselves still work. */
   document.addEventListener(
     "click",
     e => {
@@ -834,6 +892,7 @@
     },
     true
   );
+  /** When focus moves to a control and Listen to text or Read on focus is on, say the control's name. */
   document.addEventListener("focusin", e => {
     if (
       (!listening && !focusAudio.checked) ||
@@ -846,6 +905,7 @@
     // A pointer can focus an already selected toggle just before switching it off.
     if (n && n.matches("button,a,input,textarea,select")) say(accessibleText(n, visible, !listening && n.matches("button:active")));
   });
+  /** In Listen to text, Enter or Space on a control reads it instead of pressing it. */
   document.addEventListener(
     "keydown",
     e => {

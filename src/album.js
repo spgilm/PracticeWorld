@@ -100,10 +100,12 @@ const photoAlbum = (() => {
     }
     return null;
   }
+  /** A saved date (year-month-day) written out in words, such as December 28, 2026. */
   const when = date => {
     const [y, m, d] = date.split("-").map(Number);
     return new Date(y, m - 1, d).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
   };
+  /** The photos in the album, read from this device and cleaned, or none. */
   const load = () => {
     try {
       return clean(JSON.parse(localStorage.getItem(KEY) || "null"));
@@ -111,6 +113,7 @@ const photoAlbum = (() => {
       return [];
     }
   };
+  /** Saves the album after cleaning it. Returns false when the browser won't store it. */
   const save = list => {
     try {
       localStorage.setItem(KEY, JSON.stringify(clean(list)));
@@ -150,6 +153,7 @@ if (typeof window !== "undefined" && globalThis.practiceEvents) {
   };
   const lookup = {
     event: id => globalThis.townEvents?.find(id),
+    /** What a finished chapter's photo shows: the chapter's place and title, if the chapter is known. */
     chapter: (arcId, id) => {
       const arc = globalThis.storyChapters?.arcOf(arcId);
       const ch = arc?.chapters.find(c => c.id === id);
@@ -157,6 +161,7 @@ if (typeof window !== "undefined" && globalThis.practiceEvents) {
     },
     place: id => (places[id] ? { setting: places[id][0], label: places[id][1] } : null)
   };
+  /** Whenever anything worth a photo happens, add its photo to the album. */
   practiceEvents.on("*", (detail, type) => {
     const photo = photoAlbum.photoFor(type, detail, lookup);
     if (photo) photoAlbum.save(photoAlbum.add(photoAlbum.load(), photo));

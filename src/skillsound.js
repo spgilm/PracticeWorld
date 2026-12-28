@@ -6,6 +6,7 @@
   "use strict";
   // Optional local Web Audio cues. Generation ownership prevents delayed audio unlock from playing stale sounds.
   const frequencies = { pick: 330, place: 440, remove: 290, return: 260, test: 523.25 };
+  /** The tone for an action, or null when it has none. */
   function frequency(action) {
     return Object.hasOwn(frequencies, action) ? frequencies[action] : null;
   }
@@ -54,6 +55,7 @@
             g.gain.exponentialRampToValueAtTime(0.001, now + duration);
             o.connect(g).connect(context.destination);
             active = o;
+            /** When the tone ends, unplug it and forget it. */
             o.onended = () => {
               try {
                 o.disconnect();
@@ -71,6 +73,7 @@
           }
         }
         if (context.state === "running") return cue();
+        /** Wake the audio first; if the browser blocks it, say how to try again. */
         Promise.resolve(context.resume()).then(cue, () => {
           if (owner === generation) notify("Sound playback was blocked. Tap Test sounds again.");
         });
@@ -89,6 +92,7 @@
   const enabled = document.getElementById("scene-sound"),
     status = document.getElementById("sound-status");
   const p = player(
+    /** Makes the audio context, or null when the browser has none. */
     () => {
       const AC = window.AudioContext || window.webkitAudioContext;
       return AC ? new AC() : null;
@@ -96,6 +100,7 @@
     () => enabled.checked && !document.hidden && !document.querySelector("dialog.quiet-space[open]"),
     t => (status.textContent = t)
   );
+  /** Turning sounds on plays a test tone; turning them off stops any tone. */
   enabled.addEventListener("change", () => {
     if (enabled.checked) p.play("test");
     else {
@@ -103,10 +108,12 @@
       status.textContent = "Activity sounds off.";
     }
   });
+  /** Test sounds: turns sounds on and plays the test tone. */
   document.getElementById("audio-test-sound").addEventListener("click", () => {
     enabled.checked = true;
     p.play("test");
   });
+  /** When the page is hidden, stop any tone. */
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) p.stop();
   });

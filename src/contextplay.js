@@ -96,6 +96,7 @@
       words: ["book", "bookshelf", "return", "space", "wait"]
     }
   ];
+  /** The encounter with this id. Unknown ids throw. */
   function event(id) {
     const e = events.find(e => e.id === id);
     if (!e) throw Error("Unknown contextual event");
@@ -111,6 +112,7 @@
       id = g.held === "book" ? "withdraw-held" : g.placed.includes("book") ? "withdraw-placed" : null;
     return id && !g.contextSeen?.includes(id) ? event(id) : null;
   }
+  /** Whether this encounter is the one that fits here and now. */
   function offer(g, s, id) {
     return candidate(g, s)?.id === id;
   }
@@ -124,11 +126,13 @@
     next = { ...next, contextSeen: [...(g.contextSeen || []), id], contextCount: Math.min((g.contextCount || 0) + 1, events.length) };
     return { world: r.world, game: next, conversation: { ...r.conversation, contextId: id, reply: e.prompt, pose: "speaking", turn: 0 } };
   }
+  /** The encounter or conversation happening now. A role that doesn't match throws. */
   function current(s) {
     const e = s.contextId ? event(s.contextId) : L.current(s);
     if (e.role !== s.role) throw Error("Conversation role mismatch");
     return e;
   }
+  /** The choices to offer now, from the encounter or the ordinary conversation. */
   function options(s) {
     return s.contextId ? L.followup(s, current(s)) : L.options(s);
   }
@@ -232,9 +236,11 @@
     "over there": "👉",
     "help desk": "ℹ️"
   };
+  /** The talk board words for this encounter, each with its picture. */
   function vocabulary(s) {
     return s.contextId ? current(s).words.map(x => [x, symbols[x] || "💬"]) : [];
   }
+  /** Whether an encounter can be put off for later: only a learner's can. */
   function canDefer(id) {
     return event(id).role === "learner";
   }

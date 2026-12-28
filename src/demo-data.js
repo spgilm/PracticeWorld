@@ -10,6 +10,7 @@ const demoMode = (() => {
     BACKUP = "practiceworld.demo.backup";
   // Browser scripts share these names as globals; Node tests load the same files.
   const load = (have, file) => (have !== undefined ? have : require(file));
+  /** The rules modules that make the sample, from the page in a browser or by require in Node. */
   const kits = () => ({
     D: load(typeof dayKit !== "undefined" ? dayKit : undefined, "./day.js"),
     T: load(typeof myToolsKit !== "undefined" ? myToolsKit : undefined, "./my-tools.js"),
@@ -114,12 +115,14 @@ const demoMode = (() => {
   /** The keys in storage that the demo uses. */
   const keysOf = storage => {
     const out = [];
+    // Go through every key in storage and keep PracticeWorld ones.
     for (let i = 0; i < storage.length; i++) {
       const k = storage.key(i);
       if (k && k.startsWith(PREFIX)) out.push(k);
     }
     return out;
   };
+  /** Whether the demo is on. */
   const active = storage => {
     try {
       return storage.getItem(FLAG) === "on";
@@ -134,9 +137,12 @@ const demoMode = (() => {
     // Build the sample first, so nothing of the visitor's is moved if anything goes wrong.
     const sample = entries(date);
     const keep = {};
+    // Copy every save of the visitor's into the backup, except the demo's own keys.
     for (const k of keysOf(storage)) if (k !== BACKUP && k !== FLAG) keep[k] = storage.getItem(k);
     storage.setItem(BACKUP, JSON.stringify(keep));
+    // Take the visitor's saves out.
     for (const k of Object.keys(keep)) storage.removeItem(k);
+    // Write the sample data.
     for (const [k, v] of sample) storage.setItem(k, v);
     storage.setItem(FLAG, "on");
     return true;
@@ -151,7 +157,9 @@ const demoMode = (() => {
     } catch {
       /* nothing to restore */
     }
+    // Take out every demo key except the backup.
     for (const k of keysOf(storage)) if (k !== BACKUP) storage.removeItem(k);
+    // Put back each of the visitor's saves, only PracticeWorld keys with text values.
     for (const [k, v] of Object.entries(keep)) if (k.startsWith(PREFIX) && typeof v === "string") storage.setItem(k, v);
     storage.removeItem(BACKUP);
     return true;

@@ -46,6 +46,7 @@ const accountKit = (() => {
     const set = (next, msg = "") => {
       status = next;
       message = msg;
+      // Tell everything that shows the account state. One that breaks doesn't stop the others.
       for (const f of listeners)
         try {
           f(snapshot());
@@ -86,6 +87,7 @@ const accountKit = (() => {
               flowType: "pkce"
             }
           });
+          /** Whenever the sign-in changes (signed in, signed out, refreshed), keep the user and say the new state. */
           client.auth.onAuthStateChange((event, session) => {
             user = session?.user || null;
             set(user ? "signed-in" : "signed-out");
@@ -93,6 +95,7 @@ const accountKit = (() => {
           return client;
         })
         .catch(e => {
+          // Loading failed: allow another try later, and pass the error on.
           loading = null;
           throw e;
         });
@@ -120,6 +123,7 @@ const accountKit = (() => {
     /** Called at startup: only loads the library when a sign-in is saved here or a sign-in link just returned. */
     async function restore() {
       if (!hasSaved() && !deps.hasAuthReturn?.()) return snapshot();
+      /** Reads the saved sign-in and says whether someone is signed in. */
       return guard(async c => {
         const { data, error } = await c.auth.getSession();
         user = data?.session?.user || null;
@@ -132,6 +136,7 @@ const accountKit = (() => {
     /** Deletes this person's photos from cloud storage, folder by folder. */
     async function dropPhotos(c) {
       const store = c.storage.from("pw-photos");
+      // Look through each of the eight player folders for photos to delete.
       for (let n = 1; n <= 8; n++) {
         const folder = user.id + "/p" + n,
           { data, error } = await store.list(folder, { limit: 1000 });
@@ -148,6 +153,7 @@ const accountKit = (() => {
       snapshot,
       hasSaved,
       restore,
+      /** Calls `f` whenever the account state changes. Returns a function that stops it. */
       onChange: f => {
         listeners.add(f);
         return () => listeners.delete(f);
@@ -172,6 +178,7 @@ const accountKit = (() => {
           set(status, "Check the email address and try again.");
           return Promise.resolve(snapshot());
         }
+        /** Sends a sign-in link to the email address. It works in this browser. */
         return guard(async c => {
           const { error } = await c.auth.signInWithOtp({ email: value, options: { emailRedirectTo: deps.redirect() } });
           if (!error) set(status, "Check your email for a sign-in link. It works in this browser.");
@@ -186,6 +193,7 @@ const accountKit = (() => {
           set(status, "Check the email address and try again.");
           return Promise.resolve(snapshot());
         }
+        /** Adds an email to a guest account, so the account can be kept. */
         return guard(async c => {
           const { error } = await c.auth.updateUser({ email: value });
           if (!error) set("signed-in", "Check your email to confirm. Then this account is yours to keep.");
@@ -223,6 +231,7 @@ const accountKit = (() => {
   /** Load the pinned library with a script tag and an integrity check. */
   function loadLibrary(doc = globalThis.document) {
     if (globalThis.supabase?.createClient) return Promise.resolve(globalThis.supabase);
+    /** Adds the script tag for the library, with its integrity check, and waits for it. */
     return new Promise((resolve, reject) => {
       const s = doc.createElement("script");
       s.src = CONFIG.lib;
@@ -230,6 +239,7 @@ const accountKit = (() => {
       s.crossOrigin = "anonymous";
       s.referrerPolicy = "no-referrer";
       s.onload = () => (globalThis.supabase?.createClient ? resolve(globalThis.supabase) : reject(new Error("network")));
+      /** The library could not load: take the tag away and say so. */
       s.onerror = () => {
         s.remove();
         reject(new Error("network"));

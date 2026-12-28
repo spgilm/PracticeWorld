@@ -88,6 +88,7 @@ function manualScanControls(root, announceMissing = true) {
   const box = el("details", undefined, "step-controls"),
     row = el("div", undefined, "actions");
   row.append(
+    /** Next choice: moves the outline to the next choice that can be used, and says which one it is. */
     button("Next choice", () => {
       const controls = [...root.querySelectorAll("[data-scan]")].filter(b => !b.disabled);
       const previous = root.querySelector(".scan-target");
@@ -98,6 +99,7 @@ function manualScanControls(root, announceMissing = true) {
         announce("Selected: " + (next.getAttribute("aria-label") || next.textContent));
       }
     }),
+    /** Pick this choice: uses the outlined choice, or asks to press Next choice first. */
     button("Pick this choice", () => {
       const target = root.querySelector(".scan-target");
       if (target && !target.disabled) target.click();
@@ -111,6 +113,7 @@ function manualScanControls(root, announceMissing = true) {
   );
   // Someone who opened it keeps it open, on this screen and the next.
   box.open = stepControlsOpen;
+  /** Remember whether the two buttons are open, for this screen and the next. */
   box.addEventListener("toggle", () => {
     stepControlsOpen = box.open;
   });
@@ -174,6 +177,7 @@ function browseSection(id, title, ...nodes) {
   const summary = document.createElement("summary");
   summary.append(el("h3", title));
   d.append(summary, ...nodes);
+  /** Remember on this device whether this group of the catalog is open or closed. */
   d.addEventListener("toggle", () => {
     try {
       localStorage.setItem("practiceworld.catalogOpen." + id, String(d.open));
@@ -253,6 +257,7 @@ function notePlace() {
     marked = keepPlace.note(old, old?.querySelector(".scan-target"));
   if (!focused && !marked) return;
   placeBefore = { focused: focused || placeBefore?.focused, marked: marked || placeBefore?.marked };
+  /** After the screen is drawn again, put the scan outline back on the same control. */
   queueMicrotask(() => {
     if (!placeBefore) return;
     const next =
@@ -357,6 +362,7 @@ function launchPractice(id) {
   if (id === "shop" || id === "pet") return go("snacks", "game-tried", () => openMarketPlay(id, "learner-hub"));
   if (id === "bowling") return go("bowling", "place-visited", () => openBowling());
   if (id === "friend" || id === "cafe") return go("townWalk", "place-visited", () => openLearnerChat(id));
+  /** Opens the apartment from the guided learner page, so going back returns there. */
   const room = () => {
     guidedReturn = true;
     return openPersonal(id);
@@ -386,6 +392,7 @@ function renderTownScreen() {
   if (practiceLoader.ready("townWalk")) return townScreens[mode]();
   const wanted = mode;
   mode = shownMode;
+  /** The town files have arrived: show the screen that was asked for. */
   practiceDoors.bring("townWalk", () => {
     mode = wanted;
     render();
@@ -446,6 +453,7 @@ function render() {
       el("p", response || "Take as much time as you need. No response is required."),
       button(
         "Resume when ready",
+        /** Resume: goes back to the practice where it was paused. */
         () => {
           paused = false;
           render();
@@ -453,6 +461,7 @@ function render() {
         },
         "primary"
       ),
+      /** End practice: goes Home. */
       button("End practice", () => {
         home();
         focusTitle();
@@ -474,12 +483,14 @@ installPlayPreferences();
 {
   const box = document.getElementById("large"),
     saved = practiceSettings.flag("practiceworld.larger-text.v1", false),
+    /** Applies Larger text to the page. */
     apply = () => {
       document.body.classList.toggle("large", box.checked);
       document.documentElement.classList.toggle("large-text", box.checked);
     };
   box.checked = saved.get();
   apply();
+  /** Turning Larger text on or off saves it on this device and applies it. */
   box.addEventListener("change", () => {
     saved.set(box.checked);
     apply();
@@ -504,6 +515,7 @@ for (const [selector, kind] of [
 rec = { ...rec, access: savedPlayAccess(rec.access) };
 applyPlayPreferences();
 document.getElementById("audio-stop").addEventListener("click", stopRecreationTone);
+/** When the page is hidden, stop the recreation tune. */
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) stopRecreationTone();
 });
@@ -516,6 +528,7 @@ globalThis.maybeShowFrontDoor?.(globalThis.openDeepLink?.() === true);
  * @returns {void} Clears return flags, updates mode, redraws and focuses the title.
  */
 function returnFromVenue(done) {
+  /** Back from a place in town: runs `done`, then shows the screen the person came from. */
   return practiceDoors.bring("townWalk", () => {
     done?.();
     mode = centerReturn ? "center" : downtownReturn ? "downtown" : guidedReturn ? "learner-hub" : "explore";

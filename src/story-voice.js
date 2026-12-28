@@ -7,6 +7,7 @@ const storyVoiceKit = (() => {
   /** Short hash (FNV-1a) of the exact words. */
   function keyFor(text) {
     let h = 0x811c9dc5;
+    // Mix each byte of the words into the number, the FNV-1a way.
     for (const c of new TextEncoder().encode(String(text))) h = Math.imul(h ^ c, 0x01000193) >>> 0;
     return h.toString(36);
   }
@@ -26,6 +27,7 @@ const storyVoiceKit = (() => {
       weight = w => w.length + (/[.!?]["”’)]*$/.test(w) ? 6 : /[,;:]$/.test(w) ? 3 : 1);
     const total = words.reduce((n, w) => n + weight(w[0]), 0);
     let sum = 0;
+    // Add up word weights until the share of the line played is passed; that word is the one being said.
     for (const w of words) {
       sum += weight(w[0]);
       if (part * total < sum) return w.index;
@@ -61,6 +63,7 @@ if (typeof window !== "undefined")
     async function source(id) {
       if (!files.has(id)) {
         const path = "media/voices/stories/" + id + ".mp3",
+          /** Fetches the recording and keeps it as a local address. A failed fetch throws. */
           get = async url => {
             const r = await fetch(url);
             if (!r.ok) throw new Error(url);
@@ -76,6 +79,7 @@ if (typeof window !== "undefined")
     }
     /** Plays one line from a story's file. Resolves when it ends. */
     function play(url, at, text, mine) {
+      /** Plays the line's slice of the recording: seeks to its start, highlights words as it goes, and stops at its end. */
       return new Promise((resolve, reject) => {
         media = new Audio(url);
         const sound = media;
@@ -98,6 +102,7 @@ if (typeof window !== "undefined")
           if (error) reject(error);
           else resolve();
         }
+        /** Stops this line now. */
         function cancel() {
           finish();
         }
@@ -118,6 +123,7 @@ if (typeof window !== "undefined")
         const start = () => {
           if (requested || settled || mine !== run) return;
           requested = true;
+          /** Playing started: stop the start timer and begin highlighting. */
           sound.play().then(() => {
             if (settled) return;
             clearTimeout(timer);
@@ -126,6 +132,7 @@ if (typeof window !== "undefined")
         };
         sound.onerror = () => finish(new Error("audio"));
         sound.onseeked = start;
+        /** Once the file's details are known, seek to the line's start. At time 0 seeking sends no event, so start at once. */
         sound.onloadedmetadata = () => {
           // The first slice can start at zero, when seeking emits no event.
           if (Math.abs(sound.currentTime - at.start) < 0.02) start();
@@ -149,6 +156,7 @@ if (typeof window !== "undefined")
         if (found.some(f => !f)) return false;
         const url = await source(id);
         if (mine !== run) return true;
+        // Play each line in turn, stopping if something newer starts.
         for (let i = 0; i < texts.length && mine === run; i++) await play(url, found[i], texts[i], mine);
         if (mine === run) {
           media = null;
@@ -170,6 +178,7 @@ if (typeof window !== "undefined")
         ["device", "My device's voice"]
       ],
       get: on.get,
+      /** Switching between the recorded voice and the device voice stops what is playing. */
       set: v => {
         stop();
         on.set(v);

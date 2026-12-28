@@ -44,37 +44,44 @@ const paintKit = (() => {
   const stamps = Object.freeze({
     flower: [
       "Flower",
+      /** The flower stamp: five petals around a middle. */
       () =>
         [0, 72, 144, 216, 288].map(a => `<ellipse cx="0" cy="-22" rx="13" ry="18" fill="#e08ab0" transform="rotate(${a})"/>`).join("") +
         '<circle r="11" fill="#f2b632"/>'
     ],
     leaf: [
       "Leaf",
+      /** The leaf stamp. */
       () =>
         '<path d="M0 38Q-34 6 0 -40Q34 6 0 38Z" fill="#4f9a4b"/><path d="M0 34V-26M0 8L14 -6M0 8L-14 -6" stroke="#2f6a33" stroke-width="3" fill="none"/>'
     ],
     fish: [
       "Fish",
+      /** The fish stamp. */
       () =>
         '<path d="M-36 -20L-18 0L-36 20Z" fill="#e8743b"/><ellipse cx="6" cy="0" rx="30" ry="19" fill="#e8743b"/><circle cx="22" cy="-5" r="4" fill="#1f2d44"/><path d="M0 -16Q10 0 0 16" stroke="#fff" stroke-width="4" fill="none"/>'
     ],
     bird: [
       "Bird",
+      /** The bird stamp. */
       () =>
         '<ellipse cx="0" cy="4" rx="26" ry="19" fill="#3a7bd0"/><circle cx="22" cy="-14" r="13" fill="#3a7bd0"/><path d="M33 -16L46 -11L33 -7Z" fill="#f2b632"/><circle cx="25" cy="-17" r="3" fill="#1f2d44"/><path d="M-22 2L-46 -10L-38 10Z" fill="#2a5da6"/><path d="M-8 0Q4 20 18 4Q6 -8 -8 0Z" fill="#2a5da6"/>'
     ],
     house: [
       "House",
+      /** The house stamp. */
       () =>
         '<path d="M-28 -4H28V36H-28Z" fill="#f4d9b0"/><path d="M-38 -2L0 -38L38 -2Z" fill="#c9302c"/><path d="M-8 12H8V36H-8Z" fill="#8a5a3c"/><path d="M12 6H22V16H12Z" fill="#a9d8ec"/>'
     ],
     tree: [
       "Tree",
+      /** The tree stamp. */
       () =>
         '<path d="M-6 8H6V38H-6Z" fill="#8a5a3c"/><circle cx="0" cy="-10" r="28" fill="#4f9a4b"/><circle cx="-12" cy="-14" r="8" fill="#6fb56a"/>'
     ],
     sun: [
       "Sun",
+      /** The sun stamp: eight rays around a circle. */
       () =>
         [0, 45, 90, 135, 180, 225, 270, 315].map(a => `<path d="M-4 -26H4L0 -40Z" fill="#f2b632" transform="rotate(${a})"/>`).join("") +
         '<circle r="21" fill="#f2b632"/>'
@@ -86,11 +93,14 @@ const paintKit = (() => {
     ],
     smile: [
       "Happy face",
+      /** The happy face stamp. */
       () =>
         '<circle r="34" fill="#f2b632"/><circle cx="-12" cy="-8" r="4.5" fill="#1f2d44"/><circle cx="12" cy="-8" r="4.5" fill="#1f2d44"/><path d="M-16 8Q0 26 16 8" stroke="#1f2d44" stroke-width="5" fill="none" stroke-linecap="round"/>'
     ]
   });
+  /** `n` copies of a shape spaced evenly around a circle of radius `r`; `f` draws each one. */
   const ring = (n, r, f) =>
+    /** One copy, turned to its place around the circle. */
     Array.from({ length: n }, (_, i) => {
       const a = (i * 2 * Math.PI) / n;
       return f(i, 300 + r * Math.sin(a), 200 - r * Math.cos(a), (a * 180) / Math.PI);
@@ -212,6 +222,7 @@ const paintKit = (() => {
     ]
   });
   const part = (id, i) => drawings[id]?.[1][i];
+  /** An empty painting, on a blank page or on one of the pictures to color. */
   const blank = (drawing = "") => ({
     v: 1,
     drawing: typeof drawing === "string" && Object.hasOwn(drawings, drawing) ? drawing : "",
@@ -250,6 +261,7 @@ const paintKit = (() => {
   /** Drops points that are close together, so a long line stays small. */
   function thin(points, gap = 4) {
     const out = points.slice(0, 2);
+    // Keep a point only when it is far enough from the last one kept (and always keep the last point), so a line stays small.
     for (let i = 2; i < points.length; i += 2)
       if (Math.hypot(points[i] - out.at(-2), points[i + 1] - out.at(-1)) >= gap || i === points.length - 2)
         out.push(points[i], points[i + 1]);
@@ -257,12 +269,14 @@ const paintKit = (() => {
   }
   // History: what is on the page, and what was undone.
   const open = doc => ({ doc: clean(doc), undone: [] });
+  /** Adds a stroke or fill to the painting after cleaning it. Starting a new mark clears what could be redone. */
   function add(h, item) {
     const it = cleanItem(item, h.doc.drawing);
     if (!it || h.doc.items.length >= MOST_ITEMS) return h;
     if (it.t === "line") it.p = thin(it.p);
     return { doc: { ...h.doc, items: [...h.doc.items, it] }, undone: [] };
   }
+  /** Undo: takes the last mark off and keeps it so Redo can bring it back. */
   const undo = h =>
     h.doc.items.length ? { doc: { ...h.doc, items: h.doc.items.slice(0, -1) }, undone: [...h.undone, h.doc.items.at(-1)] } : h;
   const redo = h => (h.undone.length ? { doc: { ...h.doc, items: [...h.doc.items, h.undone.at(-1)] }, undone: h.undone.slice(0, -1) } : h);
@@ -281,12 +295,14 @@ const paintKit = (() => {
     const d = clean(raw),
       paper = d.items.filter(i => i.t === "paper").at(-1)?.c || d.paper,
       fills = {};
+    // Find the color of each part of the picture: the last fill on a part wins.
     for (const i of d.items) if (i.t === "fill") fills[i.r] = i.c;
     const [, parts = [], ink] = drawings[d.drawing] || [];
     const lines = parts
       .map(([, p], i) => ({ i, layer: 0, ...(typeof p === "string" ? { d: p } : p) }))
       .sort((a, b) => a.layer - b.layer)
       .map(
+        /** One part of the picture, filled with its color or white. */
         o =>
           `<path data-part="${o.i}" d="${o.d}"${o.t ? ` transform="${o.t}"` : ""} fill="${fills[o.i] || "#ffffff"}" stroke="#1f2d44" stroke-width="3" stroke-linejoin="round"/>`
       )
@@ -299,6 +315,7 @@ const paintKit = (() => {
   function say(raw) {
     const d = clean(raw),
       n = {};
+    // Draw each line and stamp in order; fills were already applied to the parts.
     for (const i of d.items) {
       const k =
         i.t === "line"
@@ -313,11 +330,13 @@ const paintKit = (() => {
     const list = Object.entries(n).map(([k, v]) => v + " " + k + (v > 1 ? "s" : ""));
     return (d.drawing ? drawings[d.drawing][0] + ". " : "") + (list.length ? list.join(", ") + "." : "Nothing on the page yet.");
   }
+  /** Saved paintings made safe: only well-formed ones, and no more than the most allowed. */
   const cleanAll = raw =>
     (Array.isArray(raw) ? raw : [])
       .filter(p => typeof p?.id === "string" && /^p\d{1,15}$/.test(p.id))
       .slice(0, MOST_PICTURES)
       .map(p => ({ id: p.id, doc: clean(p.doc) }));
+  /** My saved paintings from this device, cleaned up, or none. */
   const load = storage => {
     try {
       return cleanAll(JSON.parse(storage.getItem(KEY) || "null"));

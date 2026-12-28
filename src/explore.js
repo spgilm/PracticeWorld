@@ -23,20 +23,24 @@
       { id: "cafe", label: "Café meeting area", icon: "☕", links: ["street"], place: "work", person: "Morgan" }
     ]
   };
+  /** The map of places for a role. Unknown roles throw. */
   function map(role) {
     if (!Object.hasOwn(maps, role)) throw Error("Invalid role");
     return maps[role];
   }
+  /** A town walk for a role at its first place, with a repeatable seed. A bad seed throws. */
   function start(role, seed) {
     const nodes = map(role);
     if (!Number.isInteger(seed) || seed < 0 || seed > 4294967295) throw Error("Invalid seed");
     return { role, seed, location: nodes[0].id, paused: false, seen: {}, visits: [nodes[0].id], memory: {} };
   }
+  /** The place the player is at. A state that points nowhere throws. */
   function current(s) {
     const n = map(s.role).find(x => x.id === s.location);
     if (!n) throw Error("Unknown location");
     return n;
   }
+  /** Moves to a place joined to this one, remembering the last 50 visits. Paused, nothing moves; a place not joined throws. */
   function move(s, id) {
     if (s.paused) return s;
     const here = current(s);
@@ -77,9 +81,11 @@
     if (conversation.contextId) summary.lastContext = conversation.contextId;
     return { ...s, memory: { ...s.memory, [n.id]: summary } };
   }
+  /** Pauses the walk. */
   function pause(s) {
     return { ...s, paused: true };
   }
+  /** Resumes the walk. */
   function resume(s) {
     return { ...s, paused: false };
   }

@@ -7,9 +7,11 @@
 const outdoorArt = (() => {
   "use strict";
   const repeat = (n, draw) => Array.from({ length: n }, (_, i) => draw(i)).join("");
+  /** An SVG rectangle; `r` rounds its corners and `more` adds attributes. */
   const rect = (x, y, w, h, color, r = 0, more = "") =>
     `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${color}"${more}/>`;
   const path = (d, color, more = "") => `<path d="${d}" fill="${color}"${more}/>`;
+  /** An SVG line along path `d`, with round ends. */
   const line = (d, color, width, more = "") =>
     `<path d="${d}" fill="none" stroke="${color}" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round"${more}/>`;
   const circle = (cx, cy, r, color, more = "") => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${color}"${more}/>`;
@@ -70,6 +72,7 @@ const outdoorArt = (() => {
       bands = 16,
       high = 17;
     let art =
+      /** One band of the sky, a little lighter or darker than the one above. */
       repeat(bands, i => {
         const t = i / (bands - 1);
         return rect(0, i * high, 720, high + 1, t < 0.5 ? mix(top, middle, t * 2) : mix(middle, low, t * 2 - 1));
@@ -181,6 +184,7 @@ const outdoorArt = (() => {
         line("M0 16Q0 4 14 4", "#33465c", 4) +
         rect(7, 3, 16, 9, "#33465c", 4)
     );
+  /** The glow around a street lamp after dark. */
   const lampLight = x =>
     circle(x + 15, 163, 34, "#ffe7a8", see(0.13)) +
     circle(x + 15, 163, 18, "#ffe7a8", see(0.22)) +
@@ -351,6 +355,7 @@ const outdoorArt = (() => {
   const mainStreet = (season, shops) => shopRow(season === "winter", shops) + roadside(season === "winter", 266) + furniture(season, 238);
   /** Long tables on the closed road, leaving an aisle between them. */
   function blockParty(season, shops) {
+    /** An outdoor café table with a cloth of color `cloth`, and five plates with cups on it. */
     const table = cloth =>
       rect(14, 0, 10, 38, wood, 2) +
       rect(260, 0, 10, 38, wood, 2) +
@@ -713,6 +718,7 @@ const outdoorArt = (() => {
       );
     return "";
   }
+  /** Clouds drifting across the sky: white by day, peach in the evening, blue-gray at night. */
   function clouds(phase) {
     const cloud = "M0 60Q14 40 34 50Q48 32 68 46Q88 44 86 62Z",
       color = phase === "night" ? "#5a72a6" : phase === "evening" ? "#ffc3a6" : "#ffffff";

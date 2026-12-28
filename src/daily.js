@@ -75,24 +75,29 @@
       art: "bag"
     }
   ];
+  /** The daily skill with this id. Unknown ids throw. */
   function get(id) {
     const d = defs.find(d => d.id === id);
     if (!d) throw Error("Unknown life skill");
     return d;
   }
+  /** A daily skill at its start: nothing chosen, choosing, with its introduction. */
   function start(id) {
     const d = get(id);
     return { id, chosen: [], paused: false, stage: "choosing", notice: d.intro };
   }
+  /** The item with this id in the skill. Unknown items throw. */
   function item(d, id) {
     const i = d.items.find(i => i[0] === id);
     if (!i) throw Error("Unknown item");
     return i;
   }
+  /** What the shopping basket costs. Other skills cost nothing. */
   function cost(s) {
     const d = get(s.id);
     return d.id === "shopping" ? s.chosen.reduce((n, id) => n + item(d, id)[3], 0) : 0;
   }
+  /** The daily skills a learner can do in this room. Staff have none. */
   function available(role, room) {
     return role === "learner" ? defs.filter(d => d.room === room) : [];
   }
@@ -145,6 +150,7 @@
     }
     throw Error("Unknown action");
   }
+  /** The words on the main button for where the skill is now, such as Review basket. */
   function actionLabel(s) {
     const d = get(s.id);
     if (s.stage === "done") return "Finished";

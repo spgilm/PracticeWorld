@@ -5,6 +5,7 @@
  * A photo on this device is never deleted by syncing.
  */
 "use strict";
+/** The rules of photo sync, which can run in Node: which photos go up, which come down, and what each photo's file is called. */
 const photoSyncKit = (() => {
   const BUCKET = "pw-photos",
     MAX_FILE = 204800,
@@ -27,6 +28,7 @@ const photoSyncKit = (() => {
       removeCopy = [],
       keep = {};
     const slots = new Set([...Object.keys(local), ...Object.keys(remote), ...Object.keys(meta)].filter(allowed));
+    // Compare each photo place on this device, in the cloud and as last synced: new here goes up, new there comes down, gone there is removed here, and a change on one side wins.
     for (const slot of [...slots].sort()) {
       const here = local[slot],
         there = remote[slot],
@@ -71,6 +73,7 @@ const photoSync =
         /** A line about the photos, for everything that shows it. */
         const say = text => {
           note = text;
+          // Tell everything that shows the state. One that breaks doesn't stop the others.
           for (const f of listeners)
             try {
               f({ note, room });
@@ -103,11 +106,13 @@ const photoSync =
           }
         };
         const mine = () => Object.fromEntries(Object.entries(photoStore.loadMap()).filter(([slot]) => K.allowed(slot)));
+        /** The data from a server answer, or throws its error. */
         const good = r => {
           if (r?.error) throw r.error;
           return r?.data;
         };
 
+        /** Asks the server how much room is left for this person's photos. */
         async function readRoom() {
           room = Number(good(await practiceAccount.client().rpc("pw_photo_room")));
           return room;
@@ -128,6 +133,7 @@ const photoSync =
                 slotKey = who.id + ":" + player;
               const files = good(await store.list(folder, { limit: 1000 })) || [];
               const remote = {};
+              // Find the photo place each file in the cloud belongs to, with when it changed.
               for (const f of files) {
                 const slot = K.slotOf(f.name);
                 if (slot) remote[slot] = f.updated_at;
@@ -137,6 +143,7 @@ const photoSync =
               let left = await readRoom(),
                 skipped = 0,
                 came = 0;
+              // Upload each photo that is new or changed here, skipping ones that are too big or that don't fit in the room left.
               for (const slot of work.up) {
                 const id = photoStore.loadMap()[slot],
                   blob = id && (await photoStore.get(id));
@@ -151,6 +158,7 @@ const photoSync =
                 left -= blob.size;
                 work.meta[slot] = { id, at: "" };
               }
+              // Download each photo that is new or changed in the cloud and put it in its place here.
               for (const slot of work.down) {
                 const blob = good(await store.download(folder + "/" + K.fileName(slot)));
                 if (!blob) continue;
@@ -165,6 +173,7 @@ const photoSync =
               }
               if (work.removeCopy.length) good(await store.remove(work.removeCopy.map(s => folder + "/" + K.fileName(s))));
               if (work.up.length) {
+                // Note the cloud's time for each photo that went up, to compare next time.
                 for (const f of good(await store.list(folder, { limit: 1000 })) || []) {
                   const m = work.meta[K.slotOf(f.name)];
                   if (m && !m.at) m.at = f.updated_at;
@@ -221,10 +230,12 @@ const photoSync =
           run,
           deleteCopies,
           state: () => ({ note, room }),
+          /** Calls `f` whenever the state changes. Returns a function that stops it. */
           onChange: f => {
             listeners.add(f);
             return () => listeners.delete(f);
           },
+          /** Turns photo sync on or off, and syncs at once when it is turned on. */
           setEnabled(on) {
             localStorage.setItem(ON, on ? "true" : "false");
             if (on) return run();
@@ -256,10 +267,12 @@ function photoSyncPanel(acct) {
   status.setAttribute("role", "status");
   const sure = el("div", undefined, "account-confirm");
   sure.hidden = true;
+  /** Delete my saved photos: asks first. */
   const del = button("Delete my saved photos…", () => {
     sure.hidden = false;
     yes.focus();
   });
+  /** Yes: deletes the copies in the account and turns photo sync off. Photos on the devices stay. */
   const yes = button("Yes, delete the copies", async () => {
     yes.disabled = true;
     const done = await photoSync.deleteCopies();
@@ -271,6 +284,7 @@ function photoSyncPanel(acct) {
   sure.append(
     el("p", "This deletes the copies in your account. Photos on your devices stay."),
     yes,
+    /** Keep them: closes the question. */
     button("Keep them", () => {
       sure.hidden = true;
       del.focus();

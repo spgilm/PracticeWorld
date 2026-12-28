@@ -10,13 +10,16 @@ const together = (() => {
     const W = 7,
       H = 6,
       start = () => ({ cells: Array(W * H).fill(0), turn: 1, won: 0, line: null, last: null });
+    /** The lowest empty row in column `c`, where a dropped piece lands, or -1 when the column is full. */
     const row = (s, c) => {
+      // Look from the bottom row up for the first empty cell.
       for (let r = H - 1; r >= 0; r--) if (!s.cells[r * W + c]) return r;
       return -1;
     };
     const moves = s => (s.won ? [] : Array.from({ length: W }, (_, c) => c).filter(c => row(s, c) >= 0));
     /** The four in a row through cell r, c for player p, or null. */
     function lineAt(cells, r, c, p) {
+      // Check the four directions a line can go: across, down and both diagonals.
       for (const [dr, dc] of [
         [0, 1],
         [1, 0],
@@ -24,7 +27,9 @@ const together = (() => {
         [1, -1]
       ]) {
         const line = [[r, c]];
+        // Count the player's pieces both ways along the direction from the new piece.
         for (const k of [1, -1])
+          // Up to three more cells that way, stopping at the edge or a cell that isn't the player's.
           for (let i = 1; i < 4; i++) {
             const R = r + dr * i * k,
               C = c + dc * i * k;
@@ -48,7 +53,9 @@ const together = (() => {
     /** Kind play: takes four in a row, sometimes blocks, and otherwise plays near the middle. Never the hardest move. */
     function think(s, random = Math.random) {
       const all = moves(s),
+        /** The columns where player `p` would make four in a row right now. */
         wins = p =>
+          /** Try dropping the piece in this column and see if it makes a line. */
           all.filter(c => {
             const r = row(s, c),
               cells = [...s.cells];
@@ -77,6 +84,7 @@ const together = (() => {
       king = v => v > 2;
     /** A new checkers board: each side's pieces on the dark squares of its three rows. */
     const start = () => ({
+      /** Each square of the 8 by 8 board: player 2's pieces on the dark squares of the top three rows, player 1's on the bottom three. */
       cells: Array.from({ length: 64 }, (_, i) => {
         const r = Math.floor(i / N),
           c = i % N;
@@ -94,7 +102,9 @@ const together = (() => {
         c = i % N,
         steps = [],
         jumps = [];
+      // A king moves both ways; other pieces only forward.
       for (const dr of king(v) ? [1, -1] : [side(v) === 1 ? -1 : 1])
+        // Look at both diagonal squares: an empty one is a step, and an opponent's piece with an empty square behind it is a jump.
         for (const dc of [1, -1]) {
           const R = r + dr,
             C = c + dc;
@@ -159,6 +169,7 @@ const together = (() => {
     function start(count = 6, random = Math.random) {
       const set = [...pics].sort(() => random() - 0.5).slice(0, count),
         cards = [...set, ...set].map(([name, pic]) => ({ name, pic }));
+      // Shuffle the cards the Fisher–Yates way.
       for (let i = cards.length - 1; i > 0; i--) {
         const j = Math.floor(random() * (i + 1));
         [cards[i], cards[j]] = [cards[j], cards[i]];
@@ -171,6 +182,7 @@ const together = (() => {
       if (open(s, i) || s.up.length === 2) return s;
       return { ...s, up: [...s.up, i], seen: { ...s.seen, [i]: s.cards[i].name } };
     }
+    /** After two cards are up: a pair stays with the player who found it and they go again; otherwise both turn back and the turn passes. */
     function settle(s) {
       if (s.up.length < 2) return s;
       const [a, b] = s.up,
@@ -212,6 +224,7 @@ const together = (() => {
     function deal(random = Math.random) {
       const left = menu.map(m => m[0]),
         order = [];
+      // Take three different things from the menu at random.
       while (order.length < 3) order.push(left.splice(Math.floor(random() * left.length), 1)[0]);
       return order;
     }

@@ -142,6 +142,7 @@ const practiceDoors = (() => {
     queueMicrotask(() => {
       was = place();
     });
+    /** Whether the person still wants what they picked: nothing newer was picked, and they are on the same screen and window. */
     return () => {
       const now = place();
       return mine === latest && (!was || (was.screen === now.screen && was.window === now.window));
@@ -156,6 +157,7 @@ const practiceDoors = (() => {
   function load(group, text = "Opening…") {
     return practiceLoader.busy(practiceLoader.loadGroup(group), text, leave).then(
       () => true,
+      /** Loading failed: note it for whoever is fixing things, and answer false. */
       error => {
         console.warn(error);
         return false;
@@ -172,6 +174,7 @@ const practiceDoors = (() => {
   function bring(group, open, options = {}) {
     const wanted = pick();
     if (practiceLoader.ready?.(group)) return open();
+    /** Open it only if it is still wanted; if it couldn't load, offer to try again. */
     return load(group, options.text).then(ok => {
       if (!wanted()) return undefined;
       if (ok) return open();
@@ -183,6 +186,7 @@ const practiceDoors = (() => {
   function offerRetry(again) {
     document.querySelector(".load-retry")?.remove();
     const note = el("aside", undefined, "load-retry"),
+      /** A button of the note: closes the note, then does what it says. */
       shut = run => () => {
         note.remove();
         run?.();
@@ -210,7 +214,9 @@ const practiceDoors = (() => {
       );
     return stand;
   }
+  /** Puts a door for every big feature where its function will be, so calling one loads its group first. */
   function install() {
+    // Each group, and each function in it.
     for (const [group, names] of Object.entries(groups)) for (const name of names) globalThis[name] = door(name, group);
   }
   const api = { groups, load, bring, pick, leave, door, install, offerRetry };
@@ -305,6 +311,7 @@ if (typeof window !== "undefined") {
       "Practice partner",
       "talk",
       "lilac",
+      /** The practice partner: opens it when a supporter has turned it on, otherwise practice conversations, and says why. */
       async () => {
         if (partner.get()) return openAIPartner();
         await openConversation();
@@ -351,6 +358,7 @@ if (typeof window !== "undefined") {
     ["work-supports", "What helps me at work", "adjust", "mint", () => openWorkSupports()],
     ["benefits", "Work and benefits basics", "bank", "rose", () => openBenefits()]
   ];
+  // Add every tile to the play corner.
   for (const [id, label, icon, tone, open] of tiles) playCorner.register({ id, label, icon, tone, open });
   const help = practiceSettings.choice("practiceworld.story-help.v1", "own", ["help", "own", "real"]);
   practiceSettings.register({
@@ -412,6 +420,7 @@ if (typeof window !== "undefined") {
     ["supporter", "Supporter view", () => openSupporterView()],
     ["account", "Account (optional)", () => openAccount()]
   ];
+  // Add every action to Settings.
   for (const [id, label, run] of actions) practiceSettings.register({ id, label, type: "action", run });
   practiceSettings.register({
     id: "share-setup",

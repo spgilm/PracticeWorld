@@ -20,6 +20,7 @@ const teamPlan = (() => {
     "documentation",
     "decisions"
   ];
+  /** The month `add` months after `date`, written as year-month. */
   const month = (date, add) => {
     const d = new Date(date.getFullYear(), date.getMonth() + add, 1);
     return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0");
@@ -27,6 +28,7 @@ const teamPlan = (() => {
   /** The next three months: the courses the fewest people have finished, basics first, and one talk for a huddle each month. */
   function suggest(people, catalog, talks, now = new Date()) {
     const count = id => people.filter(p => p.courses.includes(id)).length,
+      /** Where a course is in the list of basics; anything else comes after them. */
       rank = id => {
         const i = first.indexOf(id);
         return i < 0 ? first.length : i;
@@ -34,6 +36,7 @@ const teamPlan = (() => {
     const order = [...catalog.courses].sort((a, b) => count(a) - count(b) || rank(a) - rank(b)),
       left = order.filter(id => !people.length || count(id) < people.length);
     return {
+      /** Each of the next months: a share of the courses left, and one talk for the huddle. */
       months: Array.from({ length: MONTHS }, (_, i) => ({
         month: month(now, i + 1),
         courses: left.slice(i * EACH, i * EACH + EACH),
@@ -45,7 +48,9 @@ const teamPlan = (() => {
   /** Practice shifts, hardest first: the share of good choices across the team. */
   function hard(people) {
     const by = new Map();
+    // Add up every practice shift run by everyone on the team...
     for (const p of people)
+      // ...one shift at a time: good choices, choices and runs.
       for (const row of p.history) {
         const v = by.get(row.id) || { right: 0, total: 0, runs: 0 };
         v.right += row.right;
@@ -71,6 +76,7 @@ const teamPlan = (() => {
   /** Put a course in a month, or take it out. */
   const toggle = (plan, i, id) => ({
     ...plan,
+    /** Change only month `i`: take the course out if it is there, otherwise add it. */
     months: plan.months.map((m, k) =>
       k !== i ? m : { ...m, courses: m.courses.includes(id) ? m.courses.filter(x => x !== id) : [...m.courses, id].slice(0, 6) }
     )

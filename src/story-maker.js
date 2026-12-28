@@ -82,8 +82,10 @@ const storyMaker = (() => {
   /** Makes any saved or shared value safe to use, or returns null when there is no story in it. */
   function clean(raw) {
     if (!raw || typeof raw !== "object" || !Array.isArray(raw.parts)) return null;
+    /** Each part made safe: short text, and choices that go to a later part or to the end. */
     const parts = raw.parts.slice(0, PARTS).map((p, i, all) => ({
       text: line(p?.text, 220),
+      /** Each choice made safe: a short label and result, and a next part that comes after this one. */
       choices: (Array.isArray(p?.choices) ? p.choices : []).slice(0, CHOICES).map(c => ({
         label: line(c?.label, 90),
         result: line(c?.result, 160),
@@ -91,6 +93,7 @@ const storyMaker = (() => {
       }))
     }));
     if (!parts.length) return null;
+    // Every part needs at least two choices; add empty ones until it has them.
     for (const p of parts) while (p.choices.length < 2) p.choices.push(blankChoice());
     const cast = [...new Set((Array.isArray(raw.cast) ? raw.cast : []).filter(n => people.includes(n)))].slice(0, 2);
     return {
@@ -115,8 +118,10 @@ const storyMaker = (() => {
       if (filled.length < 2) add(i, "choice", "Part " + (i + 1) + ": add at least two things to do.");
       if (new Set(filled.map(c => c.label.toLowerCase())).size < filled.length)
         add(i, "choice", "Part " + (i + 1) + ": two answers are the same.");
+      /** A part that can be reached passes that on to the parts its choices lead to. */
       if (lead.has(i)) for (const c of filled) if (c.next !== END) lead.add(c.next);
     });
+    /** Any part that no choice leads to can never be reached; say so. */
     story.parts.forEach((p, i) => {
       if (!lead.has(i)) add(i, "text", "Part " + (i + 1) + ": nothing leads here yet. Pick it under “Then go to”.");
     });
@@ -126,6 +131,7 @@ const storyMaker = (() => {
   /** The story in the shape engine.js plays. Call it only when problems() is empty. */
   function compile(story) {
     const nodes = {};
+    /** Each part becomes a step of the story, with its choices leading to the next step or the end. */
     story.parts.forEach((p, i) => {
       nodes["p" + i] = {
         text: p.text,
@@ -232,6 +238,7 @@ const storyMaker = (() => {
       }
     }
   ]);
+  /** A new id for a story: my- and seven letters or digits. */
   const newId = (seed = Math.random()) =>
     "my-" +
     Math.floor(seed * 36 ** 7)

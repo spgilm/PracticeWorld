@@ -46,19 +46,24 @@
     }
     throw Error("Unknown skill type");
   }
+  /** Hands at the start of a skill: not in hands-on mode, holding nothing. Unknown skills throw. */
   function initial(kind, id) {
     definition(kind, id);
     return { kind, id, enabled: false, held: null };
   }
+  /** Whether the hands and the activity belong to the same skill and kind. */
   function matched(h, s) {
     return !!h && !!s && h.id === s.id && (h.kind === "kitchen" ? Array.isArray(s.items) : h.kind === "daily" && Array.isArray(s.chosen));
   }
+  /** What is placed so far: the kitchen's items or the daily skill's choices. */
   function selected(h, s) {
     return h.kind === "kitchen" ? s.items : s.chosen;
   }
+  /** Whether things can be picked up now: the same skill, not paused, and hands washed (kitchen) or still choosing. */
   function available(h, s) {
     return matched(h, s) && !s.paused && (h.kind === "kitchen" ? s.washed : s.stage === "choosing");
   }
+  /** The result of an action: the new hands and activity, a line to say, and whether it was accepted. */
   function outcome(h, s, notice, accepted = false) {
     return { hands: h, activity: s, notice, accepted };
   }
@@ -122,6 +127,7 @@
     );
   }
 
+  /** The things of this skill, each marked as placed or held. */
   function options(h, s) {
     if (!matched(h, s)) throw Error("Invalid scene state");
     return definition(h.kind, h.id).items.map(i => ({ ...i, placed: selected(h, s).includes(i.id), held: h.held === i.id }));
@@ -195,6 +201,7 @@
       turn: Math.min(c.turn + 1, 100)
     };
   }
+  /** Resumes the conversation, with a line saying to go on whenever the person chooses. */
   function resume(c) {
     return { ...c, paused: false, reply: "You can continue whenever you choose." };
   }

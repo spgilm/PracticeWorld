@@ -8,11 +8,13 @@ const jigsaw = (() => {
   /** Which way each inside edge bumps, from a seed: 1 or -1. The two pieces that share an edge use the same number. */
   function cut(count, seed = 1) {
     const [cols, rows] = sizes[count],
+      /** How far one edge of a piece bulges in or out: a steady number from the row, column and seed, so a puzzle cuts the same each time. */
       bump = (a, b, c) => {
         let x = Math.imul(a + 1, 374761393) + Math.imul(b + 1, 668265263) + Math.imul(c + seed * 7, 1103515245);
         x = Math.imul(x ^ (x >>> 13), 1274126177);
         return (x >>> 16) % 2 ? 1 : -1;
       };
+    /** The bulge of every left edge; the outer edges are straight (0). */
     const across = Array.from({ length: rows }, (_, r) =>
       Array.from({ length: cols + 1 }, (_, c) => (c === 0 || c === cols ? 0 : bump(r, c, 1)))
     ); // left edges
@@ -22,7 +24,9 @@ const jigsaw = (() => {
     const w = W / cols,
       h = H / rows,
       pieces = [];
+    // Every row of pieces...
     for (let r = 0; r < rows; r++)
+      // ...and every piece in the row, with its four edges.
       for (let c = 0; c < cols; c++)
         pieces.push(
           Object.freeze({
@@ -40,6 +44,7 @@ const jigsaw = (() => {
   /** One side from (x,y) to (X,Y). `out` is how far the bump goes to the left of the direction of travel, in picture units. */
   function side(x, y, X, Y, out) {
     if (!out) return `L${n(X)} ${n(Y)}`;
+    /** A point a share `t` along the edge, pushed out by `d` from it. */
     const at = (t, d) =>
       `${n(x + (X - x) * t + (Y - y === 0 ? 0 : -Math.sign(Y - y)) * -d)} ${n(y + (Y - y) * t + (X - x === 0 ? 0 : Math.sign(X - x)) * -d)}`;
     return `L${at(0.36, 0)}C${at(0.4, out * 0.2)} ${at(0.28, out)} ${at(0.5, out)}C${at(0.72, out)} ${at(0.6, out * 0.2)} ${at(0.64, 0)}L${n(X)} ${n(Y)}`;
@@ -69,6 +74,7 @@ const jigsaw = (() => {
   function mix(z, seed = 1) {
     const a = z.pieces.map(p => p.i);
     let s = seed * 9301 + 49297;
+    // Shuffle with a seeded number maker, the Fisher–Yates way.
     for (let i = a.length - 1; i > 0; i--) {
       s = (s * 9301 + 49297) % 233280;
       const j = Math.floor((s / 233280) * (i + 1));
@@ -77,6 +83,7 @@ const jigsaw = (() => {
     if (a.every((v, i) => v === i)) a.push(a.shift());
     return a;
   }
+  /** A new puzzle: the pieces cut for `count`, all shuffled in the tray, none placed. */
   const start = (count, seed = 1) => {
     const z = cut(count, seed);
     return { z, tray: mix(z, seed), placed: [] };

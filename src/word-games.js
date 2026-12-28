@@ -86,6 +86,7 @@ const wordGames = (() => {
   const mix = (list, seed) => {
     const a = [...list];
     let s = ((seed + 1) * 7919) % 233280;
+    // Shuffle the copy with a seeded number maker, the Fisher–Yates way, so the same seed gives the same order.
     for (let i = a.length - 1; i > 0; i--) {
       s = (s * 9301 + 49297) % 233280;
       const j = Math.floor((s / 233280) * (i + 1));
@@ -96,6 +97,7 @@ const wordGames = (() => {
   /** Six rounds. Each has a picture and three words, one of them right. */
   function match(set, seed = 1, short = false) {
     const all = mix(words(set, short), seed);
+    /** One match round: the word, its picture and two other words from the set. */
     return all.slice(0, 6).map((w, i) => ({
       ...w,
       options: mix(
@@ -114,6 +116,7 @@ const wordGames = (() => {
   }
   /** Six rounds of "What does it start with?": a picture, the word said aloud, and three letters. */
   function first(set, seed = 1, short = false) {
+    /** One first-letter round: the word and three letters, one of them right. */
     return mix(words(set, short), seed)
       .slice(0, 6)
       .map((w, i) => {
@@ -277,6 +280,7 @@ const wordGames = (() => {
       const [dx, dy] = step(dir);
       let crosses = 0;
       if (at(x - dx, y - dy) || at(x + dx * word.length, y + dy * word.length)) return -1;
+      // Check each letter's square: it must be empty or already hold the same letter, and an empty one must not touch another word from the side.
       for (let i = 0; i < word.length; i++) {
         const X = x + dx * i,
           Y = y + dy * i,
@@ -288,8 +292,10 @@ const wordGames = (() => {
       }
       return crosses;
     }
+    /** Writes a word into the grid at x, y going across or down, and keeps it as an entry. */
     const place = (w, x, y, dir) => {
       const [dx, dy] = step(dir);
+      /** Put each letter in its square. */
       [...w.word].forEach((c, i) => {
         grid[key(x + dx * i, y + dy * i)] = c;
       });
@@ -306,15 +312,20 @@ const wordGames = (() => {
       };
     };
     place(list[0], 0, 0, "across");
+    // Two passes over the words, so a word that fit nowhere the first time may fit later.
     for (let pass = 0; pass < 2; pass++)
+      // Try each word that isn't placed yet, until the grid has enough.
       for (const w of list.slice(1)) {
         if (entries.length >= most) break;
         if (entries.some(e => e.word === w.word)) continue;
         let best = null;
+        // Look at every filled square and every letter of the word that matches it.
         for (const [k, c] of Object.entries(grid))
+          // Only a letter that is the same as the square's can cross there.
           for (const [i, letter] of [...w.word].entries()) {
             if (letter !== c) continue;
             const [X, Y] = k.split(",").map(Number);
+            // Try the word across and down through that square, keeping the place that crosses most and keeps the grid small.
             for (const dir of ["across", "down"]) {
               const [dx, dy] = step(dir),
                 x = X - dx * i,
@@ -334,16 +345,19 @@ const wordGames = (() => {
     const s = size(),
       starts = {};
     let number = 0;
+    // Move every entry so the grid starts at 0, 0.
     for (const e of entries) {
       e.x -= s.x0;
       e.y -= s.y0;
     }
+    // Number the entries from top to bottom, left to right; two words that start in the same square share a number.
     for (const e of [...entries].sort((a, b) => a.y - b.y || a.x - b.x)) {
       const k = key(e.x, e.y);
       starts[k] ??= ++number;
       e.number = starts[k];
     }
     const cells = Object.fromEntries(
+      /** Each filled square, moved the same way. */
       Object.entries(grid).map(([k, c]) => {
         const [x, y] = k.split(",").map(Number);
         return [key(x - s.x0, y - s.y0), c];

@@ -27,6 +27,7 @@
     if (!token(scenario.id) || !registry || typeof registry !== "object" || Array.isArray(registry)) throw Error("Invalid schema");
     const facts = Object.keys(registry);
     if (facts.length > 16) throw Error("Fact budget exceeded");
+    // Each fact the story can remember must have a simple name, be yes or no, and belong to a named group if it has one.
     for (const [key, fact] of Object.entries(registry)) {
       if (!token(key) || fact?.type !== "boolean" || (fact.group !== undefined && !token(fact.group))) {
         throw Error("Invalid fact declaration");
@@ -36,6 +37,7 @@
       used = new Set(),
       ids = new Set(),
       outcomes = new Set();
+    /** Marks a fact as used. A name that isn't declared is an error. */
     function read(fact) {
       if (fact === undefined) return;
       if (!token(fact) || !Object.hasOwn(registry, fact)) throw Error("Undeclared fact");
@@ -46,12 +48,14 @@
       if (list === undefined) return;
       if (!Array.isArray(list)) throw Error("Invalid conditional variant");
       const guards = new Set();
+      // Each version of the text needs a declared fact, one that no other version of this node uses, and words of its own.
       for (const variant of list) {
         if (!variant || !token(variant.has) || guards.has(variant.has) || !text(variant[field])) throw Error("Invalid conditional variant");
         guards.add(variant.has);
         read(variant.has);
       }
     }
+    // Check every node: it has words, its versions are right, an ending has its own outcome, and every choice is well formed.
     for (const [key, node] of Object.entries(scenario.nodes || {})) {
       if (!token(key) || !node || !text(node.text)) throw Error("Invalid versioned node");
       variants(node.when, "text");
@@ -62,6 +66,7 @@
       }
       if (!Array.isArray(node.choices)) throw Error("Missing choices");
       let canStop = false;
+      // Each choice has an id no other choice uses, one response, and conditions that don't contradict each other.
       for (const choice of node.choices) {
         if (!choice || !token(choice.id) || ids.has(choice.id)) throw Error("Invalid choice identity");
         ids.add(choice.id);
@@ -106,6 +111,7 @@
         // What an earlier chapter can have set (chapters.js fills this in).
         .concat(scenario.carries || [])
     );
+    /** Checks that a fact is one this story sets somewhere. */
     const known = fact => {
       if (fact !== undefined && !facts.has(fact)) throw Error("Unknown fact");
     };
@@ -116,6 +122,7 @@
       if (seen.has(id)) return;
       const node = scenario.nodes[id];
       if (!node || typeof node.text !== "string" || !node.text.trim()) throw Error("Invalid node");
+      // Each version of the text depends on a fact the story knows, and has words.
       for (const variant of node.when || []) {
         known(variant.has);
         if (!variant.text?.trim()) throw Error("Invalid node");
@@ -130,10 +137,12 @@
         if (!Array.isArray(node.choices) || node.choices.length < 2) throw Error("Missing choices");
         // Two choices are always there, whatever happened before.
         if (node.choices.filter(choice => !choice.needs && !choice.unless).length < 2) throw Error("Missing choices");
+        // Every choice: its conditions use known facts, and each of its responses has feedback and leads to a node that exists.
         for (const choice of node.choices) {
           known(choice.needs);
           known(choice.unless);
           if (!choice.label || (choice.or !== undefined && !(Array.isArray(choice.or) && choice.or.length))) throw Error("Invalid choice");
+          // Follow each way the choice can go, so every node reachable from here is checked too.
           for (const response of responses(choice)) {
             if (!response.feedback || !Object.hasOwn(scenario.nodes, response.next)) throw Error("Invalid choice");
             visit(response.next);
@@ -244,6 +253,7 @@
         found.add(at.node);
         return;
       }
+      // Try every choice, and every way each choice can go.
       for (const choice of view.choices) responses(choice).forEach((_, way) => walk(select(scenario, at, choice.index, way)));
     })(state);
     return [...found];
@@ -256,10 +266,13 @@
    * @returns {number} A step in the path, or -1 when every ending has been found.
    */
   function otherWay(scenario, path, seen) {
+    // Go back from the last step to the first, looking for the latest step where something else could have happened.
     for (let i = path.length - 2; i >= 0; i--) {
       const taken = path[i + 1].history.at(-1);
+      // Try every choice at that step.
       for (const choice of look(scenario, path[i]).choices) {
         const same = taken.choiceId ? choice.id === taken.choiceId : choice.label === taken.label;
+        // Every way the choice can go, except the one actually taken.
         for (let way = 0; way < responses(choice).length; way++) {
           if (same && way === (taken.way || 0)) continue;
           if (endings(scenario, select(scenario, path[i], choice.index, way)).some(end => !seen.includes(end))) return i;

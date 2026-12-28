@@ -141,9 +141,11 @@
     }
   ];
   const places = { staff: ["home"], learner: ["work", "community", "daily"] };
+  /** The next number in a simple, repeatable random sequence (a linear congruential generator). */
   function nextSeed(seed) {
     return (Math.imul(seed >>> 0, 1664525) + 1013904223) >>> 0;
   }
+  /** The events for a role and place. An unknown role or place throws. */
   function pool(role, place) {
     if (!Object.hasOwn(places, role) || !places[role].includes(place)) throw Error("Invalid role or location");
     return events.filter(e => e.role === role && e.place === place);
@@ -164,11 +166,13 @@
     const { communication, interaction, replyKey, lastChoice, ...base } = s;
     return { ...base, seed, eventId: e.id, seen: [...seen, e.id], reply: e.prompt, turn: 0, pose: "speaking" };
   }
+  /** Starts life practice for a role and place with a seed, at the first event. A bad seed throws. */
   function start(role, place, seed) {
     pool(role, place);
     if (!Number.isInteger(seed) || seed < 0 || seed > 4294967295) throw Error("Invalid seed");
     return nextEvent({ role, place, seed, eventId: null, seen: [], paused: false, reply: "", turn: 0, pose: "waiting" });
   }
+  /** The event happening now. A state that points at no event throws. */
   function current(s) {
     const e = pool(s.role, s.place).find(x => x.id === s.eventId);
     if (!e) throw Error("Invalid event");
@@ -442,6 +446,7 @@
     ["I need more time.", "Of course. Take your time."]
   ];
   const stopChoice = "I would like to stop.";
+  /** Whether the conversation is at its opening, where the event's own choices are offered. */
   function opening(s) {
     return s.turn === 0 || s.replyKey === "opening";
   }
@@ -456,6 +461,7 @@
           : closing;
     return rows || closing;
   }
+  /** The choices to offer now: the event's own at the opening, otherwise the follow-up rows, explain another way and stop. */
   function followup(s, e) {
     if (opening(s)) return e.options;
     return [...followupRows(s, e).map(row => row[0]), "Can you explain another way?", stopChoice].filter((v, i, a) => a.indexOf(v) === i);
@@ -487,6 +493,7 @@
     if (follow) return follow.tailKey || "closing";
     return pose === "thinking" ? "recovery" : "closing";
   }
+  /** The choices to offer for the current event. */
   function options(s) {
     return followup(s, current(s));
   }
@@ -586,9 +593,11 @@
       interaction: { lastMethod: method, turns: Math.min((s.interaction?.turns || 0) + 1, 100), repair: pose === "thinking" }
     };
   }
+  /** Pauses: the person waits, and nothing is expected. */
   function pause(s) {
     return { ...s, paused: true, pose: "waiting" };
   }
+  /** Resumes: the person listens again. */
   function resume(s) {
     return { ...s, paused: false, pose: "listening" };
   }

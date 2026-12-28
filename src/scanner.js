@@ -10,6 +10,7 @@ const scanKit = (() => {
   function rows(boxes) {
     const order = boxes.map((b, i) => ({ ...b, i })).sort((a, b) => a.top - b.top || a.left - b.left),
       out = [];
+    // Go through the controls from top to bottom, left to right. A control whose middle is inside the current row joins it; otherwise it starts a new row.
     for (const b of order) {
       const row = out.at(-1),
         middle = b.top + b.height / 2;
@@ -101,6 +102,7 @@ if (typeof window !== "undefined")
       // The list changed (a new screen or dialog): begin again at the top. Rows are measured once, so scrolling can't reorder them.
       items = found;
       state = scanKit.start();
+      /** Where each control is on screen, measured once when the list changes. */
       const boxes = items.map(n => {
         const r = n.getBoundingClientRect();
         return { top: r.top, left: r.left, height: r.height };
@@ -115,12 +117,14 @@ if (typeof window !== "undefined")
         .shown(state, groups)
         .map(i => items[i])
         .filter(Boolean);
+      // Mark the highlighted controls: a whole row gets the row outline, a single control the stronger one.
       for (const n of now) n.classList.add(now.length > 1 ? "scan-row" : "scan-now");
       now[0]?.scrollIntoView({ block: "nearest", inline: "nearest" });
       const label = n => n.getAttribute("aria-label") || (n.labels?.[0] || n).textContent || n.placeholder || "";
       if (now.length)
         globalThis.practiceAudio?.readStatus(now.length > 1 ? "Row: " + now.slice(0, 3).map(label).join(", ") : label(now[0]));
     }
+    /** Moves the highlight one step: to the next row, or the next control inside the chosen row. */
     function step() {
       gather();
       state = scanKit.next(state, groups);
@@ -130,6 +134,7 @@ if (typeof window !== "undefined")
     function activate(node) {
       if (node.matches("select")) {
         node.selectedIndex = (node.selectedIndex + 1) % node.options.length;
+        // Tell the page the drop-down changed, as if someone had picked from it.
         for (const t of ["input", "change"]) node.dispatchEvent(new Event(t, { bubbles: true }));
       } else if (node.matches(TEXT)) {
         if (["auto", "step"].includes(mode.get())) openSwitchKeyboard(node);
@@ -150,6 +155,7 @@ if (typeof window !== "undefined")
     /** Starts or stops the timer that moves the highlight by itself. */
     function clock() {
       clearInterval(timer);
+      /** With automatic scanning, move the highlight every so often, except while scanning rests after three passes. */
       timer =
         mode.get() === "auto"
           ? setInterval(() => {
@@ -161,6 +167,7 @@ if (typeof window !== "undefined")
     let tapped = null;
     document.addEventListener(
       "pointerdown",
+      /** Remember which box someone tapped, so typing there isn't taken as a switch press. */
       event => {
         tapped = event.target;
       },
@@ -168,8 +175,10 @@ if (typeof window !== "undefined")
     );
     document.addEventListener(
       "keydown",
+      /** After Tab, remember the box focus moved to, for the same reason. */
       event => {
         if (event.key === "Tab")
+          /** Wait until focus has moved, then remember where it went. */
           setTimeout(() => {
             tapped = document.activeElement;
           });
@@ -179,6 +188,7 @@ if (typeof window !== "undefined")
     const typing = n => n instanceof Element && n === tapped && n.matches(TEXT);
     document.addEventListener(
       "keydown",
+      /** With scanning on, Space and Enter are the switches: in step mode Space moves and Enter picks; in automatic mode either picks. Typing in a box is left alone. */
       event => {
         const m = mode.get();
         if (
@@ -238,6 +248,7 @@ if (typeof window !== "undefined")
       cancelAnimationFrame(frame);
       activate(node); // stays the target, so the pointer has to leave before it can pick again
     }
+    /** Dwell: resting the pointer on a control starts a ring that fills; when it is full, the control is used. */
     document.addEventListener("pointerover", event => {
       if (mode.get() !== "dwell" || event.pointerType === "touch" || !(event.target instanceof Element)) return;
       const node = event.target.closest(CONTROLS + ",label");
@@ -255,6 +266,7 @@ if (typeof window !== "undefined")
       fill();
     });
     document.documentElement.addEventListener("pointerleave", endDwell);
+    /** After the window changes size, measure the controls again next time. */
     addEventListener("resize", () => {
       items = [];
     });
@@ -281,6 +293,7 @@ if (typeof window !== "undefined")
         ["dwell", "Dwell: rest the pointer to pick"]
       ],
       get: mode.get,
+      /** Changing the scanning mode starts scanning again with it. */
       set: v => {
         mode.set(v);
         apply();
@@ -298,6 +311,7 @@ if (typeof window !== "undefined")
         ["4000", "Very slow"]
       ],
       get: speed.get,
+      /** Changing the speed restarts the timer with it. */
       set: v => {
         speed.set(v);
         clock();
@@ -313,6 +327,7 @@ if (typeof window !== "undefined")
         ["answers", "The answers, then the rest"]
       ],
       get: first.get,
+      /** Changing what is scanned first starts again from the top. */
       set: v => {
         first.set(v);
         apply();
@@ -324,6 +339,7 @@ if (typeof window !== "undefined")
       label: "Scan rows first, then inside the row",
       type: "toggle",
       get: byRow.get,
+      /** Turning rows on or off starts again from the top. */
       set: v => {
         byRow.set(v);
         apply();

@@ -405,6 +405,7 @@ const practiceLoader = (() => {
   };
   /** A group and everything it needs, in loading order, each once. */
   function order(name, list = []) {
+    // First add, in order, every group this one needs that isn't in the list yet.
     for (const other of needs[name] || []) if (!list.includes(other)) order(other, list);
     if (!list.includes(name)) list.push(name);
     return list;
@@ -417,6 +418,7 @@ const practiceLoader = (() => {
   // The build joins each group into one file (scripts/bundle.js) and lists the names in build-info.js.
   const bundled = name => Array.isArray(globalThis.practiceBuild?.bundles) && globalThis.practiceBuild.bundles.includes(name);
   const bundlePath = name => "src/bundles/" + name + ".js";
+  /** The commit the published site was built from, when it is a real one, or null. */
   const commit = () => {
     const c = globalThis.practiceBuild?.commit;
     return typeof c === "string" && /^[0-9a-f]{7,40}$/.test(c) ? c : null;
@@ -438,6 +440,7 @@ const practiceLoader = (() => {
    */
   function inject(src) {
     const early = warmed.delete(src);
+    /** Adds a script tag and waits for it to run, giving up if it takes too long. */
     return new Promise((resolve, reject) => {
       const s = document.createElement("script"),
         // A connection can hang without ever saying no.
@@ -447,10 +450,12 @@ const practiceLoader = (() => {
         }, LOST);
       s.src = src;
       s.async = true;
+      /** The script ran: the wait is over. */
       s.onload = () => {
         clearTimeout(timer);
         resolve();
       };
+      /** The script failed. One fetched early may have gone stale, so try once more; otherwise give up. */
       s.onerror = () => {
         clearTimeout(timer);
         s.remove();
@@ -473,6 +478,7 @@ const practiceLoader = (() => {
     const job = inject(cdn).catch(() => (cdn === local ? Promise.reject(new Error("Could not load " + path)) : inject(local)));
     pending.set(
       path,
+      /** A file that failed can be asked for again later. */
       job.catch(error => {
         pending.delete(path);
         throw error;
@@ -484,6 +490,7 @@ const practiceLoader = (() => {
   const loadAll = paths => paths.reduce((chain, p) => chain.then(() => loadScript(p)), Promise.resolve());
   /** Start downloading files early without running them, so opening them later is quick. */
   function warm(paths, options = {}) {
+    // For each file not fetched yet, add a preload link, so the browser downloads it without running it.
     for (const path of paths) {
       const href = assetUrl(path, options);
       if (pending.has(path) || warmed.has(href)) continue;
@@ -500,6 +507,7 @@ const practiceLoader = (() => {
   /** One group on its own: the joined file from this site, or its separate files if that fails. */
   function loadOne(name) {
     if (!groups.has(name)) {
+      /** Load the group's separate files instead, unless the connection is gone or too slow to make that worth it. */
       const separate = error => {
         // Many small files don't help someone without internet, or with very little of it. They help when only the joined file is missing.
         if (error && (error.slow || globalThis.navigator?.onLine === false)) throw error;
@@ -508,9 +516,11 @@ const practiceLoader = (() => {
       };
       // After a drop halfway, some of the separate files may have run. Running them again in the joined file would stop it.
       const partly = lazy[name].some(path => pending.has(path));
+      /** Load the joined file. When it has run, mark each of its files as loaded too. */
       const job =
         bundled(name) && !partly
           ? inject(bundlePath(name)).then(() => {
+              // Every file in the group is now there.
               for (const path of lazy[name]) pending.set(path, Promise.resolve());
             }, separate)
           : separate();
@@ -518,6 +528,7 @@ const practiceLoader = (() => {
         name,
         job.then(
           () => void here.add(name),
+          /** A group that failed can be tried again later. */
           error => {
             groups.delete(name);
             throw error;
@@ -534,6 +545,7 @@ const practiceLoader = (() => {
   };
   /** Start downloading a group early, without running it. */
   function warmGroup(name) {
+    // Preload each group this one needs, the joined file when there is one.
     for (const n of order(name))
       if (!groups.has(n)) {
         if (bundled(n)) warm([bundlePath(n)], { cdn: false });
@@ -550,6 +562,7 @@ const practiceLoader = (() => {
     let note = null,
       slow = 0;
     const from = globalThis.document?.activeElement,
+      /** After a third of a second, show the Opening note; after longer, say the internet is slow. */
       timer = setTimeout(() => {
         // One note at a time: the newest wait is the one that counts.
         document.querySelector(".loading-note")?.remove();
@@ -563,6 +576,7 @@ const practiceLoader = (() => {
           const b = document.createElement("button");
           b.type = "button";
           b.textContent = "Stop";
+          /** Stop: gives up waiting and puts focus back where it was. */
           b.addEventListener("click", () => {
             done();
             stop();
@@ -572,10 +586,12 @@ const practiceLoader = (() => {
         }
         // An open dialog covers the page, so the note goes inside it.
         ([...document.querySelectorAll("dialog[open]")].pop() || document.body).append(note);
+        /** Still waiting after a while: say the internet is slow. */
         slow = setTimeout(() => {
           words.textContent = "Still opening. The internet is slow right now.";
         }, SLOW);
       }, 350);
+    /** Takes the Opening note away and stops its timers. */
     const done = () => {
       clearTimeout(timer);
       clearTimeout(slow);

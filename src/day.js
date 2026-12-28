@@ -73,6 +73,7 @@
     const space = text.indexOf(" ");
     return Object.freeze({ emoji: text.slice(0, space), label: text.slice(space + 1) });
   };
+  /** One library activity, frozen: its id, group, picture, name, summary, steps and the practice it links to. */
   const a = (id, group, emoji, label, summary, steps, practice) =>
     Object.freeze({ id, group, emoji, label, summary, steps: Object.freeze(steps.map(s)), ...(practice ? { practice } : {}) });
   // The first ten are AccessFlow's task-analysis templates, reworded for adults. The rest extend them to a full adult day.
@@ -959,6 +960,7 @@
 
     let nextIndex = firstIndex + 1;
     if (nextIncomplete) {
+      // Skip activities that are already done, to find the one after Now.
       while (nextIndex < activities.length && activities[nextIndex].completed) {
         nextIndex += 1;
       }
@@ -996,6 +998,7 @@
     if (!name || name.length > MAX_TEXT) throw Error("Give the activity a short name.");
     if (!pictureSet.has(emoji)) throw Error("Choose a picture for the activity.");
     if (!Array.isArray(steps) || !steps.length || steps.length > MAX_STEPS) throw Error("Add between 1 and " + MAX_STEPS + " steps.");
+    /** Each step needs short words and a known picture; otherwise the whole activity is refused with a message. */
     const clean = steps.map(step => {
       const text = cleanText(step?.label);
       if (!text || text.length > MAX_TEXT || !pictureSet.has(step?.emoji)) throw Error("Each step needs a short name and a picture.");
@@ -1023,6 +1026,7 @@
       date: dateKey(date),
       view: day.view,
       rows: day.rows.map(row => [row.id, !!row.completed]),
+      /** Each activity someone made, with its steps as [words, picture] pairs. */
       custom: (day.custom || []).map(item => ({
         id: item.id,
         label: item.label,
@@ -1042,6 +1046,7 @@
     }
     if (!data || data.version !== 2 || !Array.isArray(data.rows)) return fresh("Could not read the saved day. Showing the starter day.");
     const custom = [];
+    // Keep each saved activity someone made, if it has a good id, no twin and steps that pass the same checks as new ones.
     for (const item of Array.isArray(data.custom) ? data.custom.slice(0, MAX_CUSTOM) : []) {
       if (!/^custom-\d+$/.test(item?.id) || custom.some(other => other.id === item.id) || !Array.isArray(item.steps)) continue;
       try {
@@ -1057,6 +1062,7 @@
     }
     const sameDay = data.date === dateKey(date);
     const rows = [];
+    // Rebuild the day in its saved order. Unknown and repeated activities are left out, and done marks count only on the same day.
     for (const entry of data.rows) {
       if (!Array.isArray(entry)) continue;
       const item = find(entry[0], custom);
@@ -1117,6 +1123,7 @@
     ],
     ["Alex pointed to the break card.", "Alex selected a different activity.", "Alex put on headphones.", "Alex moved to the quiet area."]
   ];
+  /** One practice record entry: the source, the example text and when it was recorded. Unknown choices throw. */
   function record(source, example, time) {
     if (!Number.isInteger(source) || !Number.isInteger(example) || !examples[source]?.[example]) throw Error("Choose a practice example.");
     return Object.freeze({ source: sources[source], text: examples[source][example], recordedAt: time.toISOString() });

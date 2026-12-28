@@ -66,12 +66,15 @@ const practiceDisplay = (() => {
       body = document.body;
     wantDark(html);
     const theme = shown();
+    // Turn on the class of the chosen color theme and off the others. The standard theme has no class.
     for (const [t] of themes) html.classList.toggle("theme-" + t, theme === t && t !== "standard");
     if (body) {
+      // Turn each display switch and reading option on or off on the page.
       for (const c of [...toggles.map(([c]) => c), ...reading]) body.classList.toggle(c, state.on.includes(c));
       body.classList.toggle("setup-locked", locked);
     }
   }
+  /** Saves the display settings on this device. A browser that won't store them changes nothing. */
   function save() {
     try {
       localStorage.setItem(KEY, JSON.stringify(state));
@@ -79,6 +82,7 @@ const practiceDisplay = (() => {
       /* not saved */
     }
   }
+  /** Chooses a color theme, if it is a known one, saves it and applies it. */
   function setTheme(theme) {
     if (themes.some(([t]) => t === theme)) {
       state.theme = theme;
@@ -86,6 +90,7 @@ const practiceDisplay = (() => {
       apply();
     }
   }
+  /** Turns one display option on or off, saves it and applies it. */
   function setOption(cls, on) {
     state.on = state.on.filter(c => c !== cls);
     if (on) state.on.push(cls);
@@ -106,6 +111,7 @@ const practiceDisplay = (() => {
     apply();
     if (!document.body) document.addEventListener("DOMContentLoaded", apply, { once: true });
     if (typeof matchMedia === "function")
+      // When the device switches to dark mode or more contrast, apply the settings again.
       for (const query of ["(prefers-color-scheme: dark)", "(prefers-contrast: more)"])
         matchMedia(query).addEventListener?.("change", apply);
   }
@@ -123,6 +129,7 @@ const practiceDisplay = (() => {
 globalThis.practiceDisplay = practiceDisplay;
 // Letter and line spacing (item 94): one choice each, stored as display classes.
 if (typeof practiceSettings !== "undefined")
+  // Two settings, space between letters and space between lines, each with standard, wide and extra wide.
   for (const [id, label, wide, wider] of [
     ["letters", "Space between letters", "letters-wide", "letters-wider"],
     ["lines", "Space between lines", "lines-wide", "lines-wider"]
@@ -138,7 +145,9 @@ if (typeof practiceSettings !== "undefined")
         [wider, "Extra wide"]
       ],
       get: () => [wide, wider].find(c => practiceDisplay.get().on.includes(c)) || "",
+      /** Turns on the chosen width and turns off the other. */
       set: v => {
+        // Wide and extra wide: only the chosen one is on.
         for (const c of [wide, wider]) practiceDisplay.setOption(c, c === v);
       }
     });

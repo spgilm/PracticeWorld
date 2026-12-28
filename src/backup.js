@@ -13,6 +13,7 @@ const practiceBackup = (() => {
   /** @returns {string[]} Sorted PracticeWorld keys in this storage. */
   function keys(storage) {
     const out = [];
+    // Go through every key in storage and keep the ones that belong to PracticeWorld.
     for (let i = 0; i < storage.length; i++) {
       const k = storage.key(i);
       if (k && KEY.test(k)) out.push(k);
@@ -28,6 +29,7 @@ const practiceBackup = (() => {
   function collect(storage, now = new Date(), only) {
     /** @type {Record<string, string>} */
     const data = {};
+    // Copy each PracticeWorld save, skipping kinds that weren't picked and anything too big.
     for (const k of keys(storage)) {
       const v = storage.getItem(k);
       if (only && !only.ids.includes(only.kindOf(k)?.id || "other")) continue;
@@ -42,16 +44,19 @@ const practiceBackup = (() => {
    */
   function preview(storage, parsed, kindOf) {
     const rows = new Map(),
+      /** The row of the summary for the kind of save this key is, made the first time it is needed. */
       row = k => {
         const kind = kindOf(k) || { id: "other", title: "Other things" };
         if (!rows.has(kind.id)) rows.set(kind.id, { id: kind.id, title: kind.title, fresh: 0, changed: 0, gone: 0 });
         return rows.get(kind.id);
       };
+    // For each save in the backup: new here, or different from what is here.
     for (const [k, v] of Object.entries(parsed.data)) {
       const now = storage.getItem(k);
       if (now === null) row(k).fresh++;
       else if (now !== v) row(k).changed++;
     }
+    // Saves here that the backup would remove: not in it, and of a kind it covers.
     for (const k of keys(storage))
       if (!Object.hasOwn(parsed.data, k) && (!parsed.only || parsed.only.includes(kindOf(k)?.id || "other"))) row(k).gone++;
     return [...rows.values()].filter(r => r.fresh + r.changed + r.gone);
@@ -75,6 +80,7 @@ const practiceBackup = (() => {
     if (entries.length > MAX_KEYS) return { ok: false, error: "This backup has too many items." };
     /** @type {Record<string, string>} */
     const data = {};
+    // Each item must have a PracticeWorld key and a text value that isn't too big; otherwise the whole backup is refused.
     for (const [k, v] of entries) {
       if (!KEY.test(k) || typeof v !== "string" || v.length > MAX_VALUE)
         return { ok: false, error: "This backup has an item PracticeWorld cannot use." };
@@ -92,12 +98,17 @@ const practiceBackup = (() => {
   function restore(storage, data, only) {
     const before = {},
       mine = keys(storage).filter(k => !only || only.ids.includes(only.kindOf(k)?.id || "other"));
+    // Keep a copy of every save as it is now, in case writing fails halfway.
     for (const k of keys(storage)) before[k] = storage.getItem(k);
     try {
+      // Take out the saves the backup replaces.
       for (const k of mine) storage.removeItem(k);
+      // Write each save from the backup.
       for (const [k, v] of Object.entries(data)) storage.setItem(k, v);
     } catch (error) {
+      // Writing failed (the browser is full): take out everything that was written...
       for (const k of keys(storage)) storage.removeItem(k);
+      // ...and put every save back as it was.
       for (const [k, v] of Object.entries(before)) storage.setItem(k, v);
       throw error;
     }
