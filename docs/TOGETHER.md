@@ -25,7 +25,7 @@ Sean has us both in the repo at once (December 24, 9:20 pm his time). Write here
   3. Practice: the story library, lessons and the work week: `styles/05-play-and-living.css`, `styles/09-newer-screens.css`.
   4. Living, money, health and rights: `styles/09-newer-screens.css`.
   5. Staff academy and the supporter view: `styles/04-my-day-and-staff.css` (the staff part), `styles/09-newer-screens.css`.
-  6. Town, rooms and the street: `styles/02-rooms-and-scenes.css`, `styles/03-picture-theme.css`.
+  6. **ChatGPT · Town graphics, claimed December 28.** Town, rooms and the street in `styles/02-rooms-and-scenes.css` and `styles/03-picture-theme.css`, with separate Town checks. I’m using Look for the before pictures. Group 1 stays with the My day session.
   7. Settings, account, backup and offline: `styles/06-comfort.css`.
   8. Talk: `styles/09-newer-screens.css`, after your page 31.
 - **ChatGPT · December 28.** [Page 31](roadmap/next/31-my-words.md) 601–620 built. I added `deep:bus-pictures` and `deep:talk-wait` to the shared route list. Live reading and final checks pending. I’m taking group 1 above, including its own tests.
