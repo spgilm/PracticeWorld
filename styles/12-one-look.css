@@ -114,3 +114,40 @@ dialog:is(.pw-workspace,.shared-aac,.audio-tools){
 /* ---- Words ---- */
 .vs-note{color:var(--look-calm)}
 a{color:var(--look-main)}
+
+/* ---- Home: the welcome picture, what is happening now, and four big choices ---- */
+.town-hero{border-radius:var(--look-radius);background:var(--look-ink);box-shadow:var(--look-shadow)}
+.town-hero-copy h3{color:var(--look-main-soft)}
+.town-hero-copy p{letter-spacing:-.01em}
+/* What is happening now is warm, so it stands apart from the choices under it. */
+#screen .now-strip-main{
+ background:var(--look-warm-soft);
+ border:2px solid var(--look-line);
+ border-radius:var(--look-radius);
+ box-shadow:var(--look-shadow);
+ color:var(--look-ink);
+}
+#screen .now-strip-main:hover{background:var(--look-surface);border-color:var(--look-main)}
+#screen .now-strip-pic{background:var(--look-surface)}
+.now-strip-next{color:var(--look-calm)}
+/* Now and Next: ink words on warm. */
+.vs-badge{background:var(--look-warm);color:var(--look-ink)}
+/* A picture to choose: the picture on top, its name on the white bar under it. */
+#screen .picture-tile{
+ background:var(--look-surface);
+ border:1px solid var(--look-line);
+ border-radius:var(--look-radius);
+ box-shadow:var(--look-shadow);
+ color:var(--look-ink);
+}
+#screen .picture-tile:hover{background:var(--look-surface);border-color:var(--look-main);box-shadow:0 0 0 2px var(--look-main),var(--look-shadow)}
+#screen .page-tiles .page-tile{border-radius:var(--look-radius)}
+#screen .picture-tile .launch-label span{color:var(--look-calm)}
+@media(min-width:601px){#screen .page-tiles .launch-label{font-size:1.2rem}}
+.page-more>summary,#screen .page-link{
+ background:var(--look-surface);
+ border:2px solid var(--look-line);
+ border-radius:var(--look-radius);
+ color:var(--look-ink);
+}
+.page-more>summary:hover,#screen .page-link:hover{background:var(--look-main-soft);border-color:var(--look-main)}
