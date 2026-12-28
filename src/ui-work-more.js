@@ -1,6 +1,7 @@
 /** ui-work-more.js — A whole work week, pay from the first form to payday, applying online, and following someone through a day (roadmap items 161, 165, 168 and 170). */
 /** Shared by these screens: a heading that takes focus, and buttons that each answer once. */
 const workScreens = {
+  /** A heading that can take the focus. */
   title(text) {
     const h = el("h3", text);
     h.tabIndex = -1;
@@ -9,6 +10,7 @@ const workScreens = {
   /** @param {[string, Function, string?][]} list */
   choices(list) {
     const box = el("div", undefined, "lesson-choices");
+    // A button for each choice.
     for (const [words, run, cls] of list) box.append(button(words, run, cls || "lesson-entry"));
     return box;
   },
@@ -17,6 +19,7 @@ const workScreens = {
     const t = el("table", undefined, "pay-table"),
       body = el("tbody");
     t.append(el("caption", caption), body);
+    // A row for each name and amount.
     for (const [name, value, cls] of rows) {
       const tr = el("tr", undefined, cls),
         th = el("th", name);
@@ -56,6 +59,7 @@ function openWorkWeek() {
     fmt = moneyKit.fmt;
   let state = W.load(localStorage);
   const track = () => workTracks().find(t => t[0] === state.job) || workTracks()[0];
+  /** Saves the week, or says the browser isn't saving. */
   const keep = () => {
     if (!W.save(localStorage, state)) announce("This browser is not saving right now.");
   };
@@ -63,6 +67,7 @@ function openWorkWeek() {
   const strip = () => {
     const ol = el("ol", undefined, "week-strip"),
       now = W.now(state)?.day ?? 5;
+    /** Each day of the week: done with its hours, now, or still to come. */
     W.days.forEach((d, i) => {
       const li = el("li", undefined, i < now ? "is-done" : i === now ? "is-now" : ""),
         m = W.minutes(state, i);
@@ -85,6 +90,7 @@ function openWorkWeek() {
         /** One work track: starting it begins its story. */
         workTracks().map(t => [
           t[1],
+          /** Starts the week in this job. */
           () => {
             state = W.start(t[0]);
             keep();
@@ -122,9 +128,11 @@ function openWorkWeek() {
       /** One choice in the work story. Choosing saves the step and shows what happens. */
       at.choices.map((c, i) => [
         c.label,
+        /** Saves the choice, says what happens, and offers what comes next. */
         () => {
           state = W.choose(state, i);
           keep();
+          // Once a choice is made, no other can be pressed.
           for (const b of list.children) b.disabled = true;
           say.textContent = c.happens;
           const next = W.now(state),
@@ -134,6 +142,7 @@ function openWorkWeek() {
             nav.append(
               button(
                 "Next",
+                /** The next choice on the same day. */
                 () => {
                   const more = ask(next);
                   box.replaceWith(more);
@@ -145,6 +154,7 @@ function openWorkWeek() {
           else
             nav.append(
               button("Go on to " + W.days[next.day].name, intro, "vs-primary"),
+              /** Stops for today. The week is saved. */
               button("Stop here for today", () => {
                 dialog.close();
                 announce("Your week is saved. It starts again on " + W.days[next.day].name + ".");
@@ -164,6 +174,7 @@ function openWorkWeek() {
       t = W.talk(state),
       h = S.title("Payday"),
       good = el("ul");
+    // Each thing that went well this week.
     for (const g of t.good) good.append(el("li", g));
     globalThis.practiceEvents?.emit("game-tried", { id: "work-week" });
     page.replaceChildren(
@@ -190,6 +201,7 @@ function openWorkWeek() {
       ]),
       button(
         "Start a new week",
+        /** Forgets the week and picks a job again. */
         () => {
           state = null;
           W.save(localStorage, null);
@@ -226,6 +238,7 @@ function openPayBasics(part = "papers") {
     page,
     el("p", "Practice only. The papers and the numbers are made up. The real forms change every year, so use the official page.", "vs-note")
   );
+  /** The papers that come on a first day, each a button. */
   function papers() {
     page.replaceChildren(
       S.title("First-day papers"),
@@ -237,6 +250,7 @@ function openPayBasics(part = "papers") {
   function paper(p) {
     const h = S.title(p.name),
       dl = el("dl", undefined, "paper-boxes");
+    // Each box on the paper: its name, what is in it, and what it means.
     for (const [name, answer, means] of p.boxes) {
       const row = el("div");
       row.append(el("dt", name), el("dd", answer, "paper-answer"), el("dd", means));
@@ -267,6 +281,7 @@ function openPayBasics(part = "papers") {
         /** One step to choose, with why it is or isn't next. */
         order.map(([words, right, why]) => [
           words,
+          /** Says whether this is the next step, and why. The right one shows Next. */
           () => {
             say.textContent = (right ? "Yes. " : "Try the other one. ") + why;
             if (right && !nav.children.length) {
@@ -274,6 +289,7 @@ function openPayBasics(part = "papers") {
                 at < P.clock.length - 1
                   ? button(
                       "Next",
+                      /** On to the next step. */
                       () => {
                         clock(at + 1);
                         page.querySelector("h3").focus();
@@ -299,6 +315,7 @@ function openPayBasics(part = "papers") {
       h = S.title("My hours and pay");
     chart.setAttribute("role", "img");
     chart.setAttribute("aria-label", row[2].map((n, i) => days[i] + ": " + n + " hours").join(", "));
+    /** A bar for each day, as tall as the hours worked. */
     row[2].forEach((n, i) => {
       const c = el("div");
       const bar = el("span", undefined, "hours-bar");
@@ -312,6 +329,7 @@ function openPayBasics(part = "papers") {
         "Week",
         P.weeks.map(x => [x[0], x[1]]),
         () => [id],
+        /** Shows another week. */
         v => {
           week(v);
           page.querySelector('[data-value="' + v + '"]').focus();
@@ -329,8 +347,10 @@ function openPayBasics(part = "papers") {
         ["What I take home", fmt(w.net)]
       ),
       el("h4", "Why is it smaller?"),
+      /** Each thing taken out of the pay, and why. */
       (() => {
         const ul = el("ul");
+        // Each thing taken out, and why.
         for (const [n, , why] of w.taken) ul.append(el("li", n.replace(" (pretend)", "") + ": " + why));
         return ul;
       })(),
@@ -364,6 +384,7 @@ function openJobSite(id) {
     count.setAttribute("role", "status");
     box.type = "search";
     box.value = look.words;
+    /** Searches as words are typed. */
     box.oninput = () => {
       look.words = box.value;
       draw();
@@ -378,6 +399,7 @@ function openJobSite(id) {
           name,
           options,
           () => [String(look[key])],
+          /** Changes this filter and shows the jobs again. */
           v => {
             look[key] = key === "miles" ? Number(v) : v;
             draw();
@@ -424,6 +446,7 @@ function openJobSite(id) {
   function job(x) {
     const h = S.title(x.title + " at " + x.place),
       needs = el("ul");
+    // Each thing the job asks for.
     for (const n of x.needs) needs.append(el("li", n));
     page.replaceChildren(
       h,
@@ -473,6 +496,7 @@ function openJobSite(id) {
       i.value = form[key] || "";
       i.maxLength = 60;
       i.autocomplete = auto;
+      /** Keeps the answer as it is typed, and clears its note once there is one. */
       i.oninput = () => {
         form[key] = i.value;
         if (i.value.trim()) fix(key);
@@ -480,6 +504,7 @@ function openJobSite(id) {
       l.append(i);
       part(key, "", l);
     };
+    /** Clears the note on this box. */
     const fix = key => {
       errors[key][0].textContent = "";
       errors[key][1].querySelector("input")?.removeAttribute("aria-invalid");
@@ -507,6 +532,7 @@ function openJobSite(id) {
       ["none", "I don’t have one yet"]
     ]);
     if (!form.resume) fields.lastChild.append(button("Make my resume", () => openResume()));
+    /** Each question the job asks, with Yes, No, or I'd like to talk about it. */
     x.asks.forEach((q, i) =>
       pickOne("ask" + i, q, [
         ["yes", "Yes"],
@@ -528,9 +554,11 @@ function openJobSite(id) {
     );
     const send = button(
       "Send my application",
+      /** Checks the application. Each box missing an answer gets a note, read by a screen reader. */
       () => {
         const m = J.missing(form, x),
           keys = Object.keys(m);
+        // Each box: its note, and whether it is marked as missing.
         for (const [key, [err, node]] of Object.entries(errors)) {
           err.textContent = m[key] || "";
           const target = node.querySelector("input") || node;
@@ -585,6 +613,7 @@ function openJobSite(id) {
       el("p", r.text, "lesson-prompt"),
       el("h4", "What do you do?"),
       S.choices(
+        /** Each thing to do, and what happens then. */
         r.choices.map(([words, then]) => [
           words,
           () => {
@@ -615,6 +644,7 @@ function openJobShadow(id) {
   /** Whose day to follow. */
   function list() {
     const grid = el("div", undefined, "main-street-grid");
+    // A button for each person whose day to follow.
     for (const d of D.days) {
       const c = card(d),
         b = button("", () => show(d, 0), "main-street-place");
@@ -672,6 +702,7 @@ function openJobShadow(id) {
         "What do you think?",
         D.answers,
         () => (likes[d.id] ? [likes[d.id]] : []),
+        /** Saves what I think of this job, or takes it back, and says what that changes. */
         v => {
           likes = D.say(likes, d.id, likes[d.id] === v ? "" : v);
           D.save(localStorage, likes);
@@ -686,6 +717,7 @@ function openJobShadow(id) {
       say,
       button(
         "See this job in the Career explorer",
+        /** Closes this and opens the job in the Career explorer. */
         () => {
           dialog.close();
           openCareers(c.id);

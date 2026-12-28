@@ -19,6 +19,7 @@ function chatPlayer(box, script, opts = {}) {
     target.textContent = "";
     if (lines.length < 2) target.textContent = text;
     else
+      /** Each sentence on its own line, with a space between them for a screen reader. */
       lines.forEach((line, i) => {
         const sentence = el("span", line, "one-line");
         sentence.style.display = "block";
@@ -106,6 +107,7 @@ function openConversation(id) {
   function list() {
     page.replaceChildren(el("p", "Longer talks with turns. Watch for cues like “Your turn” and “They changed the topic”.", "vs-note"));
     const grid = el("div", undefined, "lesson-choices");
+    // A button for each practice conversation.
     for (const c of conversations.list) grid.append(button(c.title, () => play(c), "lesson-entry"));
     page.append(grid);
     page.querySelector("button")?.focus();
@@ -119,6 +121,7 @@ function openConversation(id) {
     scene.append(stage);
     words.append(chat, button("Back to conversations", list));
     chatPlayer(chat, c, {
+      /** At the end: the map of the talk and a way to try again. */
       onEnd: state => {
         chat.append(
           conversationMap(state),
@@ -148,6 +151,7 @@ function openPhoneCalls(id) {
   dialog.classList.add("lessons", "phone-calls");
   dialog.addEventListener(
     "close",
+    /** Closing stops reading aloud and the background sounds. */
     () => {
       stopSpeech();
       globalThis.soundFx?.stopAmbient?.();
@@ -159,6 +163,7 @@ function openPhoneCalls(id) {
   /** Every pretend call as a button. The picture says who calls whom. */
   function list() {
     const grid = el("div", undefined, "lesson-choices");
+    // A button for each call, marked as one coming in or going out.
     for (const c of phoneSims.calls) grid.append(button((c.incoming ? "📲 " : "📞 ") + c.title, () => start(c), "lesson-entry"));
     page.replaceChildren(
       el("p", "Practice answering, making and finishing calls. Lines are shown as captions and can be read aloud.", "vs-note"),
@@ -200,6 +205,7 @@ function openPhoneCalls(id) {
     const box = el("div");
     screen.replaceChildren(el("p", c.incoming ? "On a call" : "Calling…", "phone-ringing"), box);
     chatPlayer(box, c, {
+      /** At the end: the map of the call and a way to try again. */
       onEnd: state => {
         box.append(
           conversationMap(state),
@@ -223,6 +229,7 @@ function openVideoCall(id) {
   /** Every pretend video call as a button. */
   function list() {
     const grid = el("div", undefined, "lesson-choices");
+    // A button for each video call.
     for (const v of phoneSims.videos) grid.append(button(v.title, () => call(v), "lesson-entry"));
     page.replaceChildren(
       el("p", "Practice muting, the camera, raising your hand and saying goodbye. The camera is pretend: nothing is turned on.", "vs-note"),
@@ -241,6 +248,7 @@ function openVideoCall(id) {
     const draw = () => {
       tiles.replaceChildren(
         ...v.cast.map(n => {
+          // A tile for each person on the call.
           const t = el("figure", undefined, "video-tile");
           t.append(sceneWithPeople("office", "video-face", [n]), el("figcaption", n));
           return t;
@@ -263,6 +271,7 @@ function openVideoCall(id) {
     };
     const mute = button(
       "",
+      /** Mutes or unmutes, and says which. */
       () => {
         muted = !muted;
         draw();
@@ -272,6 +281,7 @@ function openVideoCall(id) {
     );
     const cam = button(
       "",
+      /** Turns the pretend camera on or off, and says which. */
       () => {
         camera = !camera;
         draw();
@@ -281,6 +291,7 @@ function openVideoCall(id) {
     );
     const raise = button(
       "",
+      /** Raises or lowers the hand, and says which. */
       () => {
         hand = !hand;
         draw();
@@ -290,6 +301,7 @@ function openVideoCall(id) {
     );
     const leave = button(
       "Leave the call",
+      /** Leaves the call without saying goodbye. */
       () => {
         announce("You left the call. Say goodbye first next time, if you can.");
         list();
@@ -302,6 +314,7 @@ function openVideoCall(id) {
     page.replaceChildren(el("h3", v.title), tiles, controls, el("h4", "Speaking order"), order, chat);
     draw();
     chatPlayer(chat, v, {
+      /** At the end: the map of the call and a way back. */
       onEnd: state => {
         chat.append(conversationMap(state), button("Back to video calls", list));
         globalThis.practiceEvents?.emit("story-ended", { id: v.id, group: "people" });
@@ -323,6 +336,7 @@ function openTexting(id) {
   function inbox() {
     const { frame, screen } = phoneFrame("Messages");
     const list = el("ul", undefined, "text-threads");
+    // A button for each text thread not deleted, with its first message.
     for (const t of phoneSims.texts.filter(x => !deleted.has(x.id))) {
       const li = el("li");
       const b = button("", () => thread(t), "text-thread");
@@ -334,6 +348,7 @@ function openTexting(id) {
     const emoji = el("details", undefined, "emoji-cards");
     emoji.append(el("summary", "What emoji mean"));
     const ul = el("ul");
+    // Each emoji and what it usually means.
     for (const [e, m] of phoneSims.emojiCards) ul.append(el("li", e + "  " + m));
     emoji.append(ul);
     page.replaceChildren(
@@ -356,6 +371,7 @@ function openTexting(id) {
           box.append(
             button(
               "Delete and report this text",
+              /** Deletes and reports the scam text. */
               () => {
                 deleted.add(t.id);
                 announce("Deleted and reported. Don't tap links, and tell someone you trust.");
@@ -382,6 +398,7 @@ function openSocialSim(id) {
   function feed() {
     const { frame, screen } = phoneFrame("TownSquare");
     const list = el("div", undefined, "lesson-choices");
+    // A button for each pretend post.
     for (const s of phoneSims.social) list.append(button(s.title, () => play(s), "lesson-entry"));
     screen.append(el("p", "A pretend app for practice. Nothing here is real or posted anywhere.", "vs-note"), list);
     page.replaceChildren(frame);
@@ -393,6 +410,7 @@ function openSocialSim(id) {
     screen.append(el("h3", s.title), box);
     page.replaceChildren(frame, button("Back to the feed", feed));
     chatPlayer(box, s, {
+      /** At the end: the map of the talk. */
       onEnd: state => {
         box.append(conversationMap(state));
         globalThis.practiceEvents?.emit("story-ended", { id: s.id, group: "people" });
@@ -432,10 +450,12 @@ function openToneGame() {
       }
     };
     const picks = el("div", undefined, "lesson-choices");
+    // A button for each tone of voice.
     for (const [key, t] of Object.entries(toneGame.tones))
       picks.append(
         button(
           t.label,
+          /** Says whether that is the tone; the right one shows Next. */
           () => {
             const r = toneGame.check(item, key);
             result.textContent = [r.message, r.other].filter(Boolean).join(" ");
@@ -446,6 +466,7 @@ function openToneGame() {
       );
     const next = button(
       "Next",
+      /** On to the next line. */
       () => {
         i++;
         show();
@@ -476,10 +497,12 @@ function openAdvocacyCards() {
     only.prepend(box);
     const list = el("div", undefined, "advocacy-grid");
     const ordered = [...advocacyCards.cards.filter(c => favs.includes(c.id)), ...advocacyCards.cards.filter(c => !favs.includes(c.id))];
+    // A card for each advocacy card, favorites first, with a star to make it one.
     for (const c of ordered) {
       const card = el("article", undefined, "advocacy-card" + (favs.includes(c.id) ? " is-fav" : ""));
       const star = button(
         favs.includes(c.id) ? "★ Favorite" : "☆ Favorite",
+        /** Makes this card a favorite, or not. */
         () => {
           advocacyCards.saveFavorites(favs.includes(c.id) ? favs.filter(x => x !== c.id) : [...favs, c.id]);
           grid();
@@ -500,9 +523,11 @@ function openAdvocacyCards() {
     page.replaceChildren(
       el("p", "Show a card to someone, or have it read aloud. Print your favorites for your wallet.", "vs-note"),
       list,
+      /** Prints the favorite cards as wallet cards, or the first eight if there are none. */
       button("Print my favorite cards", () => {
         const picks = advocacyCards.cards.filter(c => advocacyCards.loadFavorites().includes(c.id));
         const sheet = el("div", undefined, "advocacy-print");
+        // Each card, as a wallet card.
         for (const c of picks.length ? picks : advocacyCards.cards.slice(0, 8)) {
           const w = el("div", undefined, "wallet-card");
           w.append(el("span", c.pic), el("strong", c.text));
@@ -542,6 +567,7 @@ function openAIPartner() {
       el("p", "This device can't run the practice partner. Here are practice conversations instead.", "vs-note"),
       button(
         "Open practice conversations",
+        /** Closes this and opens the practice conversations. */
         () => {
           dialog.close();
           openConversation();
@@ -555,6 +581,7 @@ function openAIPartner() {
   dialog.append(page);
   let engine = null;
   const scenes = el("div", undefined, "lesson-choices");
+  // A button for each scene to talk in.
   for (const [id, s] of Object.entries(P.scenes)) scenes.append(button(s.title, () => ready(id), "lesson-entry"));
   page.append(el("h3", "Pick a scene"), scenes);
   /** Asks before the one-time download. After that it goes straight to the talk. */
@@ -570,11 +597,13 @@ function openAIPartner() {
       status,
       button(
         "Download and start",
+        /** Downloads the practice partner once (about 300 MB), with progress, then starts the talk. If it can't, offers the practice conversations. */
         async () => {
           try {
             status.textContent = "Downloading… this can take a few minutes.";
             const webllm = await import("https://esm.run/@mlc-ai/web-llm");
             engine = await webllm.CreateMLCEngine(P.MODEL, {
+              /** Shows how much has downloaded. */
               initProgressCallback: p => {
                 status.textContent = "Downloading… " + Math.round((p.progress || 0) * 100) + "%";
               }
@@ -583,6 +612,7 @@ function openAIPartner() {
           } catch {
             status.textContent = "The partner couldn't start on this device. Try the practice conversations instead.";
             page.append(
+              /** Closes this and opens the practice conversations. */
               button("Open practice conversations", () => {
                 dialog.close();
                 openConversation();
@@ -604,6 +634,7 @@ function openAIPartner() {
       ];
     const log = el("ol", undefined, "chat-log");
     log.setAttribute("aria-live", "polite");
+    /** Adds a speech bubble to the talk. */
     const add = (who, text, mine) => {
       const li = el("li", undefined, "chat-bubble " + (mine ? "is-mine" : "is-theirs"));
       li.append(el("strong", who), el("span", text));
@@ -617,6 +648,7 @@ function openAIPartner() {
     field.append(input);
     const send = button(
       "Send",
+      /** Sends what was typed to the partner and shows its reply. After enough turns, the practice ends. */
       async () => {
         const text = input.value.trim();
         if (!text) return;
@@ -647,6 +679,7 @@ function openAIPartner() {
       send,
       button(
         "Stop",
+        /** Forgets the talk and closes. */
         () => {
           history.length = 0;
           dialog.close();
