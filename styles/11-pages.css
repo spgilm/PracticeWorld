@@ -9,7 +9,7 @@ body>header{
  display:flex; align-items:center; justify-content:space-between; gap:14px;
  padding:max(9px,env(safe-area-inset-top)) max(var(--gutter),env(safe-area-inset-right),calc((100% - 1096px)/2)) 9px max(var(--gutter),env(safe-area-inset-left),calc((100% - 1096px)/2));
 }
-body:not(.high-contrast-play)>header{background:#101f3b}
+body:not(.high-contrast-play)>header{background:var(--look-ink)}
 .brand{display:flex; align-items:center; gap:.4rem; min-height:44px; color:#fff; font-size:1.6rem; font-weight:800; letter-spacing:-.045em; line-height:1.15; text-decoration:none}
 .brand svg{flex:none; width:44px; height:44px; color:#8ee2d3}
 .high-contrast-play .brand,.high-contrast-play .brand svg{color:#000}
@@ -17,28 +17,28 @@ body:not(.high-contrast-play)>header{background:#101f3b}
 .header-tools button{
  display:flex; align-items:center; justify-content:center; gap:8px; text-align:center;
  min-width:min-content; min-height:48px; margin:0; padding:6px 14px;
- border:1px solid #60738f; border-radius:14px; background:#1c3150; color:#fff; box-shadow:none;
- font-size:.98rem; font-weight:650; line-height:1.2; overflow-wrap:normal;
+ border:1px solid #ffffff66; border-radius:var(--look-radius); background:#ffffff14; color:#fff; box-shadow:none;
+ font-size:.98rem; font-weight:700; line-height:1.2; overflow-wrap:normal;
 }
-.header-tools button:hover{background:#294468; box-shadow:0 0 0 2px #b5ece9}
+.header-tools button:hover{background:#ffffff29; box-shadow:0 0 0 2px var(--look-main-soft)}
 /* Listening is on: this button stops it. */
-.header-tools .is-on{background:#a6ebdc; border-color:#a6ebdc; color:#103641}
-.header-tools .is-on:hover{background:#c5f5ea}
+.header-tools .is-on{background:var(--look-main-soft); border-color:var(--look-main-soft); color:var(--look-ink)}
+.header-tools .is-on:hover{background:var(--look-surface)}
 body:not(.high-contrast-play)>header :focus-visible{outline-color:#ffcc83!important; box-shadow:none!important}
 
 /* ---- Main menu ---- */
-.main-menu{display:flex; flex-wrap:nowrap; justify-content:center; gap:8px; margin:0; padding:8px var(--gutter); background:#fff; border-bottom:1px solid #cfdbe7}
+.main-menu{display:flex; flex-wrap:nowrap; justify-content:center; gap:8px; margin:0; padding:8px var(--gutter); background:var(--look-surface); border-bottom:1px solid var(--look-line)}
 .main-menu button{
  position:relative; display:flex; align-items:center; justify-content:center; gap:9px; text-align:center;
  flex:0 1 11.5rem; min-width:min-content; min-height:52px; margin:0; padding:6px 12px;
- border:2px solid transparent; border-radius:14px; background:transparent; color:#22405f; box-shadow:none;
+ border:2px solid transparent; border-radius:var(--look-radius); background:transparent; color:var(--look-ink); box-shadow:none;
  font-size:1.06rem; font-weight:700; line-height:1.2; overflow-wrap:normal; word-break:normal;
 }
 .main-menu .tool-icon{width:1.6em; height:1.6em}
-.main-menu button:hover{background:#edf4fa; border-color:#7f9ab4}
+.main-menu button:hover{background:var(--look-main-soft); border-color:var(--look-line)}
 /* Where you are: a filled box and a line under the word, so it shows without color, too. */
 .main-menu button[aria-current]{
- background:#163e64; color:#fff;
+ background:var(--look-ink); color:#fff;
  text-decoration:underline; text-decoration-thickness:3px; text-underline-offset:.28em;
 }
 .high-contrast-play .main-menu button[data-page][aria-current]{background:#000!important; color:#fff!important}
@@ -46,7 +46,7 @@ body:not(.high-contrast-play)>header :focus-visible{outline-color:#ffcc83!import
  .main-menu{
   position:fixed; inset:auto 0 0; z-index:50; justify-content:space-between; gap:2px;
   padding:5px max(5px,env(safe-area-inset-right)) max(5px,env(safe-area-inset-bottom)) max(5px,env(safe-area-inset-left));
-  border:0; border-top:1px solid #b9c9d8; box-shadow:0 -4px 16px #14334412;
+  border:0; border-top:1px solid var(--look-line); box-shadow:0 -4px 16px #13284a14;
  }
  .main-menu button{flex:1 1 52px; flex-direction:column; gap:3px; min-width:min-content; min-height:58px; padding:5px 2px; font-size:min(.86rem,4.6vw)}
  .main-menu .tool-icon{width:25px; height:25px}
@@ -82,11 +82,11 @@ main:has(.world-home) .screen-tools{margin-top:0}
 .screen-tools:not(:has(>button:not([hidden]))){display:none}
 .screen-tools button{
  display:flex; align-items:center; justify-content:center; gap:8px; min-height:48px; margin:0; padding:6px 18px 6px 14px;
- border:1px solid #8ba3b9; border-radius:14px; background:#fff; color:var(--ink); font-size:1.02rem; font-weight:700;
+ border:2px solid var(--look-line); border-radius:var(--look-radius); background:var(--look-surface); color:var(--look-ink); font-size:1.02rem; font-weight:700;
 }
 .screen-tools button[hidden]{display:none}
 .screen-tools #pause{margin-left:auto}
-.screen-tools button:hover{background:#edf4fa; border-color:#214f84}
+.screen-tools button:hover{background:var(--look-main-soft); border-color:var(--look-main)}
 
 /* ---- The pages ---- */
 main:has(.world-home){padding-top:12px}
@@ -94,11 +94,11 @@ main:has(.world-home){padding-top:12px}
 @media(max-width:600px){#screen .page-more .try-today{grid-template-columns:minmax(0,1fr)} #screen .page-more .try-today-tools{flex-wrap:wrap} #screen .page-more .try-today-tools button{flex:1 1 9.5rem; min-width:min-content; overflow-wrap:break-word}}
 .world-home:not([data-page=home]) #screen-title{
  position:static; width:auto; height:auto; overflow:visible; clip-path:none;
- margin:6px 0 4px; font-size:clamp(1.6rem,4.5vw,2.15rem); font-weight:800; letter-spacing:-.03em; line-height:1.15; color:var(--ink);
+ margin:6px 0 4px; font-size:clamp(1.6rem,4.5vw,2.15rem); font-weight:800; letter-spacing:-.01em; line-height:1.15; color:var(--look-ink);
 }
 /* Beside Back, so a page with a way back is no longer than one without. */
 body:not(.large,.big-buttons,.letters-wider) main:has(#back-page:not([hidden])) .world-home:not([data-page=home]) #screen-title{display:flex; align-items:center; min-height:48px; margin:-48px 0 8px 8.1rem}
-.world-home>.page-ask{margin:0 0 14px; padding:0; border:0; background:none; font-size:1.1rem; color:#40566d}
+.world-home>.page-ask{margin:0 0 14px; padding:0; border:0; background:none; font-size:1.1rem; color:var(--look-calm)}
 
 /* Pictures to pick from: four, or two and two. The ones under See more are the same size, and a last row that isn't full sits in
    the middle. A phone on its side is wide but not tall, so it shows four in a row too. */

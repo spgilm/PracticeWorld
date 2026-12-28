@@ -52,3 +52,12 @@ test("buttons grow with their words",()=>{
   for(const [selector,body] of rules.filter(([s])=>/button/.test(s)))
     assert.doesNotMatch(body,/(^|[;{\s])(height|width)\s*:/,selector+" sets a fixed size; use min-height or min-width");
 });
+
+test("the frame uses the shared values, and where I am shows without color too",()=>{
+  const frame=fs.readFileSync(path.join(root,"styles/11-pages.css"),"utf8");
+  assert.match(frame,/body:not\(\.high-contrast-play\)>header\{background:var\(--look-ink\)\}/);
+  assert.match(frame,/\.main-menu\{[^}]*background:var\(--look-surface\)/);
+  const current=/\.main-menu button\[aria-current\]\{([^}]*)\}/.exec(frame)[1];
+  assert.match(current,/background:var\(--look-ink\)/,"navy, so teal stays for the one main action");
+  assert.match(current,/text-decoration:underline/,"an underline shows where I am without color");
+});
