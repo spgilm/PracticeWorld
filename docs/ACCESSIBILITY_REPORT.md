@@ -1,4 +1,4 @@
-# Accessibility report · December 23, 2026
+# Accessibility report · December 23, 2026, with changes to December 28
 
 This is a self-check against WCAG 2.2 levels A and AA. **It is not a claim of conformance.** Nobody outside the project has audited the app, and people with IDD, switch users and screen reader users have not tested it yet. That testing matters more than anything below.
 
@@ -17,6 +17,7 @@ This is a self-check against WCAG 2.2 levels A and AA. **It is not a claim of co
 | Keyboard, focus, switches, dwell | Focus moves and returns, shortcuts, one-switch and two-switch scanning, dwell | `browser-tests/access-phase10.spec.js` and the feature tests |
 | Plain language | Player text averages 12 words a sentence or fewer, and none is over 20 | `tests/plain-language.test.js` |
 | Pictures of key screens | 46 pictures in the standard, dark and high-contrast themes | `browser-tests/screens/` |
+| Trips in pictures | Every step of every trip drawn without a browser, for a player who stands, uses a wheelchair or power chair, a walker or a guide dog: touch areas big enough, words that fit, nobody's face, talk board, device, walker or chair covered | `scripts/draw-steps.js`, `tests/draw-steps.test.js` |
 
 ### December 21 pass
 
@@ -49,13 +50,17 @@ Every screen and every tab (524 views) was photographed in three looks: a phone,
 - **"Return to town" failed** on 16 screens when someone came from search or a link, and the avatar editor couldn't be closed when it was opened twice.
 - **A new sticker** showed up behind the window it was earned in.
 
+### December 24 to 28: trips in pictures
+
+Thirty-five situations, such as a bus ride or the laundromat, are now one big picture to touch. Each part that can be touched also has a button beside the picture, for a keyboard, a switch or eye gaze; focusing a button outlines its part of the picture, and the browser tests check that the outlined part is the one the button names. The touch areas are at least 44 pixels, and their words keep a margin inside them. **Focus the picture**, **Read the sign**, **Show what changed**, **What the symbols mean** and **Close view** change only what the picture shows, so someone with low vision can see one part large without losing their place. The drawings were checked for every way of getting around listed above, which found people standing in front of someone's chair and a bench drawn across a seated player's lap. Both are fixed and now reported by the script.
+
 ### What a screen reader says
 
 The "Screen readers" workflow opens five everyday paths with a real screen reader and writes down every phrase. NVDA on Windows first ran on December 22, 2026. After one fix it heard the key words on all five paths.
 
 | Path | What NVDA said, in short |
 |---|---|
-| Home | Every landmark, heading and button, with "pressed" or "not pressed" on the page tabs |
+| Home | Every landmark, heading and button, with "pressed" or "not pressed" on the page tabs (Home as it was on December 22, before the layout was rebuilt) |
 | A story | The scene, the question, each choice as a button, and the way out |
 | A pop-up window | The close button with the window's name, then what is in it |
 | My day | The three views, then each activity as a heading with its buttons |

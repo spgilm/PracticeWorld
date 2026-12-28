@@ -1,6 +1,6 @@
 # Staff Academy guide
 
-Open [PracticeWorld](https://practiceworld.onrender.com/), then choose **Staff → Staff academy**. The activities use fictional examples. They do not certify staff or replace agency policies, approved training or emergency procedures.
+Open [PracticeWorld](https://practiceworld.onrender.com/), then choose **For staff and supporters** at the bottom of Home, then **Staff academy**. The activities use fictional examples. They do not certify staff or replace agency policies, approved training or emergency procedures.
 
 ## Learn or practice
 
@@ -16,7 +16,7 @@ Open [PracticeWorld](https://practiceworld.onrender.com/), then choose **Staff �
 
 ## Walk it yourself first
 
-Twenty-four courses offer an activity from the player side. They cover person-centered support, help with a phone or computer, professional boundaries, assistive technology, sensory needs, de-escalation, the support plan, supported decisions, social media, communication, privacy, doctor visits, job coaching, personal care, mealtimes, money, help after a scam, transportation, stepping back, teaching a task, inclusion, relationships, emergency preparedness and fire safety at home. Trying the activity here leaves the player’s recent activities, counts and stickers alone. You make every choice in it. Close it to return to the course. If you tried a choice, a question about it will be waiting for you. You can skip it, and your answer isn't asked for or saved. The list is in [`src/walk-first.js`](../src/walk-first.js).
+Twenty-six courses offer an activity from the player side. They cover person-centered support, help with a phone or computer, professional boundaries, assistive technology, sensory needs, de-escalation, the support plan, supported decisions, social media, communication, privacy, doctor visits, job coaching, personal care, mealtimes, money, help after a scam, transportation, stepping back, teaching a task, inclusion, relationships, supporting people who use wheelchairs and mobility aids, when staff change, emergency preparedness and fire safety at home. Trying the activity here leaves the player’s recent activities, counts and stickers alone. You make every choice in it. Close it to return to the course. If you tried a choice, a question about it will be waiting for you. You can skip it, and your answer isn't asked for or saved. The list is in [`src/walk-first.js`](../src/walk-first.js).
 
 ## Follow a learning path
 

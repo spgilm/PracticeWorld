@@ -123,6 +123,7 @@ After adding, run `node scripts/story-list.js`, `search-list.js`, `story-manifes
 - **Text a person typed** goes in with `textContent`, never as HTML, and is never sent to an outside voice.
 - **`sw.js`** keeps the page and its first scripts as one set. Anything the page starts with has to be in `index.html`.
 - **Saved data:** check `typeof` before a pattern. `/^x$/.test(["x"])` is true.
+- **`src/build-info.js` stays exactly one line**, with no comment: the build swaps it for the real commit, and `tests/loader.test.js` checks the line. It is the one script without an opening comment; `scripts/module-reference.js` says what it is for.
 
 ## Sound and voices
 

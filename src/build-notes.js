@@ -16,8 +16,8 @@ const buildNotes = (() => {
     {
       id: "pages",
       selector: ".page-tiles",
-      text: "These page buttons are real toggle buttons with aria-pressed, so a screen reader says which page is showing. Your choice is remembered.",
-      files: ["src/ui-utils.js", "src/app.js"],
+      text: "Each page shows four pictures, the most used first, and the rest under See more. The order is counted on this device only and worked out when the app opens, so nothing moves while someone is looking.",
+      files: ["src/ui-pages.js", "src/most-used.js", "src/topics.js"],
       tests: ["browser-tests/pages.spec.js"]
     },
     {

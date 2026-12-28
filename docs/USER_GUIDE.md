@@ -54,6 +54,8 @@ Under **See more**, an activity for later has **Later** and **Practice this**.
 
 **Hands-on activities** let you do the thing: sort the mail, check a receipt, plan a trip, pick an apartment.
 
+**Trips in pictures** show one situation as a big picture: a bus ride, the laundromat, a day at the pool. Touch the part of the picture you want. If touching is hard, open the buttons beside it and use a keyboard or a switch; the part you are on gets an outline. **Focus the picture** hides what you don't need. Some trips also have **Read the sign**, **Show what changed**, **What the symbols mean** or **Close view**, which only change what the picture shows.
+
 Pick a part of life first. Each one has **Stories**. Some also have **Try it yourself**. If you don’t see the activity you want, press **See more**.
 
 In **Getting help**, try [I can’t find my group](https://practiceworld.onrender.com/#go=open:find-group). Pick a place to meet your friends at the museum. If you get separated, you can follow a sign or ask at the desk. You can show **Words I can use** without saying anything.

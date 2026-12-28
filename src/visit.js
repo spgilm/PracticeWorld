@@ -7,7 +7,7 @@ const guidedVisit = (() => {
       id: "home",
       title: "This is Home",
       text: "Adults with intellectual and developmental disabilities practice everyday life here, at their own pace. The street follows the time of day and the season.",
-      made: "Every picture is drawn in code. There are no image files to load.",
+      made: "Every picture is drawn in code. Photos load only if someone turns them on.",
       file: "src/places-outdoors.js"
     },
     {
@@ -21,7 +21,7 @@ const guidedVisit = (() => {
       id: "shift",
       title: "A real situation, step by step",
       text: "Touch the picture to get through a first shift, a bus ride or a clinic visit. Asking, waiting and saying no all count, and speaking is never the only way.",
-      made: "The rules are in one file and the drawing is in another, so a test can walk every path.",
+      made: "The rules are in one file and the drawing is in another, so a test can walk every path. A script draws every step and reports anything too small or covered.",
       file: "src/first-shift.js"
     },
     {
