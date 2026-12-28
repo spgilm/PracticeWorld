@@ -1,106 +1,115 @@
 # The pictures you asked for
 
-Look ran on b8c9829. Each picture says where it came from. The list is [ask.json](../ask.json). A new list replaces these.
+Look ran on 584631c. Each picture says where it came from. The list is [ask.json](../ask.json). A new list replaces these.
 
-## hall
+## sofia-keeps-note
 
-![Karaoke night](hall.jpg)
+![A day at the pool](sofia-keeps-note.jpg)
 
-- Picture from the workflow copy.
-- 320 by 844, Larger text, Listen on. Requested `tile:karaoke`, then `[data-tap=hall]`, `key:Tab`.
-- Replay in ask.json with `{"picture":"hall","open":"tile:karaoke","press":["[data-tap=hall]","key:Tab"],"waitFor":"","width":320,"height":844,"larger":true,"contrast":false,"dark":false,"live":false,"listen":true,"arms":"","mobility":""}`.
-- Completed actions: `hall` → `key:Tab`.
-- Step 2 · key:Tab · focus on Talk board.
-- The words: You have a quiet spot in the hall. You can see your friends through the glass.
-- Touch areas in pixels: Next 129×48
-- Focus is on: Talk
-- The app asked the voice to read: “Listening is on. Home. You can choose: Practice. Play. Go to town. Pick something for me. See more. Move to a button to hear its name. Press Stop, at the top, when you want quiet.” · “It’s karaoke night at the café with Nia, Omar and Kwame. Want to pick a song, just watch or go to the quieter hall?” · “You have a quiet spot in the hall. You can see your friends through the glass.” · “Talk board”
+- Live build matches cdf6149de0ca1e45c94d926a0992b6511827c617.
+- Picture from the live site at [cdf6149](https://github.com/spgilm/PracticeWorld/commit/cdf6149de0ca1e45c94d926a0992b6511827c617).
+- 390 by 844, Larger text, Listen on. Requested `tile:pool-day`, then `.trip-rounds summary`, `Time to go`, `[data-tap=out]`, `[data-tap=lift]`, `[data-tap=sofia]`, `[data-tap=note]`, `[data-tap=bench]`.
+- Replay in ask.json with `{"expected":"cdf6149de0ca1e45c94d926a0992b6511827c617","picture":"sofia-keeps-note","open":"tile:pool-day","press":[".trip-rounds summary","Time to go","[data-tap=out]","[data-tap=lift]","[data-tap=sofia]","[data-tap=note]","[data-tap=bench]"],"waitFor":"She waves to you by the lift. Then she gets in the water.","width":390,"height":844,"larger":true,"contrast":false,"dark":false,"live":true,"listen":true,"arms":"","mobility":""}`.
+- Completed actions: `.trip-rounds summary` → `Time to go` → `out` → `lift` → `sofia` → `note` → `bench`.
+- Expected after the last press: “She waves to you by the lift. Then she gets in the water.”.
+- The words: You wait by the pool. Sofia talks to the desk herself. She waves to you by the lift. Then she gets in the water.
+- Touch areas in pixels: Again 158×59
+- Focus is on: the window itself
+- The app asked the voice to read: “Listening is on. Home. You can choose: Practice. Play. Go to town. Pick something for me. See more. Move to a button to hear its name. Press Stop, at the top, when you want quiet.” · “You can take a break whenever you want.” · “It’s Saturday at the community pool with Nia. First, the changing room. Where do you change?” · “3. Time to go” · “Sam blows the whistle three times. “Everybody out, please! It’s a break.”” · “You swim to the side. How do you get out?” · “You ride the lift up and sit by the pool with your towel. Then a worker puts a cover on the lift for the break. Your friend Sofia comes to swim. She uses the pool lift, but now it” · “has a cover on it.” · ““I want to swim, and the lift should be ready,” says Sofia. “I’ll ask at the desk myself.” What do you do?” · ““I’ll keep it,” says Sofia. “I’d rather say it myself.” What do you do?” · “You wait by the pool. Sofia talks to the desk herself. She waves to you by the lift. Then she gets in the water.”
 - Nothing spills out or looks tight.
 
-## hall-power-chair
+## sofia-keeps-note-power-chair
 
-![Karaoke night](hall-power-chair.jpg)
+![A day at the pool](sofia-keeps-note-power-chair.jpg)
 
-- Picture from the workflow copy.
-- 320 by 844, Larger text, Listen on, the player uses a power chair. Requested `tile:karaoke`, then `[data-tap=hall]`, `key:Tab`.
-- Replay in ask.json with `{"picture":"hall-power-chair","open":"tile:karaoke","press":["[data-tap=hall]","key:Tab"],"waitFor":"","width":320,"height":844,"larger":true,"contrast":false,"dark":false,"live":false,"listen":true,"arms":"","mobility":"power-chair"}`.
-- Completed actions: `hall` → `key:Tab`.
-- Step 2 · key:Tab · focus on Talk board.
-- The words: You have a quiet spot in the hall. You can see your friends through the glass.
-- Touch areas in pixels: Next 129×48
-- Focus is on: Talk
-- The app asked the voice to read: “Listening is on. Home. You can choose: Practice. Play. Go to town. Pick something for me. See more. Move to a button to hear its name. Press Stop, at the top, when you want quiet.” · “It’s karaoke night at the café with Nia, Omar and Kwame. Want to pick a song, just watch or go to the quieter hall?” · “You have a quiet spot in the hall. You can see your friends through the glass.” · “Talk board”
+- Live build matches cdf6149de0ca1e45c94d926a0992b6511827c617.
+- Picture from the live site at [cdf6149](https://github.com/spgilm/PracticeWorld/commit/cdf6149de0ca1e45c94d926a0992b6511827c617).
+- 390 by 844, Larger text, Listen on, the player uses a power chair. Requested `tile:pool-day`, then `.trip-rounds summary`, `Time to go`, `[data-tap=out]`, `[data-tap=lift]`, `[data-tap=sofia]`, `[data-tap=note]`, `[data-tap=bench]`.
+- Replay in ask.json with `{"expected":"cdf6149de0ca1e45c94d926a0992b6511827c617","picture":"sofia-keeps-note-power-chair","open":"tile:pool-day","press":[".trip-rounds summary","Time to go","[data-tap=out]","[data-tap=lift]","[data-tap=sofia]","[data-tap=note]","[data-tap=bench]"],"waitFor":"She waves to you by the lift. Then she gets in the water.","width":390,"height":844,"larger":true,"contrast":false,"dark":false,"live":true,"listen":true,"arms":"","mobility":"power-chair"}`.
+- Completed actions: `.trip-rounds summary` → `Time to go` → `out` → `lift` → `sofia` → `note` → `bench`.
+- Expected after the last press: “She waves to you by the lift. Then she gets in the water.”.
+- The words: You wait by the pool. Sofia talks to the desk herself. She waves to you by the lift. Then she gets in the water.
+- Touch areas in pixels: Again 158×59
+- Focus is on: the window itself
+- The app asked the voice to read: “Listening is on. Home. You can choose: Practice. Play. Go to town. Pick something for me. See more. Move to a button to hear its name. Press Stop, at the top, when you want quiet.” · “You can take a break whenever you want.” · “It’s Saturday at the community pool with Nia. First, the changing room. Where do you change?” · “3. Time to go” · “Sam blows the whistle three times. “Everybody out, please! It’s a break.”” · “You swim to the side. How do you get out?” · “You ride the lift up and sit by the pool with your towel. Then a worker puts a cover on the lift for the break. Your friend Sofia comes to swim. She uses the pool lift, but now it” · “has a cover on it.” · ““I want to swim, and the lift should be ready,” says Sofia. “I’ll ask at the desk myself.” What do you do?” · ““I’ll keep it,” says Sofia. “I’d rather say it myself.” What do you do?” · “You wait by the pool. Sofia talks to the desk herself. She waves to you by the lift. Then she gets in the water.”
 - Nothing spills out or looks tight.
 
 ### Compare the same route
 
 | Standing | power-chair |
 | --- | --- |
-| ![Standing](hall.jpg) | ![Seated](hall-power-chair.jpg) |
+| ![Standing](sofia-keeps-note.jpg) | ![Seated](sofia-keeps-note-power-chair.jpg) |
 
 The picture actions and their names agree at every step.
 
-## sign
+## sofia-at-lift
 
-![The sign](sign.jpg)
+![A day at the pool](sofia-at-lift.jpg)
 
-- Picture from the workflow copy.
-- 320 by 844, Larger text, high contrast. Requested `tile:pool-day`, then `[data-tap=stall]`, `Read the sign`, `key:Tab`.
-- Replay in ask.json with `{"picture":"sign","open":"tile:pool-day","press":["[data-tap=stall]","Read the sign","key:Tab"],"waitFor":"","width":320,"height":844,"larger":true,"contrast":true,"dark":false,"live":false,"listen":false,"arms":"","mobility":""}`.
-- Completed actions: `stall` → `Read the sign` → `key:Tab`.
-- Step 3 · key:Tab · focus on Talk board.
-- Focus is on: Talk
-- The app asked the voice for nothing.
-- Nothing spills out or looks tight.
-
-## sofia-note
-
-![A day at the pool](sofia-note.jpg)
-
-- Picture from the workflow copy.
-- 768 by 1024. Requested `tile:pool-day`, then `.trip-rounds summary`, `Time to go`, `[data-tap=out]`, `[data-tap=lift]`, `[data-tap=desk]`, `[data-tap=note]`.
-- Replay in ask.json with `{"picture":"sofia-note","open":"tile:pool-day","press":[".trip-rounds summary","Time to go","[data-tap=out]","[data-tap=lift]","[data-tap=desk]","[data-tap=note]"],"waitFor":"","width":768,"height":1024,"larger":false,"contrast":false,"dark":false,"live":false,"listen":false,"arms":"","mobility":""}`.
-- Completed actions: `.trip-rounds summary` → `Time to go` → `out` → `lift` → `desk` → `note`.
-- The words: “Sure,” says Sofia, and she hands the worker her note herself. The worker reads it and gets the key. Five minutes later, Sofia is in the water.
+- Live build matches cdf6149de0ca1e45c94d926a0992b6511827c617.
+- Picture from the live site at [cdf6149](https://github.com/spgilm/PracticeWorld/commit/cdf6149de0ca1e45c94d926a0992b6511827c617).
+- 768 by 1024, high contrast, Listen on. Requested `tile:pool-day`, then `.trip-rounds summary`, `Time to go`, `[data-tap=out]`, `[data-tap=lift]`, `[data-tap=desk]`, `[data-tap=say]`.
+- Replay in ask.json with `{"expected":"cdf6149de0ca1e45c94d926a0992b6511827c617","picture":"sofia-at-lift","open":"tile:pool-day","press":[".trip-rounds summary","Time to go","[data-tap=out]","[data-tap=lift]","[data-tap=desk]","[data-tap=say]"],"waitFor":"Sofia waves to you by the lift. Then you swim together.","width":768,"height":1024,"larger":false,"contrast":true,"dark":false,"live":true,"listen":true,"arms":"","mobility":""}`.
+- Completed actions: `.trip-rounds summary` → `Time to go` → `out` → `lift` → `desk` → `say`.
+- Expected after the last press: “Sofia waves to you by the lift. Then you swim together.”.
+- The words: The worker finds the key and takes the cover off. Sofia waves to you by the lift. Then you swim together.
 - Touch areas in pixels: Again 252×94
 - Focus is on: the window itself
-- The app asked the voice for nothing.
+- The app asked the voice to read: “Listening is on. Home. You can choose: Practice. Play. Go to town. Pick something for me. See more. Move to a button to hear its name. Press Stop, at the top, when you want quiet.” · “You can take a break whenever you want.” · “It’s Saturday at the community pool with Nia. First, the changing room. Where do you change?” · “3. Time to go” · “Sam blows the whistle three times. “Everybody out, please! It’s a break.”” · “You swim to the side. How do you get out?” · “You ride the lift up and sit by the pool with your towel. Then a worker puts a cover on the lift for the break. Your friend Sofia comes to swim. She uses the pool lift, but now it” · “has a cover on it.” · “At the desk, the worker says, “Oh, we keep it covered.” What do you say?” · “The worker finds the key and takes the cover off. Sofia waves to you by the lift. Then you swim together.”
 - Nothing spills out or looks tight.
 
-## sofia-note-wheelchair
+## sofia-at-lift-wheelchair
 
-![A day at the pool](sofia-note-wheelchair.jpg)
+![A day at the pool](sofia-at-lift-wheelchair.jpg)
 
-- Picture from the workflow copy.
-- 768 by 1024, the player uses a wheelchair. Requested `tile:pool-day`, then `.trip-rounds summary`, `Time to go`, `[data-tap=out]`, `[data-tap=lift]`, `[data-tap=desk]`, `[data-tap=note]`.
-- Replay in ask.json with `{"picture":"sofia-note-wheelchair","open":"tile:pool-day","press":[".trip-rounds summary","Time to go","[data-tap=out]","[data-tap=lift]","[data-tap=desk]","[data-tap=note]"],"waitFor":"","width":768,"height":1024,"larger":false,"contrast":false,"dark":false,"live":false,"listen":false,"arms":"","mobility":"wheelchair"}`.
-- Completed actions: `.trip-rounds summary` → `Time to go` → `out` → `lift` → `desk` → `note`.
-- The words: “Sure,” says Sofia, and she hands the worker her note herself. The worker reads it and gets the key. Five minutes later, Sofia is in the water.
+- Live build matches cdf6149de0ca1e45c94d926a0992b6511827c617.
+- Picture from the live site at [cdf6149](https://github.com/spgilm/PracticeWorld/commit/cdf6149de0ca1e45c94d926a0992b6511827c617).
+- 768 by 1024, high contrast, Listen on, the player uses a wheelchair. Requested `tile:pool-day`, then `.trip-rounds summary`, `Time to go`, `[data-tap=out]`, `[data-tap=lift]`, `[data-tap=desk]`, `[data-tap=say]`.
+- Replay in ask.json with `{"expected":"cdf6149de0ca1e45c94d926a0992b6511827c617","picture":"sofia-at-lift-wheelchair","open":"tile:pool-day","press":[".trip-rounds summary","Time to go","[data-tap=out]","[data-tap=lift]","[data-tap=desk]","[data-tap=say]"],"waitFor":"Sofia waves to you by the lift. Then you swim together.","width":768,"height":1024,"larger":false,"contrast":true,"dark":false,"live":true,"listen":true,"arms":"","mobility":"wheelchair"}`.
+- Completed actions: `.trip-rounds summary` → `Time to go` → `out` → `lift` → `desk` → `say`.
+- Expected after the last press: “Sofia waves to you by the lift. Then you swim together.”.
+- The words: The worker finds the key and takes the cover off. Sofia waves to you by the lift. Then you swim together.
 - Touch areas in pixels: Again 252×94
 - Focus is on: the window itself
-- The app asked the voice for nothing.
+- The app asked the voice to read: “Listening is on. Home. You can choose: Practice. Play. Go to town. Pick something for me. See more. Move to a button to hear its name. Press Stop, at the top, when you want quiet.” · “You can take a break whenever you want.” · “It’s Saturday at the community pool with Nia. First, the changing room. Where do you change?” · “3. Time to go” · “Sam blows the whistle three times. “Everybody out, please! It’s a break.”” · “You swim to the side. How do you get out?” · “You ride the lift up and sit by the pool with your towel. Then a worker puts a cover on the lift for the break. Your friend Sofia comes to swim. She uses the pool lift, but now it” · “has a cover on it.” · “At the desk, the worker says, “Oh, we keep it covered.” What do you say?” · “The worker finds the key and takes the cover off. Sofia waves to you by the lift. Then you swim together.”
 - Nothing spills out or looks tight.
 
 ### Compare the same route
 
 | Standing | wheelchair |
 | --- | --- |
-| ![Standing](sofia-note.jpg) | ![Seated](sofia-note-wheelchair.jpg) |
+| ![Standing](sofia-at-lift.jpg) | ![Seated](sofia-at-lift-wheelchair.jpg) |
 
 The picture actions and their names agree at every step.
 
-## kite-keys
+## sofia-at-desk
 
-![Fly a kite](kite-keys.jpg)
+![A day at the pool](sofia-at-desk.jpg)
 
-- Picture from the workflow copy.
-- 390 by 844, dark look. Requested `tile:fly-kite`, then `.hobby-keys summary`, `key:Tab`, `key:Enter`.
-- Replay in ask.json with `{"picture":"kite-keys","open":"tile:fly-kite","press":[".hobby-keys summary","key:Tab","key:Enter"],"waitFor":"","width":390,"height":844,"larger":false,"contrast":false,"dark":true,"live":false,"listen":false,"arms":"","mobility":""}`.
-- Completed actions: `.hobby-keys summary` → `key:Tab` → `key:Enter (field)`.
-- Step 2 · key:Tab · focus on field.
-- Step 3 · key:Enter (field) · focus on wait.
-- The words: The field is wide, with open sky. But the leaves hardly move. Is there enough wind?
-- Touch areas in pixels: Wait 82×59 · A snack 117×59 · Try now 119×59
-- Focus is on: Wait for more wind
+- Live build matches cdf6149de0ca1e45c94d926a0992b6511827c617.
+- Picture from the live site at [cdf6149](https://github.com/spgilm/PracticeWorld/commit/cdf6149de0ca1e45c94d926a0992b6511827c617).
+- 320 by 844, Larger text, Listen on. Requested `tile:pool-day`, then `.trip-rounds summary`, `Time to go`, `[data-tap=out]`, `[data-tap=lift]`, `[data-tap=desk]`, `[data-tap=note]`.
+- Replay in ask.json with `{"expected":"cdf6149de0ca1e45c94d926a0992b6511827c617","picture":"sofia-at-desk","open":"tile:pool-day","press":[".trip-rounds summary","Time to go","[data-tap=out]","[data-tap=lift]","[data-tap=desk]","[data-tap=note]"],"waitFor":"Five minutes later, Sofia is in the water.","width":320,"height":844,"larger":true,"contrast":false,"dark":false,"live":true,"listen":true,"arms":"","mobility":""}`.
+- Completed actions: `.trip-rounds summary` → `Time to go` → `out` → `lift` → `desk` → `note`.
+- Expected after the last press: “Five minutes later, Sofia is in the water.”.
+- The words: “Sure,” says Sofia, and she hands the worker her note herself. The worker reads it and gets the key. Five minutes later, Sofia is in the water.
+- Touch areas in pixels: Again 129×48
+- Focus is on: the window itself
+- The app asked the voice to read: “Listening is on. Home. You can choose: Practice. Play. Go to town. Pick something for me. See more. Move to a button to hear its name. Press Stop, at the top, when you want quiet.” · “You can take a break whenever you want.” · “It’s Saturday at the community pool with Nia. First, the changing room. Where do you change?” · “3. Time to go” · “Sam blows the whistle three times. “Everybody out, please! It’s a break.”” · “You swim to the side. How do you get out?” · “You ride the lift up and sit by the pool with your towel. Then a worker puts a cover on the lift for the break. Your friend Sofia comes to swim. She uses the pool lift, but now it” · “has a cover on it.” · “At the desk, the worker says, “Oh, we keep it covered.” What do you say?” · ““Sure,” says Sofia, and she hands the worker her note herself. The worker reads it and gets the key. Five minutes later, Sofia is in the water.”
+- Nothing spills out or looks tight.
+
+## sofia-wait
+
+![A day at the pool](sofia-wait.jpg)
+
+- Live build matches cdf6149de0ca1e45c94d926a0992b6511827c617.
+- Picture from the live site at [cdf6149](https://github.com/spgilm/PracticeWorld/commit/cdf6149de0ca1e45c94d926a0992b6511827c617).
+- 390 by 844, dark look, the player uses a walker. Requested `tile:pool-day`, then `.trip-rounds summary`, `Time to go`, `[data-tap=out]`, `[data-tap=help]`, `[data-tap=sofia]`, `[data-tap=bench]`.
+- Replay in ask.json with `{"expected":"cdf6149de0ca1e45c94d926a0992b6511827c617","picture":"sofia-wait","open":"tile:pool-day","press":[".trip-rounds summary","Time to go","[data-tap=out]","[data-tap=help]","[data-tap=sofia]","[data-tap=bench]"],"waitFor":"Sofia talks to the desk herself.","width":390,"height":844,"larger":false,"contrast":false,"dark":true,"live":true,"listen":false,"arms":"","mobility":"walker"}`.
+- Completed actions: `.trip-rounds summary` → `Time to go` → `out` → `help` → `sofia` → `bench`.
+- Expected after the last press: “Sofia talks to the desk herself.”.
+- The words: You wait by the pool. Sofia talks to the desk herself. She waves to you by the lift. Then she gets in the water.
+- Touch areas in pixels: Again 158×59
+- Focus is on: the window itself
 - The app asked the voice for nothing.
 - Nothing spills out or looks tight.
