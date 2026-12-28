@@ -113,7 +113,8 @@ test("wait for another bus without losing my stop or my wheelchair",async({page}
 test("a moved stop, a 7 the other way and a dark sign still get me to Grocery Store (521–525)",async({page})=>{
   expect(await routes.open(page,"tile:ride-bus")).toBe(true);
   const d=page.locator("dialog.ride-bus[open]"), words=d.locator(".hobby-say");
-  const tap=id=>d.locator('[data-tap="'+id+'"]').first().tap();
+  // The bell in the picture and its answer area both answer "ring". The answer area is drawn on top, so tap that one.
+  const tap=id=>d.locator('[data-tap="'+id+'"]').last().tap();
   await d.locator(".trip-rounds summary").tap();
   await d.getByRole("button",{name:"Bus 7 when plans change"}).tap();
   await expect(words).toContainText("Route 7 stops at the corner today");
