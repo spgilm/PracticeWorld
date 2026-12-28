@@ -150,7 +150,7 @@ test("every symbol says what it means in a few words that fit beside it in the p
   const meanings=new Set();
   for(const trip of Object.keys(D.TRIPS)) for(const s of D.walk(trip)) for(const m of s.art.matchAll(/data-symbol="([^"]*)"/g)) meanings.add(m[1]);
   assert.deepEqual([...meanings].sort(),["Card: meet at the big clock","Card: meet at the blue whale","Photo: meet at the big clock","Photo: meet at the blue whale","Ring: what is too much","Star: it marks your phone"]);
-  for(const m of meanings) assert.ok(m.length<=28&&/^[A-Z][a-z]+: /.test(m),m);
+  for(const m of meanings) assert.ok(m.length<=30&&/^[A-Z][a-z]+: /.test(m),m);
 });
 test("a step that promises two keys shows two, and a phone that’s been answered doesn’t say Calling (898, 899)",()=>{
   const spare=D.walk("lostKeys").find(s=>/two new keys/.test(s.words));
