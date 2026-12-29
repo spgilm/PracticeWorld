@@ -51,6 +51,71 @@ test("the whole grocery trip can be finished with the keyboard",async({page})=>{
   await expect(d.locator('[role=status]').first()).toHaveText("All put away. Trip done!");
 });
 
+test("two lists, a sale, a small bag, bus money and something sold out (561–565)",async({page})=>{
+  await page.goto(url);
+  await page.evaluate(()=>openGroceryTrip());
+  const d=page.locator("dialog.grocery-trip"), item=id=>d.locator('[data-item="'+id+'"]'), press=name=>d.getByRole("button",{name,exact:true}).click();
+  for(const id of ["milk","rice","bananas","yogurt"]) await item(id).click();
+  await press("Our home’s list");
+  await expect(item("milk")).toHaveAttribute("aria-pressed","false");
+  await item("milk").click();
+  await expect(d).toContainText("Our home’s list: Milk.");
+  await press("Check my budget");
+  await expect(d).toContainText("That's $12.21.");
+  await press("Keep $2.00 for the bus");
+  await expect(d).toContainText("you can spend $18.00");
+  await expect(d).toContainText("You'll have $5.79 left");
+  await press("Go shopping");
+  await expect(d).toContainText("Bananas are sold out today.");
+  await press("Milk"); await press("Milk");
+  await expect(d).toContainText("Milk × 2 · $6.98");
+  await press("Yogurt"); await press("Yogurt");
+  await expect(d).toContainText("Yogurt × 2 · $2.00 ($0.50 off)");
+  await press("Put back one Yogurt");
+  await expect(d).toContainText("Yogurt · $1.25");
+  await press("Rice");
+  await expect(d).toContainText("1 pound for $1.49. You still need 1 pound.");
+  await press("Take one small bag");
+  await expect(d).toContainText("Still to find: Rice, 1 pound · Bananas.");
+  // Taking milk off our home's list leaves mine in the cart.
+  await press("Change my list");
+  await press("Our home’s list");
+  await item("milk").click();
+  await press("Check my budget");
+  await press("Go shopping");
+  await expect(d).toContainText("Milk · $3.49");
+  await expect(d).toContainText("Your cart: $6.23. You can spend $18.00.");
+  await press("Get the rest at another shop");
+  await expect(d).toContainText("Total: $6.23.");
+  await press("$10 bill"); await press("Pay");
+  await expect(d.locator(".grocery-receipt")).toContainText("Total $6.23");
+  await expect(d.locator(".grocery-receipt")).not.toContainText("Bananas");
+  await expect(d).toContainText("For another shop: Rice, 1 pound · Bananas.");
+  await expect(d).toContainText("You still have $2.00 for the bus.");
+});
+
+test("skip a week and divide one deposit between two jars (579, 580)",async({page})=>{
+  await page.goto(url);
+  await page.evaluate(()=>openMoney2());
+  const d=page.locator("dialog.money2"), press=name=>d.getByRole("button",{name,exact:true}).click();
+  await press("Savings jar");
+  await press("Add $5 (pretend)");
+  await expect(d).toContainText("about 9 more weeks");
+  await press("Skip next week");
+  await expect(d).toContainText("Your $5 stays.");
+  await expect(d).toContainText("about 10 more weeks");
+  await press("Skip next week");
+  await press("Save for two things");
+  await expect(d).toContainText("Both jars together: $5.");
+  await press("Add $5 (pretend)");
+  await press("$1 more for A day at the lake"); await press("$1 more for A day at the lake");
+  await expect(d).toContainText("Headphones $3 · A day at the lake $2 · Together $5");
+  await press("Put it in the jars");
+  await expect(d).toContainText("Both jars together: $10.");
+  await press("Put both jars together");
+  await expect(d).toContainText("Saved $10.00 of $50.00.");
+});
+
 test("fill a day in the pill organizer and get feedback",async({page})=>{
   await page.goto(url);
   await page.evaluate(()=>openMedRoutine());

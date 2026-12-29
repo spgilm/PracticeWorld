@@ -660,6 +660,8 @@ const hobbyPlay = (() => {
       // Choices side by side look alike. An icon on only one of them would look like a hint.
       const icon = b.querySelector(".action-symbol");
       if (icon && icon.textContent !== visualKit.icon("back")) icon.remove();
+      // A long answer gets a row to itself. Squeezed beside another, it was a tower of four or five short lines on a phone.
+      b.classList.toggle("is-long", b.textContent.length > 28);
     }
     box.append(...buttons);
     return box;

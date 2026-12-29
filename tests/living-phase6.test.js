@@ -44,6 +44,68 @@ test("grocery trip: budget math, paying and putting away",()=>{
   assert.match(grocery.putAway("peas","cupboard").hint,/freezer/);
 });
 
+test("two lists share one cart, and taking a thing off one list leaves the other one's (561)",()=>{
+  let lists={mine:["milk"],home:["milk","eggs"]};
+  assert.deepEqual(grocery.planned(lists).map(r=>[r.id,r.n]),[["milk",2],["eggs",1]]);
+  assert.equal(grocery.cost(grocery.planned(lists)),2*349+299);
+  const cart=grocery.change(grocery.change(grocery.change([],"milk",1),"milk",1),"eggs",1);
+  assert.deepEqual(grocery.missing(lists,cart),[]);
+  lists=grocery.toggle(lists,"home","milk");
+  assert.deepEqual(lists,{mine:["milk"],home:["eggs"]});
+  assert.deepEqual(grocery.fit(lists,cart).map(r=>[r.id,r.n]),[["milk",1],["eggs",1]]);
+  assert.deepEqual(cart[0],{id:"milk",pack:"full",n:2},"the old cart is not changed");
+});
+test("a small bag changes what I bought, what I pay and what is still missing (562)",()=>{
+  const lists={mine:["rice"],home:[]}, ways=grocery.smaller(lists,[]);
+  assert.deepEqual(ways,[{n:1,cost:149,left:1},{n:2,cost:298,left:0}]);
+  assert.deepEqual(grocery.missing(lists,[]),[{id:"rice",left:2}]);
+  const one=grocery.change([],"rice",1,"small");
+  assert.equal(grocery.cost(one),149);
+  assert.deepEqual(grocery.missing(lists,one),[{id:"rice",left:1}]);
+  assert.deepEqual(grocery.smaller(lists,one),[{n:1,cost:149,left:0}]);
+  assert.deepEqual(grocery.missing(lists,grocery.change(one,"rice",1,"small")),[]);
+});
+test("bus money stays out of what I can spend until I put it back (563)",()=>{
+  assert.equal(grocery.spend(2000,true),1800);
+  assert.equal(grocery.spend(2000,false),2000);
+});
+test("the sale is only for a pair, and putting one back takes off only the discount (564)",()=>{
+  const row=n=>grocery.price({id:"yogurt",pack:"full",n});
+  assert.deepEqual([1,2,3].map(n=>row(n).cost),[125,200,325]);
+  assert.equal(row(2).off,50);
+  const cart=[{id:"milk",pack:"full",n:1},{id:"yogurt",pack:"full",n:2}];
+  assert.equal(grocery.cost(cart),349+200);
+  assert.equal(grocery.cost(grocery.change(cart,"yogurt",-1)),349+125);
+  assert.deepEqual(grocery.change([{id:"yogurt",pack:"full",n:1}],"yogurt",-1),[]);
+});
+test("what is sold out goes on another list, and I pay only for what I took (565)",()=>{
+  const lists={mine:["milk",grocery.soldOut],home:[]}, cart=grocery.change([],"milk",1);
+  assert.deepEqual(grocery.missing(lists,cart),[{id:grocery.soldOut,left:1}]);
+  assert.equal(grocery.cost(cart),349);
+  assert.deepEqual(grocery.handOver(349,300),{ok:false,short:49});
+});
+test("skipping a week keeps what is saved and moves the guess by one week (579)",()=>{
+  const jar=money2.cleanJar({goal:"Headphones",target:5000,saved:1000}), rest=money2.skip(jar);
+  assert.equal(rest.saved,1000);
+  assert.deepEqual([money2.weeksLeft(jar,500),money2.weeksLeft(rest,500)],[8,9]);
+  assert.deepEqual(money2.skip(rest),jar);
+  assert.equal(money2.add(rest,500).rest,false);
+  assert.equal(money2.weeksLeft({...rest,saved:5000},500),0,"a goal that is reached has no weeks left");
+});
+test("one deposit in two jars, and the money together never changes when it moves (580)",()=>{
+  const two=money2.second({goal:"Headphones",target:5000,saved:1000});
+  assert.equal(money2.together(two),1000);
+  for(const part of [0,100,200,500]){
+    const after=money2.add(two,500,part);
+    assert.equal(after.other.saved,part);
+    assert.equal(money2.together(after),1500);
+  }
+  assert.equal(money2.together(money2.add(two,500,900)),1500,"never more than the deposit");
+  const back=money2.second(money2.add(two,500,200));
+  assert.equal(back.other,null); assert.equal(back.saved,1500);
+  assert.equal(money2.cleanJar({goal:"Headphones",target:5000,saved:700}).saved,700,"a jar saved before still opens");
+});
+
 test("pill organizer: pretend names only, and day checks",()=>{
   const realish=/aspirin|ibuprofen|tylenol|acetaminophen|insulin|metformin|lisinopril|\bmg\b|milligram/i;
   assert.doesNotMatch(JSON.stringify(med),realish);

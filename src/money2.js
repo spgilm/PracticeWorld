@@ -45,15 +45,46 @@ const money2 = (() => {
         : { ok: false, message: "That's more than you owe. Pay the exact amount due." };
   /** Savings jar toward a goal. */
   const KEY = "practiceworld.savings.v1";
-  /** A saved savings jar made safe: a short goal, a sensible target and the amount saved. */
-  const cleanJar = raw => ({
-    goal: typeof raw?.goal === "string" ? raw.goal.replace(/[<>]/g, "").slice(0, 40) : "Headphones",
-    target: Number.isInteger(raw?.target) && raw.target > 0 && raw.target <= 100000 ? raw.target : 5000,
-    saved: Number.isInteger(raw?.saved) && raw.saved >= 0 ? Math.min(raw.saved, 1000000) : 0
+  const cents = (n, most) => (Number.isInteger(n) && n >= 0 ? Math.min(n, most) : 0);
+  /** One jar made safe: a short goal, a sensible target and the amount saved. */
+  const cleanOne = (raw, goal, target) => ({
+    goal: typeof raw?.goal === "string" ? raw.goal.replace(/[<>]/g, "").slice(0, 40) : goal,
+    target: Number.isInteger(raw?.target) && raw.target > 0 && raw.target <= 100000 ? raw.target : target,
+    saved: cents(raw?.saved, 1000000)
   });
-  const add = (jar, cents) => ({ ...cleanJar(jar), saved: cleanJar(jar).saved + Math.max(0, Math.round(cents)) });
-  const weeksLeft = (jar, perWeek) => (perWeek > 0 ? Math.max(0, Math.ceil((jar.target - jar.saved) / perWeek)) : null);
-  return { PIN, atm, bill, payBill, KEY, cleanJar, add, weeksLeft };
+  const SECOND = Object.freeze({ goal: "A day at the lake", target: 6000 });
+  /**
+   * A saved savings jar made safe. A jar saved before there were two still opens as one.
+   * `rest` is true when nothing goes in next week. `other` is the second jar, if there is one.
+   */
+  const cleanJar = raw => ({
+    ...cleanOne(raw, "Headphones", 5000),
+    rest: raw?.rest === true,
+    other: raw?.other && typeof raw.other === "object" ? cleanOne(raw.other, SECOND.goal, SECOND.target) : null
+  });
+  /** Puts money in, all in the first jar or divided. Someone who puts money in is saving again. */
+  function add(jar, amount, forOther = 0) {
+    const j = cleanJar(jar),
+      whole = Math.max(0, Math.round(amount)),
+      part = j.other ? Math.min(whole, Math.max(0, Math.round(forOther))) : 0;
+    return { ...j, rest: false, saved: j.saved + whole - part, other: j.other && { ...j.other, saved: j.other.saved + part } };
+  }
+  /** Skips next week, or takes that back. What is saved stays either way. */
+  const skip = jar => ({ ...cleanJar(jar), rest: !cleanJar(jar).rest });
+  /** Starts a second jar, or puts both together again. The money together is the same before and after. */
+  function second(jar) {
+    const j = cleanJar(jar);
+    return j.other ? { ...j, saved: j.saved + j.other.saved, other: null } : { ...j, other: { ...SECOND, saved: 0 } };
+  }
+  const together = jar => jar.saved + (jar.other?.saved || 0);
+  /** About how many weeks are left for every jar, one longer when next week is skipped. */
+  function weeksLeft(jar, perWeek) {
+    if (!(perWeek > 0)) return null;
+    const togo = Math.max(0, jar.target - jar.saved) + (jar.other ? Math.max(0, jar.other.target - jar.other.saved) : 0),
+      weeks = Math.ceil(togo / perWeek);
+    return weeks && jar.rest ? weeks + 1 : weeks;
+  }
+  return { PIN, atm, bill, payBill, KEY, cleanJar, add, skip, second, together, weeksLeft };
 })();
 if (typeof module === "object" && module.exports) module.exports = money2;
 else globalThis.money2 = money2;

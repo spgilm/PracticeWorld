@@ -1,4 +1,12 @@
 [
-  {"picture":"chapters","open":"tile:chapters"},
-  {"picture":"chapters-large","open":"tile:chapters","larger":true}
+  {"picture":"body-map","open":"tile:body-map"},
+  {"picture":"answers","open":"tile:interview-ride","height":1100},
+  {"picture":"list","open":"tile:grocery-trip","press":["[data-item=milk]","[data-item=rice]","[data-item=bananas]","[data-item=yogurt]","Our home’s list","[data-item=milk]"],"height":1100},
+  {"picture":"budget","open":"tile:grocery-trip","press":["[data-item=milk]","[data-item=yogurt]","Check my budget","Keep $2.00 for the bus"]},
+  {"picture":"shop","open":"tile:grocery-trip","press":["[data-item=milk]","[data-item=rice]","[data-item=bananas]","[data-item=yogurt]","Check my budget","Go shopping","[aria-label=Yogurt]","[aria-label=Yogurt]","[aria-label=Milk]"],"height":1200},
+  {"picture":"small-bag","open":"tile:grocery-trip","press":["[data-item=rice]","Check my budget","Go shopping","[aria-label=Rice]"]},
+  {"picture":"receipt","open":"tile:grocery-trip","press":["[data-item=milk]","[data-item=bananas]","Check my budget","Keep $2.00 for the bus","Go shopping","[aria-label=Milk]","Get the rest at another shop","$5 bill","Pay"],"height":1100},
+  {"picture":"receipt-dark","open":"tile:grocery-trip","press":["[data-item=milk]","[data-item=bananas]","Check my budget","Keep $2.00 for the bus","Go shopping","[aria-label=Milk]","Get the rest at another shop","$5 bill","Pay"],"height":1100,"dark":true},
+  {"picture":"jars","open":"tile:money2","press":["Savings jar","Add $5 (pretend)","Save for two things","Skip next week"],"height":1100},
+  {"picture":"share","open":"tile:money2","press":["Savings jar","Save for two things","Add $5 (pretend)"]}
 ]

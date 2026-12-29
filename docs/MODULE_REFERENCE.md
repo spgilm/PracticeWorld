@@ -911,7 +911,7 @@ A file named `ui-….js` draws screens. The others hold rules, words or pictures
 | [recipes.js](../src/recipes.js) | Cooking 2.0: twenty picture recipes from no-cook to stovetop. Steps have a picture, and safety steps are marked. Stove recipes always include a safety step. |
 | [money2.js](../src/money2.js) | Money 2.0: a pretend ATM, paying a pretend bill and a savings jar. Pretend money only. |
 | [chores.js](../src/chores.js) | Weekly chore chart: which chore on which day. Chores are My day routines. |
-| [grocery-trip.js](../src/grocery-trip.js) | Groceries start to finish: a picture list, a budget check, shopping, paying and putting things away. All amounts are in cents and pretend. |
+| [grocery-trip.js](../src/grocery-trip.js) | Groceries start to finish: one or two picture lists, a budget check with bus money set aside, shopping with a sale, a smaller bag and something sold out, paying, and putting things away. All amounts are in cents and pretend. |
 | [med-routine.js](../src/med-routine.js) | Pill organizer practice with pretend medicine only ("Pill A", "Pill B"). No real drug names or doses anywhere. Practice only: follow your real medicine plan. |
 | [time-skills.js](../src/time-skills.js) | Clock and calendar helpers: hand angles, times in words, and when to leave. |
 | [ui-living.js](../src/ui-living.js) | Living on my own: recipes, chores, a grocery trip, a pill organizer (pretend), time skills and money 2.0. Laundry settings use the Sort it engine. |
