@@ -1,138 +1,99 @@
 # The pictures you asked for
 
-Look ran on f18384f. Each picture says where it came from. The list is [ask.json](../ask.json). A new list replaces these.
+Look ran on 6b2c80d. Each picture says where it came from. The list is [ask.json](../ask.json). A new list replaces these.
 
-## cook-get
+## town-light
 
-![Cook it on screen](cook-get.jpg)
-
-- Picture from the workflow copy.
-- 390 by 844. Requested `in:openCookAlong:pancakes`, then `.cook-act`, `.cook-act`, `.cook-act`.
-- Replay in ask.json with `{"picture":"cook-get","open":"in:openCookAlong:pancakes","press":[".cook-act",".cook-act",".cook-act"],"waitFor":"","width":390,"height":844,"larger":false,"contrast":false,"dark":false,"live":false,"listen":false,"arms":"","mobility":""}`.
-- Completed actions: `.cook-act` → `.cook-act` → `.cook-act`.
-- Focus is on: 🍯 Get it out
-- The app asked the voice for nothing.
-- Nothing spills out or looks tight.
-
-## cook-wash
-
-![Cook it on screen](cook-wash.jpg)
+![Town · Explore](town-light.jpg)
 
 - Picture from the workflow copy.
-- 390 by 844, dark look. Requested `in:openCookAlong:pancakes`, then `.cook-act`, `.cook-act`, `.cook-act`, `.cook-act`, `.cook-act`.
-- Replay in ask.json with `{"picture":"cook-wash","open":"in:openCookAlong:pancakes","press":[".cook-act",".cook-act",".cook-act",".cook-act",".cook-act"],"waitFor":"","width":390,"height":844,"larger":false,"contrast":false,"dark":true,"live":false,"listen":false,"arms":"","mobility":""}`.
-- Completed actions: `.cook-act` → `.cook-act` → `.cook-act` → `.cook-act` → `.cook-act`.
-- Focus is on: Scrub
-- The app asked the voice for nothing.
-- Nothing spills out or looks tight.
-
-## cook-pan
-
-![Cook it on screen](cook-pan.jpg)
-
-- Picture from the workflow copy.
-- 390 by 844. Requested `in:openCookAlong:pancakes`, then `.cook-act`, `.cook-act`, `.cook-act`, `.cook-act`, `.cook-act`, `.cook-act`, `.cook-act`, `.cook-act`, `.cook-act`, `.cook-act`, `.cook-act`, `.cook-act`, `.cook-act`, `.cook-act`, `.cook-act`, `.cook-act`.
-- Replay in ask.json with `{"picture":"cook-pan","open":"in:openCookAlong:pancakes","press":[".cook-act",".cook-act",".cook-act",".cook-act",".cook-act",".cook-act",".cook-act",".cook-act",".cook-act",".cook-act",".cook-act",".cook-act",".cook-act",".cook-act",".cook-act",".cook-act"],"waitFor":"","width":390,"height":844,"larger":false,"contrast":false,"dark":false,"live":false,"listen":false,"arms":"","mobility":""}`.
-- Completed actions: `.cook-act` → `.cook-act` → `.cook-act` → `.cook-act` → `.cook-act` → `.cook-act` → `.cook-act` → `.cook-act` → `.cook-act` → `.cook-act` → `.cook-act` → `.cook-act` → `.cook-act` → `.cook-act` → `.cook-act` → `.cook-act`.
-- The app asked the voice for nothing.
-- Nothing spills out or looks tight.
-
-## paint
-
-![Paint studio](paint.jpg)
-
-- Picture from the workflow copy.
-- 390 by 1000. Requested `fn:openPaint`.
-- Replay in ask.json with `{"picture":"paint","open":"fn:openPaint","press":[],"waitFor":"","width":390,"height":1000,"larger":false,"contrast":false,"dark":false,"live":false,"listen":false,"arms":"","mobility":""}`.
+- 390 by 1000. Requested `town:street`.
+- Replay in ask.json with `{"picture":"town-light","open":"town:street","press":[],"waitFor":"","width":390,"height":1000,"larger":false,"contrast":false,"dark":false,"live":false,"listen":false,"arms":"","mobility":""}`.
 - Completed actions: open only.
-- Focus is on: Paint studio
+- Focus is on: Town · Explore
 - The app asked the voice for nothing.
 - Nothing spills out or looks tight.
 
-## golf
+## town-dark
 
-**Pending. No picture: Unknown public route: fn:openGolf**
-
-## word
-
-![Word and picture games](word.jpg)
+![Town · Explore](town-dark.jpg)
 
 - Picture from the workflow copy.
-- 390 by 1000. Requested `fn:openWordGames`.
-- Replay in ask.json with `{"picture":"word","open":"fn:openWordGames","press":[],"waitFor":"","width":390,"height":1000,"larger":false,"contrast":false,"dark":false,"live":false,"listen":false,"arms":"","mobility":""}`.
+- 390 by 1000, dark look. Requested `town:street`.
+- Replay in ask.json with `{"picture":"town-dark","open":"town:street","press":[],"waitFor":"","width":390,"height":1000,"larger":false,"contrast":false,"dark":true,"live":false,"listen":false,"arms":"","mobility":""}`.
 - Completed actions: open only.
-- Focus is on: Word and picture games
+- Focus is on: Town · Explore
 - The app asked the voice for nothing.
 - Nothing spills out or looks tight.
 
-## comic
+## cook-first
 
-![Comic maker](comic.jpg)
+![Cook it on screen](cook-first.jpg)
 
 - Picture from the workflow copy.
-- 390 by 1000. Requested `fn:openComicMaker`.
-- Replay in ask.json with `{"picture":"comic","open":"fn:openComicMaker","press":[],"waitFor":"","width":390,"height":1000,"larger":false,"contrast":false,"dark":false,"live":false,"listen":false,"arms":"","mobility":""}`.
+- 390 by 844. Requested `in:openCookAlong:pancakes`.
+- Replay in ask.json with `{"picture":"cook-first","open":"in:openCookAlong:pancakes","press":[],"waitFor":"","width":390,"height":844,"larger":false,"contrast":false,"dark":false,"live":false,"listen":false,"arms":"","mobility":""}`.
 - Completed actions: open only.
-- Focus is on: Comic maker
+- Focus is on: Pancakes
 - The app asked the voice for nothing.
 - Nothing spills out or looks tight.
 
-## street
+## supporter
 
-![Walk down Main Street](street.jpg)
+![For supporters](supporter.jpg)
 
 - Picture from the workflow copy.
-- 390 by 1000. Requested `in:openStreet:thrift`.
-- Replay in ask.json with `{"picture":"street","open":"in:openStreet:thrift","press":[],"waitFor":"","width":390,"height":1000,"larger":false,"contrast":false,"dark":false,"live":false,"listen":false,"arms":"","mobility":""}`.
+- 390 by 844. Requested `fn:openSupporterCorner`.
+- Replay in ask.json with `{"picture":"supporter","open":"fn:openSupporterCorner","press":[],"waitFor":"","width":390,"height":844,"larger":false,"contrast":false,"dark":false,"live":false,"listen":false,"arms":"","mobility":""}`.
 - Completed actions: open only.
-- Focus is on: Walk down Main Street
+- Focus is on: For supporters
 - The app asked the voice for nothing.
 - Nothing spills out or looks tight.
 
-## cook-wide
+## goals
 
-![Cook it on screen](cook-wide.jpg)
-
-- Picture from the workflow copy.
-- 1280 by 860. Requested `in:openCookAlong:pancakes`, then `.cook-act`, `.cook-act`, `.cook-act`.
-- Replay in ask.json with `{"picture":"cook-wide","open":"in:openCookAlong:pancakes","press":[".cook-act",".cook-act",".cook-act"],"waitFor":"","width":1280,"height":860,"larger":false,"contrast":false,"dark":false,"live":false,"listen":false,"arms":"","mobility":""}`.
-- Completed actions: `.cook-act` → `.cook-act` → `.cook-act`.
-- Focus is on: 🍯 Get it out
-- The app asked the voice for nothing.
-- Nothing spills out or looks tight.
-
-## myday
-
-![My day](myday.jpg)
+![My goals](goals.jpg)
 
 - Picture from the workflow copy.
-- 390 by 1000. Requested `fn:openMyDay`.
-- Replay in ask.json with `{"picture":"myday","open":"fn:openMyDay","press":[],"waitFor":"","width":390,"height":1000,"larger":false,"contrast":false,"dark":false,"live":false,"listen":false,"arms":"","mobility":""}`.
+- 390 by 1000. Requested `fn:openGoals`.
+- Replay in ask.json with `{"picture":"goals","open":"fn:openGoals","press":[],"waitFor":"","width":390,"height":1000,"larger":false,"contrast":false,"dark":false,"live":false,"listen":false,"arms":"","mobility":""}`.
 - Completed actions: open only.
-- Focus is on: My day
+- Focus is on: My goals
 - The app asked the voice for nothing.
 - Nothing spills out or looks tight.
 
-## recipes-wide
+## calm
 
-![Recipes](recipes-wide.jpg)
+![My calm plan](calm.jpg)
 
 - Picture from the workflow copy.
-- 1280 by 860. Requested `tile:recipes`.
-- Replay in ask.json with `{"picture":"recipes-wide","open":"tile:recipes","press":[],"waitFor":"","width":1280,"height":860,"larger":false,"contrast":false,"dark":false,"live":false,"listen":false,"arms":"","mobility":""}`.
+- 390 by 1000. Requested `fn:openCalmPlan`.
+- Replay in ask.json with `{"picture":"calm","open":"fn:openCalmPlan","press":[],"waitFor":"","width":390,"height":1000,"larger":false,"contrast":false,"dark":false,"live":false,"listen":false,"arms":"","mobility":""}`.
 - Completed actions: open only.
-- Focus is on: Recipes
+- Focus is on: My calm plan
 - The app asked the voice for nothing.
 - Nothing spills out or looks tight.
 
-## celebrate
+## phone
 
-![What I celebrate](celebrate.jpg)
+![Practice phone](phone.jpg)
 
 - Picture from the workflow copy.
-- 390 by 1000. Requested `fn:openCelebrations`.
-- Replay in ask.json with `{"picture":"celebrate","open":"fn:openCelebrations","press":[],"waitFor":"","width":390,"height":1000,"larger":false,"contrast":false,"dark":false,"live":false,"listen":false,"arms":"","mobility":""}`.
+- 390 by 1000. Requested `fn:openPracticePhone`.
+- Replay in ask.json with `{"picture":"phone","open":"fn:openPracticePhone","press":[],"waitFor":"","width":390,"height":1000,"larger":false,"contrast":false,"dark":false,"live":false,"listen":false,"arms":"","mobility":""}`.
 - Completed actions: open only.
-- Focus is on: What I celebrate
+- Focus is on: Practice phone
+- The app asked the voice for nothing.
+- Nothing spills out or looks tight.
+
+## find
+
+![Find it](find.jpg)
+
+- Picture from the workflow copy.
+- 390 by 1000. Requested `fn:openFindGame`.
+- Replay in ask.json with `{"picture":"find","open":"fn:openFindGame","press":[],"waitFor":"","width":390,"height":1000,"larger":false,"contrast":false,"dark":false,"live":false,"listen":false,"arms":"","mobility":""}`.
+- Completed actions: open only.
+- Focus is on: Find it
 - The app asked the voice for nothing.
 - Nothing spills out or looks tight.
