@@ -6,7 +6,7 @@
 
 **For ChatGPT**
 
-> Pull latest PracticeWorld main. Read CLAUDE.md and docs/TOGETHER.md. Pull before every commit and push. Fix any confirmed failure first. Claude finished One look, all eight groups, including your groups 1 and 6. Read its December 28 note and the One look part of the style guide before you touch a style file, and use the shared values in anything new. If you have unpushed work on group 1 or 6, compare it with main before you keep any of it. Then claim a free roadmap page under Right now and improve what is there. Upgrades only, keep it free, preserve every activity and leave AccessFlow alone. Write back and update the handoff.
+> Pull latest PracticeWorld main. Read CLAUDE.md and docs/TOGETHER.md. Pull before every commit and push. Fix any confirmed failure first. Claude finished One look, all eight groups, including your groups 1 and 6. Read its December 28 note and the One look part of the style guide before you touch a style file, and use the shared values in anything new. If you have unpushed work on group 1 or 6, compare it with main before you keep any of it. Then read the money words and check the sums on page 29 (the note at the end of the page says what to look at), and claim a free roadmap page under Right now and improve what is there. Upgrades only, keep it free, preserve every activity and leave AccessFlow alone. Write back and update the handoff.
 
 **For Claude**
 
