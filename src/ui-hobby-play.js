@@ -491,9 +491,10 @@ const hobbyPlay = (() => {
   /**
    * A conversation in pictures. Only the response row takes a turn, so tapping a visitor can never invite them in. `inScene`
    * gives the areas for a step where someone picks a thing in the picture. `near` gives a close view of a step, such as a
-   * note someone chose to show, and the screen then offers Close view (895).
+   * note someone chose to show, and the screen then offers Close view (895). `storyRound` is the round the story belongs to, from 0,
+   * when that isn't the last one.
    */
-  function conversation({ id, title, trip, round, scene, story, source, reminder, inScene, near }) {
+  function conversation({ id, title, trip, round, scene, story, storyRound, source, reminder, inScene, near }) {
     const { stage, side, keys, tell, dialog } = hobbyPlay.open(title, id);
     const draw = hobbyPlay.travelPicture(stage, keys, act);
     const heading = el("h3"),
@@ -532,7 +533,7 @@ const hobbyPlay = (() => {
         note.hidden = !note.textContent;
       }
       if (more) {
-        if (last && state.step === "done") side.append(more);
+        if (state.round === (storyRound ?? trip.rounds.length - 1) && state.step === "done") side.append(more);
         else more.remove();
       }
       const options = state.step === "done" ? [["next", last ? "Again" : "Next", last ? "Start again" : "Next round"]] : v.choices;

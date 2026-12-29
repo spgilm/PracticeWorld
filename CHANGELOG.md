@@ -4,6 +4,18 @@ The short version for visitors is the [What's new](https://practiceworld.onrende
 
 ## December 28, 2026
 
+- **Grocery trip.** Shop from my list and our home’s list with one cart. See a sale for two, a smaller bag and what is sold out, keep money for the bus, and get the rest at another shop.
+
+- **At the checkout.** Change which thing you leave behind. Ask about a price that doesn’t match the shelf, pick a paper bag or a free box, look before you pay twice, and ask about a refund that isn’t there yet.
+
+- **Order at the counter.** See what to do when the last sandwich is gone or your ride comes early. Order for two, find the right number and say when something is missing.
+
+- **Can I borrow some money?** Get part of it back, make it a gift, or share the cost of bowling when a friend can’t come.
+
+- **Savings jar.** Skip a week and keep what you saved, or save for two things.
+
+- **Show where it hurts.** The mouth and the throat each have their own place to tap.
+
 - **One look everywhere.** Every screen now uses the same colors, corners, buttons and letters. The main step is the one filled green button, what you picked has a thick edge, and a dark button shows where you are. The letters are made for low vision. Dark, High contrast, Calm and Larger text still work.
 
 - **Checkers.** The board has its dark and light squares, also in Dark.

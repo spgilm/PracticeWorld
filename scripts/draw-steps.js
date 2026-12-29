@@ -295,13 +295,16 @@ const TRIPS = {
   },
   orderCounter: {
     open: "openOrder",
-    presses: "order soup here next ask check next tell",
+    presses: "order soup here next ask check next tell next menu soup packed next give change point mine roll",
     also: [
       "ask sandwich go next ask other next eat",
       "time ready order salad here next ask check next leave leave",
       "order salad go",
       "order soup go",
-      "order sandwich here"
+      "order sandwich here",
+      "order salad go next ask check next tell next menu salad stay next give keep mine less",
+      "order salad go next ask check next tell next menu salad packed next give change mine less",
+      "order salad go next ask check next tell next leave next give keep mine roll"
     ]
   },
   callWork: {
@@ -311,11 +314,16 @@ const TRIPS = {
   },
   lendMoney: {
     open: "openLendMoney",
-    presses: "when yes next first firm next no later trust bank",
+    presses: "when yes next first firm next no later trust bank next lend write next ok ok",
     also: [
       "no next yes next together later bank trust",
       "yes next no time next together later bank private",
-      "when no next no firm next no later trust alone"
+      "when no next no firm next no later trust alone",
+      "no next yes next no later bank private next gift sit next less ok ok",
+      "no next yes next no later bank private next gift welcome next ok one ok",
+      "no next yes next no later bank private next lend ok next ok later",
+      "no next yes next no later bank private next lend when next no",
+      "no next yes next no later bank private next no"
     ]
   },
   strangeCall: {
@@ -354,8 +362,13 @@ const TRIPS = {
   },
   payCheckout: {
     open: "openPayCheckout",
-    presses: "end belt card cover take next remove chicken pay next show take",
-    also: ["end belt cash count take next remove coffee pay next home", "end belt cash put take next remove shampoo pay"]
+    presses: "end belt card cover take next remove chicken pay next show take next ask keep paper card look take next ask coffee",
+    also: [
+      "end belt cash count take next remove coffee pay next home next ask skip box card look take next ask home",
+      "end belt cash put take next remove shampoo swap coffee swap chicken pay next home next ask keep none card look take next wait",
+      "end belt card cover take next remove chicken pay next home next ask keep box card look take",
+      "end belt card cover take next remove chicken pay next home next skip none card look take"
+    ]
   },
   crossStreet: {
     open: "openCrossStreet",

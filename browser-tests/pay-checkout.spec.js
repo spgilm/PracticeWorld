@@ -28,7 +28,9 @@ test("At the checkout on a 390 pixel phone",async({page})=>{
   await expect(screen.locator("input")).toHaveCount(0);
   await tap("cover take next pay");
   await expect(say).toContainText("take something off");
-  await tap("remove coffee");
+  await tap("remove shampoo swap");
+  await expect(say).toContainText("The shampoo is back");
+  await tap("coffee");
   await expect(say).toContainText("$16");
   await tap("pay next show take");
   await expect(say).toContainText("got $4 back");
@@ -58,6 +60,14 @@ test("At the checkout by keyboard with reduced motion",async({page})=>{
   await press("put take next remove shampoo pay next home");
   await expect(say).toContainText("another day");
   await press("next");
+  await expect(say).toContainText("The tag on the shelf said $4.50");
+  await press("ask keep paper card again");
+  await expect(say).toContainText("you’d pay twice");
+  await press("look take");
+  await expect(say).toContainText("You paid $11.60 one time");
+  await press("next ask both");
+  await expect(say).toContainText("You have $16. The $7 isn’t there yet.");
+  await press("coffee next");
   await expect(say).toContainText("Two people");
 });
 

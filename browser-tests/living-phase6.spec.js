@@ -104,12 +104,13 @@ test("skip a week and divide one deposit between two jars (579, 580)",async({pag
   await press("Skip next week");
   await expect(d).toContainText("Your $5 stays.");
   await expect(d).toContainText("about 10 more weeks");
-  await press("Skip next week");
+  // The check mark of a pressed button is part of its name for Playwright, so this one is found by its words.
+  await d.getByRole("button",{name:/Skip next week/}).click();
   await press("Save for two things");
   await expect(d).toContainText("Both jars together: $5.");
   await press("Add $5 (pretend)");
   await press("$1 more for A day at the lake"); await press("$1 more for A day at the lake");
-  await expect(d).toContainText("Headphones $3 · A day at the lake $2 · Together $5");
+  await expect(d).toContainText("Headphones: $3. A day at the lake: $2. Together: $5.");
   await press("Put it in the jars");
   await expect(d).toContainText("Both jars together: $10.");
   await press("Put both jars together");

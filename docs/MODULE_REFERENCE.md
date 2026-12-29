@@ -539,8 +539,8 @@ A file named `ui-….js` draws screens. The others hold rules, words or pictures
 
 | File | What it is |
 | --- | --- |
-| [lend-money.js](../src/lend-money.js) | Lending to a friend, keeping a card private and reporting a charge. All amounts are fictional. |
-| [ui-lend-money.js](../src/ui-lend-money.js) | Sam’s bus, the cash left for a movie, and a practice call where the player keeps the card. |
+| [lend-money.js](../src/lend-money.js) | Lending to a friend, keeping a card private, a gift or a loan, and sharing a cost. All amounts are fictional whole dollars, or cents where a share isn't whole. |
+| [ui-lend-money.js](../src/ui-lend-money.js) | Sam’s bus, the cash left for a movie, a practice call where the player keeps the card, lunch money for Omar and a cost to share. |
 
 ### `strangeCall`
 
@@ -567,8 +567,8 @@ A file named `ui-….js` draws screens. The others hold rules, words or pictures
 
 | File | What it is |
 | --- | --- |
-| [order-counter.js](../src/order-counter.js) | Make a choice, check ingredients and speak up when an order is different. |
-| [ui-order-counter.js](../src/ui-order-counter.js) | Order at the counter with the player's own character, touch targets and keyboard choices. |
+| [order-counter.js](../src/order-counter.js) | Make a choice, check ingredients, speak up when an order is different, and change plans when something runs out or a friend writes. Prices are fictional whole dollars. |
+| [ui-order-counter.js](../src/ui-order-counter.js) | Order at the counter, change an order and find the right one, with the player's own character, touch targets and keyboard choices. |
 
 ### `callWork`
 
@@ -602,8 +602,8 @@ A file named `ui-….js` draws screens. The others hold rules, words or pictures
 
 | File | What it is |
 | --- | --- |
-| [pay-checkout.js](../src/pay-checkout.js) | Three trips to Mei's checkout. All money is fictional and counted in cents. |
-| [ui-pay-checkout.js](../src/ui-pay-checkout.js) | Join the line, pay and read a receipt at Mei's checkout. Only what was paid for goes in the bag, and the receipt stays in Mei's hand until the player takes it. |
+| [pay-checkout.js](../src/pay-checkout.js) | Five trips to Mei's checkout: paying, a budget, a receipt, a price that doesn't match and a refund. All money is fictional and counted in cents. |
+| [ui-pay-checkout.js](../src/ui-pay-checkout.js) | Join the line, pay, read a receipt, check a price and ask about a refund at Mei's checkout. Only what was paid for goes in the bag, and the receipt stays in Mei's hand until the player takes it. |
 
 ### Paint studio (`paintStudio`)
 

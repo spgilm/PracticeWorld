@@ -68,3 +68,35 @@ test("reporting the charge uses the bank’s phone number on the card, with help
   assert.match(view(take(missing,"trust alone")).words,/gives you space/);
 });
 test("a press from another turn has no effect",()=>walk.strayPress(1,"give"));
+test("a part that comes back is counted apart from what is left (576)",()=>{
+  const part=take(start(3),"lend");
+  assert.deepEqual(trip.loan(part),{back:4,left:5});
+  assert.equal(trip.loan(part).back+trip.loan(part).left,trip.LUNCH);
+  for(const end of ["ok","write","when"]){
+    const words=view(take(part,end)).words;
+    assert.match(words,/\$4/); assert.match(words,/\$5/); assert.doesNotMatch(words,/\$9/);
+  }
+});
+test("a gift is picked before the money is handed over, and nothing is owed on Friday (577)",()=>{
+  const ask=start(3);
+  assert.deepEqual(view(ask).choices.map(c=>c[0]),["lend","gift","no"]);
+  const friday=take(ask,"gift");
+  assert.deepEqual(trip.loan(friday),{back:0,left:0});
+  assert.match(view(friday).words,/It was a gift.*owes you nothing/);
+  for(const end of ["welcome","sit"]) assert.doesNotMatch(view(take(friday,end)).words,/\$/);
+  assert.match(view(take(ask,"no")).words,/keep your \$9/);
+});
+test("when a friend drops out, the new share is shown again before anyone pays (578)",()=>{
+  const share=start(4), after=take(share,"ok");
+  assert.deepEqual(trip.plan(share),{price:2400,people:3,share:800});
+  assert.deepEqual(trip.plan(after),{price:2400,people:2,share:1200});
+  assert.match(view(after).words,/Alex can’t come.*\$12 each.*Nobody has paid yet/);
+  assert.match(view(take(after,"one")).words,/One game is \$15.*\$7\.50 each.*Nobody has paid yet/);
+  assert.match(view(take(share,"less")).words,/\$15.*\$5 each/);
+  walk.everyStep((state,round)=>{
+    if(round!==4) return;
+    const {price,people,share}=trip.plan(state);
+    assert.ok(Number.isInteger(share)); assert.equal(share*people,price,"the shares add up at "+state.step);
+  });
+  assert.match(view(take(after,"later")).words,/Nobody paid/);
+});

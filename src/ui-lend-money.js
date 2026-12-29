@@ -1,4 +1,4 @@
-/** ui-lend-money.js — Sam’s bus, the cash left for a movie, and a practice call where the player keeps the card. */
+/** ui-lend-money.js — Sam’s bus, the cash left for a movie, a practice call where the player keeps the card, lunch money for Omar and a cost to share. */
 /** @param {number} [round] Which situation to open first, from 0. */
 function openLendMoney(round) {
   "use strict";
@@ -90,13 +90,89 @@ function openLendMoney(round) {
       speech
     );
   }
+  /** A bill with an amount on it, at x, y. A longer amount gets smaller letters. */
+  const bill = (x, y, t, w = 122) =>
+    rect(x, y, w, 84, ink, 12) + rect(x + 6, y + 6, w - 12, 72, "#b5e5bb", 8) + words(x + w / 2, y + 57, t, t.length > 3 ? 36 : 44);
+  /** A small paper with a word and an amount under it. What came back and what is left each have their own. */
+  const slip = (x, name, amount) => sheet(x, 170, 128, 118, words(x + 64, 216, name, 28) + words(x + 64, 265, amount, 42));
+  /** A small table with two plates, and a chair for each person who doesn't bring their own. */
+  const lunchTable =
+    rect(244, 240, 228, 14, "#7b5237", 5) +
+    rect(350, 254, 16, 72, "#5f3d28") +
+    rect(318, 322, 80, 10, "#5f3d28", 4) +
+    [296, 420]
+      .map(
+        x =>
+          `<ellipse cx="${x}" cy="236" rx="38" ry="9" fill="#fffdf1" stroke="${ink}" stroke-width="4"/>` +
+          rect(x - 24, 216, 48, 17, "#efb464", 8)
+      )
+      .join("");
+  /** Omar's lunch. A gift has a bow and nothing left to pay; a loan keeps what came back apart from what is left. */
+  function lunch(state) {
+    const { step, ending, how } = state,
+      { back, left } = lendMoneyTrip.loan(state),
+      cafe = room("cafe", "#b8a48e");
+    if (ending === "sit")
+      return (
+        cafe +
+        (playerWheels() ? "" : tripArt.chair(150)) +
+        tripArt.chair(576) +
+        person("Player", 150, playerWheels() ? 335 : 322, 245, true) +
+        person("Omar", 576, 322, 245, true) +
+        lunchTable +
+        says("Good lunch!", 576, 150, 50)
+      );
+    const both = cafe + player() + person("Omar", 590, 335, 245);
+    if (step === "lunch" || ending === "nolunch")
+      return both + bill(ending ? 206 : 300, 187, "$" + lendMoneyTrip.LUNCH) + says(ending ? "OK." : "Lunch money?", 590);
+    if (how === "gift")
+      return (
+        both +
+        rect(300, 176, 122, 96, ink, 12) +
+        rect(306, 182, 110, 84, "#b5e5bb", 8) +
+        `<path d="M361 176q-44 -40 -48 -8t48 8q44 -40 48 -8t-48 8" fill="${tripArt.red}" stroke="${ink}" stroke-width="4"/>` +
+        rect(355, 176, 12, 96, tripArt.red) +
+        sheet(296, 282, 130, 50, words(361, 316, "A gift", 28)) +
+        (ending ? mine("Any time!") : says("Thank you!", 590))
+      );
+    return (
+      both +
+      slip(204, "Back", "$" + back) +
+      slip(346, "Left", "$" + left) +
+      says(ending === "when" ? "Tuesday." : ending ? "Thanks!" : "Here’s $" + back + ".", 590)
+    );
+  }
+  /** Three friends or two, the price for all of them, and one share for each. The shares always add up to the price. */
+  function bowling(state) {
+    const { ending } = state,
+      { price, people, share } = lendMoneyTrip.plan(state),
+      money = lendMoneyTrip.dollars,
+      w = people === 3 ? 90 : 118;
+    const pin = x =>
+      `<path d="M${x} 118q-12 0 -9 20q3 12 -4 24q-8 18 -3 34h32q5 -16 -3 -34q-7 -12 -4 -24q3 -20 -9 -20Z" fill="#fff" stroke="${ink}" stroke-width="4"/>` +
+      rect(x - 8, 141, 16, 6, tripArt.red);
+    const lane = pin(236) + pin(272) + pin(308) + circle(362, 172, 25, "#4a3b84") + circle(354, 164, 4, paper) + circle(366, 162, 4, paper);
+    const total = sheet(206, 14, 192, 78, words(302, 66, (state.cheap ? "Game " : "Lane ") + money(price), 32));
+    const shares = Array.from({ length: people }, (_, i) => bill(206 + i * (w + 8), 214, money(share), w)).join("");
+    return (
+      room("centerhall", "#b9a78f") +
+      player() +
+      person("Nia", 566, 330, 238) +
+      (people === 3 ? person("Alex", 656, 336, 246) : "") +
+      lane +
+      total +
+      (ending === "out" || ending === "later" ? "" : shares) +
+      (ending ? says(ending === "bowl" ? "Let’s bowl!" : "OK!", 566) : "")
+    );
+  }
   hobbyPlay.conversation({
     id: "lend-money",
     title: "Can I borrow some money?",
     round,
     trip: lendMoneyTrip,
-    scene: state => [bus, movie, card][state.round](state),
+    scene: state => [bus, movie, card, lunch, bowling][state.round](state),
     story: ["I lost my bank card", "skill-bank-lost"],
+    storyRound: 2,
     source: [
       "Lending money to friends and family",
       "https://www.consumerfinance.gov/consumer-tools/educator-tools/adult-financial-education/tips-for-managing-family-lending-and-borrowing/"

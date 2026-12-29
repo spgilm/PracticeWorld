@@ -2,7 +2,7 @@
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { start, view, choose } = require("../src/order-counter.js");
+const trip = require("../src/order-counter.js"), { start, view, choose } = trip;
 
 /** Follow an accepted path and guard against accidentally treating a hint as progress. */
 function take(state, ids) {
@@ -67,9 +67,8 @@ test("getting soup, keeping a wanted salad and actually leaving are all endings"
   for(const [path,words] of [["tell",/soup you ordered/],["eat",/meets your needs.*keep it/],["leave tell",/soup you ordered/],["leave leave",/decide to leave/]]){
     const end=take(mix,path);
     assert.equal(end.step,"done");
-    assert.ok(view(end).last);
     assert.match(view(end).words,words);
-    assert.deepEqual(take(end,"next"),start());
+    assert.deepEqual(take(end,"next"),start(3));
   }
 });
 test("the right soup waits at the height of the player's hand, and the lower counter is always there (882)",()=>{
@@ -82,5 +81,49 @@ test("the right soup waits at the height of the player's hand, and the lower cou
     assert.ok(art.includes('<rect x="326" y="214" width="150" height="13"'),mobility+" lower counter");
     // Hands on a walker stay on the walker.
     assert.equal(art.includes(reach),hand,mobility+" reach");
+  }
+});
+
+test("when the last sandwich is gone I can see the menu again or leave, and nobody picks for me (571)",()=>{
+  const gone=start(3);
+  assert.match(view(gone).words,/last one is gone.*didn’t pay/);
+  assert.equal(take(gone,"menu").meal,undefined,"nothing is picked in its place");
+  hint(take(gone,"menu"),"sandwich",/Soup and salad are still here/);
+  for(const way of ["leave","menu leave"]) assert.match(view(take(gone,way)).words,/didn’t order, so you didn’t pay/);
+});
+test("a change to takeout keeps the same meal and never orders again (574)",()=>{
+  for(const meal of ["soup","salad"]){
+    const table=take(start(3),"menu "+meal), bag=take(table,"packed");
+    assert.equal(bag.meal,meal);
+    assert.match(view(bag).words,new RegExp("same "+meal+" in a bag.*don’t order or pay again"));
+    assert.match(view(take(table,"stay")).words,new RegExp("finish your "+meal));
+    assert.deepEqual(take(bag,"next"),start(4));
+  }
+});
+test("changing the second bag leaves the first one as it was (572)",()=>{
+  const bags=take(start(4),"give");
+  assert.deepEqual(trip.bags(bags),["soup","salad"]);
+  assert.deepEqual(trip.bags(take(bags,"change")),["soup","sandwich"]);
+  assert.deepEqual(trip.bags(take(bags,"keep")),["soup","salad"]);
+});
+test("I match my slip to one of two numbers that look alike, or ask Morgan to show me (573)",()=>{
+  assert.deepEqual([trip.mine,trip.theirs],[36,63]);
+  const number=take(start(4),"give change");
+  hint(number,"theirs",/says 63.*slip says 36/);
+  assert.match(view(take(number,"point")).words,/by order 36.*Order 63 stays/);
+  assert.equal(take(number,"mine").step,"missing");
+  assert.equal(take(number,"point mine").step,"missing");
+});
+test("only the missing roll changes: it comes, or its money comes back (575)",()=>{
+  for(const [change,second] of [["change","sandwich"],["keep","salad"]]){
+    const missing=take(start(4),"give "+change+" mine"), whole=trip.prices.soup+trip.prices[second];
+    assert.equal(trip.bill(missing),whole+trip.prices.roll);
+    const roll=take(missing,"roll"), less=take(missing,"less");
+    assert.equal(trip.bill(roll),whole+trip.prices.roll);
+    assert.equal(trip.bill(less),whole);
+    assert.deepEqual(trip.bags(less),trip.bags(missing));
+    assert.match(view(less).words,/\$2 back.*paid \$14.*keep the rest/);
+    assert.ok(view(roll).last);
+    assert.deepEqual(take(less,"next"),start());
   }
 });

@@ -1,4 +1,4 @@
-/** ui-order-counter.js — Order at the counter with the player's own character, touch targets and keyboard choices. */
+/** ui-order-counter.js — Order at the counter, change an order and find the right one, with the player's own character, touch targets and keyboard choices. */
 function openOrder() {
   "use strict";
   const trip = orderTrip,
@@ -76,8 +76,50 @@ function openOrder() {
           tap("tell", "Ask for the soup I paid for", "Ask", 120, 199, 128),
           tap("leave", "I still want to leave", "Leave", 540, 175, 160)
         ];
+      case "gone":
+        return [tap("menu", "See the menu again", "Menu", 160, 260, 290), tap("leave", "Leave without food", "Leave", 470, 240, 290)];
+      case "rest":
+        return [
+          tap("soup", "Order soup", "Soup", 150, 160, 167),
+          tap("salad", "Order a salad", "Salad", 336, 160, 167),
+          tap("leave", "Leave without food", "Leave", 536, 176, 160)
+        ];
+      case "table":
+        return [
+          tap("stay", "Eat here and ask my ride to wait", "Eat here", 8, 330, 160),
+          tap("packed", "Ask Morgan for a bag", "Get a bag", 372, 338, 120)
+        ];
+      case "pair":
+        return [tap("give", "Give Morgan both cards", "Give both", 176, 330, 150)];
+      case "bags":
+        return [
+          tap("keep", "Keep both bags as they are", "Keep both", 140, 262, 128),
+          tap("change", "Ask Morgan to change bag 2", "Change bag 2", 410, 304, 128)
+        ];
+      case "number":
+        return [
+          tap("mine", "Take order " + trip.mine, String(trip.mine), 138, 160, 160),
+          tap("theirs", "Take order " + trip.theirs, String(trip.theirs), 306, 160, 160),
+          tap("point", "Ask Morgan to show me my order", "Show me", 474, 238, 78)
+        ];
+      case "point":
+        return [tap("mine", "Take order " + trip.mine, "Take " + trip.mine, 118, 200, 160)];
+      case "missing":
+        return [
+          tap("roll", "Wait for the roll", "Wait", 150, 236, 90),
+          tap("less", "Ask for the money back for the roll", "Money back", 402, 306, 160)
+        ];
       case "done":
-        return [tap("next", last ? "Start again" : "Next round", last ? "Again" : "Next", state.ending === "here" ? 435 : 252, 216, 241)];
+        return [
+          tap(
+            "next",
+            last ? "Start again" : "Next round",
+            last ? "Again" : "Next",
+            ["here", "stay"].includes(state.ending) ? 435 : 252,
+            216,
+            241
+          )
+        ];
     }
   }
   const bubble = hobbyPlay.bubble;
@@ -117,20 +159,21 @@ function openOrder() {
     rect(-91, -62, 182, 23, "#b96a32", 6) +
     rect(-61, -24, 122, 95, white, 12) +
     meal(kind, 0, 32, 0.55);
+  /** One picture card on the menu board, with its word under it when it has one. */
+  function dishCard(kind, x, w, word = "") {
+    const height = word ? 126 : 170;
+    return at(
+      x,
+      165,
+      rect(-w / 2, 0, w, height, ink, 18) +
+        rect(6 - w / 2, 6, w - 12, height - 12, white, 14) +
+        meal(kind, 0, word ? 52 : 96, word ? 0.5 : 0.79) +
+        (word ? text(0, 111, word, 31) : "")
+    );
+  }
   /** Three picture cards. Keep each dish directly above its own touch label when choosing a meal. */
   function menu(names) {
-    /** One picture card on the menu board, with its word under it. */
-    const card = (kind, word, x, w) => {
-      const height = names ? 126 : 170;
-      return at(
-        x,
-        165,
-        rect(-w / 2, 0, w, height, ink, 18) +
-          rect(6 - w / 2, 6, w - 12, height - 12, white, 14) +
-          meal(kind, 0, names ? 52 : 96, names ? 0.5 : 0.79) +
-          (names ? text(0, 111, word, 31) : "")
-      );
-    };
+    const card = (kind, word, x, w) => dishCard(kind, x, w, names ? word : "");
     return card("soup", "Soup", 226, 150) + card("sandwich", "Sandwich", 432, 230) + card("salad", "Salad", 637, 150);
   }
   const label = at(
@@ -154,6 +197,16 @@ function openOrder() {
     rect(277, 272, 10, 38, "#6f4630", 3) +
     rect(343, 272, 10, 38, "#6f4630", 3);
   const reply = (words, w = 292) => bubble(words, 482 - w, 18, w, 549, 88);
+  /** The way out, at the right. */
+  const exit = at(
+    621,
+    253,
+    rect(-77, -86, 154, 172, ink, 9) +
+      rect(-69, -78, 138, 156, "#c4e6ed", 5) +
+      text(0, -23, "Exit", 38) +
+      rect(-69, 34, 138, 44, "#b0c6b0", 0) +
+      '<circle cx="43" cy="12" r="10" fill="#16344c"/>'
+  );
   /** A receipt for the soup stays beside the salad as long as the order is mixed up. */
   function mixed() {
     return (
@@ -166,15 +219,7 @@ function openOrder() {
         rect(-88, -104, 176, 208, ink, 14) + rect(-82, -98, 164, 196, white, 10) + text(0, -50, "Soup", 40) + meal("soup", 0, 36, 0.85)
       ) +
       plate("salad", 428, 286) +
-      at(
-        621,
-        253,
-        rect(-77, -86, 154, 172, ink, 9) +
-          rect(-69, -78, 138, 156, "#c4e6ed", 5) +
-          text(0, -23, "Exit", 38) +
-          rect(-69, 34, 138, 44, "#b0c6b0", 0) +
-          '<circle cx="43" cy="12" r="10" fill="#16344c"/>'
-      )
+      exit
     );
   }
   /** The lower part of the counter, at the height of someone sitting. It is always there, for anyone who wants it (882). */
@@ -196,9 +241,118 @@ function openOrder() {
       cafe + ledge + dish + person("Player", 268, 339, 238, false, holds ? undefined : "rest|out", "right") + reply("My mistake.", 271)
     );
   }
+  /** The player in the doorway, on the way out. */
+  const leaving = () =>
+    cafe +
+    rect(7, 10, 201, 341, ink, 10) +
+    rect(18, 21, 179, 319, "#c4e6ed", 5) +
+    rect(18, 241, 179, 99, "#b0c6b0", 0) +
+    text(106, 66, "Exit", 38) +
+    person("Player", 108, 339, 238);
+  /** A bag for one person, with its number and what is in it. */
+  const numbered = (n, kind, x) =>
+    at(
+      x,
+      248,
+      bag(kind) + '<circle cx="-72" cy="-54" r="27" fill="#ffdc76" stroke="#16344c" stroke-width="5"/>' + text(-72, -42, n, 34),
+      0.9
+    );
+  /** One order on the counter, under its number. Only the player's own shows what is in it; the other one is closed. */
+  const order = (n, x) =>
+    (n === trip.mine
+      ? at(x - 34, 270, bag("soup"), 0.5) + at(x + 34, 278, bag(trip.bags(state)[1]), 0.5)
+      : at(
+          x,
+          276,
+          rect(-86, -60, 172, 152, "#874921", 9) +
+            rect(-80, -56, 160, 141, "#f2c583", 7) +
+            '<path d="M-37 -50V-65Q-37 -113 0 -113T37 -65V-50" stroke="#80401f" stroke-width="10" fill="none" stroke-linecap="round"/>' +
+            rect(-91, -62, 182, 23, "#b96a32", 6),
+          0.55
+        )) +
+    rect(x - 58, 160, 116, 62, ink, 12) +
+    text(x, 206, n, 46, "#ffdc76");
+  /** The player's own slip, always in the same corner. */
+  const slip = rect(12, 12, 176, 78, ink, 12) + rect(18, 18, 164, 66, white, 8) + text(100, 63, "Slip " + trip.mine, 36);
+  const rollArt =
+    '<ellipse rx="42" ry="25" fill="#e0a455" stroke="#85472d" stroke-width="5"/><path d="M-16 -13l8 15M4 -16l8 15" stroke="#fcdf98" stroke-width="6" stroke-linecap="round"/>';
+  /** What a friend or the ride writes, on a phone at the top. */
+  const writes = (who, words, x, w) =>
+    rect(x, 4, w, 98, ink, 16) +
+    rect(x + 7, 11, w - 14, 84, "#eef4f5", 10) +
+    text(x + w / 2, 42, who, 25, teal) +
+    text(x + w / 2, 80, words, 29);
+  /** Round 4: the last sandwich is gone, and a ride that comes early. The same meal goes from the plate into the bag. */
+  function goneScene() {
+    const { step, ending, meal: kind } = state,
+      base = cafe + player;
+    if (step === "gone")
+      return (
+        base +
+        menu(true) +
+        // The empty place on the menu says so in words, not only with a line through it.
+        rect(317, 165, 230, 126, ink, 18) +
+        rect(323, 171, 218, 114, "#e4e7ea", 14) +
+        text(432, 220, "Sandwich", 31, "#44546a") +
+        text(432, 262, "All gone", 33) +
+        reply("Sorry!", 200)
+      );
+    if (ending === "nothing") return leaving();
+    if (step === "rest") return base + dishCard("soup", 230, 150) + dishCard("salad", 416, 150) + exit;
+    if (ending === "packed") return base + reply("Same food, to go.", 372) + at(389, 227, bag(kind), 1.15);
+    return (
+      cafe +
+      (hobbyPlay.playerWheels() ? "" : chair) +
+      person("Player", 315, 299, 263, true) +
+      plate(kind, 139, 215) +
+      (step === "table" ? writes("My ride", "I’m early!", 214, 210) : writes("Me", "10 minutes", 214, 210))
+    );
+  }
+  /** Round 5: two bags for two people. Only the second one changes, and only because Nia asked. */
+  function pairScene() {
+    const { step, ending } = state,
+      base = cafe + player,
+      second = trip.bags(state)[1];
+    if (step === "pair") return base + dishCard("soup", 250, 156, "Me") + dishCard("salad", 430, 156, "Nia") + reply("Two orders?", 280);
+    if (step === "bags") return base + numbered(1, "soup", 284) + numbered(2, second, 566) + writes("Nia", "A sandwich?", 176, 240);
+    if (step === "number" || step === "point")
+      return (
+        base +
+        slip +
+        order(trip.theirs, 386) +
+        (step === "point" ? rect(128, 148, 180, 182, "#ffdc76", 20) + rect(136, 156, 164, 166, "#fffef7", 14) : "") +
+        order(trip.mine, 218) +
+        (step === "point" ? reply("This one.", 230) : "")
+      );
+    // The receipt lists what was paid for. The roll is the only line that changes.
+    const line = (y, name, dollars) =>
+      `<text x="172" y="${y}" font-size="28" font-weight="700" fill="${ink}">${name}</text><text x="366" y="${y}" font-size="28" font-weight="700" text-anchor="end" fill="${ink}">$${dollars}</text>`;
+    const gone = ending === "less";
+    const receipt =
+      rect(154, 96, 230, 214, ink, 12) +
+      rect(160, 102, 218, 202, white, 8) +
+      line(142, "Soup", trip.prices.soup) +
+      line(182, second[0].toUpperCase() + second.slice(1), trip.prices[second]) +
+      (gone ? line(222, "No roll", 0) : line(222, "Roll", trip.prices.roll)) +
+      rect(172, 238, 194, 4, ink) +
+      line(282, "Total", trip.bill(state));
+    const food = at(462, 262, bag("soup"), 0.62) + at(572, 262, bag(second), 0.62);
+    if (step === "missing")
+      return (
+        base +
+        receipt +
+        food +
+        `<ellipse cx="670" cy="292" rx="42" ry="25" fill="none" stroke="${ink}" stroke-width="5" stroke-dasharray="10 8"/>` +
+        text(670, 303, "?", 32)
+      );
+    return (
+      base + receipt + food + (gone ? "" : at(670, 292, rollArt)) + reply(gone ? "$" + trip.prices.roll + " back." : "Here it is!", 230)
+    );
+  }
   /** Each order and its package match what the player picked. The allergy round ends with a check, without eating. */
   function scene() {
     const { step, round, ending, meal: kind } = state;
+    if (round > 2) return round === 3 ? goneScene() : pairScene();
     const base = cafe + player;
     if (step === "menu") return base + menu(true) + reply(state.returning ? "Your turn." : "Hi there!", 240);
     if (step === "wait") return base + person("Kofi", 375, 338, 244) + reply("Hi, Kofi!", 223);
@@ -223,16 +377,7 @@ function openOrder() {
     }
     if (round === 1)
       return base + label + reply("Let’s check.", 270) + sign("Nuts?", 160) + (ending === "other" ? menuChoice() : plate("soup", 524, 282));
-    if (ending === "left")
-      return (
-        cafe +
-        rect(7, 10, 201, 341, ink, 10) +
-        rect(18, 21, 179, 319, "#c4e6ed", 5) +
-        rect(18, 241, 179, 99, "#b0c6b0", 0) +
-        text(106, 66, "Exit", 38) +
-        person("Player", 108, 339, 238) +
-        plate("salad", 553, 275)
-      );
+    if (ending === "left") return leaving() + plate("salad", 553, 275);
     if (ending === "tell") return handOver("soup");
     return base + plate("salad", 377, 274) + bubble("I’ll keep it.", 128, 24, 258, 96, 143);
   }
@@ -252,7 +397,8 @@ function openOrder() {
   function show() {
     const v = trip.view(state);
     title.textContent = state.round + 1 + " of " + trip.rounds.length + " · " + trip.rounds[state.round];
-    if (v.last && state.step === "done") side.append(story);
+    // The story is about the third round, an order that is wrong.
+    if (state.round === 2 && state.step === "done") side.append(story);
     else story.remove();
     draw(title.textContent + ". " + v.words, scene(), targets(v.last), v.message);
     tell(v.words);

@@ -1014,7 +1014,7 @@ function openMoney2() {
         other = move(j.other.goal, 100);
       const tell = () => {
         say.textContent =
-          j.goal + " " + dollars(whole - part) + " · " + j.other.goal + " " + dollars(part) + " · Together " + dollars(whole);
+          j.goal + ": " + dollars(whole - part) + ". " + j.other.goal + ": " + dollars(part) + ". Together: " + dollars(whole) + ".";
         first.disabled = part === 0;
         other.disabled = part === whole;
       };

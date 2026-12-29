@@ -54,7 +54,7 @@ test("one extra milk costs four dollars and it is fine to go home",()=>{
   assert.equal(v.total,700);
   assert.equal(v.refund,400);
   assert.match(C.view(follow(state,"home")).words,/another day/);
-  for(const route of ["show take","home"]) assert.deepEqual(follow(state,route+" next"),C.start());
+  for(const route of ["show take","home"]) assert.deepEqual(follow(state,route+" next"),C.start(3));
 });
 test("only what was paid for goes in the bag, and the receipt is Mei’s until the player takes it (888, 889)",()=>{
   const steps=require("../scripts/draw-steps.js").walk("payCheckout");
@@ -68,11 +68,11 @@ test("only what was paid for goes in the bag, and the receipt is Mei’s until t
     const done=steps.find(s=>/^You paid \$\d+\. You have/.test(s.words)&&!has(s,"item:"+removed)&&kept.every(id=>has(s,"item:"+id)));
     assert.ok(done,"a bag without "+removed);
   }
-  for(const s of steps.filter(s=>/^You paid \$\d+\. You have/.test(s.words))) assert.equal((s.art.match(/<!--item:/g)||[]).length,2,s.words);
+  for(const s of steps.filter(s=>/^You paid \$\d+\. You have .* You take your bag/.test(s.words))) assert.equal((s.art.match(/<!--item:/g)||[]).length,2,s.words);
 });
 test("the close view of the counter shows the same things, prices, total and what was taken off as the room view (895)",()=>{
   const steps=require("../scripts/draw-steps.js").walk("payCheckout"), near=steps.filter(s=>s.near);
-  assert.deepEqual([...new Set(near.map(s=>s.words.replace(/\$\d+/g,"$")))],["You have $. Your things cost $.","What do you want to take off? You have $.","“No problem,” says Mei. Now it’s $."]);
+  assert.deepEqual([...new Set(near.map(s=>s.words.replace(/\$\d+/g,"$").replace(/^The \w+ is back\. /,"")))],["You have $. Your things cost $.","What do you want to take off? You have $.","“No problem,” says Mei. Now it’s $."]);
   assert.ok(steps.every(s=>!s.near||/take off|cost|No problem/.test(s.words)));
   const marks=(art,kind)=>[...art.matchAll(new RegExp("<!--"+kind+":(\\w+)-->","g"))].map(m=>m[1]).sort();
   const shows=(s,art,words)=>art.includes(">"+words+"<")||s.targets.some(t=>t.tag===words);
@@ -90,4 +90,69 @@ test("the close view of the counter shows the same things, prices, total and wha
   }
   // What was taken off is in sight in both views, never as something being bought.
   for(const s of near.filter(s=>/No problem/.test(s.words))) assert.equal(marks(s.art,"aside").length,1,s.words);
+});
+
+test("I can put back what I took off and pick again, and the last choice counts (566)",()=>{
+  const pay=follow(C.start(1),"remove coffee"), again=follow(pay,"swap");
+  assert.equal(C.view(again).total,2400,"the coffee is back on the bill");
+  assert.match(C.view(again).words,/The coffee is back/);
+  const last=follow(again,"shampoo"), v=C.view(last);
+  assert.equal(v.total,1700);
+  assert.deepEqual(v.items,["chicken","coffee"]);
+  assert.match(C.view(follow(last,"pay")).words,/paid \$17/);
+});
+test("a corrected price and a left item each give their own receipt (569)",()=>{
+  const tag=C.start(3);
+  assert.equal(C.view(tag).total,400+300+550);
+  const asked=follow(tag,"ask");
+  assert.equal(C.view(asked).total,400+300+C.shelfPrice);
+  const end=way=>C.view(follow(tag,way+" none card look take"));
+  assert.match(end("ask keep").words,/paid \$11\.50 one time.*soup \$4\.50/);
+  for(const way of ["skip","ask skip"]){
+    assert.match(end(way).words,/paid \$7 one time/);
+    assert.doesNotMatch(end(way).words,/soup/);
+  }
+});
+test("a paper bag is on the bill once, and a used box or no bag is free (568)",()=>{
+  const sack=follow(C.start(3),"ask keep"), before=C.view(sack).total;
+  for(const [kind,extra] of [["paper",C.bagPrice],["box",0],["none",0]]){
+    let state=follow(sack,kind);
+    for(const id of ["card","look","take"]){
+      const v=C.view(state);
+      assert.equal(v.total,before+extra,kind+" at "+state.step);
+      assert.equal(v.lines.filter(([line])=>line==="bag").length,extra?1:0);
+      state=follow(state,id);
+    }
+    assert.equal(C.view(state).total,before+extra);
+  }
+});
+test("after the reader stops I look at the screen first, and I pay one time (567)",()=>{
+  const stopped=follow(C.start(3),"skip box card"), total=C.view(stopped).total;
+  stays(stopped,"again",/Look first.*pay twice/);
+  stays(stopped,"take",/didn’t say/);
+  const paid=follow(stopped,"look");
+  assert.match(C.view(paid).words,/“Paid” one time.*don’t need to pay again/);
+  assert.equal(C.view(paid).total,total);
+});
+test("a refund on its way is never money I can spend today (570)",()=>{
+  const late=C.start(4);
+  assert.equal(C.view(late).have,C.onCard);
+  const status=follow(late,"ask");
+  assert.match(C.view(status).words,/isn’t there yet.*\$16 today/);
+  assert.ok(C.prices.coffee+C.prices.chicken<=C.onCard+C.pending&&C.prices.coffee+C.prices.chicken>C.onCard,"only the refund would make it enough");
+  stays(status,"both",/That’s \$17.*\$16.*isn’t there yet/);
+  const bought=follow(status,"coffee");
+  assert.equal(C.view(bought).have,C.onCard-C.prices.coffee);
+  for(const route of ["ask coffee","ask home","wait"]){
+    const end=follow(late,route);
+    assert.match(C.view(end).words,/\$7 is still on its way/);
+    assert.ok(C.view(end).last);
+    assert.deepEqual(follow(end,"next"),C.start());
+  }
+});
+test("the new rounds draw what was bought in the bag or the box it was put in",()=>{
+  const steps=require("../scripts/draw-steps.js").walk("payCheckout"), ends=steps.filter(s=>/one time\. Your receipt/.test(s.words));
+  assert.ok(ends.length>=3);
+  for(const s of ends) for(const id of ["milk","bread","soup"]) assert.equal(s.art.includes("<!--item:"+id+"-->"),s.words.includes(id+" "),s.words+" "+id);
+  for(const s of steps.filter(s=>/reader stopped|Hold your card/.test(s.words))) assert.doesNotMatch(s.art,/>Paid /,"nothing says Paid yet");
 });

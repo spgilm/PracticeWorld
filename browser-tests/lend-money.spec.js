@@ -27,6 +27,15 @@ test("asking about repayment, lending, and getting help with a separate practice
   await tap("trust bank");
   await expect(say).toContainText("With Lee beside you");
   await expect(screen.getByRole("button",{name:"I lost my bank card",exact:true})).toBeVisible();
+  await tap("next lend");
+  await expect(picture).toContainText("Back");
+  await expect(picture).toContainText("$4");
+  await expect(picture).toContainText("$5");
+  await tap("write next ok");
+  await expect(say).toContainText("Nobody has paid yet");
+  await expect(picture).toContainText("$12");
+  await tap("one ok");
+  await expect(say).toContainText("each pay $7.50");
   await tap("next");
   await expect(say).toContainText("Sam");
 });

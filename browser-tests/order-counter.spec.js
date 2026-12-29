@@ -44,6 +44,12 @@ test("Order at the counter on a 390 pixel phone",async({page})=>{
   await tap("tell");
   await expect(say).toContainText("the soup you ordered");
   await expect(screen.getByRole("button",{name:"My order is wrong"})).toBeVisible();
+  await tap("next menu soup packed");
+  await expect(say).toContainText("same soup in a bag");
+  await tap("next give change theirs");
+  await expect(say).toContainText("Your slip says 36");
+  await tap("point mine less");
+  await expect(say).toContainText("You paid $14");
   await tap("next order soup here");
   await expect(say).toContainText("soup to the table");
 });
@@ -74,7 +80,7 @@ test("Order at the counter by keyboard with reduced motion",async({page})=>{
   await expect(say).toContainText("reads the label with you");
   await press("next eat");
   await expect(say).toContainText("keep it");
-  await press("next");
+  await press("next leave next give keep mine roll next");
   await expect(keys.getByRole("button",{name:"I need more time"})).toBeFocused();
   await press("time ready order soup go next ask other next leave leave");
   await expect(say).toContainText("decide to leave");
