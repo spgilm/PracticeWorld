@@ -40,7 +40,7 @@ const findGame = (() => {
         ["sandwich", "Sandwich", "🥪"],
         ["leaf", "Leaf", "🍂"],
         ["butterfly", "Butterfly", "🦋"],
-        ["water", "Water bottle", "💧"],
+        ["water", "Water bottle", "💧‍🧴"],
         ["frisbee", "Flying disc", "🥏"]
       ]
     },

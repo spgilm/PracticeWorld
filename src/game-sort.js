@@ -10,14 +10,14 @@ const sortGame = (() => {
         ["colors", "Colors", "🌈"]
       ],
       items: [
-        ["white-tee", "White T-shirt", "👕", "lights", "White and pale things go together."],
+        ["white-tee", "White shirt", "👕‍⬜", "lights", "White and pale things go together."],
         ["jeans", "Blue jeans", "👖", "darks", "Jeans are dark."],
-        ["black-socks", "Black socks", "🧦", "darks", "Black is dark."],
-        ["white-towel", "White towel", "🧺", "lights", "White goes with lights."],
-        ["red-shirt", "Red shirt", "👚", "colors", "Bright colors can run, so they go with colors."],
-        ["green-hoodie", "Green hoodie", "🧥", "colors", "Bright colors go together."],
-        ["navy-pants", "Navy pants", "👖", "darks", "Navy is a dark color."],
-        ["cream-sweater", "Cream sweater", "🧶", "lights", "Cream is a light color."]
+        ["black-socks", "Black socks", "🧦‍⬛", "darks", "Black is dark."],
+        ["white-towel", "White towel", "🧺‍⬜", "lights", "White goes with lights."],
+        ["red-shirt", "Red shirt", "👕‍🟥", "colors", "Bright colors can run, so they go with colors."],
+        ["green-hoodie", "Green hoodie", "🧥‍🟩", "colors", "Bright colors go together."],
+        ["navy-pants", "Navy pants", "👖‍⬛", "darks", "Navy is a dark color."],
+        ["cream-sweater", "Cream sweater", "🧶‍👕", "lights", "Cream is a light color."]
       ]
     },
     recycling: {
@@ -28,10 +28,10 @@ const sortGame = (() => {
         ["compost", "Compost", "🌱"]
       ],
       items: [
-        ["can", "Soda can", "🥫", "recycle", "Clean cans are recycled."],
+        ["can", "Soda can", "🥫‍🥤", "recycle", "Clean cans are recycled."],
         ["peel", "Banana peel", "🍌", "compost", "Food scraps go in compost."],
-        ["bottle", "Plastic bottle", "🧴", "recycle", "Empty bottles are recycled."],
-        ["chip-bag", "Chip bag", "🛍️", "trash", "Shiny snack bags go in the trash."],
+        ["bottle", "Plastic bottle", "💧‍🧴", "recycle", "Empty bottles are recycled."],
+        ["chip-bag", "Chip bag", "🥔‍🛍️", "trash", "Shiny snack bags go in the trash."],
         ["coffee", "Coffee grounds", "☕", "compost", "Coffee grounds can be composted."],
         ["newspaper", "Newspaper", "📰", "recycle", "Paper is recycled."],
         ["wrapper", "Candy wrapper", "🍬", "trash", "Wrappers go in the trash."],
@@ -46,12 +46,12 @@ const sortGame = (() => {
         ["delicate", "Delicate", "🪶"]
       ],
       items: [
-        ["dark-jeans", "Dark jeans", "👖", "cold", "Cold water keeps dark colors from fading."],
-        ["towels", "White towels", "🧺", "warm", "Warm water gets towels clean."],
-        ["wool", "Wool sweater", "🧶", "delicate", "Wool can shrink. Use delicate."],
-        ["red-shirt", "New red shirt", "👚", "cold", "Cold water stops bright colors from running."],
+        ["dark-jeans", "Dark jeans", "👖‍⬛", "cold", "Cold water keeps dark colors from fading."],
+        ["towels", "White towels", "🧺‍⬜", "warm", "Warm water gets towels clean."],
+        ["wool", "Wool sweater", "🧶‍👕", "delicate", "Wool can shrink. Use delicate."],
+        ["red-shirt", "New red shirt", "👕‍🟥", "cold", "Cold water stops bright colors from running."],
         ["sheets", "Bed sheets", "🛏️", "warm", "Warm water is good for sheets."],
-        ["lace", "Lacy top", "👙", "delicate", "Delicate keeps thin fabric safe."]
+        ["lace", "Lacy top", "👚‍🤍", "delicate", "Delicate keeps thin fabric safe."]
       ]
     },
     grocery: {
@@ -65,7 +65,7 @@ const sortGame = (() => {
         ["milk", "Milk", "🥛", "dairy", "Milk is in the dairy case."],
         ["bread", "Bread", "🍞", "bakery", "Bread is in the bakery."],
         ["carrots", "Carrots", "🥕", "produce", "Carrots are vegetables."],
-        ["yogurt", "Yogurt", "🍦", "dairy", "Yogurt is made from milk."],
+        ["yogurt", "Yogurt", "🥛‍🥄", "dairy", "Yogurt is made from milk."],
         ["bagels", "Bagels", "🥯", "bakery", "Bagels are baked."],
         ["apples", "Apples", "🍎", "produce", "Apples are fruit."],
         ["cheese", "Cheese", "🧀", "dairy", "Cheese is made from milk."],

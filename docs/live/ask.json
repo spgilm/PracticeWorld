@@ -1,5 +1,14 @@
 [
-  {"picture":"order-first","open":"tile:order-counter"},
-  {"picture":"order-allergy","open":"tile:order-counter","press":[".trip-rounds summary","2. What’s in it?"]},
-  {"picture":"jar-one","open":"tile:money2","press":["Savings jar"]}
+  {"picture":"cook-get","open":"in:openCookAlong:pancakes","press":[".cook-act",".cook-act",".cook-act"]},
+  {"picture":"cook-wash","open":"in:openCookAlong:pancakes","press":[".cook-act",".cook-act",".cook-act",".cook-act",".cook-act"],"dark":true},
+  {"picture":"cook-pan","open":"in:openCookAlong:pancakes","press":[".cook-act",".cook-act",".cook-act",".cook-act",".cook-act",".cook-act",".cook-act",".cook-act",".cook-act",".cook-act",".cook-act",".cook-act",".cook-act",".cook-act",".cook-act",".cook-act"]},
+  {"picture":"paint","open":"fn:openPaint","height":1000},
+  {"picture":"golf","open":"fn:openGolf","height":1000},
+  {"picture":"word","open":"fn:openWordGames","height":1000},
+  {"picture":"comic","open":"fn:openComicMaker","height":1000},
+  {"picture":"street","open":"in:openStreet:thrift","height":1000},
+  {"picture":"cook-wide","open":"in:openCookAlong:pancakes","press":[".cook-act",".cook-act",".cook-act"],"width":1280,"height":860},
+  {"picture":"myday","open":"fn:openMyDay","height":1000},
+  {"picture":"recipes-wide","open":"tile:recipes","width":1280,"height":860},
+  {"picture":"celebrate","open":"fn:openCelebrations","height":1000}
 ]

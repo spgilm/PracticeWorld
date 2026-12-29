@@ -151,7 +151,7 @@ const kitsHome = Object.freeze({
             ["oats", "Oats with fruit", "🥣"],
             ["toast", "Toast", "🍞"],
             ["eggs-b", "Eggs", "🍳"],
-            ["yogurt", "Yogurt", "🍨"],
+            ["yogurt", "Yogurt", "🥛‍🥄"],
             ["cereal", "Cereal", "🥛"],
             ["leftover", "Leftovers", "🍱"]
           ]

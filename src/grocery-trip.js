@@ -6,7 +6,7 @@ const groceryTrip = (() => {
       ["milk", "Milk", "🥛", 349, "fridge"],
       ["eggs", "Eggs", "🥚", 299, "fridge"],
       ["cheese", "Cheese", "🧀", 399, "fridge"],
-      ["yogurt", "Yogurt", "🍨", 125, "fridge"],
+      ["yogurt", "Yogurt", "🥛‍🥄", 125, "fridge"],
       ["bread", "Bread", "🍞", 279, "cupboard"],
       ["cereal", "Cereal", "🥣", 429, "cupboard"],
       ["pasta", "Pasta", "🍝", 159, "cupboard"],

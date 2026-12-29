@@ -27,5 +27,7 @@ function pickRow(label, options, picked, change, many) {
     box.append(b);
   }
   if (many) box.classList.add("is-many");
+  // Choices with a picture stand in a grid of equal cards, the picture over its words, so nobody has to search a ragged row.
+  if (options.some(([, , pic]) => pic)) box.classList.add("has-pictures");
   return box;
 }

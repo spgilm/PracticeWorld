@@ -55,7 +55,7 @@ const decideKit = (() => {
       ["🏖️", "I see a new place"],
       ["🛏️", "I sleep in a new bed"],
       ["💵", "It costs money"],
-      ["👯", "Time with friends"],
+      ["🧑‍🤝‍🧑", "Time with friends"],
       ["🔄", "My days will be different"],
       ["📷", "Good pictures"]
     ),

@@ -156,6 +156,21 @@ function button(label, fn, cls) {
   return b;
 }
 /**
+ * A choice as a card: a large picture with its words under it. Goes in a `goal-grid`, where all cards are the same size.
+ * A screen reader hears only the words.
+ * @param {string} picture A small picture (emoji).
+ * @param {string} words The name of the choice.
+ * @param {Function} fn What happens when it is pressed.
+ * @returns {HTMLButtonElement} The card.
+ */
+function pictureTile(picture, words, fn) {
+  const b = button("", fn, "goal-tile"),
+    pic = el("span", picture, "goal-pic");
+  pic.setAttribute("aria-hidden", "true");
+  b.append(pic, el("span", words));
+  return b;
+}
+/**
  * Create a collapsible, remembered-state catalog section for the home screen.
  * Starts folded and remembers the visitor’s choice.
  * @param {string} id Stable key used for the remembered open/closed state.

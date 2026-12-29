@@ -24,7 +24,7 @@
 .vs-step-card .real-photo img{margin:0 auto}
 
 /* Reading comfort (item 94). The font is everyone's now (12-one-look.css); this makes sure every control uses it too. */
-body.easy-font,body.easy-font :is(button,input,select,textarea,dialog){font-family:"Atkinson Hyperlegible",system-ui,sans-serif!important}
+body.easy-font,body.easy-font :is(button,input,select,textarea,dialog){font-family:"Atkinson Hyperlegible","PracticeWorld Pictures",system-ui,sans-serif!important}
 body.letters-wide{letter-spacing:.06em;word-spacing:.08em}
 body.letters-wider{letter-spacing:.12em;word-spacing:.16em}
 body:is(.letters-wide,.letters-wider) :is(button,input,select,textarea){letter-spacing:inherit;word-spacing:inherit}

@@ -78,7 +78,7 @@ const townWeather = (() => {
     ["Rain boots", "🥾", ["rain", "snow"]],
     ["Warm coat", "🧥", ["snow", "wind"]],
     ["Gloves and hat", "🧤", ["snow"]],
-    ["Water bottle", "🧴", ["heat", "sun"]],
+    ["Water bottle", "💧‍🧴", ["heat", "sun"]],
     ["Sunscreen", "🧴", ["heat", "sun"]],
     ["Sun hat", "👒", ["heat", "sun"]],
     ["Bright jacket", "🦺", ["fog", "rain"]],

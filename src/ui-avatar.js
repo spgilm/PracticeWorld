@@ -12,6 +12,21 @@ let avatarProfile = (() => {
   }
 })();
 globalThis.practiceAvatarProfile = avatarProfile;
+/**
+ * Gives the hands in the small pictures the player's own skin tone, such as the hand for "stop" and the person for "I".
+ * Faces and other people keep their colors, because they aren't the player.
+ */
+function wearPictureTones() {
+  const [skin, line, hair] = avatarKit.pictureColors(avatarProfile),
+    tones = document.getElementById("picture-tones") || document.createElement("style"),
+    set = (name, base) =>
+      `@font-palette-values ${name}{font-family:"PracticeWorld Pictures";base-palette:${base};override-colors:0 ${skin},1 ${line},2 ${hair}}`;
+  tones.id = "picture-tones";
+  // The second set starts from the font's colors for dark pages.
+  tones.textContent = set("--mine", 0) + set("--mine-dark", 1) + "html{font-palette:--mine}html:root.theme-dark{font-palette:--mine-dark}";
+  document.head.append(tones);
+}
+wearPictureTones();
 let avatarDraft = null,
   avatarCategory = "skin",
   avatarOrigin = "home",
@@ -55,6 +70,7 @@ function syncAvatar(profile) {
   personal = { ...personal, outfit: avatarProfile.outfit };
   rec = { ...rec, accessory: avatarProfile.accessory };
   if (roomGame) roomGame = { ...roomGame, avatar: avatarProfile.outfit };
+  wearPictureTones();
 }
 /** Opens the avatar studio on a draft. Nothing changes until "Use this avatar". */
 function openAvatarEditor() {

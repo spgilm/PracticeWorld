@@ -24,10 +24,9 @@ function openRecipes(id) {
     for (const [level, label] of Object.entries(recipeBook.levels)) {
       const box = el("section");
       box.append(el("h3", label));
-      const grid = el("div", undefined, "lesson-choices");
+      const grid = el("div", undefined, "goal-grid");
       // A button for each recipe of that kind.
-      for (const r of recipeBook.recipes.filter(x => x.level === level))
-        grid.append(button(r.pic + " " + r.title, () => show(r), "lesson-entry"));
+      for (const r of recipeBook.recipes.filter(x => x.level === level)) grid.append(pictureTile(r.pic, r.title, () => show(r)));
       box.append(grid);
       page.append(box);
     }

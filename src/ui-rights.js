@@ -158,11 +158,11 @@ function openDecide(from) {
   const today = () => activityLog.dayKey(new Date());
   /** The decisions to practice, and what I decided before (kept on this device), with a way to remove each. */
   function list() {
-    const grid = el("div", undefined, "lesson-choices"),
+    const grid = el("div", undefined, "goal-grid"),
       mine = D.load(localStorage),
       past = el("div");
     // A button for each example decision.
-    for (const e of D.examples) grid.append(button(e.pic + " " + e.title, () => board(e), "lesson-entry"));
+    for (const e of D.examples) grid.append(pictureTile(e.pic, e.title, () => board(e)));
     if (mine.length) {
       past.append(el("h3", "What I decided"));
       /** One decision I made before: what I chose, when, and Remove. */

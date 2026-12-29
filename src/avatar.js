@@ -213,6 +213,24 @@
     return options[key]?.find(o => o[0] === s[key])?.[2];
   }
   /**
+   * The colors for the hands and the raised-hand person in the picture font: skin, a darker line on it, and hair.
+   * @param {object} s Current appearance.
+   * @returns {string[]} Three CSS colors, in the order of the font's first three.
+   */
+  function pictureColors(s) {
+    const skin = color(s, "skin"),
+      line =
+        "#" +
+        [1, 3, 5]
+          .map(i =>
+            Math.round(parseInt(skin.slice(i, i + 2), 16) * 0.7)
+              .toString(16)
+              .padStart(2, "0")
+          )
+          .join("");
+    return [skin, line, color(s, "hair")];
+  }
+  /**
    * Read optional saved appearance.
    * @param {Storage} storage Browser-local storage interface.
    * @returns {object} Sanitized appearance or defaults.
@@ -241,7 +259,7 @@
   function forget(storage) {
     storage.removeItem("practiceworld.avatar.v1");
   }
-  const api = { options, start, update, sanitize, color, load, save, forget };
+  const api = { options, start, update, sanitize, color, pictureColors, load, save, forget };
   if (typeof module !== "undefined") module.exports = api;
   else globalThis.avatarKit = api;
 })();

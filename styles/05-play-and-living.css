@@ -183,7 +183,7 @@ dialog[open]:has(>.sticker-card),body:has(>.sticker-card){padding-bottom:11rem}
 .goal-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(9rem,1fr));gap:.6rem}
 .goal-tile{display:flex;flex-direction:column;align-items:center;gap:.3rem;min-height:6.5rem;padding:.6rem;border-radius:var(--look-radius);border:2px solid var(--look-line);background:var(--look-surface);color:var(--look-ink);font-weight:700;text-align:center}
 .goal-tile.is-on{border:3px solid var(--look-main);background:var(--look-main-soft)}
-.goal-pic{font-size:2rem;line-height:1;margin:0}
+.goal-pic{font-size:2.5rem;line-height:1;margin:0}
 .goal-card{padding:.8rem;margin:.6rem 0;border-radius:var(--look-radius);background:var(--look-paper);border:2px solid var(--look-line)}
 .goal-card h4{margin:.2rem 0}
 .goal-links{display:flex;flex-wrap:wrap;gap:.4rem;margin:.4rem 0}

@@ -28,10 +28,9 @@ function openCookAlong(id) {
       out = [h];
     // The recipes, grouped by how hard they are.
     for (const [level, label] of Object.entries(recipeBook.levels)) {
-      const g = el("div", undefined, "lesson-choices");
+      const g = el("div", undefined, "goal-grid");
       // A button for each recipe at this level.
-      for (const r of recipeBook.recipes.filter(x => x.level === level))
-        g.append(button(r.pic + " " + r.title, () => cook(r), "lesson-entry"));
+      for (const r of recipeBook.recipes.filter(x => x.level === level)) g.append(pictureTile(r.pic, r.title, () => cook(r)));
       out.push(el("h4", label), g);
     }
     page.replaceChildren(...out);

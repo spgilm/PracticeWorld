@@ -91,8 +91,8 @@ const jobTasks = (() => {
       slip: "Order 118",
       want: { mugblue: 2, towel: 1, candle: 3 },
       shelf: [
-        ["mugblue", "Blue mug", "🟦"],
-        ["mugred", "Red mug", "🟥"],
+        ["mugblue", "Blue mug", "☕‍🟦"],
+        ["mugred", "Red mug", "☕‍🟥"],
         ["towel", "Kitchen towel", "🧻"],
         ["candle", "Candle", "🕯️"],
         ["soap", "Soap", "🧼"]
@@ -210,7 +210,7 @@ const jobTasks = (() => {
         ["roll", "Bread roll", "🥖"],
         ["juice", "Apple juice", "🧃"],
         ["fruit", "Fruit cup", "🍇"],
-        ["yogurt", "Yogurt", "🍦"]
+        ["yogurt", "Yogurt", "🥛‍🥄"]
       ],
       never: { milk: "The card says no milk.", yogurt: "Yogurt is made from milk. The card says no milk." }
     },
@@ -230,9 +230,9 @@ const jobTasks = (() => {
           ["stop", "Stop and tell Kwame", "🛑"]
         ],
         items: [
-          ["can", "Soda can", "🥫", "metal", "Cans are metal."],
+          ["can", "Soda can", "🥫‍🥤", "metal", "Cans are metal."],
           ["news", "Newspaper", "📰", "paper", "Newspaper is paper."],
-          ["bottle", "Water bottle", "🧴", "plastic", "This bottle is plastic."],
+          ["bottle", "Water bottle", "💧‍🧴", "plastic", "This bottle is plastic."],
           ["glass", "Broken glass", "🔺", "stop", "Broken glass can cut you. Stop and tell Kwame."],
           ["card", "Cardboard box", "📦", "paper", "Cardboard goes with paper."],
           ["needle", "A needle", "💉", "stop", "Never touch a needle. Stop and tell Kwame."]
@@ -325,7 +325,7 @@ const jobTasks = (() => {
           ["ring", "A ring that was in a baby’s mouth", "⭕", "wash", "Anything from a mouth gets washed first."],
           ["truck", "A truck with a broken, sharp wheel", "🚚", "amina", "A sharp part can cut someone. Amina takes it away."],
           ["book", "A picture book", "📖", "shelf", "It’s clean. Put it where children can reach it."],
-          ["pill", "A small white pill on the floor", "💊", "amina", "Pick it up right away and give it to Amina. Never leave it."],
+          ["pill", "A small white pill on the floor", "💊‍⬜", "amina", "Pick it up right away and give it to Amina. Never leave it."],
           ["paint", "A brush with wet paint", "🖌️", "wash", "Wash it, or it gets hard."]
         ]
       }

@@ -166,7 +166,7 @@ const celebrations = (() => {
       title: "Who will come?",
       picks: [
         ["🧑", "One friend"],
-        ["👯", "A few friends"],
+        ["🧑‍🤝‍🧑", "A few friends"],
         ["👪", "My family"],
         ["🙋", "Just me"]
       ]

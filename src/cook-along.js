@@ -81,87 +81,168 @@ const cookAlong = (() => {
   const canSkip = s => Boolean(now(s)) && !now(s).safety && !["off", "get"].includes(now(s).action);
   const skip = s => (canSkip(s) ? { ...s, at: s.at + 1, taps: 0 } : s);
   const back = s => (s.at ? { ...s, at: s.at - 1, taps: 0, stove: now({ ...s, at: s.at - 1 }).action === "off" ? true : s.stove } : s);
-  // ── The kitchen: 720 by 360 ──
+  // ── The kitchen: 720 by 360, in the colors of the home kitchen in places-art.js. The counter top is at 226. ──
   const r = (x, y, w, h, c, q = 0) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${q}" fill="${c}"/>`,
     l = (d, c, w) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`,
-    t = (x, y, s, size) => `<text x="${x}" y="${y}" font-size="${size}" text-anchor="middle">${s}</text>`;
-  /** The kitchen picture for the current step: the pan or microwave, the food and the action. */
+    f = (d, c) => `<path d="${d}" fill="${c}"/>`,
+    dot = (x, y, size, c) => `<circle cx="${x}" cy="${y}" r="${size}" fill="${c}"/>`,
+    oval = (x, y, wide, high, c) => `<ellipse cx="${x}" cy="${y}" rx="${wide}" ry="${high}" fill="${c}"/>`,
+    t = (x, y, s, size) => `<text x="${x}" y="${y}" font-size="${size}" text-anchor="middle">${s}</text>`,
+    /** The same drawing several times, in one string. */
+    each = (list, draw) => list.map(draw).join("");
+  const TEAL = "#2c8079",
+    PANEL = "#37918a",
+    GOLD = "#edb26e",
+    WOOD = "#b77954",
+    METAL = "#8fa0aa",
+    IRON = "#3d4a55";
+  /** What never moves: the wall with tiles, the window, the cupboards and the counter. */
+  function room(level) {
+    const cupboard = x => r(x, -8, 78, 104, TEAL, 5) + r(x + 7, 4, 64, 84, PANEL, 3) + dot(x + 64, 78, 4, GOLD),
+      drawer = x => r(x, 256, 92, 84, PANEL, 4) + r(x + 32, 266, 28, 5, GOLD, 2);
+    const tiles =
+      r(0, 118, 720, 108, "#dfe9e4") +
+      r(0, 153, 720, 2, "#c9d8d1") +
+      r(0, 189, 720, 2, "#c9d8d1") +
+      // Three rows of tiles. The middle row is moved over by half a tile.
+      each([0, 1, 2], row => each([...Array(15).keys()], n => r(n * 50 + (row % 2) * 25, 118 + row * 36, 2, 36, "#c9d8d1")));
+    const view =
+      `<g transform="translate(-12)">` +
+      r(280, 10, 142, 102, "#213951", 5) +
+      r(288, 18, 126, 86, "#bfe3f2") +
+      f("M288 84Q320 62 352 78T414 72V104H288Z", "#8dbb84") +
+      f("M288 94Q340 78 414 92V104H288Z", "#6fa35a") +
+      r(348, 18, 6, 86, "#213951") +
+      r(272, 110, 158, 9, WOOD, 3) +
+      // A small plant on the window sill.
+      f("M398 92Q382 82 386 68Q400 74 401 90Q402 66 414 62Q420 80 405 92Z", "#196c69") +
+      f("M390 90H414L410 110H394Z", "#cd734b") +
+      "</g>";
+    // Over the stove there is a hood. In the other kitchens there is a shelf with jars and bowls.
+    const right =
+      level === "stove"
+        ? f("M480 -4H548L598 58H430Z", METAL) + r(426, 56, 176, 13, "#76868f", 4) + cupboard(628)
+        : r(446, 92, 252, 9, WOOD, 3) +
+          each(
+            [0, 1, 2],
+            n => r(462 + n * 40, 50, 30, 42, ["#f6d9a4", "#c9503f", "#dfe9e4"][n], 5) + r(460 + n * 40, 43, 34, 10, WOOD, 3)
+          ) +
+          each([0, 1, 2], n =>
+            f(`M${598 + n * 4} ${80 - n * 11}H${684 - n * 4}L${674 - n * 4} ${92 - n * 11}H${608 + n * 4}Z`, n % 2 ? "#7fb3c2" : "#fffdf8")
+          );
+    return (
+      r(0, 0, 720, 226, "#f1e7d3") +
+      tiles +
+      each([14, 96, 178], cupboard) +
+      r(12, 96, 246, 5, "#1f5f5a", 2) +
+      view +
+      right +
+      r(0, 244, 720, 116, TEAL) +
+      each(level === "stove" ? [10, 110, 210, 310, 620] : [10, 112, 214, 316, 418, 520, 622], drawer) +
+      r(0, 348, 720, 12, "#1f4f4c") +
+      r(0, 226, 720, 20, "#8a5a3c") +
+      r(0, 226, 720, 14, WOOD) +
+      r(0, 226, 720, 4, "#cf9468")
+    );
+  }
+  /** The stove. The second knob is red and there is a flame while it is on. */
+  const stove = on =>
+    r(414, 222, 200, 138, "#e9eef0", 5) +
+    r(422, 215, 184, 9, IRON, 3) +
+    // The rack that the pan stands on.
+    r(448, 204, 124, 4, IRON, 2) +
+    each([454, 508, 562], x => r(x, 206, 4, 10, IRON)) +
+    each([0, 1, 2, 3], n => dot(454 + n * 40, 241, 9, IRON) + r(452.5 + n * 40, 234, 3, 8, on && n === 1 ? "#ff8a7a" : "#c5d0d6", 1)) +
+    (on ? dot(494, 241, 9, "#c9302c") + r(488, 239.5, 9, 3, "#fff", 1) : "") +
+    r(436, 257, 156, 7, METAL, 3) +
+    r(434, 272, 160, 68, "#2f3b45", 6) +
+    r(442, 280, 144, 52, "#4b5a66", 4) +
+    f("M456 280H492L462 332H442V304Z", "#ffffff22") +
+    (on
+      ? `<g class="cook-flame">${each([480, 510, 540], x => f(`M${x - 11} 215Q${x - 9} 204 ${x} 196Q${x + 9} 204 ${x + 11} 215Z`, "#e8743b") + f(`M${x - 5} 215Q${x - 4} 208 ${x} 204Q${x + 4} 208 ${x + 5} 215Z`, "#ffd27a"))}</g>`
+      : "");
+  /** The pan, with what is in it. Its handle sticks out over the edge until it is turned in. */
+  const pan = (turnedIn, hot, food) =>
+    (turnedIn ? l("M546 152L560 128", IRON, 13) : l("M574 158H654", IRON, 13) + l("M618 158H654", "#5c6b77", 5)) +
+    food +
+    f("M450 154H570L561 192Q558 204 546 204H474Q462 204 459 192Z", "#5c6b77") +
+    f("M534 154H570L561 192Q558 204 546 204H522Q532 184 534 154Z", "#4b5a66") +
+    r(444, 149, 132, 10, IRON, 5) +
+    (hot ? `<g opacity=".8">${l("M478 126Q470 110 480 96M510 120Q502 104 512 90M542 126Q534 110 544 96", "#ffffff", 6)}</g>` : "");
+  /** The microwave. While it runs there is light inside, and the food. */
+  const microwave = (runs, food) =>
+    r(436, 126, 204, 96, "#e9eef0", 9) +
+    r(452, 221, 16, 6, IRON, 2) +
+    r(608, 221, 16, 6, IRON, 2) +
+    r(448, 138, 130, 72, IRON, 7) +
+    r(454, 144, 118, 60, runs ? "#ffe6a0" : "#2f3b45", 4) +
+    (runs ? oval(513, 196, 40, 6, "#ffffff") + t(513, 194, food, 40) : f("M470 144H506L480 204H454V178Z", "#ffffff1f")) +
+    r(588, 138, 40, 72, "#c5d0d6", 5) +
+    r(593, 144, 30, 15, "#213951", 2) +
+    each([0, 1, 2, 3, 4, 5], n => r(594 + (n % 2) * 16, 166 + Math.floor(n / 2) * 14, 12, 9, METAL, 2));
+  /** The bowl, with what is in it showing over the edge. */
+  const bowl = food =>
+    food +
+    f("M232 176H376Q371 222 336 227H272Q237 222 232 176Z", "#fffdf8") +
+    f("M338 176H376Q371 222 336 227H312Q336 210 338 176Z", "#e6ebe9") +
+    f("M235 192H373L369 203H239Z", "#7fb3c2") +
+    r(227, 170, 154, 10, "#dfe5ea", 5);
+  /** The sink with running water, and what is held under it. */
+  const sink = under =>
+    r(236, 222, 168, 12, "#b9c7cf", 5) +
+    r(246, 224, 148, 6, "#76868f", 3) +
+    l("M276 222V166Q276 140 302 140T328 166V170", METAL, 13) +
+    r(262, 214, 28, 10, "#76868f", 4) +
+    r(322, 172, 12, 52, "#a9d8ec", 5) +
+    r(326, 172, 3, 52, "#ffffff", 1) +
+    t(328, 226, under, 62);
+  /** The cutting board, with the food and a knife. */
+  const board = food =>
+    r(224, 214, 160, 13, "#e6c79c", 5) + r(224, 222, 160, 5, "#cfa873", 2) + t(284, 214, food, 58) + t(350, 212, "🔪", 54);
+  /** The kitchen picture for the current step: what is out, what is cooking and the action. */
   function art(s) {
     const step = now(s),
       a = step?.action,
-      pan = s.plan.level === "stove",
-      micro = s.plan.level === "microwave";
-    const wall =
-      r(0, 0, 720, 250, "#f7ecd9") +
-      Array.from(
-        { length: 12 },
-        /** One row of wall tiles, in two colors, every other row moved over. */
-        (_, i) =>
-          r(i * 60 + 2, 150, 56, 28, i % 2 ? "#cfe3e0" : "#e4f0ee", 3) + r(i * 60 - 28, 182, 56, 28, i % 2 ? "#e4f0ee" : "#cfe3e0", 3)
-      ).join("") +
-      r(40, 24, 190, 96, "#2f7a72", 6) +
-      l("M135 30V114", "#235e58", 4) +
-      r(500, 24, 180, 96, "#2f7a72", 6) +
-      l("M590 30V114", "#235e58", 4) +
-      r(290, 30, 150, 92, "#a9d8ec", 5) +
-      l("M365 30V122M290 76H440", "#fff", 6);
-    const counter = r(0, 228, 720, 26, "#b77954") + r(0, 254, 720, 106, "#8a5a3c") + r(0, 254, 720, 8, "#7a4a33");
-    const stove = pan
-      ? r(420, 206, 210, 154, "#dfe5ea", 6) +
-        r(440, 270, 170, 74, "#33465c", 6) +
-        r(436, 200, 178, 12, "#33465c", 4) +
-        [0, 1, 2, 3]
-          .map(i => `<circle cx="${456 + i * 46}" cy="240" r="8" fill="${s.stove && i === 1 ? "#c9302c" : "#33465c"}"/>`)
-          .join("") +
-        (s.stove
-          ? `<path class="cook-flame" d="M480 202Q486 184 492 202Q500 180 508 202Q516 182 524 202Q530 184 536 202Z" fill="#e8743b"/>`
-          : "")
-      : "";
-    const pot = pan
-      ? r(460, 150, 100, 46, "#8d9aa8", 8) +
-        r(454, 144, 112, 10, "#6d7a88", 5) +
-        (s.handle ? l("M510 150L500 128", "#33465c", 11) : l("M566 162H624", "#33465c", 11)) +
-        (s.stove ? l("M486 132Q480 118 488 106M512 128Q506 114 514 100M536 132Q530 118 538 106", "#9fb1bd", 4) : "")
-      : "";
-    const oven = micro
-      ? r(440, 128, 190, 102, "#dfe5ea", 8) +
-        r(454, 142, 120, 74, a === "wait" ? "#ffe6a0" : "#33465c", 6) +
-        r(586, 142, 32, 74, "#b8c4cd", 4) +
-        [0, 1, 2].map(i => r(592, 166 + i * 16, 20, 9, "#7d8b97", 2)).join("")
-      : "";
-    const inPan = pan && s.handle,
-      food = [inPan ? 510 : 304, inPan ? 150 : 180];
-    const bowl =
-      `<path d="M236 176H372Q366 226 330 228H278Q242 226 236 176Z" fill="#fff"/><path d="M236 176H372" stroke="#c3ced6" stroke-width="6"/>` +
-      s.bowl
-        .slice(-4)
-        .map((p, i, all) => t(food[0] + (i - (all.length - 1) / 2) * (inPan ? 24 : 32), food[1], p, inPan ? 28 : 34))
-        .join("");
-    const things = (a === "get" ? s.out : s.plan.ingredients.map(i => i[1]))
-      .map((p, i) => t(58 + i * 46, a === "get" ? 224 : 120 + 0, p, a === "get" ? 38 : 0.1))
-      .join("");
+      level = s.plan.level,
+      onStove = level === "stove",
+      inPan = onStove && s.handle,
+      middle = inPan ? 510 : 304,
+      edge = inPan ? 156 : 180;
+    // Up to four things in the bowl or the pan, side by side.
+    const size = inPan ? 34 : 44,
+      food = each(s.bowl.slice(-4), (p, n, all) => t(middle + (n - (all.length - 1) / 2) * (inPan ? 27 : 32), edge, p, size));
+    /** What to rinse: the ingredient that the step names, or the first one. */
+    const rinsed = () => {
+      const named = s.plan.ingredients.find(i => step.text.toLowerCase().includes(i[0].toLowerCase()));
+      return (named || s.plan.ingredients[0])[1];
+    };
+    // In front of the wall there is one thing at a time: what is out, the sink, the board, the bowl or the finished plate.
+    const middlePart = done(s)
+      ? oval(304, 222, 104, 9, "#c3ced6") + oval(304, 218, 104, 10, "#fffdf8") + t(304, 216, s.plan.pic, 84)
+      : a === "get"
+        ? each(s.out, (p, n) => t(62 + n * 92, 228, p, 68))
+        : a === "wash"
+          ? sink("👐") + t(214, 222, "🧼", 46)
+          : a === "rinse"
+            ? sink(rinsed())
+            : a === "cut"
+              ? board(step.pic === "🔪" ? "🥬" : step.pic)
+              : bowl(inPan ? "" : food);
     const tool =
       {
-        wash: r(640, 196, 20, 30, "#7fb5e0", 4) + t(330, 150, "🧼", 40) + t(300, 166, "💧", 26),
-        rinse: t(304, 150, "💧", 40),
-        cut: r(250, 208, 110, 16, "#e6c79c", 4) + t(304, 196, step?.pic === "🔪" ? "🥬" : step?.pic || "", 36) + t(352, 190, "🔪", 40),
-        stir: t(food[0] + 26, food[1] - 12, "🥄", 48),
-        wait: t(664, 214, "⏲️", 44),
-        mitts: t(micro ? 535 : 600, micro ? 190 : 150, "🧤", 44),
-        off: t(484, 262, "👆", 34),
-        handle: t(604, 140, "👆", 34),
-        cool: t(304, 150, "⏳", 36)
-      }[a] || "";
+        stir: () => t(middle + 34, edge - 8, "🥄", 62),
+        wait: () => t(676, 226, "⏲️", 58),
+        mitts: () => (level === "microwave" ? t(516, 206, "🧤", 66) : t(646, 178, "🧤", 58)),
+        off: () => t(494, 296, "👆", 48),
+        handle: () => t(640, 216, "👆", 48),
+        cool: () => t(414, 224, "⏳", 50)
+      }[a]?.() || "";
     return (
-      wall +
-      counter +
-      stove +
-      pot +
-      oven +
-      bowl +
-      things +
-      tool +
-      (done(s) ? r(230, 150, 150, 80, "#fff", 40) + t(304, 212, s.plan.pic, 62) : "")
+      room(level) +
+      (onStove ? stove(s.stove) + pan(s.handle, s.stove, inPan && !done(s) ? food : "") : "") +
+      (level === "microwave" ? microwave(a === "wait", s.plan.pic) : "") +
+      middlePart +
+      tool
     );
   }
   return { rules, verbs, plan, start, now, done, tap, canSkip, skip, back, art };

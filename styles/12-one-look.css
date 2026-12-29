@@ -33,18 +33,26 @@
 @font-face{font-family:"Atkinson Hyperlegible";src:url("../src/fonts/atkinson-hyperlegible-latin-400-normal.woff2") format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Atkinson Hyperlegible";src:url("../src/fonts/atkinson-hyperlegible-latin-700-normal.woff2") format("woff2");font-weight:700;font-display:swap}
 
+/* ---- One set of small pictures ----
+   Every phone draws emoji in its own way. This font draws the ones the app uses in flat colors, like the scenes
+   (scripts/picture-font.py, which also writes the list of characters here). It loads only on a screen that shows one, and
+   the phone's own picture is there until then. */
+@font-face{font-family:"PracticeWorld Pictures";src:url("../src/fonts/practiceworld-pictures.woff2") format("woff2");font-display:swap;unicode-range:U+200D,U+2139,U+2194-2195,U+21A9-21AA,U+231A-231B,U+23F0-23F3,U+23F8,U+23FA,U+25AA-25AB,U+25B6,U+2600-2602,U+260E,U+2615,U+261D,U+2640,U+2668,U+267B,U+267E-267F,U+2695-2696,U+2699,U+26A0-26A1,U+26AA,U+26BD-26BE,U+26C4,U+26C8,U+26D1,U+26F1,U+26FD,U+2702,U+2705,U+2709-270D,U+270F,U+2714,U+2716,U+2728,U+2744,U+274C,U+274E,U+2753,U+2757,U+2764,U+2795-2797,U+27A1,U+2B05-2B07,U+2B1B-2B1C,U+2B50,U+2B55,U+FE0F,U+1F0CF,U+1F193,U+1F198,U+1F300,U+1F305-1F308,U+1F30A,U+1F30D,U+1F319,U+1F31F,U+1F321,U+1F324-1F325,U+1F327,U+1F329,U+1F32B-1F32C,U+1F32E-1F331,U+1F333,U+1F335-1F338,U+1F33B-1F33F,U+1F342,U+1F345,U+1F347,U+1F34A-1F34C,U+1F34E,U+1F350-1F351,U+1F353-1F355,U+1F357,U+1F35A-1F35E,U+1F364,U+1F366,U+1F368,U+1F36A-1F36C,U+1F36F-1F375,U+1F37D,U+1F37F,U+1F381-1F384,U+1F388-1F389,U+1F392,U+1F399,U+1F39B,U+1F39F,U+1F3A1,U+1F3A4-1F3A5,U+1F3A7-1F3A8,U+1F3AA-1F3AF,U+1F3B2-1F3B3,U+1F3B5-1F3B6,U+1F3B8-1F3B9,U+1F3C1,U+1F3C3,U+1F3C5,U+1F3CB,U+1F3D6,U+1F3D8-1F3D9,U+1F3DB,U+1F3E0,U+1F3E2,U+1F3E5-1F3E6,U+1F3EB-1F3EC,U+1F3F3,U+1F3F7,U+1F3FE,U+1F404,U+1F407-1F408,U+1F40B-1F40C,U+1F415,U+1F418-1F419,U+1F41C-1F41D,U+1F41F,U+1F422,U+1F426-1F427,U+1F42C-1F42D,U+1F431,U+1F436-1F437,U+1F43E,U+1F440-1F444,U+1F446,U+1F449-1F450,U+1F452-1F457,U+1F45A-1F45B,U+1F45F,U+1F464-1F465,U+1F468-1F46A,U+1F475,U+1F480,U+1F483,U+1F487,U+1F489-1F48A,U+1F48C,U+1F48E,U+1F490,U+1F493,U+1F497,U+1F49B,U+1F4A1,U+1F4A7-1F4A8,U+1F4AA,U+1F4AC-1F4AD,U+1F4B3,U+1F4B5,U+1F4BA-1F4BC,U+1F4BE,U+1F4C1-1F4C2,U+1F4C4-1F4C6,U+1F4CB-1F4CF,U+1F4D5-1F4D8,U+1F4DA,U+1F4DC-1F4DE,U+1F4E2-1F4E7,U+1F4EC,U+1F4EE,U+1F4F0-1F4F2,U+1F4F5-1F4FB,U+1F4FF-1F501,U+1F504-1F505,U+1F507,U+1F509-1F50E,U+1F510-1F512,U+1F514-1F516,U+1F519,U+1F51B,U+1F51F-1F520,U+1F522,U+1F524-1F528,U+1F52A,U+1F534-1F535,U+1F537,U+1F53A,U+1F54A,U+1F54E,U+1F550-1F552,U+1F556-1F559,U+1F567,U+1F56F-1F570,U+1F576,U+1F58A,U+1F58C-1F58D,U+1F590,U+1F5A4-1F5A5,U+1F5A8,U+1F5B1,U+1F5BC,U+1F5D1,U+1F5D3,U+1F5DD,U+1F5E3,U+1F5EF,U+1F5F3,U+1F5FA,U+1F600,U+1F602,U+1F604-1F605,U+1F609-1F60E,U+1F610-1F611,U+1F614-1F615,U+1F61E-1F623,U+1F628-1F629,U+1F62C-1F62E,U+1F630,U+1F632-1F634,U+1F642-1F646,U+1F648,U+1F64B-1F64C,U+1F64F,U+1F680,U+1F686,U+1F689,U+1F68C,U+1F68F-1F690,U+1F692,U+1F697,U+1F69A,U+1F6A6-1F6A8,U+1F6AA-1F6AB,U+1F6AE,U+1F6B0,U+1F6B2,U+1F6B6,U+1F6BB,U+1F6BD,U+1F6BF,U+1F6C1,U+1F6CB,U+1F6CD-1F6CF,U+1F6D1-1F6D2,U+1F6D7,U+1F6DF-1F6E1,U+1F6E3,U+1F7E0-1F7E2,U+1F7E5-1F7E6,U+1F7E9,U+1F7F0,U+1F90D,U+1F910,U+1F912,U+1F914-1F917,U+1F91D,U+1F922,U+1F929,U+1F92B,U+1F932,U+1F937-1F938,U+1F941,U+1F944,U+1F94A,U+1F94F,U+1F951-1F957,U+1F95A-1F95C,U+1F95E,U+1F961,U+1F963-1F964,U+1F966-1F96D,U+1F96F-1F970,U+1F975-1F976,U+1F97D-1F97E,U+1F983,U+1F986,U+1F988-1F98B,U+1F990,U+1F992,U+1F9A9,U+1F9B4-1F9B7,U+1F9BA-1F9BB,U+1F9C0-1F9C3,U+1F9C5,U+1F9C8,U+1F9CA,U+1F9CD,U+1F9D1,U+1F9D6,U+1F9D8,U+1F9E0,U+1F9E2-1F9E7,U+1F9E9,U+1F9ED,U+1F9EF,U+1F9F1-1F9F4,U+1F9F6,U+1F9F8-1F9FE,U+1FA71-1FA72,U+1FA78-1FA7A,U+1FA81,U+1FA90-1FA92,U+1FA94-1FA95,U+1FA99,U+1FA9C,U+1FA9E-1FA9F,U+1FAA2,U+1FAA5,U+1FAA8,U+1FAAA,U+1FAAE,U+1FAB4,U+1FAB6,U+1FAC1-1FAC2,U+1FAD0,U+1FAD2-1FAD3,U+1FAD8-1FAD9,U+1FADB,U+1FAE1,U+1FAE5,U+1FAE7,U+1FAF4,U+1FAF6}
+
 /* ---- The page ---- */
 body,body:not(.high-contrast-play){
  /* --look-paper, written out: the dark theme turns a written-out page color into its own page color, not a card color. */
  background:#f7f5f0;
  color:var(--look-ink);
- font-family:"Atkinson Hyperlegible",system-ui,sans-serif;
+ font-family:"Atkinson Hyperlegible","PracticeWorld Pictures",system-ui,sans-serif;
  font-size:var(--look-text-m);
  line-height:1.5;
 }
 button,input,select,textarea{font-family:inherit}
 /* Words sit in the middle of a button. A row with a picture or a second line beside its name says so itself (text-align:left). */
 button{text-align:center}
+/* A small picture on a filled button turns white, like the words beside it. In its own colors it would be hard to see there. */
+body:not(.high-contrast-play) :is(button.primary,button.vs-primary,button[aria-current],button[aria-selected="true"]):not(:disabled)>.action-symbol{filter:brightness(0) invert(1)}
 /* Long lines are hard to follow back to the start. Paragraphs stop at about 60 letters; buttons are left alone. */
 :is(.panel,dialog) p{max-width:60ch}
 

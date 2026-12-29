@@ -29,7 +29,7 @@ const onlineShop = (() => {
     item(
       "backpack",
       "Blue backpack",
-      "🎒",
+      "🎒‍🟦",
       2999,
       4.5,
       "Two big pockets. Easy zippers.",
