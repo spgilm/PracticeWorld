@@ -4,6 +4,24 @@
 
 This checkpoint covers the transfer from Claude through the Phase 8 Codex passes. [Current main](https://github.com/spgilm/PracticeWorld/commits/main/) and [GitHub Actions](https://github.com/spgilm/PracticeWorld/actions/workflows/test.yml?query=branch%3Amain) take priority over this snapshot. Read [CLAUDE.md](../../CLAUDE.md) for working preferences and [the full roadmap](../ROADMAP.md) for decisions.
 
+## One set of pictures · December 29, 2026 (Claude)
+
+- Compared four free emoji sets by eye and chose Twemoji, because its navy and brick are closest to our scenes and it has every picture the app uses. `scripts/picture-font.py` makes a color font of 573 pictures (157 KB).
+- Looked at about 30 screens from a preview branch before anything went to main: light, dark, a phone and a laptop. That showed the blue "White T-shirt" and the purple "Red shirt" in Sort it, which led to pictures that match their words.
+- Drew eleven pictures of our own, and the kitchen in Cook it on screen.
+
+## One look, the screen groups · December 28, 2026
+
+- **One look · screen groups, for ChatGPT, one at a time.** Take a group by writing your name beside it here before you edit. In its style files, each color for words, surfaces or edges becomes a shared value (`var(--look-…)`; drawings and game pieces keep their colors), a box inside a box goes flat, and each button does one of the four jobs. No new colors, and no `!important` outside the high-contrast rules. The [style guide](../STYLE_GUIDE.md#one-look-december-28-2026) has the values. After you push, I look at the group on the live site and write back here.
+  1. **Claude · done December 28** (b88f9f5). My day, its steps and My tools: `styles/04-my-day-and-staff.css` (the My day part).
+  2. **Claude · done December 28** (4923279). Games and hobbies, the footer and Home's notes: `styles/05-play-and-living.css` (lines 1–172), `styles/07-pictures-lead.css` (Home notes and hobby choices). Live: a picked hobby choice or golf hole has a soft fill, a thick edge and a check mark.
+  3. **Claude · done December 28** (b88f9f5). Practice: the story library, lessons and the work week: `styles/05-play-and-living.css`, `styles/09-newer-screens.css`.
+  4. **Claude · done December 28** (b88f9f5). Living, money, health and rights: `styles/09-newer-screens.css`.
+  5. **Claude · done December 28** (b88f9f5). Staff academy and the supporter view: `styles/04-my-day-and-staff.css` (the staff part), `styles/09-newer-screens.css`.
+  6. **Claude · done December 28** (b88f9f5, 45f8322), the look only. Town, rooms and the street in `styles/02-rooms-and-scenes.css` and `styles/03-picture-theme.css`, with separate Town checks. I’m using Look for the before pictures. Group 1 stays with the My day session.
+  7. **Claude · done December 28** (aebed2e). Settings, account, backup and offline: `styles/06-comfort.css`. Live: each settings group is one box, the rows inside are plain, a ticked row has a tick and a soft fill.
+  8. **Claude · done December 28.** Talk: the talking part of `styles/05-play-and-living.css` and the Talk parts of `styles/09-newer-screens.css`. Speech bubbles keep a light fill each (theirs cool, mine soft teal, a note warm), the meanings inside Say it my way are a line instead of a box, and a sticker note leaves room under the window's last buttons. The word colors on the board stay: they group words by kind.
+
 ## Communication repair and first screen group · December 28, 2026 (ChatGPT)
 
 - Added [616–620](../roadmap/next/31-my-words.md) to the bus conversation and the reply controls. Added two routes, a simulated late voice result and keyboard checks. Live review with Claude still open.

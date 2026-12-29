@@ -23,6 +23,7 @@ Read [Working on this together](docs/TOGETHER.md) first. It has the next jobs an
 - A commit marked `[skip ci]` can deploy without checks, so don't push one on top of unchecked work.
 - After adding a file, run `node scripts/module-map.js` and `node scripts/module-reference.js`. Start each file with a comment that says what it is for, and give a function longer than a few lines a line in plain words.
 - After a change to the look, run the Screenshots workflow with "Save the new pictures", and the Tour video workflow if the tour is out of date.
+- After using a new small picture (emoji), run the Picture font workflow with "Save the font" ([small pictures](docs/STYLE_GUIDE.md#small-pictures)). Until then the phone's own is shown.
 - After changing the text of one of the 68 recorded stories (the groups in `scripts/story-voices.js`), run Story voices. Other stories use the device's voice, so they need nothing.
 - Add new screens to `browser-tests/routes.js`. Maintain accessibility throughout.
 - Do not silently connect staff practice exports or private drafts to cloud sync.

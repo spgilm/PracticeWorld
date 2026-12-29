@@ -78,7 +78,13 @@ const recipeBook = (() => {
         ["Granola", "🥣"],
         ["Berries", "🫐"]
       ],
-      [s("Get a cup", "🥤"), s("Add a layer of yogurt", "🥛‍🥄"), s("Add granola", "🥣"), s("Add berries", "🫐"), s("Repeat the layers", "🔁")]
+      [
+        s("Get a cup", "🥤"),
+        s("Add a layer of yogurt", "🥛‍🥄"),
+        s("Add granola", "🥣"),
+        s("Add berries", "🫐"),
+        s("Repeat the layers", "🔁")
+      ]
     ),
     r(
       "oatmeal",

@@ -24,6 +24,8 @@ These run on GitHub, never on a visitor's device. Packages are asked for by exac
 | `lighthouse` | 12 | The Page speed workflow. Not an exact version, because it only makes a report |
 | `@guidepup/guidepup`, `@guidepup/setup`, `@guidepup/playwright` | 0.41.1, 0.30.0, 0.21.0 | The Screen readers workflow, with its own Playwright 1.62.1 |
 | `http-server`, `sharp` | 14.1.1, 0.33.5 | Serve the built site for a test, and make pictures smaller |
+| `@iconify-json/twemoji` | 1.2.5 | The drawings for the picture font, CC BY 4.0 ([what we changed](../src/fonts/PICTURES.md)). The Picture font workflow, run by hand |
+| `fonttools`, `brotli`, `picosvg`, `skia-pathops` | 4.67.0, 1.2.1, 0.23.0, 0.9.2 | Turn those drawings into the font, in the same workflow |
 | `pyoxipng` | 9.1.1 | Pack the reference pictures without changing a pixel, after the Screenshots workflow saves new ones |
 | `piper-tts`, `faster-whisper`, `numpy` | 1.3.0, newest, newest | Record story voices and check them. Run by hand |
 

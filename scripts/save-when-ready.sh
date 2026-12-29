@@ -4,6 +4,11 @@
 # carry an untested change to the live site.
 # Usage, inside a workflow: GH_TOKEN=… scripts/save-when-ready.sh "What was saved" path [path…]
 set -euo pipefail
+# A run on another branch is a try-out. Saving from there would carry the whole branch to main without its checks.
+if [ "${GITHUB_REF_NAME:-main}" != "main" ]; then
+  echo "This run is on $GITHUB_REF_NAME, so nothing is saved to main. The files are attached to this run."
+  exit 0
+fi
 message="$1"
 shift
 git config user.name "github-actions[bot]"

@@ -58,6 +58,18 @@ Every rule below holds on every screen, and the shared values make them hold wit
 2. **The drawings first.** New people and places. Weeks of work, and the drawing checks on every trip would need redoing. Left for later.
 3. **Both at once.** Too big to check live as it goes, and ChatGPT and Claude would collide in the same files.
 
+## The second part: one set of pictures (December 29)
+
+After the screens and buttons, the small pictures stood out. The app shows about 570 different emoji, more than 3,200 times, and each phone drew them its own way: shiny on one, flat on another, never like our scenes. Some didn't match their words either. In Sort it the "white T-shirt" was blue.
+
+- **Chosen: a color font made from Twemoji.** The text on the page stays the same emoji, so screen readers, print, saved boards and search don't change. If the font doesn't load, the phone's own picture is there.
+- **Not chosen: a picture file for each emoji.** That would mean changing 3,200 places, and a picture would no longer grow with Larger text by itself.
+- **Not chosen: drawing all of them ourselves.** Weeks of work. We draw the ones that are missing.
+
+What it has to do: match the word beside it, stay readable on dark pages and in high contrast, show people with real and different skin tones, and give the player's hands the player's own skin tone. Choices with pictures became cards: a large picture with the words under it, because a large picture helps someone who doesn't read. The kitchen in Cook it on screen was the barest scene, so it was drawn new.
+
+New drawings of people and places are still for later.
+
 ## How we split it
 
 - Claude writes the shared values and restyles the frame, Home and the common parts, then checks them live on a phone and a laptop.

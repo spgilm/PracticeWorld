@@ -12,8 +12,8 @@ phone, is light gray there, so it doesn't disappear. Dark parts inside a picture
 A sign that is text on its own, such as a pause sign, stays text. Only with the "draw me" mark (FE0F) after it is it a picture.
 
 The Picture font workflow runs this, and it also updates the list of characters in styles/12-one-look.css. By hand:
-  npm pack @iconify-json/twemoji@1.2.5 && tar xf iconify-json-twemoji-*.tgz
-  pip install fonttools brotli picosvg
+  npm pack @iconify-json/twemoji@1.2.5 && tar xf iconify-json-twemoji-1.2.5.tgz
+  pip install fonttools==4.67.0 brotli==1.2.1 picosvg==0.23.0 skia-pathops==0.9.2
   node scripts/picture-list.js | python3 scripts/picture-font.py package src/fonts
 """
 import json
@@ -39,6 +39,7 @@ UPEM = 1000
 SIZE = 1100  # A picture is a little larger than the letters beside it,
 BOTTOM = -200  # and sits a little below the line, so its middle is level with the middle of a capital letter.
 ADVANCE = 1220
+BUILT = 3849984000  # January 1, 2026, in seconds since 1904, the way fonts count.
 DARK_PAGE = "#9aaab6"  # What a nearly black edge turns into on a dark page.
 # Older characters that are pictures without a mark.
 ALWAYS_PICTURES = set("⌚⌛⏩⏪⏫⏬⏰⏳◽◾☔☕♈♉♊♋♌♍♎♏♐♑♒♓♿⚓⚡⚪⚫⚽⚾⛄⛅⛎⛔⛪⛲⛳⛵⛺⛽✅✊✋✨❌❎❓❔❕❗➕➖➗➰➿⬛⬜⭐⭕")
@@ -234,6 +235,9 @@ def build(svgs, out):
         [[rgba(c, a) for c, a, _ in palette], [rgba(DARK_PAGE if changes else c, a) for c, a, changes in palette]],
         paletteTypes=[ColorPaletteType.USABLE_WITH_LIGHT_BACKGROUND, ColorPaletteType.USABLE_WITH_DARK_BACKGROUND],
     )
+    # A fixed date, so building the same pictures again gives the same file.
+    ttf["head"].created = ttf["head"].modified = BUILT
+    ttf.recalcTimestamp = False
     ttf.flavor = "woff2"
     ttf.save(out / "practiceworld-pictures.woff2")
     return singles, palette

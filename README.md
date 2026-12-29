@@ -47,4 +47,4 @@ Then open http://localhost:8000. [All the documents](docs/README.md) are in `doc
 
 ## Licenses
 
-The code is under the [MIT license](LICENSE). Picture symbols in `src/symbols/` are Mulberry Symbols by Steve Lee, CC BY-SA 4.0. Photos in `media/photos/` are CC0 or public domain, and [credits.html](credits.html) lists each one. The voices are computer voices made with Piper, and the same page says which.
+The code is under the [MIT license](LICENSE). Picture symbols in `src/symbols/` are Mulberry Symbols by Steve Lee, CC BY-SA 4.0. The small pictures are a font made from Twemoji, CC BY 4.0, with [some drawings of our own](src/fonts/PICTURES.md). Photos in `media/photos/` are CC0 or public domain, and [credits.html](credits.html) lists each one. The voices are computer voices made with Piper, and the same page says which.

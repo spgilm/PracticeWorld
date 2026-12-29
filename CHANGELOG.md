@@ -2,6 +2,18 @@
 
 The short version for visitors is the [What's new](https://practiceworld.onrender.com/whats-new.html) page. Details for each piece are in [the roadmap](docs/ROADMAP.md) and [the handoff](docs/PHASE_8_HANDOFF.md).
 
+## December 29, 2026
+
+- **One set of pictures.** The small pictures (emoji) now look the same on every phone, in the flat colors of the scenes.
+
+- **Pictures match their words.** In Sort it, a white shirt is white and a red shirt is red. Socks are black, pants are navy, and a towel, a soda can and a yogurt cup have pictures of their own.
+
+- **Your hands.** Hands in the pictures, and the person for “I” on the Talk board, have the skin tone of your character. Other people have many different ones.
+
+- **Bigger picture choices.** Recipes, Help me decide, health choices and more show a large picture with its name under it, in even rows.
+
+- **Cook it on screen.** The kitchen is drawn new, like the kitchens in the rest of the town. See the tap run, food on the cutting board and in the pan, and your plate at the end.
+
 ## December 28, 2026
 
 - **Grocery trip.** Shop from my list and our home’s list with one cart. See a sale for two, a smaller bag and what is sold out, keep money for the bus, and get the rest at another shop.

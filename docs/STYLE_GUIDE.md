@@ -37,6 +37,17 @@ Every screen uses the shared values in `12-one-look.css`. [The design](superpowe
 - **The older names** (`--ink`, `--muted`, `--sea`, `--pw-…`, `--world-ink`) hold the same values as the `--look-` ones. Use the `--look-` names in new rules.
 - `tests/one-look.test.js` checks the values, their contrast and these rules, and `tests/dark-theme.test.js` checks every words-and-fill pair in the dark theme too.
 
+## Small pictures
+
+The small pictures (emoji) come from our own font, so they look the same on every phone and match the scenes: flat, calm colors and no shine. `src/fonts/practiceworld-pictures.woff2` holds 573 of them. Most drawings are from Twemoji ([license and changes](../src/fonts/PICTURES.md)).
+
+- **Write the emoji as you always did.** A screen reader still gets the same character. A small picture beside words gets `aria-hidden="true"`, because the words say it.
+- **The picture has to match its word.** If the word says "white shirt", the picture is white. Write the thing, a joiner and a colored square (`👕‍⬜`). `RECOLORED` in `scripts/picture-font.py` lists the ones there are. For something without an emoji, such as a towel or a yogurt cup, put a drawing of 36 by 36 in `scripts/pictures/`, named after two emoji with a joiner between them (`🧺‍⬜` is `1f9fa-200d-2b1c.svg`). Without the font, the two stand side by side.
+- **After adding a new one,** run the Picture font workflow with Save. Until then that picture is the phone's own, so nothing breaks. `tests/picture-font.test.js` fails when more than twelve are waiting.
+- **Skin tones.** Hands, other body parts and the person for "I" take the player's skin tone (`wearPictureTones()` in `src/ui-avatar.js`). Other people have different, fixed ones (`PEOPLE` in the same script). Round smileys are yellow.
+- **On dark pages** a nearly black edge, such as a phone or a pan, turns light gray by itself.
+- **A choice with a picture is a card:** a large picture with its words under it, in a grid of equal cards. Use `pictureTile(picture, words, fn)` in a `goal-grid`, or `pickRow` for things that can be picked. Don't put the picture in front of the words in one line.
+
 ## The frame and its pages
 
 The tools at the top, the menu and Back are in `index.html` and `src/ui-pages.js`. They are the same on every page and inside every full-page activity, so **don't move, hide or rename one of them for a single screen**. [The evaluation](UX-EVALUATION-2026-12-23.md) says why.

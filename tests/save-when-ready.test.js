@@ -18,6 +18,8 @@ test("no workflow pushes to main by itself",()=>{
 test("the script waits for the checks and gives up without saving",()=>{
   const script=fs.readFileSync(path.join(__dirname,"../scripts/save-when-ready.sh"),"utf8");
   assert.ok(script.indexOf("status=success")<script.indexOf("git push"));
+  // A try-out on another branch stops before anything is committed. On December 29 one reached main.
+  assert.match(script,/GITHUB_REF_NAME:-main\}" != "main"/); assert.ok(script.indexOf("GITHUB_REF_NAME")<script.indexOf("git commit"));
   assert.match(script,/set -euo pipefail/); assert.match(script,/exit 1\n$/);
   assert.ok(fs.statSync(path.join(__dirname,"../scripts/save-when-ready.sh")).mode&0o100,"it can be run");
 });
