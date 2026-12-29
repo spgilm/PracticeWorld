@@ -1,12 +1,14 @@
 /** ui-living.js — Living on my own: recipes, chores, a grocery trip, a pill organizer (pretend),
  * time skills and money 2.0. Laundry settings use the Sort it engine. */
 
+/** Picture recipes, one step at a time. `id` opens one right away. */
 function openRecipes(id) {
   const dialog = dayWorkspace.open("Recipes");
   dialog.classList.add("lessons", "recipes");
   dialog.addEventListener("close", stopSpeech, { once: true });
   const page = el("div");
   dialog.append(page);
+  /** What someone wrote about themselves in My tools, for the allergy warnings. Nothing when it can't be read. */
   const about = (() => {
     try {
       return myToolsKit.restoreTools(localStorage.getItem("practiceworld.mytools.v1")).about;
@@ -18,10 +20,12 @@ function openRecipes(id) {
   /** The recipe book by level. Safety steps are marked with a shield. */
   function list() {
     page.replaceChildren(el("p", "Twenty picture recipes. Safety steps are marked with a shield.", "vs-note"));
+    // One part of the page for each way to cook: no cooking, microwave, stove and so on.
     for (const [level, label] of Object.entries(recipeBook.levels)) {
       const box = el("section");
       box.append(el("h3", label));
       const grid = el("div", undefined, "lesson-choices");
+      // A button for each recipe of that kind.
       for (const r of recipeBook.recipes.filter(x => x.level === level))
         grid.append(button(r.pic + " " + r.title, () => show(r), "lesson-entry"));
       box.append(grid);
@@ -127,10 +131,12 @@ function openChores() {
     const head = el("tr");
     head.append(el("th", "Chore"), ...choreChart.days.map(([, d]) => el("th", d.slice(0, 3))));
     table.append(head);
+    // A row for each chore.
     for (const id of choreChart.chores) {
       const a = dayKit.find(id);
       const tr = el("tr");
       tr.append(el("th", a.emoji + " " + a.label));
+      // In each row, a box for each day.
       for (const [d, day] of choreChart.days) {
         const on = chart[d].includes(id);
         const cell = el("td");
@@ -197,12 +203,15 @@ function openGroceryTrip() {
     // What the player leaves for another shop, once they choose to.
     later = [],
     stored = {};
+  /** The heading of a step. It can take the focus, so a screen reader starts reading there. */
   const stepHead = (n, title) => {
     const h = el("h3", "Step " + n + " of 5: " + title);
     h.tabIndex = -1;
     return h;
   };
+  /** The name of a thing, from its short id. */
   const label = id => G.find(id).label;
+  /** The money for this trip, without the bus money while that is set aside. */
   const canSpend = () => G.spend(budget, keepsFare);
   /** "Rice, 1 pound" for something counted in pounds, or "2 Milk" when both lists want one. */
   const amount = ({ id, left }) =>
@@ -246,6 +255,7 @@ function openGroceryTrip() {
           return b;
         })
       );
+      /** The names on one list, or that it is still empty. */
       const say = ids => (ids.length ? ids.map(label).join(", ") : "nothing yet");
       both.textContent = lists.home.length ? "My list: " + say(lists.mine) + ". Our home’s list: " + say(lists.home) + "." : "";
       next.disabled = !lists.mine.length && !lists.home.length;
@@ -300,6 +310,7 @@ function openGroceryTrip() {
   }
   /** The signs in the store today that matter for this list. */
   function signs() {
+    /** Whether either list asks for this. */
     const wants = id => G.wanted(lists, id) > 0,
       one = G.find(G.sale.id);
     return [
@@ -332,6 +343,7 @@ function openGroceryTrip() {
       shop();
       body.querySelector('[aria-label="' + name + '"]')?.focus();
     };
+    // A button for each thing in the store, on a list or not. Finding the right ones is the practice.
     for (const it of memoryGame.shuffle(G.items, memoryGame.rng(wantedIds.length + 7))) {
       const has = cart.filter(row => row.id === it.id).reduce((sum, row) => sum + row.n, 0),
         got = has > 0 && !isMissing(it.id);
@@ -396,8 +408,10 @@ function openGroceryTrip() {
   function smallBag() {
     const full = G.find(G.small.id),
       room = canSpend() - G.cost(cart);
+    /** "1 pound" or "2 pounds". */
     const pounds = n => n + (n === 1 ? " pound" : " pounds");
     const ways = el("div", undefined, "cart-ways");
+    // One small bag, and two when that isn't too much. Each says its price and what is still missing.
     for (const way of G.smaller(lists, cart)) {
       const words =
         pounds(way.n * G.small.pounds) +
@@ -446,6 +460,7 @@ function openGroceryTrip() {
     const status = el("p", "Total: " + G.fmt(total) + ". Hand over money.", "vs-note");
     status.setAttribute("role", "status");
     const bills = el("div", undefined, "lemon-money");
+    // The bills in the wallet. Each press hands over one more.
     for (const [c, label] of [
       [2000, "$20 bill"],
       [1000, "$10 bill"],
@@ -489,6 +504,7 @@ function openGroceryTrip() {
     const paper = el("section", undefined, "grocery-receipt"),
       rows = el("ul");
     paper.setAttribute("aria-label", "Your receipt");
+    // One line for each row of the cart.
     for (const row of cart) rows.append(el("li", rowWords(row)));
     paper.append(el("h4", "Your receipt"), rows, el("p", "Total " + G.fmt(G.cost(cart))));
     return paper;
@@ -585,6 +601,7 @@ function openMedRoutine() {
     const cardBox = el("div", undefined, "med-card");
     cardBox.append(el("h3", "Pretend medicine card"));
     const ul = el("ul");
+    // The card: what to take at each time of day.
     for (const [t, label, pic] of M.times)
       ul.append(
         el(
@@ -603,6 +620,7 @@ function openMedRoutine() {
       );
     cardBox.append(ul);
     const pillRow = el("div", undefined, "lesson-choices");
+    // A button for each pretend pill. Pressing it picks that one up.
     for (const p of M.pills) {
       const b = button(
         p.pic + " " + p.label,
@@ -627,6 +645,7 @@ function openMedRoutine() {
       }
     );
     const slots = el("div", undefined, "med-slots");
+    // A box for each time of day. Pressing it puts the pill in, or takes it out.
     for (const [t, label, pic] of M.times) {
       const b = button(
         "",
@@ -707,6 +726,7 @@ function openTimeSkills() {
     svg.setAttribute("class", "clock-face");
     svg.setAttribute("aria-hidden", "true");
     let marks = "";
+    // The numbers 1 to 12, set around the clock face.
     for (let i = 1; i <= 12; i++) {
       const r = (i * Math.PI) / 6;
       marks +=
@@ -764,6 +784,7 @@ function openTimeSkills() {
       ml.append(min);
       const result = el("p", undefined, "vs-note");
       result.setAttribute("role", "status");
+      /** Reads both boxes, keeps them to a real time in steps of five minutes, and turns the hands. */
       const update = () => {
         h = Math.min(12, Math.max(1, Number(hour.value) || 12));
         m = Math.min(55, Math.max(0, Math.round((Number(min.value) || 0) / 5) * 5));
@@ -827,6 +848,7 @@ function openTimeSkills() {
     tl.append(travel);
     const out = el("p", undefined, "vs-note");
     out.setAttribute("role", "status");
+    /** Counts back from the start time: the trip, and ten minutes more. */
     const calc = () => {
       const [h, m] = start.value.split(":").map(Number);
       const r = T.leaveBy(h, m, Number(travel.value) || 0, 10);
@@ -888,6 +910,7 @@ function openMoney2() {
     const screen = el("div", undefined, "atm-screen");
     screen.setAttribute("role", "status");
     const keys = el("div", undefined, "atm-keys");
+    /** One press at the machine. The rules say what the screen shows next. */
     const act = a => {
       s = M.atm(s, a);
       draw();
@@ -917,6 +940,7 @@ function openMoney2() {
           button("Take out cash", () => act({ type: "withdraw" }), "vs-primary")
         );
       if (s.screen === "amount")
+        // Only amounts that $20 bills can make.
         for (const c of [2000, 4000, 6000, 8000]) keys.append(button("$" + c / 100, () => act({ type: "amount", cents: c })));
       if (s.screen !== "done") keys.append(button("Cancel", () => act({ type: "cancel" }), "atm-cancel"));
       else
@@ -957,6 +981,7 @@ function openMoney2() {
   }
   /** Saving toward one thing or two. The amounts stay on this device. */
   function jar() {
+    /** The jar as it was left, or an empty one. */
     let j = (() => {
       try {
         return M.cleanJar(JSON.parse(localStorage.getItem(M.KEY) || "null"));
@@ -964,6 +989,7 @@ function openMoney2() {
         return M.cleanJar(null);
       }
     })();
+    /** Money in words that stay short: $5, or $5.50 when there are cents. */
     const dollars = c => "$" + (c / 100).toFixed(c % 100 ? 2 : 0);
     /** Keeps the change on this device, shows it and goes back to the button that was pressed. */
     const set = (next, name) => {
@@ -1012,6 +1038,7 @@ function openMoney2() {
         });
       const first = move(j.goal, -100),
         other = move(j.other.goal, 100);
+      /** Says how much is in each half now. A button that can't move any more is off. */
       const tell = () => {
         say.textContent =
           j.goal + ": " + dollars(whole - part) + ". " + j.other.goal + ": " + dollars(part) + ". Together: " + dollars(whole) + ".";

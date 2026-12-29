@@ -282,7 +282,7 @@ body.pictures-first .lesson-prompt,body.pictures-first .lesson-outcome{font-size
 .atm-cancel{background:var(--look-warm-soft)}
 .jar{width:6rem;height:9rem;border:4px solid #142b50;border-top-width:10px;border-radius:0 0 1.2rem 1.2rem;position:relative;overflow:hidden;background:#fff;margin:.6rem 0}
 .jar-fill{position:absolute;left:0;right:0;bottom:0;background:#9bd57f}
-.jars{display:grid;grid-template-columns:repeat(auto-fit,minmax(7rem,14rem));gap:8px 16px;justify-content:center;margin:10px 0}
+.jars{display:grid;grid-template-columns:repeat(auto-fit,minmax(7rem,1fr));gap:8px 16px;max-width:30rem;margin:10px auto}
 .jar-one{display:grid;justify-items:center;align-content:end;text-align:center}
 .jar-one :is(h4,p){margin:4px 0}
 /* The grocery trip: signs on the shelf, what is in the cart, and the receipt, which is paper. */

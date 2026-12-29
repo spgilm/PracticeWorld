@@ -1,11 +1,13 @@
 /** ui-phone-apps.js — The apps on the practice phone (roadmap items 131–137, 139 and 140). Each one gets `phone` from ui-practice-phone.js and draws inside it. */
 const phoneApps = (() => {
   "use strict";
+  /** A line under an app's buttons that a screen reader reads when it changes. */
   const status = () => {
     const p = el("p", undefined, "phone-say");
     p.setAttribute("role", "status");
     return p;
   };
+  /** The rows of an app, one under the other. */
   const list = (...rows) => {
     const box = el("div", undefined, "phone-list");
     box.append(...rows);
@@ -18,6 +20,7 @@ const phoneApps = (() => {
     if (detail) b.append(el("span", detail));
     return b;
   };
+  /** A button that reads these words aloud, and shows Stop while it does. */
   const readButton = text => authoredLineButton("Read aloud", () => text);
   /** Practice that opens in its own window, on top of the phone. */
   const opens = (title, note, label, fn) => phone => phone.go(title, s => s.append(el("p", note), button(label, fn, "vs-primary")));
@@ -42,6 +45,7 @@ const phoneApps = (() => {
         say = status(),
         picks = el("div", undefined, "lesson-choices");
       card.append(el("strong", "From: " + m.from), el("p", m.text));
+      // Real, a scam or not sure.
       for (const [key, label] of M().choices)
         picks.append(
           button(
@@ -50,6 +54,7 @@ const phoneApps = (() => {
             () => {
               const r = M().check(m, key);
               say.textContent = r.message;
+              // Only the button that was picked is marked.
               for (const b of picks.children) b.setAttribute("aria-pressed", String(b.textContent === label));
               const next = M().messages[(M().messages.indexOf(m) + 1) % M().messages.length];
               out.replaceChildren(
@@ -58,6 +63,7 @@ const phoneApps = (() => {
                       el("h4", "The clues"),
                       (() => {
                         const ul = el("ul", undefined, "clue-list");
+                        // What gave the scam away, one clue to a line.
                         for (const c of r.clues) ul.append(el("li", c));
                         return ul;
                       })()
@@ -84,6 +90,7 @@ const phoneApps = (() => {
   function tricked(phone) {
     phone.go("If I got tricked", s => {
       const ol = el("ol");
+      // What to do after being tricked, in order.
       for (const t of M().tricked) ol.append(el("li", t));
       s.append(
         el("p", "It happens to many people. It’s not your fault. Here is what helps."),
@@ -110,6 +117,7 @@ const phoneApps = (() => {
           row("Good to know", "Four short tips", () =>
             phone.go("Good to know", x => {
               const ul = el("ul");
+              // Short tips for keeping passwords safe.
               for (const t of K.tips) ul.append(el("li", t));
               x.append(ul, readButton(K.tips.join(" ")));
             })
@@ -233,9 +241,11 @@ const phoneApps = (() => {
           say = status(),
           keys = el("div", undefined, "code-keys");
         box.setAttribute("aria-live", "polite");
+        /** Shows the digits typed so far, with a line for each one still to come and a space in the middle. */
         const draw = () => {
           box.textContent = (typed + "______".slice(typed.length)).replace(/(...)/, "$1 ");
         };
+        // The number keys, 1 to 9 and then 0, like on a phone.
         for (const n of ["1", "2", "3", "4", "5", "6", "7", "8", "9", "0"])
           keys.append(
             /** A number key: adds the digit, and checks the code once six digits are in. */
@@ -337,18 +347,22 @@ const phoneApps = (() => {
           path.push(practiceEngine.select(graph, path.at(-1), index));
           draw(true);
         }
+        /** Goes on after a break, at the same place. */
         function resume() {
           paused = false;
           draw(true);
         }
+        /** Takes a break. The choices go away until someone comes back. */
         function pause() {
           paused = true;
           draw(true);
         }
+        /** Starts this problem over. */
         function restart() {
           path = [practiceEngine.begin(graph)];
           draw(true);
         }
+        /** Goes back to the step before, with the same choices as then. */
         function backStep() {
           path = path.slice(0, -1);
           draw(true);
@@ -402,6 +416,7 @@ const phoneApps = (() => {
               // These answers are sentences, so each gets a row to itself.
               const picks = el("div", undefined, "phone-list"),
                 support = el("div", undefined, "phone-list");
+              // What to try goes first. Getting help and stopping for now are always there, in a group of their own.
               for (const c of view.choices) {
                 const voluntary = c.next === "help" || c.next === "deferred";
                 (voluntary ? support : picks).append(button(c.label, () => go(c.index), c.index === 0 ? "vs-primary" : undefined));
@@ -416,8 +431,10 @@ const phoneApps = (() => {
           if (focus) h.focus();
         }
 
+        /** What was tried and what happened, in order, for the end and for paper. */
         function pathList() {
           const list = el("ol");
+          // One line for each choice made.
           for (const entry of path.at(-1).history) list.append(el("li", entry.label + " — " + entry.feedback));
           return list;
         }
@@ -436,6 +453,7 @@ const phoneApps = (() => {
             }),
             button("Print these steps", () => {
               const ol = el("ol");
+              // The usual things to try, one to a line, and then who can help.
               for (const [t] of p.steps) ol.append(el("li", t));
               ol.append(el("li", fixIt.help));
               printSheet("Fix it: " + p.title, [ol]);
@@ -451,6 +469,7 @@ const phoneApps = (() => {
     const S = onlineShop;
     let cart = [],
       limit = 4000;
+    /** Leaves the shop without buying anything, from any page. */
     const leave = () =>
       button("Not today", () => {
         cart = [];
@@ -475,6 +494,7 @@ const phoneApps = (() => {
     /** A short list of facts about a product: price, stars, what the shop says and what buyers said. */
     function facts(x) {
       const dl = el("dl", undefined, "shop-facts");
+      // Each fact about the thing: its price, its stars and what people say.
       for (const [a, b] of [
         ["Price", S.fmt(x.price)],
         ["Stars", x.stars + " out of 5"],
@@ -504,6 +524,7 @@ const phoneApps = (() => {
     /** Two pairs of headphones side by side, so the facts can be compared. */
     function compare(s) {
       const two = el("div", undefined, "shop-compare");
+      // The soft headphones and the cheap ones, side by side.
       for (const id of ["phones-soft", "phones-cheap"]) {
         const x = S.find(id),
           c = el("section");
@@ -516,6 +537,7 @@ const phoneApps = (() => {
     function basket(s) {
       const t = S.total(cart),
         ul = el("ul", undefined, "phone-lines");
+      // Each thing in the cart, with its price and a button to take it out.
       for (const id of cart) {
         const x = S.find(id),
           li = el("li");
@@ -542,6 +564,7 @@ const phoneApps = (() => {
       sum.append(el("span", "Total"), el("strong", S.fmt(t.total)));
       ul.append(ship, sum);
       const ask = el("ul");
+      // Questions to ask before buying.
       for (const c of S.checks) ask.append(el("li", c));
       const b = S.budget(cart, limit),
         buy = button("Buy with pretend money", () => phone.go("Your order", done), "vs-primary");
@@ -560,6 +583,7 @@ const phoneApps = (() => {
         say
       );
       const picks = el("div", undefined, "lesson-choices");
+      // Each reason to send something back.
       for (const [, label, mistake] of S.reasons)
         picks.append(
           button(
@@ -597,6 +621,7 @@ const phoneApps = (() => {
     phone.go("What I pay for", s => {
       const t = L.totals(kept),
         ul = el("ul", undefined, "phone-lines");
+      // Each subscription: what it costs a month, when it was last used, and a button to cancel it or start it again.
       for (const x of L.list) {
         const on = kept.includes(x.id),
           li = el("li", undefined, on ? "" : "is-off");
@@ -643,6 +668,7 @@ const phoneApps = (() => {
       const ad = el("div", undefined, "trial-ad");
       ad.append(el("strong", L.small.big), el("span", L.small.print));
       s.append(ad);
+      // Questions about the small print. The answers are buttons, and each says what the small print means.
       for (const [question, answers, right] of L.small.questions) {
         const say = status(),
           box = el("div", undefined, "lesson-choices");
@@ -671,6 +697,7 @@ const phoneApps = (() => {
     account ??= B.first();
     phone.go("Pretend bank", s => {
       const ul = el("ul", undefined, "phone-lines");
+      // What came in and went out, the newest first.
       for (const x of [...account.lines].reverse()) {
         const li = el("li");
         li.append(
@@ -687,6 +714,7 @@ const phoneApps = (() => {
           row("Send money to a friend", "Check the name first", () => phone.go("Send money", send)),
           row("Debit or credit?", "What’s the difference?", () =>
             phone.go("Debit or credit?", x => {
+              // What a debit card does and what a credit card does.
               for (const [name, text] of B.cards) x.append(el("h4", name), el("p", text));
             })
           )

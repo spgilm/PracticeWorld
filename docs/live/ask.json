@@ -1,14 +1,14 @@
 [
-  {"picture":"price","open":"tile:pay-checkout","press":["Choose a round","4. Check the price"]},
-  {"picture":"bag","open":"tile:pay-checkout","press":["Choose a round","4. Check the price","[data-tap=ask]","[data-tap=keep]"],"width":320},
-  {"picture":"reader","open":"tile:pay-checkout","press":["Choose a round","4. Check the price","[data-tap=skip]","[data-tap=box]","[data-tap=card]","[data-tap=again]"]},
-  {"picture":"swap-close","open":"tile:pay-checkout","press":["Choose a round","2. It costs too much","[data-tap=remove]","[data-tap=chicken]","Close view"]},
-  {"picture":"refund","open":"tile:pay-checkout","press":["Choose a round","5. My refund","[data-tap=ask]","[data-tap=both]"],"dark":true},
-  {"picture":"numbers","open":"tile:order-counter","press":["Choose a round","5. Two orders","[data-tap=give]","[data-tap=change]"],"width":320},
-  {"picture":"missing","open":"tile:order-counter","press":["Choose a round","5. Two orders","[data-tap=give]","[data-tap=change]","[data-tap=mine]"],"mobility":"power-chair"},
-  {"picture":"gone","open":"tile:order-counter","press":["Choose a round","4. The last one is gone"]},
-  {"picture":"left","open":"tile:lend-money","press":["Choose a round","4. Lunch money","[data-tap=lend]"]},
-  {"picture":"shares","open":"tile:lend-money","press":["Choose a round","5. Bowling for three","[data-tap=ok]","[data-tap=one]"],"larger":true},
+  {"picture":"price","open":"tile:pay-checkout","press":[".trip-rounds summary","4. Check the price"]},
+  {"picture":"bag","open":"tile:pay-checkout","press":[".trip-rounds summary","4. Check the price","[data-tap=ask]","[data-tap=keep]"],"width":320},
+  {"picture":"reader","open":"tile:pay-checkout","press":[".trip-rounds summary","4. Check the price","[data-tap=skip]","[data-tap=box]","[data-tap=card]","[data-tap=again]"]},
+  {"picture":"swap-close","open":"tile:pay-checkout","press":[".trip-rounds summary","2. It costs too much","[data-tap=remove]","[data-tap=chicken]","Close view"]},
+  {"picture":"refund","open":"tile:pay-checkout","press":[".trip-rounds summary","5. My refund","[data-tap=ask]","[data-tap=both]"],"dark":true},
+  {"picture":"numbers","open":"tile:order-counter","press":[".trip-rounds summary","5. Two orders","[data-tap=give]","[data-tap=change]"],"width":320},
+  {"picture":"missing","open":"tile:order-counter","press":[".trip-rounds summary","5. Two orders","[data-tap=give]","[data-tap=change]","[data-tap=mine]"],"mobility":"power-chair"},
+  {"picture":"gone","open":"tile:order-counter","press":[".trip-rounds summary","4. The last one is gone"]},
+  {"picture":"left","open":"tile:lend-money","press":[".trip-rounds summary","4. Lunch money","[data-tap=lend]"]},
+  {"picture":"shares","open":"tile:lend-money","press":[".trip-rounds summary","5. Bowling for three","[data-tap=ok]","[data-tap=one]"],"larger":true},
   {"picture":"jars","open":"tile:money2","press":["Savings jar","Save for two things"]},
-  {"picture":"answers","open":"tile:interview-ride","press":["Play with buttons"],"height":1200}
+  {"picture":"answers","open":"tile:interview-ride","press":[".hobby-keys summary"],"height":1200}
 ]

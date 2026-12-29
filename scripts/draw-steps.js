@@ -365,7 +365,7 @@ const TRIPS = {
     presses: "end belt card cover take next remove chicken pay next show take next ask keep paper card look take next ask coffee",
     also: [
       "end belt cash count take next remove coffee pay next home next ask skip box card look take next ask home",
-      "end belt cash put take next remove shampoo swap coffee swap chicken pay next home next ask keep none card look take next wait",
+      "end belt cash put take next remove chicken swap coffee swap shampoo pay next home next ask keep none card look take next wait",
       "end belt card cover take next remove chicken pay next home next ask keep box card look take",
       "end belt card cover take next remove chicken pay next home next skip none card look take"
     ]

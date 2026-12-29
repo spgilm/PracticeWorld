@@ -1,6 +1,7 @@
 /** ui-work.js — Work and careers: career explorer, resume builder, job application, a full workday,
  * benefits basics, job coach mode and video modeling on My day steps. */
 
+/** The job tracks, such as grocery or office: each has a name and a routine of steps. */
 const workTracks = () => jobCommunity.tracks;
 /** Career explorer: what a job is like, the skills it uses and what to try next. */
 function openCareers(id) {
@@ -16,6 +17,7 @@ function openCareers(id) {
     const chips = el("div", undefined, "career-filter");
     chips.setAttribute("role", "group");
     chips.setAttribute("aria-label", "Filter by interest");
+    // Only interests that at least one job has. A chip that would leave the list empty isn't offered.
     for (const i of interestTags.list.filter(x => careerCards.cards.some(c => c.tags.includes(x.id)))) {
       const on = chosen.includes(i.id);
       const b = button(
@@ -30,6 +32,7 @@ function openCareers(id) {
       chips.append(b);
     }
     const grid = el("div", undefined, "main-street-grid");
+    // A picture button for each job that fits, the liked ones first.
     for (const c of jobShadow.sort(careerCards.filter(chosen), likes)) {
       const b = button("", () => card(c), "main-street-place");
       b.dataset.career = c.id;
@@ -47,7 +50,9 @@ function openCareers(id) {
   function card(c) {
     const tries = el("div", undefined, "lesson-choices");
     if (jobShadow.find(c.id)) tries.append(button("Follow a day in this job", () => openJobShadow(c.id), "lesson-entry"));
+    // Ways to try this job, starting with its hands-on tasks.
     for (const id of c.links.task || []) tries.append(button("Try it with your hands", () => openJobTasks(id), "lesson-entry"));
+    // Its job tracks, with the steps of a real day.
     for (const t of c.links.track || []) {
       const track = workTracks().find(x => x[0] === t);
       if (track)
@@ -67,6 +72,7 @@ function openCareers(id) {
           )
         );
     }
+    // The stories that take place in this job.
     for (const id of c.links.story || []) {
       const s = jobCommunity.stories.find(x => x.id === id);
       if (s)
@@ -82,6 +88,7 @@ function openCareers(id) {
         );
     }
     const games = { memory: openMemoryGame, find: openFindGame, route: openRouteGame, sort: openSortGame, lemonade: openLemonadeStand };
+    // Games that use the same skill, if the game exists.
     for (const id of c.links.game || [])
       if (games[id])
         tries.append(
@@ -105,6 +112,7 @@ function openCareers(id) {
             "lesson-entry"
           )
         );
+    // Places in town where this job happens.
     for (const id of c.links.place || [])
       tries.append(
         button(
@@ -162,6 +170,7 @@ function openResume() {
   dialog.append(el("p", "Nothing is required. Your resume stays on this device.", "vs-note"), body);
   let r = R.load(),
     step = 0;
+  /** Keeps the resume on this device. Every change saves by itself. */
   const save = () => R.save(r);
   const steps = [
     [
@@ -197,6 +206,7 @@ function openResume() {
       "Skills",
       () => {
         const box = el("div", undefined, "goal-grid");
+        // A button for each skill. Pressing it adds the skill to the resume, or takes it off.
         for (const s of R.skillChips) {
           const on = r.skills.includes(s);
           const b = button(
@@ -220,6 +230,7 @@ function openResume() {
       /** The work and volunteering step: what is listed so far, each with Remove, and a form to add one. */
       () => {
         const box = el("div");
+        // What was added so far, each with a button to remove it.
         for (const [i, e] of r.experience.entries())
           box.append(
             el("p", [e.role, e.place, e.when].filter(Boolean).join(", "), "resume-line"),
@@ -236,6 +247,7 @@ function openResume() {
           );
         const kind = el("select");
         kind.id = "exp-kind";
+        // The kinds of experience, such as a job or volunteering, as choices in the list.
         for (const [k, l] of R.kinds) {
           const o = el("option", l);
           o.value = k;
@@ -247,6 +259,7 @@ function openResume() {
         const kl = el("label", "Kind", "vs-field");
         kl.append(kind);
         form.append(kl);
+        // A box for the place, the job, the dates and the tasks.
         for (const [k, label] of Object.entries(inputs)) {
           const i = el("input");
           i.id = "exp-" + k;
@@ -293,6 +306,7 @@ function openResume() {
       "Print",
       () => {
         const box = el("div", undefined, "resume-preview");
+        // Each part of the finished resume: its heading, then its lines.
         for (const sec of R.toPrintable(r)) {
           box.append(el("h4", sec.heading));
           for (const line of sec.lines) box.append(el("p", line));
@@ -328,6 +342,7 @@ function openResume() {
             "Print my resume",
             () => {
               const sheet = el("div", undefined, "resume-print");
+              // The same parts again on the page to print.
               for (const sec of R.toPrintable(r)) {
                 sheet.append(el("h3", sec.heading));
                 for (const line of sec.lines) sheet.append(el("p", line));
@@ -348,6 +363,7 @@ function openJobApplication() {
   const dialog = dayWorkspace.open("Job application (pretend)");
   dialog.classList.add("lessons", "job-application");
   const KEY = "practiceworld.application.v1";
+  /** The application as it was left last time, or an empty one. */
   let form = (() => {
     try {
       return JSON.parse(localStorage.getItem(KEY) || "null") || {};
@@ -357,6 +373,7 @@ function openJobApplication() {
   })();
   form.availability ||= {};
   let shownDay = 0;
+  /** Keeps the application on this device. When the device has no room, the page still works. */
   const save = () => {
     try {
       localStorage.setItem(KEY, JSON.stringify(form));
@@ -382,6 +399,7 @@ function openJobApplication() {
       }),
       note
     );
+    // One box for each question. A longer box for work history and references.
     for (const f of J.fields) {
       const input = f.id === "history" || f.id === "references" ? el("textarea") : el("input");
       input.id = "app-" + f.id;
@@ -401,9 +419,11 @@ function openJobApplication() {
     const head = el("tr");
     head.append(el("th", "Time of day"), ...J.days.map(d => el("th", d)));
     grid.append(head);
+    // A row for the morning, the afternoon and the evening.
     for (const p of J.parts) {
       const tr = el("tr");
       tr.append(el("th", p));
+      // In each row, a box for each day of the week.
       for (const d of J.days) {
         const on = (form.availability[d] || []).includes(p);
         const b = button(
@@ -456,6 +476,7 @@ function openJobApplication() {
       submit,
       button("Print a paper version", () => {
         const sheet = el("div");
+        // The printed form has an empty line to write on for each question.
         for (const f of J.fields) {
           sheet.append(el("p", f.label + ": ______________________________"));
         }
@@ -476,6 +497,7 @@ function openWorkday() {
   /** Choose the job. */
   function pick() {
     const grid = el("div", undefined, "lesson-choices");
+    // A button for each job. Pressing it starts that workday.
     for (const t of workTracks()) grid.append(button(t[1], () => play(t), "lesson-entry"));
     page.replaceChildren(
       el(
@@ -555,9 +577,11 @@ function openBenefits() {
     counsel,
     el("p", "General information, checked " + B.checked + ". Rules change every year. This is not advice.", "vs-note")
   );
+  // One card for each topic, with its facts.
   for (const e of B.explainers) {
     const box = el("section", undefined, "benefits-card");
     const list = el("ul");
+    // Each fact has a link to where it comes from.
     for (const f of e.facts) {
       const li = el("li");
       const [t, u] = B.sources[f.source];
@@ -577,6 +601,7 @@ function openBenefits() {
   }
 }
 
+/** Job coach mode is for a helper, so it opens only after holding the button for three seconds. */
 function openJobCoach() {
   holdToOpen("Open job coach mode", showJobCoach);
 }
@@ -593,8 +618,10 @@ function showJobCoach() {
     ),
     body
   );
+  /** The first page: which job to practice. */
   function pickTrack() {
     const grid = el("div", undefined, "lesson-choices");
+    // A button for each job.
     for (const t of workTracks()) grid.append(button(t[1], () => pickTasks(t), "lesson-entry"));
     body.replaceChildren(grid);
   }
@@ -603,6 +630,7 @@ function showJobCoach() {
     const routine = dayKit.find(track[3]);
     const boxes = el("fieldset");
     boxes.append(el("legend", "Tasks to practice"));
+    // A box to tick for each step of the job. All of them start ticked.
     for (const s of routine.steps) {
       const l = el("label", undefined, "interview-check"),
         c = el("input");
@@ -630,11 +658,13 @@ function showJobCoach() {
   function show(set) {
     const lines = jobCoach.checklist(set, photoStore.loadMap());
     const list = el("ol", undefined, "coach-list");
+    // The steps in order, with a note when a step has a photo.
     for (const l of lines) list.append(el("li", l.emoji + " " + l.text + (l.photo ? " (has a photo)" : "")));
     /** The checklist as a page to print. */
     const sheet = async () => {
       const s = el("div", undefined, "coach-sheet");
       s.append(el("h2", set.title + " checklist"));
+      // On paper each step gets an empty box to tick, and its photo if there is one.
       for (const l of lines) {
         const row = el("div", undefined, "recipe-card");
         row.append(el("span", "☐"));
