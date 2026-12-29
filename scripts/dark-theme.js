@@ -17,6 +17,7 @@ const { read } = require("./styles.js");
 /* ---- Color math ---- */
 const NAMED = { white: "#ffffff", black: "#000000" };
 const COLOR = /#[0-9a-f]{3,8}\b|rgba?\([^()]*\)|\b(?:white|black)\b/gi;
+/** Keeps a number between two others. */
 const clamp = (v, low, high) => Math.max(low, Math.min(high, v));
 /** "#rgb", "#rrggbbaa", "rgba(…)" or a name to [r, g, b, alpha], each from 0 to 1. */
 function parse(text) {
@@ -33,8 +34,10 @@ function parse(text) {
     .map(v => (v.endsWith("%") ? parseFloat(v) / 100 : parseFloat(v)));
   return [r / 255, g / 255, b / 255, a];
 }
+/** A screen's number for red, green or blue as real light, and back. Contrast is worked out with real light. */
 const toLinear = c => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
 const toSrgb = c => (c <= 0.0031308 ? c * 12.92 : 1.055 * c ** (1 / 2.4) - 0.055);
+/** How bright a color looks. Green counts most and blue least. */
 const luminance = ([r, g, b]) => 0.2126 * toLinear(r) + 0.7152 * toLinear(g) + 0.0722 * toLinear(b);
 /** A color as lightness, strength and hue. Lightness can then be turned around while the hue stays. */
 function toLch([r, g, b]) {
@@ -49,6 +52,7 @@ function toLch([r, g, b]) {
 }
 /** Back to [r, g, b]. A color the screen can't show loses strength until it fits. */
 function fromLch([L, C, H]) {
+  // A little less strong each time, until the color is one a screen can show.
   for (let c = C; ; c *= 0.92) {
     const A = c * Math.cos(H),
       X = c * Math.sin(H);
@@ -120,6 +124,7 @@ function split(text, mark) {
   let depth = 0,
     quote = "",
     from = 0;
+  // Letter by letter, so a comma or a colon inside quotes or brackets doesn't end a part too early.
   for (let i = 0; i < text.length; i++) {
     const c = text[i];
     if (quote) {
@@ -142,6 +147,7 @@ function tree(css) {
   /** Splits the style sheet into rules, each with its selector and the colors it sets. */
   function rules() {
     const out = [];
+    // From one rule to the next.
     while (at < text.length) {
       const open = text.indexOf("{", at),
         close = text.indexOf("}", at);
@@ -156,6 +162,7 @@ function tree(css) {
         let depth = 1,
           i = at,
           quote = "";
+        // Finds the bracket that closes this block, also when there are rules inside it.
         for (; depth; i++) {
           const c = text[i];
           if (quote) {
@@ -174,6 +181,7 @@ function tree(css) {
 }
 
 /* ---- What each declaration colors ---- */
+/** What a color is used for: a surface, words or a line. Each turns dark in its own way. */
 const jobOf = prop =>
   /^background/.test(prop)
     ? "surface"
@@ -213,6 +221,7 @@ const KEEP = [
 const bare = selector => selector.replace(/:(not|where|has)\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\)/g, "");
 /** Other themes, and the note for printing: they never meet the dark theme. */
 const SKIP = /theme-(calm|contrast|dark)|::backdrop|\.print-sheet/;
+/** The last part of a selector, which is the thing the rule is about. */
 const lastPart = selector =>
   split(selector.replace(/[>+~]/g, " "), " ")
     .pop()
@@ -226,16 +235,20 @@ function twin({ head, body }, variables) {
   const selectors = split(head, ",").filter(s => !SKIP.test(s));
   if (!selectors.length) return "";
   const groups = { keep: [], page: [], turn: [] };
+  // Sorts the selectors: ones that keep their colors, the page itself, and the rest, which turn dark.
   for (const s of selectors) groups[KEEP.some(k => k.test(bare(s))) ? "keep" : /^(html|body)$/.test(lastPart(s)) ? "page" : "turn"].push(s);
   let out = "";
+  // One dark rule for each of those groups that isn't empty.
   for (const [kind, list] of Object.entries(groups)) {
     if (!list.length) continue;
     const lines = [];
+    // Each declaration in the rule, such as color:#13284a.
     for (const line of split(body, ";")) {
       const colon = line.indexOf(":"),
         prop = line.slice(0, colon).trim(),
         value = line.slice(colon + 1).trim();
       if (variables.has(prop)) {
+        // A shared value gets one version for each use, because nobody can tell here how it will be used.
         for (const job of ["surface", "words", "line"])
           lines.push(prop + SUFFIX[job] + ":" + (kind === "keep" ? value : turnValue(value, job, variables)));
         continue;
@@ -254,9 +267,11 @@ function make(css) {
   const variables = new Set();
   /** Goes through every rule to find the colors that have a name. */
   (function look(list) {
+    // Looks for shared values that hold a color, also inside rules for one screen size.
     for (const r of list) {
       if (r.rules) look(r.rules);
       else
+        // A line that starts with two dashes makes a shared value.
         for (const line of split(r.body, ";"))
           if (/^--[\w-]+\s*:/.test(line) && line.match(COLOR)) variables.add(line.split(":")[0].trim());
     }

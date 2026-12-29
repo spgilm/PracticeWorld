@@ -7,7 +7,7 @@ Sizes are what a visitor downloads: without comments, and after compression. The
 | At the start | Files | Size | Compressed |
 | --- | --- | --- | --- |
 | Scripts | 89 (joined into 4) | 610.5 KB | 194.3 KB |
-| Styles | 12 (joined into 1) | 286.5 KB | 54.1 KB |
+| Styles | 12 (joined into 1) | 286.6 KB | 54.1 KB |
 
 | Group | Loads first | Files | Size | Compressed |
 | --- | --- | --- | --- | --- |
@@ -69,7 +69,7 @@ Sizes are what a visitor downloads: without comments, and after compression. The
 | **strangeCall** | hobbyBase | [strange-call.js](../src/strange-call.js), [ui-strange-call.js](../src/ui-strange-call.js) | 10.8 KB | 4.3 KB |
 | **haircut** | hobbyBase | [haircut.js](../src/haircut.js), [ui-haircut.js](../src/ui-haircut.js) | 11.5 KB | 4.7 KB |
 | **smokeAlarm** | hobbyBase | [smoke-alarm.js](../src/smoke-alarm.js), [ui-smoke-alarm.js](../src/ui-smoke-alarm.js) | 11.4 KB | 4.7 KB |
-| **orderCounter** | hobbyBase | [order-counter.js](../src/order-counter.js), [ui-order-counter.js](../src/ui-order-counter.js) | 21.2 KB | 7.7 KB |
+| **orderCounter** | hobbyBase | [order-counter.js](../src/order-counter.js), [ui-order-counter.js](../src/ui-order-counter.js) | 21.3 KB | 7.7 KB |
 | **callWork** | hobbyBase, townArt | [call-work.js](../src/call-work.js), [ui-call-work.js](../src/ui-call-work.js) | 9.6 KB | 3.9 KB |
 | **joinIn** | hobbyBase | [join-in.js](../src/join-in.js), [ui-join-in.js](../src/ui-join-in.js) | 12.4 KB | 4.9 KB |
 | **firstShift** | hobbyBase, townArt | [first-shift.js](../src/first-shift.js), [ui-first-shift.js](../src/ui-first-shift.js) | 12.3 KB | 4.8 KB |

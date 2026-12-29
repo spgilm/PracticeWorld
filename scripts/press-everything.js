@@ -20,6 +20,7 @@ const pressed = new Set();
 /** Counts what a person would hear or get but the page doesn't show: speech, sounds, printing and new windows. */
 function listen() {
   window.unseen = 0;
+  /** Counts what a button does outside the page, such as printing, so it isn't reported as doing nothing. */
   const count = () => {
     window.unseen++;
   };
@@ -52,6 +53,7 @@ function look() {
   const scrolled = [...document.querySelectorAll("dialog[open]")].map(d => d.scrollTop).join();
   const body = document.body.innerHTML + document.documentElement.className + document.body.className;
   let sum = 0;
+  // One number for all the text, so any change in it shows.
   for (let i = 0; i < body.length; i++) sum = (sum * 31 + body.charCodeAt(i)) | 0;
   return [body.length, sum, fields, drawings, scrolled, scrollY, window.unseen, location.hash].join("|");
 }
@@ -78,15 +80,18 @@ async function work(browser, list) {
     message => message.type() === "error" && !/Failed to load resource/.test(message.text()) && errors.push(message.text())
   );
   page.on("dialog", dialog => dialog.accept().catch(() => {}));
+  /** Opens the app new, with the sticker card out of the way. */
   const fresh = async () => {
     await page.goto("http://127.0.0.1:8000/");
     await page.addStyleTag({ content: "aside.sticker-card{display:none!important}" });
     await routes.list(page);
   };
+  // Every screen, each from a new start.
   for (let route = list.shift(); route; route = list.shift()) {
     await fresh();
     if ((await routes.open(page, route)) !== true) continue;
     const found = (await page.evaluate(buttons)).filter(Boolean);
+    // Every button on it.
     for (const [place, name, title] of found) {
       // The same button in the same window is pressed once, whichever way the window was opened.
       const key = title + " / " + name;
@@ -101,6 +106,7 @@ async function work(browser, list) {
           ([i, label]) => {
             const root = [...document.querySelectorAll("dialog[open]")].pop() || document.querySelector("#screen");
             const all = [...root.querySelectorAll("button,summary")];
+            /** The name of a button, the way it was written down before. */
             const nameOf = b => (b.getAttribute("aria-label") || b.textContent).trim().replace(/\s+/g, " ").slice(0, 70);
             const target = all[i] && nameOf(all[i]) === label ? all[i] : all.find(b => nameOf(b) === label);
             if (target && target.checkVisibility?.() !== false) target.click();
@@ -116,17 +122,20 @@ async function work(browser, list) {
           after = await page.evaluate(look);
         }
         if (after === before) report.push(["nothing", route, name].join(" | "));
+        // Four ways a screen can look wrong after a press.
         for (const [what, check] of [
           ["spills", spills],
           ["split word", splitWords],
           ["too wide", overflow],
           ["crowded", crowded]
         ])
+          // What that check found, one line each.
           for (const line of await page.evaluate(check)) report.push(["tight", route, name, what + ": " + line].join(" | "));
       } catch (error) {
         report.push(["error", route, name, "the page went away: " + String(error.message).split("\n")[0]].join(" | "));
         await fresh();
       }
+      // Each different error once.
       for (const error of new Set(errors)) report.push(["error", route, name, error.split("\n")[0]].join(" | "));
     }
   }

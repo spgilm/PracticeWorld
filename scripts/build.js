@@ -86,6 +86,7 @@ const buildInfo = Buffer.from(
 // The style files are joined into one (scripts/styles.js).
 const stylesScript = path.join(__dirname, "styles.js");
 const styles = fs.existsSync(stylesScript) ? require(stylesScript) : null;
+/** What a file holds when it ships. The version, the styles and the page itself are made here; everything else is copied. */
 function contentOf(asset) {
   if (asset === "src/build-info.js") return buildInfo;
   if (asset === "style.css" && styles) return Buffer.from(styles.slim(styles.read(root)));
@@ -101,10 +102,12 @@ function ship(asset, bytes, joined) {
 const inBundle = new Set(plan ? plan.bundles.flatMap(b => b.files) : []);
 const manifest = assets.map(asset => ship(asset, contentOf(asset), inBundle.has(asset)));
 if (plan)
+  // The scripts that load together, joined into one file each.
   for (const b of plan.bundles)
     manifest.push(ship(b.path, Buffer.from(require(bundler).content(root, b, file => contentOf(file).toString("utf8")))));
 // The words of the practice stories, one file for each group (scripts/story-packs.js).
 if (plan?.groups.includes("stories"))
+  // One file with words for each group of stories.
   for (const p of require("./story-packs.js").packs(root)) manifest.push(ship(p.path, Buffer.from(p.text)));
 
 // The dark theme's colors, made from the light ones. The app asks for them only when someone picks Dark.

@@ -285,6 +285,7 @@ body.pictures-first .lesson-prompt,body.pictures-first .lesson-outcome{font-size
 .jars{display:grid;grid-template-columns:repeat(auto-fit,minmax(7rem,1fr));gap:8px 16px;max-width:30rem;margin:10px auto}
 .jar-one{display:grid;justify-items:center;align-content:end;text-align:center}
 .jar-one :is(h4,p){margin:4px 0}
+.pw-workspace.money2 .pick-chip{margin:3px}
 /* The grocery trip: signs on the shelf, what is in the cart, and the receipt, which is paper. */
 .shelf-sign{margin:8px 0;padding:.5rem .8rem;border-radius:.6rem;background:var(--look-warm-soft);font-weight:700}
 .find-item.is-out{opacity:.45;border-style:dashed}

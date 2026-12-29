@@ -34,6 +34,7 @@ function text() {
     "Everything is in this browser. **Backup** means it goes into a backup file when someone makes one and ticks that kind. **Account** means it can be copied to an optional account, only after someone signs in and turns syncing on. Nothing goes to an account by itself.",
     ""
   ];
+  // A table for each kind of thing that is kept.
   for (const [id, about] of Object.entries(TYPES)) {
     lines.push(
       "## " + about,
@@ -41,6 +42,7 @@ function text() {
       "| Kind | Saved as | Backup | Account | Can be deleted in “What is saved here” |",
       "| --- | --- | --- | --- | --- |"
     );
+    // A row for each thing in it: where it is kept, and whether it is in a backup or an account.
     for (const kind of saved.kinds.filter(k => k.type === id)) {
       const cloud = sync.filter(k => saved.kindOf(k) === kind).map(k => "`" + k.slice(saved.PREFIX.length) + "`");
       lines.push(

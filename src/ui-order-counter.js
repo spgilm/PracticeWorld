@@ -396,6 +396,8 @@ function openOrder() {
   /** Keep the spoken step, request card and picture together when switching rounds. */
   function show() {
     const v = trip.view(state);
+    // The guide is about allergies, so it is there in that round only.
+    source.hidden = state.round !== 1;
     title.textContent = state.round + 1 + " of " + trip.rounds.length + " · " + trip.rounds[state.round];
     // The story is about the third round, an order that is wrong.
     if (state.round === 2 && state.step === "done") side.append(story);

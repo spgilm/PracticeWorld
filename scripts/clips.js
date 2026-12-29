@@ -15,11 +15,13 @@ const base = "http://127.0.0.1:8000/",
   WIDTH = 900,
   HEIGHT = 720,
   SECONDS = 8;
+/** Waits this many milliseconds. */
 const wait = ms => new Promise(done => setTimeout(done, ms));
 
 (async () => {
   fs.mkdirSync(out, { recursive: true });
   const browser = await chromium.launch();
+  // Films the clips one by one, each in a new window at the same made-up time.
   for (const { id } of clips) {
     const context = await browser.newContext({ viewport: { width: WIDTH, height: HEIGHT } }),
       page = await context.newPage();
@@ -64,6 +66,7 @@ const wait = ms => new Promise(done => setTimeout(done, ms));
       await node.click();
       await wait(settle);
     };
+    /** Scrolls the open window, or the page when no window is open. */
     const scroll = top =>
       page.evaluate(y => {
         const d = [...document.querySelectorAll("dialog[open]")].pop() || document.scrollingElement;
@@ -95,6 +98,7 @@ const wait = ms => new Promise(done => setTimeout(done, ms));
         /** Talk: say I want water on the board. */
         async () => {
           await wait(700);
+          // Presses three words to make a sentence.
           for (const word of ["I", "want", "water"])
             await press(
               page
@@ -111,6 +115,7 @@ const wait = ms => new Promise(done => setTimeout(done, ms));
         async () => {
           await page.evaluate(() => document.querySelector(".cafe-counter").scrollIntoView({ block: "start" }));
           await wait(900);
+          // Bread, lettuce and tomato go on the plate.
           for (const n of [0, 2, 3]) await press(page.locator(".cafe-ingredient").nth(n), 900);
         }
       ],
@@ -129,6 +134,7 @@ const wait = ms => new Promise(done => setTimeout(done, ms));
           practiceScanner.apply();
         },
         async () => {
+          // Lets the switch scanner move on eight times.
           for (let i = 0; i < 8; i++) {
             await wait(800);
             await page.evaluate(() => practiceScanner.step());
@@ -170,7 +176,9 @@ const wait = ms => new Promise(done => setTimeout(done, ms));
         shots.at(-1)[0] +
         "'\n"
     );
+    /** Runs ffmpeg, which turns the pictures into a video. */
     const ff = (...args) => execFileSync("ffmpeg", ["-nostdin", "-loglevel", "error", "-y", ...args], { stdio: "inherit" });
+    /** Where a clip is saved, as a video or as its first picture. */
     const file = ext => path.join(out, "clip-" + id + "." + ext),
       input = ["-f", "concat", "-safe", "0", "-i", list, "-t", "10", "-vf", "fps=20,scale=720:576:flags=lanczos,format=yuv420p"];
     ff(...input, "-c:v", "libx264", "-preset", "slow", "-crf", "29", "-movflags", "+faststart", file("mp4"));

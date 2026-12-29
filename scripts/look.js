@@ -102,7 +102,9 @@ function expand(ask) {
 /** Only authored control IDs, visible button labels and navigation keys. Never read a field's value or a draft. */
 function position() {
   const top = [...document.querySelectorAll("dialog[open]")].pop() || document.body;
+  /** Words with single spaces and nothing around them. */
   const tidy = s => (s || "").replace(/\s+/g, " ").trim();
+  /** What a screen reader would call this control. */
   const label = b => tidy(b.getAttribute("aria-label") || (b.matches("button,summary") ? b.textContent : b.id || b.tagName));
   const active = document.activeElement;
   const keys = [...top.querySelectorAll(".hobby-keys button[data-action]:not(:disabled)")];
@@ -126,6 +128,7 @@ function position() {
 function compare(left, right) {
   const differences = [];
   if (!left?.length || !right?.length) return ["Pair incomplete. A route did not open."];
+  // Step by step, both trips side by side.
   for (let i = 0; i < Math.max(left.length, right.length); i++) {
     const a = left[i],
       b = right[i],
@@ -136,6 +139,7 @@ function compare(left, right) {
     }
     const before = new Map(a.actions),
       after = new Map(b.actions);
+    // Every answer that either of them had at this step.
     for (const id of new Set([...before.keys(), ...after.keys()])) {
       if (before.get(id) !== after.get(id))
         differences.push(where + " · " + id + ": " + (before.get(id) ?? "missing") + " → " + (after.get(id) ?? "missing"));
@@ -215,6 +219,7 @@ async function picture(context, ask, folder) {
   // A pretend voice. It reads at once and remembers the words.
   await page.addInitScript(() => {
     globalThis.asked = [];
+    /** A pretend voice: it writes down what it was asked to say and is done at once. */
     const speak = u => {
       globalThis.asked.push(u.text);
       setTimeout(() => {
@@ -247,6 +252,7 @@ async function picture(context, ask, folder) {
   await page.goto(ask.live ? LIVE + "/" : "http://127.0.0.1:8000/", { timeout: 20000, waitUntil: "domcontentloaded" });
   // Live pages can disallow string evaluation. Use the same direct readiness check as the slow-phone visit.
   const deadline = Date.now() + 8000;
+  // Asks every 50 milliseconds whether the app is ready, until there is no time left.
   while (!(await page.evaluate(() => typeof openSearch === "function"))) {
     if (Date.now() >= deadline) throw Error("The public routes did not finish loading.");
     await page.waitForTimeout(50);
@@ -275,11 +281,13 @@ async function picture(context, ask, folder) {
     trace.push({ ...state, action, key });
     if (key && state.lost)
       said.push("Focus went to the document body after " + action + " at step " + (trace.length - 1) + " while a choice was available.");
+    // Words that were cut in two on this step.
     for (const line of await page.evaluate(splitWords, { choices: true }))
       said.push(ask.open + " · step " + (trace.length - 1) + " · " + line);
   }
   if (incomplete) said.push("This screen didn't open: " + ask.open + " " + (opened || ""));
   else await record("open", false);
+  // Presses what was asked for, in order, and stops at the first one that isn't there.
   for (const press of ask.press) {
     if (incomplete) break;
     try {
@@ -333,6 +341,7 @@ async function picture(context, ask, folder) {
   });
   seen.trace = trace;
   seen.asked = await page.evaluate(() => globalThis.asked);
+  // What sticks out of its box or stands too close is written under the picture.
   for (const line of await page.evaluate(spills)) said.push("Spills out: " + line);
   for (const line of await page.evaluate(crowded)) said.push("Looks tight: " + line);
   return { ask, seen, said, from, commit, pending: pending(ask, commit), incomplete };
@@ -371,6 +380,7 @@ function answer({ ask, seen, said, from, commit, incomplete }) {
           .join(" → ") || "open only") +
         "."
     );
+    // The keys that were pressed, and where the focus went.
     for (const [i, t] of trace.entries()) if (t.key) lines.push("Step " + i + " · " + t.action + " · focus on " + t.focus + ".");
   }
   if (ask.waitFor) lines.push("Expected after the last press: “" + ask.waitFor + "”.");
@@ -405,8 +415,10 @@ if (require.main === module) {
     fs.rmSync(folder, { recursive: true, force: true });
     fs.mkdirSync(folder, { recursive: true });
     const browser = await chromium.launch();
+    // One picture after the other.
     for (const ask of asks) {
       const views = [];
+      // A request for a pair is two pictures: walking and seated.
       for (const one of expand(ask)) {
         try {
           const view = await look(browser, one, folder);

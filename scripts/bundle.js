@@ -23,6 +23,7 @@ function slim(code) {
   const out = [];
   let open = false,
     block = false;
+  // Line by line: comments and empty lines are left out, and the words inside a template stay as they are.
   for (const line of code.split("\n")) {
     const text = line.trim();
     if (block) {
@@ -47,6 +48,7 @@ function slim(code) {
   }
   return out.join("\n");
 }
+/** The files one after the other. Each keeps its name in a comment, so an error can be traced back to its file. */
 const join = (files, read) => "void 0;\n" + files.map(f => "/* " + f + " */\n" + slim(read(f)).trimEnd() + "\n;\n").join("");
 
 /** What a joined file holds. In the "stories" group, a short index takes the place of the story files. */
@@ -69,6 +71,7 @@ function runs(files, sizeOf, count) {
   const total = files.reduce((n, f) => n + sizeOf(f), 0),
     out = [[]];
   let sum = 0;
+  // Fills the parts in order, and starts the next one when this one has its share.
   for (const f of files) {
     if (sum >= (total * out.length) / count && out.length < count) out.push([]);
     out.at(-1).push(f);

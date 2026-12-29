@@ -21,13 +21,16 @@ const generated = [
 /** Every name the scripts in src/ share. */
 function sharedNames() {
   const names = {};
+  // Every script of the app, and the list of states.
   const add = name => (names[name] = "writable");
   for (const file of [...fs.readdirSync(path.join(__dirname, "src")).filter(f => f.endsWith(".js")), "states/index.js"]) {
     const code = fs.readFileSync(path.join(__dirname, "src", file), "utf8");
+    // The names a script makes at its top level can be used by the other scripts.
     for (const part of espree.parse(code, { ecmaVersion: "latest" }).body) {
       if (part.type === "VariableDeclaration") for (const one of part.declarations) for (const name of namesIn(one.id)) add(name);
       else if (part.id) add(part.id.name);
     }
+    // The same for names it puts on globalThis.
     for (const [, name] of code.matchAll(/globalThis\.(\w+)\s*=[^=]/g)) add(name);
   }
   return names;

@@ -17,8 +17,11 @@ const WAIT_MS = Number(process.env.LIVE_WAIT_MS ?? 40000),
   LET_GO = process.env.LIVE_LET_GO === "true",
   LIGHT = process.env.LIVE_LIGHT === "true";
 
+/** Asks the live site for a file, never from a saved copy, and gives up after 20 seconds. */
 const get = (file, options = {}) => fetch(new URL(file, base), { signal: AbortSignal.timeout(20000), cache: "no-store", ...options });
+/** The fingerprint of a file. Two files with the same one are the same. */
 const hash = bytes => crypto.createHash("sha256").update(bytes).digest("hex");
+/** Waits this many milliseconds. */
 const sleep = ms => new Promise(done => setTimeout(done, ms));
 
 /** The commit the site says it was built from, or null. */
@@ -65,12 +68,14 @@ async function main() {
     wanted = process.env.RENDER_GIT_COMMIT || "";
   const until = Date.now() + WAIT_MS;
   let live = await liveCommit();
+  /** Whether someone pushed something newer in the meantime. That is fine, and then there is nothing left to wait for. */
   const newer = () => {
     if (!movedOn(wanted, live)) return false;
     console.log("The live site is already on a newer commit, " + live + ". It holds everything in " + wanted + ".");
     return true;
   };
   if (newer()) return;
+  // Asks now and then until the site has this commit, or time is up.
   while (wanted && live !== wanted && Date.now() < until) {
     await sleep(EVERY_MS);
     live = await liveCommit();
@@ -91,10 +96,12 @@ async function main() {
   const wrong = differences(manifest, await (await get("manifest.json")).json());
   const { full, named } = LIGHT ? { full: [], named: [] } : choose(manifest),
     expected = new Map(manifest.map(f => [f.path, f.sha256]));
+  // Files that are read whole and compared.
   for (const file of full) {
     const r = await get(file);
     if (!r.ok || hash(Buffer.from(await r.arrayBuffer())) !== expected.get(file)) wrong.push("wrong content " + file);
   }
+  // Files that only have to be there.
   for (const file of named) {
     const r = await get(file, { method: "HEAD" });
     if (!r.ok) wrong.push(r.status + " " + file);

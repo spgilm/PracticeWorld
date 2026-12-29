@@ -16,6 +16,7 @@
     // The steps so far: [step, what happened on the way there].
     path = [];
 
+  /** Adds one shape to the drawing, with its settings, and gives it back. */
   function draw(tag, attrs, into) {
     const node = document.createElementNS(NS, tag);
     for (const key in attrs) node.setAttribute(key, attrs[key]);
@@ -31,6 +32,7 @@
     svg.replaceChildren();
     svg.setAttribute("viewBox", "0 0 " + story.width * ACROSS + " " + story.rows * DOWN);
     svg.style.maxWidth = story.width * ACROSS + "px";
+    /** Whether the player walked along this line. Those are drawn last, so they stay on top. */
     const taken = line => walked.some((id, i) => id === line[0] && walked[i + 1] === line[1]);
     story.lines
       .slice()
@@ -49,6 +51,7 @@
           svg
         );
       });
+    // A dot for each step: a round one where someone chooses, a leaf where it ends, and a mark where the player is.
     for (const id in story.nodes) {
       const node = story.nodes[id],
         spot = at(id),
@@ -97,6 +100,7 @@
       });
       panel.append(list);
     }
+    /** Adds a button under the words of this step. */
     const act = (label, fn) => {
       const b = make("button", label, "button");
       b.type = "button";

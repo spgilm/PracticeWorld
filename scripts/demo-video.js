@@ -15,6 +15,7 @@ const base = "http://127.0.0.1:8000/",
   WIDTH = 1280,
   HEIGHT = 720,
   BAND = 92;
+/** Waits this many milliseconds. */
 const wait = ms => new Promise(done => setTimeout(done, ms));
 
 const shell = `<!doctype html><meta charset="utf-8"><title>Tour</title><style>
@@ -44,11 +45,14 @@ iframe{display:block;border:0;width:${WIDTH}px;height:${HEIGHT - BAND}px;backgro
     demoMode.start(localStorage);
   });
   await page.goto(base + "tour-shell.html");
+  /** The app, which runs in a frame above the band of words. */
   const app = () => page.frames().find(f => f !== page.mainFrame());
   await app().locator("#home").waitFor({ state: "attached" });
+  /** Hides the note that this is a demo. The band says it. */
   const style = () => app().addStyleTag({ content: ".demo-banner{display:none!important}" });
   await style();
 
+  /** Puts the words of this scene in the band. */
   const say = text =>
     page.evaluate(t => {
       document.getElementById("band").textContent = t;
@@ -80,7 +84,9 @@ iframe{display:block;border:0;width:${WIDTH}px;height:${HEIGHT - BAND}px;backgro
       globalThis.fade = setTimeout(() => document.getElementById("dot").classList.remove("on"), 500);
     });
   }
+  /** Runs something inside the app. */
   const run = (fn, arg) => app().evaluate(fn, arg);
+  /** Closes every open window. */
   const close = () => run(() => document.querySelectorAll("dialog[open]").forEach(d => d.close()));
   /** Scrolls the open window, or the page, and waits for it to arrive. */
   const scroll = (y, ms = 1200) =>
@@ -140,6 +146,7 @@ iframe{display:block;border:0;width:${WIDTH}px;height:${HEIGHT - BAND}px;backgro
       await close();
       await run(() => openCafePlay());
       await wait(900);
+      // Bread, lettuce and tomato go on the plate.
       for (const n of [0, 2, 3]) await press(app().locator(".cafe-ingredient").nth(n), 350);
     },
     /** A hobby: golf. */
@@ -152,6 +159,7 @@ iframe{display:block;border:0;width:${WIDTH}px;height:${HEIGHT - BAND}px;backgro
         .click();
       await wait(500);
       const course = app().locator(".hobby-stage>svg");
+      // Two taps on the course send the ball around the corner.
       for (const [x, y] of [
         [122, 104],
         [318, 102]
@@ -165,6 +173,7 @@ iframe{display:block;border:0;width:${WIDTH}px;height:${HEIGHT - BAND}px;backgro
     talk: async () => {
       await run(() => openTalkBoard());
       await wait(900);
+      // Presses three words to make a sentence.
       for (const word of ["I", "want", "water"])
         await press(
           app()
@@ -185,6 +194,7 @@ iframe{display:block;border:0;width:${WIDTH}px;height:${HEIGHT - BAND}px;backgro
         practiceScanner.apply();
       });
       await wait(900);
+      // Lets the switch scanner move on six times.
       for (let i = 0; i < 6; i++) {
         await run(() => practiceScanner.step());
         await wait(750);
@@ -243,6 +253,7 @@ iframe{display:block;border:0;width:${WIDTH}px;height:${HEIGHT - BAND}px;backgro
     shots.push([file, metadata.timestamp]);
   });
   await client.send("Page.startScreencast", { format: "jpeg", quality: 92, maxWidth: WIDTH, maxHeight: HEIGHT, everyNthFrame: 1 });
+  // Every scene stays long enough to read its words.
   for (const [id, text] of scenes) {
     const from = Date.now(),
       read = Math.max(4200, text.split(/\s+/).length * 330 + 1600);
@@ -268,6 +279,7 @@ iframe{display:block;border:0;width:${WIDTH}px;height:${HEIGHT - BAND}px;backgro
   ]);
   const list = path.join(frames, "list.txt");
   fs.writeFileSync(list, lines.join("\n") + "\nfile '" + shots.at(-1)[0] + "'\n");
+  /** Runs ffmpeg, which turns the pictures into a video. */
   const ff = (...args) => execFileSync("ffmpeg", ["-nostdin", "-loglevel", "error", "-y", ...args], { stdio: "inherit" });
   const input = ["-f", "concat", "-safe", "0", "-i", list, "-vf", "fps=25,format=yuv420p"];
   ff(...input, "-c:v", "libx264", "-preset", "slow", "-crf", "27", "-movflags", "+faststart", path.join(out, "tour.mp4"));

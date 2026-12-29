@@ -6,7 +6,9 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const SITE = "https://practiceworld.onrender.com/";
+/** The features that have a page of their own. */
 const list = () => JSON.parse(fs.readFileSync(path.join(__dirname, "feature-pages.json"), "utf8"));
+/** Text made safe to put in a page. */
 const safe = text => String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 /** One page. `hasPicture` is false until the Screenshots workflow has taken that picture; the town picture stands in. */

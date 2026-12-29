@@ -10,9 +10,11 @@ const url = "http://127.0.0.1:8000/",
   rounds = Number(process.argv[2]) || 7;
 // About a slow 4G phone: 4 times slower processor, 1.6 Mbit/s, 150 ms for each answer.
 const PHONE = { offline: false, latency: 150, downloadThroughput: (1.6 * 1024 * 1024) / 8, uploadThroughput: (750 * 1024) / 8 };
+/** The middle one of the measurements. One slow visit doesn't change it the way an average would. */
 const middle = list => [...list].sort((a, b) => a - b)[Math.floor(list.length / 2)],
   line = (name, list, unit) => `| ${name} | ${middle(list)} ${unit} | ${Math.min(...list)} to ${Math.max(...list)} ${unit} |`;
 
+/** A fresh phone-sized browser with nothing saved. */
 const phone = browser =>
   browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
 
@@ -75,12 +77,15 @@ async function firstChoice(page, words, result, choice) {
 /** Each find has browsers of its own with two visits in each, so one doesn't get the other ready, and Home is measured apart. */
 async function choices(browser) {
   const rows = [];
+  // Each thing to look for: what is typed, and what should come up.
   for (const [name, words, result, choice] of FINDS) {
     const first = [],
       again = [];
     try {
+      // A few rounds, because one measurement says little.
       for (let i = 0; i < rounds; i++) {
         const context = await phone(browser);
+        // The same phone twice: the first visit, and then with everything saved.
         for (const list of [first, again]) list.push((await visit(context, page => firstChoice(page, words, result, choice))).more);
         await context.close();
       }
@@ -116,6 +121,7 @@ const TAPS = [
 /** For each tap: how long until the first choice shows and how much of the page is redrawn. */
 async function taps(browser) {
   const rows = [];
+  // Each button: how long from the tap until its screen is there.
   for (const [name, open, target, root] of TAPS) {
     const context = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: "block" }),
       page = await context.newPage();
@@ -129,6 +135,7 @@ async function taps(browser) {
         async ([target, root]) => {
           const made = new Set();
           const watch = new MutationObserver(list => {
+            // Counts every part that was added to the page.
             for (const m of list)
               for (const n of m.addedNodes) if (n.nodeType === 1) for (const e of [n, ...n.querySelectorAll("*")]) made.add(e);
           });
@@ -164,9 +171,11 @@ async function trips(browser) {
   const timing = require("./trip-timing.js"),
     cold = [],
     warm = [];
+  // A few rounds on a fresh phone each.
   for (let i = 0; i < rounds; i++) {
     const context = await phone(browser);
     try {
+      // The first time, and then again with everything saved.
       for (const samples of [cold, warm]) {
         const sample = (await visit(context, timing.measure)).more;
         samples.push(sample);
@@ -198,12 +207,14 @@ if (require.main === module)
     const browser = await chromium.launch(),
       first = [],
       again = [];
+    // A first and a second visit to Home, a few times.
     for (let i = 0; i < rounds; i++) {
       const context = await phone(browser);
       first.push(await visit(context));
       again.push(await visit(context));
       await context.close();
     }
+    /** One measurement from every visit. */
     const of = (list, key) => list.map(x => x[key]);
     console.log(
       [

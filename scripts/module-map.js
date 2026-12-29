@@ -44,6 +44,7 @@ function sizes() {
     packs: storyPacks.packs(root).map(p => ({ ...p, bytes: Buffer.byteLength(p.text), sent: zlib.gzipSync(p.text).length }))
   };
 }
+/** Bytes as KB with one decimal. */
 const kb = n => (n / 1024).toFixed(1) + " KB";
 /** The text of MODULE_MAP.md. */
 function text() {
@@ -63,6 +64,7 @@ function text() {
       "| Group | Loads first | Files | Size | Compressed |",
       "| --- | --- | --- | --- | --- |"
     ];
+  // A row for each group: what it needs, its files and its size.
   for (const g of groups)
     lines.push(
       `| **${g.id}** | ${g.needs.join(", ") || "–"} | ${g.names.map(f => "[" + path.basename(f) + "](../" + f + ")").join(", ")} | ${kb(g.bytes)} | ${kb(g.sent)} |`
@@ -79,7 +81,9 @@ function text() {
 function snapshot() {
   const { lazy, needs } = require("../src/loader.js");
   const { groups } = require("./bundle.js").plan(root);
+  /** A file of the project as text. */
   const read = file => fs.readFileSync(path.join(root, file), "utf8");
+  /** How large a text is when it is sent, in bytes. Sites send files compressed. */
   const compressed = text => zlib.gzipSync(text).length;
   return Object.entries(lazy)
     .filter(([id]) => !SOUND.includes(id))
@@ -103,6 +107,7 @@ function firstUse(groups, name) {
     const group = byId.get(id);
     if (!group || !Number.isSafeInteger(group.sent) || group.sent < 0) throw Error("Missing group size: " + id);
     visiting.add(id);
+    // What this group needs comes first, and what that needs before it.
     for (const other of group.needs) add(other);
     visiting.delete(id);
     included.add(id);
@@ -116,6 +121,7 @@ function compare(before, after) {
   const a = new Set(before.map(g => g.id)),
     b = new Set(after.map(g => g.id)),
     rows = [];
+  // Every group in either version, so a new one and a removed one both show.
   for (const id of [...new Set([...a, ...b])].sort()) {
     const empty = { ids: [], bytes: 0 };
     const old = a.has(id) ? firstUse(before, id) : empty,
@@ -158,6 +164,7 @@ function writeMap() {
   if (process.argv[2] === "--compare") return console.log(report(JSON.parse(fs.readFileSync(process.argv[3], "utf8")), snapshot()));
   fs.writeFileSync(FILE, text());
   if (process.argv.includes("--budgets")) {
+    /** A budget with 15 percent room, rounded up to the next 500 bytes. */
     const room = n => Math.ceil((n * 1.15) / 500) * 500;
     fs.writeFileSync(BUDGETS, JSON.stringify(Object.fromEntries(sizes().groups.map(g => [g.id, room(g.bytes)])), null, 1) + "\n");
   }

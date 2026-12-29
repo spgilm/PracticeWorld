@@ -27,7 +27,9 @@ const PICKS = [
 function collect() {
   const all = sources().map(source => source.graph),
     totals = { scenarios: all.length, decisions: 0, endings: 0, otherWays: 0 };
+  // Counts the steps of every story: where it ends, where someone chooses, and the second answers a choice can have.
   for (const graph of all)
+    // Every step of one story.
     for (const node of Object.values(graph.nodes)) {
       if (node.end) totals.endings++;
       else totals.decisions++;

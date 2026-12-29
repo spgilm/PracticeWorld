@@ -3,12 +3,14 @@
   "use strict";
   var status = document.getElementById("credits-status"),
     list = document.getElementById("photo-credits");
+  /** A paragraph of the credits. `cls` is how it looks. */
   function p(cls, text) {
     var e = document.createElement("p");
     if (cls) e.className = cls;
     e.textContent = text;
     return e;
   }
+  /** A link to a source or a license. */
   function a(href, text) {
     var e = document.createElement("a");
     e.href = href;

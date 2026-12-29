@@ -13,15 +13,19 @@ const CORE = "practiceworld-offline-v2",
   RECORD = "offline-record.json",
   DONE = "offline-done.json",
   SET = "offline-first.json";
+/** Recorded voices. They are large, so each is saved only after someone hears it. */
 const isVoice = path => /^src\/dialogue-(clips|extra)-\d+\.js$/.test(path);
+/** What the app can do without at first: stories, pictures, fonts and the pages about the project. */
 const isExtra = path =>
   !isVoice(path) &&
   (/^(src|media\/photos)\/.+\.(js|svg|png|jpg|webp|woff2|json)$/.test(path) ||
     /^(about|whats-new|case-study|credits|stats|branches)\.html$|^(pages\.(css|js)|branches\.js(on)?|dark\.css)$/.test(path));
 
+/** Every file of the newest version and its fingerprint, always asked from the site. */
 const files = async () => (await (await fetch("manifest.json", { cache: "no-cache" })).json()).filter(file => !file.joined);
 /** The names in the saved first set, and which version it is. Null before the first save. */
 let knownSet = null;
+/** Reads the names of the saved first set once, and remembers them. */
 async function firstSet() {
   if (!knownSet) {
     const saved = await (await caches.open(CORE)).match(SET);
@@ -29,6 +33,7 @@ async function firstSet() {
   }
   return knownSet;
 }
+/** One long word that changes when any of these files change. */
 const versionOf = (list, names) => names.map(name => list.find(file => file.path === name)?.sha256 || "").join(" ");
 /** Downloads the page and everything it starts with, and only then puts all of it in place of the older set. */
 async function saveFirstSet(list) {
@@ -67,6 +72,7 @@ self.addEventListener("activate", event => {
 
 /** Someone who opens something right away shouldn't wait behind the offline copy, so saving pauses while the page asks for a file. */
 let asking = 0;
+/** Lets the page's own requests go first, so saving in the background never slows it down. */
 async function pageFirst() {
   // At most ten seconds, in case a request never ends.
   for (let i = 0; asking && i < 50; i++) await new Promise(done => setTimeout(done, 200));
@@ -90,6 +96,7 @@ async function save(name, wanted, report = () => {}) {
   const tell = whole => cache.put(DONE, new Response(JSON.stringify({ whole }), { headers: { "Content-Type": "application/json" } }));
   /** Saves files one at a time from the list, skipping ones already cached with the same hash. */
   const worker = async () => {
+    // Several of these run at once and take the next file from one list, so no file is fetched twice.
     while (at < list.length) {
       const file = list[at++];
       try {

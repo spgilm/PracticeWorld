@@ -110,6 +110,7 @@ function about(file) {
     .replace(new RegExp("^" + path.basename(file).replace(/\./g, "\\.") + "\\s*[—-]\\s*"), "");
   const sentences = text.match(/[^.!?]+(?:[.!?](?!\s|$)[^.!?]*)*[.!?]*/g) || [text];
   let out = "";
+  // Whole sentences only, until about two lines are full.
   for (const s of sentences) {
     if (out && out.length + s.length > 260) break;
     out += s;
@@ -158,6 +159,7 @@ function text() {
     "## Loaded when someone opens it",
     ""
   ];
+  // A part of the page for each group of files that load together.
   for (const [id, files] of Object.entries(lazy))
     lines.push(`### ${GROUPS[id] ? GROUPS[id] + " (`" + id + "`)" : "`" + id + "`"}`, "", ...table(files));
   lines.push(

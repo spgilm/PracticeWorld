@@ -68,6 +68,7 @@
     auto = !calm.matches && "IntersectionObserver" in window,
     playing = null,
     clips = [];
+  /** Plays the next clip that is on the screen and hasn't played yet, one at a time, when clips may play by themselves. */
   function next() {
     if (!auto || playing) return;
     var c = clips.filter(function (x) {
@@ -87,6 +88,7 @@
         if (byItself) auto = false;
       });
   }
+  /** The button always says what it does next: Play, Pause or Play again. */
   function label(c) {
     var on = !c.video.paused && !c.video.ended;
     c.button.textContent = on ? "Pause" : c.video.ended ? "Play again" : "Play";
@@ -122,6 +124,7 @@
     label(c);
     clips.push(c);
   });
+  /** Loads a clip's first picture only when it is needed, so the page opens faster. */
   function posters(c) {
     if (c.video.dataset.poster) {
       c.video.poster = c.video.dataset.poster;

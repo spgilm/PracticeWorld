@@ -420,6 +420,7 @@ class Node {
   }
   append(...nodes) {
     this.children.push(...nodes);
+    /** The part as text, with its settings and everything inside it. */
     for (const n of nodes) if (n instanceof Node) this.innerHTML += n.outerHTML;
   }
   get outerHTML() {
@@ -439,6 +440,7 @@ class Node {
     return [];
   }
 }
+// Things a real page can do that a drawing doesn't need. They do nothing here.
 for (const name of ["prepend", "remove", "replaceChildren", "addEventListener", "focus"]) Node.prototype[name] = () => {};
 Node.prototype.contains = () => false;
 
@@ -463,7 +465,9 @@ function world(mobility, arms) {
   };
   page.globalThis = page.window = page;
   vm.createContext(page);
+  /** Runs one of the app's files in this small world. */
   const run = file => vm.runInContext(fs.readFileSync(path.join(root, file), "utf8"), page, { filename: file });
+  // The files that draw people, places and things, in the order the app loads them.
   for (const file of [
     "character-props",
     "avatar",
@@ -566,11 +570,13 @@ function walk(name, mobility, firstRound, arms) {
   // only for a player who uses a wheelchair, and "feet: " only for one who doesn't, where a trip has steps only one of them
   // meets, such as a bus with no room for a chair.
   const seated = /wheelchair|power-chair/.test(mobility || "");
+  // The main way through first, and then the others, each from a fresh start.
   for (const listed of [trip.presses, ...(trip.also || [])]) {
     const [, only, path] = listed.match(/^(?:(wheels|feet): )?(.*)$/);
     if (only && (only === "wheels") !== seated) continue;
     vm.runInContext(trip.open + "()", page);
     steps.at(-1).words = words;
+    // One press at a time. A press that doesn't lead on is a mistake in the list above.
     for (const press of path.split(" ")) {
       const before = steps.length;
       act(press);
@@ -580,6 +586,7 @@ function walk(name, mobility, firstRound, arms) {
   }
   if (!trip.also) return steps;
   const unique = new Map();
+  // The same step reached in two ways is drawn once.
   for (const step of steps) unique.set(JSON.stringify(step), step);
   return [...unique.values()];
 }
@@ -648,6 +655,7 @@ function lapBars(step) {
   let depth = 0,
     after = false;
   tags.lastIndex = at;
+  // Every shape drawn after the player, looking for one that crosses the lap.
   for (let m; (m = tags.exec(art));) {
     if (m[0].startsWith("<rect")) {
       if (!after || depth > 0 || /rgba|opacity/.test(m[0])) continue;
@@ -661,6 +669,7 @@ function lapBars(step) {
   return bars;
 }
 
+/** The warning for that, unless the trip says the shape belongs in front. */
 function acrossTheLap(step) {
   const allowed = (step.inFront || []).filter(({ words }) => words.test(step.words || ""));
   return lapBars(step).some(bar => !allowed.some(({ shape }) => bar.includes(shape)))
@@ -677,12 +686,14 @@ const quoted = who => new RegExp(`[,?!]” (says|asks) ${who}\\b|[,?!]” ${who}
  */
 function callers(step) {
   if (typeof step.art !== "string" || !cast) return [];
+  /** How often someone is drawn in this step, as a caller or in the room. */
   const count = (mark, who) => step.art.split(`<!--${mark}:${who}-->`).length - 1,
     words = step.words || "",
     call = /\b(on the phone|calls?|called|calling|hang up|hangs up|answers the phone)\b/i.test(words),
     sentences = words.split(/(?<=[.!?]”?)\s+/),
     bigPhone = step.art.includes('rect x="206" y="8" width="504" height="288"');
   const found = [];
+  // Everyone in the cast: on the phone or in the room, never both, and there when they speak.
   for (const who of cast) {
     const cards = count("caller", who),
       inRoom = count("who", who) - cards;
@@ -728,6 +739,7 @@ function crowding(step) {
     people = [];
   const re =
     /<g(?: data-player="true"| data-person="[^"]*")? transform="translate\(([-\d.]+) ([-\d.]+)\) scale\(([-\d.]+)\)"><!--who:([^>]+?)-->/g;
+  // Everyone in the picture, from the back to the front.
   for (let p; (p = re.exec(art));) {
     const outer = nest();
     let level = 0;
@@ -759,13 +771,16 @@ function crowding(step) {
       aids
     });
   }
+  /** How much of `b` is behind `a`, from 0 to 1. */
   const share = (a, b) =>
     (Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left)) *
       Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top))) /
     ((b.right - b.left) * (b.bottom - b.top));
+  // Each person with everyone who stands in front of them.
   for (const [i, back] of people.entries())
     for (const front of people.slice(i + 1)) {
       if (share(front.body, back.face) > 0.3) found.add(`${front.who} stands in front of the face of ${back.who}`);
+      // A cane, a talker or another aid should stay in sight too.
       for (const [aid, where] of back.aids) if (share(front.body, where) > 0.4) found.add(`${front.who} hides the ${aid} of ${back.who}`);
     }
   return [...found];
@@ -779,6 +794,7 @@ function coveredFaces(step) {
     found = new Set(),
     people =
       /<g(?: data-player="true"| data-person="[^"]*")? transform="translate\(([-\d.]+) ([-\d.]+)\) scale\(([-\d.]+)\)"><!--who:([^>]+?)-->/g;
+  // Everyone in the picture.
   for (let p; (p = people.exec(art));) {
     // Someone inside another group has that group's position too, which this doesn't know.
     const outer = nest();
@@ -807,6 +823,7 @@ function coveredFaces(step) {
     let depth = 0,
       after = false;
     tags.lastIndex = p.index;
+    // The shapes drawn after this person could be on top of them.
     for (let m; (m = tags.exec(art));) {
       if (!m[0].startsWith("<rect")) {
         depth = deeper(m[0]);
@@ -816,6 +833,7 @@ function coveredFaces(step) {
       if (!after || depth > 0 || /rgba|opacity|fill="none"/.test(m[0])) continue;
       const [x, y, w, h] = ["x", "y", "width", "height"].map(k => Number(m[0].match(new RegExp(` ${k}="([-\\d.]+)"`))?.[1]));
       if (w >= 700 && h >= 400) continue;
+      // More than a third of a face or a hand behind a sign is too much.
       for (const [what, b] of regions) {
         const across = Math.min(x + w, b.right) - Math.max(x, b.left),
           down = Math.min(y + h, b.bottom) - Math.max(y, b.top);
@@ -863,10 +881,12 @@ function problems(step) {
   // A close view of the counter shows things, not the player. It is checked with the same answers (895).
   if (typeof step.art === "string" && !step.art.includes('data-player="true"') && !step.closeView) found.push("The player is missing");
   if (step.near) found.push(...problems({ ...step, art: step.near, near: "", closeView: true }).map(p => "Close view: " + p));
+  // Each place to tap: its label fits, it doesn't cover another one, and it is big enough.
   for (const [i, t] of step.targets.entries()) {
     const b = labelBox(t);
     if (b && (b.left - 3 < t.x || b.right + 3 > t.x + t.w || b.top - 3 < t.y || b.bottom + 3 > t.y + t.h))
       found.push(`The label of "${t.name}" extends outside its touch area`);
+    // Compared with every place after it, so each pair is looked at once.
     for (const u of step.targets.slice(i + 1))
       if (t.x < u.x + u.w && u.x < t.x + t.w && t.y < u.y + u.h && u.y < t.y + t.h)
         found.push(`The touch areas of "${t.name}" and "${u.name}" overlap`);
@@ -878,6 +898,7 @@ function problems(step) {
   labels.forEach(([name, a], i) => {
     if (a.left < 3 || a.right > WIDE - 3 || a.top < 3 || a.bottom > HIGH - 3) found.push(`The label of "${name}" is cut off`);
     if (a.tight) found.push(`The label of "${name}" is too long for its area`);
+    // The same for the labels, with a little room between them.
     for (const [other, b] of labels.slice(i + 1))
       if (a.left < b.right + 6 && b.left < a.right + 6 && a.top < b.bottom + 6 && b.top < a.bottom + 6)
         found.push(`The labels of "${name}" and "${other}" overlap`);
@@ -888,6 +909,7 @@ function problems(step) {
 /** Keep the words of longer steps below their own picture. */
 function caption(words) {
   const rows = [""];
+  // Starts a new line when the next word doesn't fit.
   for (const word of words.split(" ")) {
     if (rows.at(-1).length + word.length > 50) rows.push(word);
     else rows[rows.length - 1] += (rows.at(-1) ? " " : "") + word;
@@ -896,7 +918,9 @@ function caption(words) {
 }
 /** All steps in one picture, three in a row, with their words. */
 function sheet(steps) {
+  /** Text made safe to put in the picture. */
   const safe = t => t.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  /** The label as the app draws it, or a pink frame for a place without one. */
   const label = t =>
     badge(t) ||
     `<rect x="${t.x}" y="${t.y}" width="${t.w}" height="${t.h}" fill="none" stroke="#d1006f" stroke-width="3" stroke-dasharray="10 8"/>`;
@@ -917,6 +941,7 @@ function room(kind) {
     `sceneWithPeople(${JSON.stringify(kind)}, "grid", [], { phase: "day", season: "none" }).innerHTML`,
     world().page
   );
+  /** One line of the grid with its number, across or down. */
   const line = (at, across) =>
     `<path d="${across ? `M0 ${at}H${WIDE}` : `M${at} 0V${HIGH}`}" stroke="#d1006f" stroke-width="${at % 120 ? 0.6 : 1.6}"/>` +
     `<text x="${across ? 2 : at + 2}" y="${across ? at + 14 : HIGH - 4}" font-size="15" fill="#8a0049">${at}</text>`;
@@ -943,6 +968,7 @@ if (require.main === module) {
       `${i + 1}. ${s.words}\n   ${s.targets.map(t => t.name + (t.tag ? ` [${t.tag}]` : " [no label: the pink dashes]")).join(" · ")}`
     );
     if (s.message) console.log("   Words I can use: " + s.message);
+    // What to look at again, right under the step.
     for (const p of problems(s)) console.log("   LOOK: " + p);
   });
   fs.writeFileSync(file, sheet(steps.flatMap(s => (s.near ? [s, { ...s, art: s.near, words: s.words + " (close view)" }] : [s]))));

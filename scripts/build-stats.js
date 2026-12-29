@@ -13,10 +13,12 @@ const filesIn = (dir, filter) => (fs.existsSync(dir) ? fs.readdirSync(dir).filte
  * many tests repeat for every story, course or screen. The pages say "more than", rounded down, so it stays true as tests are added.
  */
 const ran = require("./test-counts.json");
+/** "More than 350" stays true for longer than "362", so counts are rounded down to fifty. */
 const atLeast = n => Math.floor(n / 50) * 50;
 
 /** Counts what the app contains and how it is tested, reading the source files under `root`. */
 function collect(root) {
+  /** Loads a file of the app, or gives null when it isn't there. */
   const want = file => {
     try {
       return require(path.join(root, file));
