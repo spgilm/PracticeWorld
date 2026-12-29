@@ -52,7 +52,7 @@ test("a password is made from pictures and nothing is typed or kept",async({page
 test("the shop lets you leave at every step and send a wrong order back",async({page})=>{
   const d=await phone(page,"shop");
   await expect(d.getByRole("button",{name:"Not today"})).toBeVisible();
-  await press(d,/^💡 Reading lamp/);
+  await press(d,/^Reading lamp/);
   await expect(d.getByRole("button",{name:"Not today"})).toBeVisible();
   await press(d,"Put it in my cart");
   await expect(d.locator(".phone-lines .is-total")).toContainText("$23.49");

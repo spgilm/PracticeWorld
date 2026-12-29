@@ -14,9 +14,9 @@ const phoneApps = (() => {
     return box;
   };
   /** One line of a list in an app: a title, and a few words under it. */
-  const row = (title, detail, fn, cls = "") => {
+  const row = (title, detail, fn, cls = "", pic = "") => {
     const b = button("", fn, "phone-row " + cls);
-    b.append(el("strong", title));
+    b.append(pic ? pictured(el("strong"), pic, title) : el("strong", title));
     if (detail) b.append(el("span", detail));
     return b;
   };
@@ -483,7 +483,7 @@ const phoneApps = (() => {
         el("p", "You have " + S.fmt(limit) + " of pretend money. Look around. You don’t have to buy anything."),
         list(
           ...S.items.map(x =>
-            row(x.pic + " " + x.name, S.fmt(x.price) + " · " + x.stars + " out of 5 stars", () => phone.go(x.name, y => item(y, x)))
+            row(x.name, S.fmt(x.price) + " · " + x.stars + " out of 5 stars", () => phone.go(x.name, y => item(y, x)), "", x.pic)
           )
         ),
         button("Compare the two headphones", () => phone.go("Compare", compare)),
@@ -542,7 +542,7 @@ const phoneApps = (() => {
         const x = S.find(id),
           li = el("li");
         li.append(
-          el("span", x.pic + " " + x.name),
+          pictured(el("span"), x.pic, x.name),
           el("strong", S.fmt(x.price)),
           button("Take out " + x.name, () => {
             cart = cart.filter(i => i !== id);
@@ -626,7 +626,7 @@ const phoneApps = (() => {
         const on = kept.includes(x.id),
           li = el("li", undefined, on ? "" : "is-off");
         li.append(
-          el("span", x.pic + " " + x.name),
+          pictured(el("span"), x.pic, x.name),
           el("strong", on ? L.fmt(x.month) + " a month" : "Canceled"),
           el("span", x.used, "phone-small"),
           button((on ? "Cancel " : "Start again ") + x.name, () => {

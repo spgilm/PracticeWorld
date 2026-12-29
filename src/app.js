@@ -156,6 +156,20 @@ function button(label, fn, cls) {
   return b;
 }
 /**
+ * Puts a small picture and its words in an element. A screen reader hears only the words, not the name of the picture
+ * ("White shirt", not "T-shirt, white large square, White shirt").
+ * @param {HTMLElement} node The button, list row or other element they go in.
+ * @param {string} picture A small picture (emoji).
+ * @param {string} words What it is.
+ * @returns {HTMLElement} The same element.
+ */
+function pictured(node, picture, words) {
+  const pic = el("span", picture);
+  pic.setAttribute("aria-hidden", "true");
+  node.append(pic, " " + words);
+  return node;
+}
+/**
  * A choice as a card: a large picture with its words under it. Goes in a `goal-grid`, where all cards are the same size.
  * A screen reader hears only the words.
  * @param {string} picture A small picture (emoji).

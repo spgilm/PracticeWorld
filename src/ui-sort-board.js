@@ -28,6 +28,12 @@ function sortBoard(host, from, opts = {}) {
     set.items.some(([, label]) => label.length > 16)
   );
   host.replaceChildren(items, bins, ...(opts.tell ? [] : [say]));
+  /** The picture beside a name. A screen reader hears only the name. */
+  const picture = pic => {
+    const p = el("span", pic, "sort-pic");
+    p.setAttribute("aria-hidden", "true");
+    return p;
+  };
   /** Draws the things left to sort and the bins with what is in each. */
   function draw() {
     items.replaceChildren(
@@ -46,7 +52,7 @@ function sortBoard(host, from, opts = {}) {
             },
             "sort-item"
           );
-          b.append(el("span", pic, "sort-pic"), el("span", label));
+          b.append(picture(pic), el("span", label));
           b.setAttribute("aria-pressed", String(state.held === id));
           return b;
         })
@@ -56,14 +62,14 @@ function sortBoard(host, from, opts = {}) {
       ...set.bins.map(([id, label, pic]) => {
         const box = el("div", undefined, "sort-bin");
         const b = button("", () => drop(id), "sort-bin-button");
-        b.append(el("span", pic, "sort-pic"), el("span", label));
+        b.append(picture(pic), el("span", label));
         const inside = el("ul", undefined, "sort-inside");
         inside.setAttribute("aria-label", "In " + label);
         // List the things already in this place.
         for (const [itemId, binId] of Object.entries(state.placed))
           if (binId === id) {
             const it = set.items.find(x => x[0] === itemId);
-            inside.append(el("li", it[2] + " " + it[1]));
+            inside.append(pictured(el("li"), it[2], it[1]));
           }
         box.append(b, inside);
         return box;

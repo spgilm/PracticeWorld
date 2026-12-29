@@ -52,7 +52,7 @@ function kitSorting({ K, load, keep, actions, screen, live, finish, decide }) {
         move = button("Move", () => pickPlace(id, label));
       move.setAttribute("aria-label", "Move: " + label);
       move.dataset.move = id;
-      row.append(el("span", pic + " " + label), el("strong", bin[1]), move);
+      row.append(pictured(el("span"), pic, label), el("strong", bin[1]), move);
       list.append(row);
     }
     /** Asks where one thing should go, with the places as picture buttons. */

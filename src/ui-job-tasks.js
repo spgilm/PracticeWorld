@@ -119,7 +119,9 @@ function openJobTasks(taskId) {
       less.setAttribute("aria-label", "Take out one: " + name);
       more.setAttribute("aria-label", "Add one: " + name);
       less.disabled = true;
-      li.append(el("span", pic, "sort-pic"), el("span", name), less, count, more);
+      const p = el("span", pic, "sort-pic");
+      p.setAttribute("aria-hidden", "true");
+      li.append(p, el("span", name), less, count, more);
       shelf.append(li);
     }
     const check = button(
@@ -170,7 +172,9 @@ function openJobTasks(taskId) {
               },
               "sort-item"
             );
-            b.append(el("span", pic, "sort-pic"), el("span", name));
+            const p = el("span", pic, "sort-pic");
+            p.setAttribute("aria-hidden", "true");
+            b.append(p, el("span", name));
             b.setAttribute("aria-pressed", String(held === id));
             return b;
           })
@@ -183,7 +187,7 @@ function openJobTasks(taskId) {
             inside = el("ol", undefined, "sort-inside bag-inside");
           inside.setAttribute("aria-label", "In bag " + (i + 1) + ", bottom first");
           // What is in this bag, bottom to top.
-          for (const id of bag) inside.append(el("li", of(id)[2] + " " + of(id)[1]));
+          for (const id of bag) inside.append(pictured(el("li"), of(id)[2], of(id)[1]));
           wrap.append(b, inside);
           if (bag.length)
             wrap.append(

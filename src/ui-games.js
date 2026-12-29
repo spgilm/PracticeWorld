@@ -116,7 +116,9 @@ function openFindGame(sceneId = "kitchen", seed = gameSeed()) {
         // Each thing to find, marked once found.
         const it = state.items.find(x => x.id === id),
           li = el("li", undefined, state.found.includes(id) ? "is-found" : "");
-        li.append(el("span", it.pic, "find-pic"), el("span", it.label + (state.found.includes(id) ? " (found)" : "")));
+        const pic = el("span", it.pic, "find-pic");
+        pic.setAttribute("aria-hidden", "true");
+        li.append(pic, el("span", it.label + (state.found.includes(id) ? " (found)" : "")));
         return li;
       })
     );

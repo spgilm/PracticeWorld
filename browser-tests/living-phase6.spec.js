@@ -44,10 +44,10 @@ test("the whole grocery trip can be finished with the keyboard",async({page})=>{
   await press(d.getByRole("button",{name:"Go to the checkout"}));
   await press(d.getByRole("button",{name:"$10 bill"}));
   await press(d.getByRole("button",{name:"Pay",exact:true}));
-  await press(d.getByRole("button",{name:"🥛 Milk"}));
-  await press(d.getByRole("button",{name:"🧊 Fridge"}));
-  await press(d.getByRole("button",{name:"🫛 Frozen peas"}));
-  await press(d.getByRole("button",{name:"❄️ Freezer"}));
+  await press(d.getByRole("button",{name:"Milk",exact:true}));
+  await press(d.getByRole("button",{name:"Fridge",exact:true}));
+  await press(d.getByRole("button",{name:"Frozen peas",exact:true}));
+  await press(d.getByRole("button",{name:"Freezer",exact:true}));
   await expect(d.locator('[role=status]').first()).toHaveText("All put away. Trip done!");
 });
 

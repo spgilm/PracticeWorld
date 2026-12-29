@@ -526,7 +526,7 @@ function openGroceryTrip() {
           .map(id => {
             const it = G.find(id);
             const b = button(
-              it.pic + " " + it.label,
+              "",
               () => {
                 held = id;
                 draw();
@@ -535,15 +535,16 @@ function openGroceryTrip() {
               },
               "sort-item"
             );
+            pictured(b, it.pic, it.label);
             b.setAttribute("aria-pressed", String(held === id));
             return b;
           })
       );
       places.replaceChildren(
         /** The fridge, freezer and cupboard. Putting the picked-up item in the wrong place gives a hint. */
-        ...G.places.map(([p, label, pic]) =>
-          button(
-            pic + " " + label,
+        ...G.places.map(([p, label, pic]) => {
+          const b = button(
+            "",
             () => {
               if (!held) {
                 status.textContent = "Pick something first.";
@@ -564,8 +565,9 @@ function openGroceryTrip() {
               } else status.textContent = "Try another place. " + r.hint;
             },
             "sort-bin-button"
-          )
-        )
+          );
+          return pictured(b, pic, label);
+        })
       );
     };
     const after = [
