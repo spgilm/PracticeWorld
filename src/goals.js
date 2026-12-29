@@ -46,7 +46,7 @@ const goalLibrary = (() => {
       routine: ["doctor"]
     }),
     g("medicine", "Take care of my medicine", "💊", "health", { story: ["skill-pharmacy", "skill-refill"], routine: ["medication"] }),
-    g("emergencies", "Know what to do in an emergency", "🚨", "health", {
+    g("emergencies", "Stay safe in an emergency", "🚨", "health", {
       story: ["skill-call-911", "skill-fire-alarm", "skill-storm", "skill-lost-place", "skill-lost-phone"]
     }),
     g("calm", "Calm down when I'm upset", "🌬️", "health", { routine: ["breathe", "break"], game: ["memory"] }),

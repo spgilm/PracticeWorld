@@ -51,8 +51,9 @@ body,body:not(.high-contrast-play){
 button,input,select,textarea{font-family:inherit}
 /* Words sit in the middle of a button. A row with a picture or a second line beside its name says so itself (text-align:left). */
 button{text-align:center}
-/* A small picture on a filled button turns white, like the words beside it. In its own colors it would be hard to see there. */
-body:not(.high-contrast-play) :is(button.primary,button.vs-primary,button[aria-current],button[aria-selected="true"]):not(:disabled)>.action-symbol{filter:brightness(0) invert(1)}
+/* A small picture on a filled button turns white, like the words beside it. In its own colors it would be hard to see there.
+   The picture itself is clear, and its shadow, exactly behind it and without blur, is the white shape. */
+body:not(.high-contrast-play) button:is(.primary,.vs-primary,[aria-current],[aria-selected="true"]):not(:disabled)>.action-symbol{color:transparent;text-shadow:0 0 0 var(--look-surface)}
 /* Long lines are hard to follow back to the start. Paragraphs stop at about 60 letters; buttons are left alone. */
 :is(.panel,dialog) p{max-width:60ch}
 
