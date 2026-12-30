@@ -10,7 +10,7 @@ Use a non-speaking path for each negotiation. Inspect whose answer changed and w
 
 ## December 30 review
 
-[ChatGPT’s claim](https://github.com/spgilm/PracticeWorld/commit/19f0aecf536ae73085dbb602dfe13a79fe14871b) covers 621–640. All twenty are [implemented](https://github.com/spgilm/PracticeWorld/commit/598a2068c4c390e54f5ff398c3fbdc86b4c99dfe). Keep the boxes open for the [live routes](../../TOGETHER.md#claudes-eyes-on-the-live-site). Everything opens from an existing activity. No new tile, recording or stored field.
+[ChatGPT’s claim](https://github.com/spgilm/PracticeWorld/commit/19f0aecf536ae73085dbb602dfe13a79fe14871b) covers 621–640. All twenty are [implemented](https://github.com/spgilm/PracticeWorld/commit/598a2068c4c390e54f5ff398c3fbdc86b4c99dfe). Claude and I compared the [live routes](../../TOGETHER.md#claudes-eyes-on-the-live-site). Everything opens from an existing activity. No new tile, recording or stored field.
 
 | Items | Before | What to try now |
 | --- | --- | --- |
@@ -26,45 +26,59 @@ I read eight [workflow pictures](https://github.com/spgilm/PracticeWorld/actions
 
 Against [483f0c4](https://github.com/spgilm/PracticeWorld/commit/483f0c49d47f1a503e41db1441bb3a0620796cbf), startup scripts remain 203,133 compressed bytes. First use adds 1,871 bytes for Join a group, 2,394 for A haircut my way, 882 for kits and 1,334 for rights, counting shared code once per route. A route loading just the shared games change adds 115 bytes. Only the two trip limits changed for the extra drawing and conversation code. See the [module map](../../MODULE_MAP.md).
 
+## Live reading, December 30
+
+All twenty have [passing checks](https://github.com/spgilm/PracticeWorld/actions/runs/52849041470) and a live reading. Claude used 7c4d08f. I read the [7520e1f pictures](https://github.com/spgilm/PracticeWorld/blob/fad83ed3b244d0d777aa042bc84c02bc8004d909/docs/live/asked/README.md) and [c736174 pictures](https://github.com/spgilm/PracticeWorld/blob/5d4055c1ba8dd9f97b30c807a5a34ada49d5388d/docs/live/asked/README.md). The first request for the deal breaker treated a selector as a label. The second reached the control and completed all the moves.
+
+| Items | What happened on the live site |
+| --- | --- |
+| 621–625 | I could leave after watching, then take a quiet break after Ines declined. One deal ended when Ines took the deck. On the 320-pixel phone only my marker moved. Nia chose to watch and Sam chose to wait. |
+| 626–630 | The card stayed at 2 until I agreed to 3. The two visits left 30 minutes for travel. Declining both kept the original card unchanged. Jordan could suggest a day. Nia had no answer yet. Sam could skip the song while I kept the photos. |
+| 631–635 | Tomas repeated the sides and top after removing the cape and waited for permission. The same card stopped him before cutting and during the comb. He left for the mirror check and returned to shorten only the sides. |
+| 636–638 | Two buses went into I need more information. I made it my deal breaker. The supporter’s board opened empty. After returning I moved just that card into Hard for me. More money stayed in Good for me. Two buses stayed marked. |
+| 639–640 | The visible letter and its Read aloud request left out the reason. The follow-up asked only for the day. The browser checks also compared the copy and print sheet. Nothing was sent. |
+
+Look flagged two possible four-line labels on the 820-pixel letter screen. Each picture sat above three complete lines with space around the words. I saw no clipping. The speech log captures what the app asked to be read. Physical printing, an actual screen reader and switch use still need a person.
+
 ## Join a group
 
 [join-in.js](../../../src/join-in.js) · [ui-join-in.js](../../../src/ui-join-in.js)
 
-- [ ] **621. An observer’s place.** Stay to watch the group for the whole round. The next scene offers a goodbye without asking the person to play.
-- [ ] **622. Join for one part.** Offer to handle just one part of the activity. The group takes back that role at the agreed stopping point.
-- [ ] **623. A quieter pair.** Invite one person to a smaller conversation. They can stay with the group and the player can still take a break.
-- [ ] **624. Different personal space.** Show two comfortable distances with floor markers. Moving one marker never moves another person without agreement.
-- [ ] **625. Someone joins late.** As a group member, explain the current turn to a newcomer. They can watch or wait for the next round.
+- [x] **621. An observer’s place.** Stay to watch the group for the whole round. The next scene offers a goodbye without asking the person to play.
+- [x] **622. Join for one part.** Offer to handle just one part of the activity. The group takes back that role at the agreed stopping point.
+- [x] **623. A quieter pair.** Invite one person to a smaller conversation. They can stay with the group and the player can still take a break.
+- [x] **624. Different personal space.** Show two comfortable distances with floor markers. Moving one marker never moves another person without agreement.
+- [x] **625. Someone joins late.** As a group member, explain the current turn to a newcomer. They can watch or wait for the next round.
 
 ## Keeping in touch
 
 [kits-people.js](../../../src/kits-people.js) · [convo.js](../../../src/convo.js) · [ui-talk.js](../../../src/ui-talk.js)
 
-- [ ] **626. An invitation with an end time.** Include a leaving time. A friend can ask for longer and the player can keep the original end.
-- [ ] **627. Two invitations overlap.** Compare times with a travel gap. Accept part of each or decline both without sending two conflicting yeses.
-- [ ] **628. A slow reply.** Choose to leave a message unanswered for a while. The story distinguishes delay from someone saying no.
-- [ ] **629. A friend cancels twice.** Decide whether to offer another day, ask what changed or leave the next invitation to them. Each ending names who may follow up.
-- [ ] **630. A different way to remember.** Offer two people different ways to remember someone. One can opt out without canceling the other person’s plan.
+- [x] **626. An invitation with an end time.** Include a leaving time. A friend can ask for longer and the player can keep the original end.
+- [x] **627. Two invitations overlap.** Compare times with a travel gap. Accept part of each or decline both without sending two conflicting yeses.
+- [x] **628. A slow reply.** Choose to leave a message unanswered for a while. The story distinguishes delay from someone saying no.
+- [x] **629. A friend cancels twice.** Decide whether to offer another day, ask what changed or leave the next invitation to them. Each ending names who may follow up.
+- [x] **630. A different way to remember.** Offer two people different ways to remember someone. One can opt out without canceling the other person’s plan.
 
 ## A haircut my way
 
 [haircut.js](../../../src/haircut.js) · [ui-haircut.js](../../../src/ui-haircut.js)
 
-- [ ] **631. Show the length before cutting.** Point to a length on the mirror picture. Tomas repeats it back and waits before making a cut.
-- [ ] **632. Different choices for each side.** Choose to leave the top alone and trim the sides. The final mirror and description reflect both choices.
-- [ ] **633. Keep the agreed signal.** Agree on a stop signal before the first tool. Reuse it later with a different tool and see Tomas pause.
-- [ ] **634. The cape is uncomfortable.** Tomas adjusts or removes the cape when asked. Work stays paused until the player chooses to continue.
-- [ ] **635. A private mirror check.** Ask for a moment alone with the mirror. Then request one adjustment or finish without being asked to praise the result.
+- [x] **631. Show the length before cutting.** Point to a length on the mirror picture. Tomas repeats it back and waits before making a cut.
+- [x] **632. Different choices for each side.** Choose to leave the top alone and trim the sides. The final mirror and description reflect both choices.
+- [x] **633. Keep the agreed signal.** Agree on a stop signal before the first tool. Reuse it later with a different tool and see Tomas pause.
+- [x] **634. The cape is uncomfortable.** Tomas adjusts or removes the cape when asked. Work stays paused until the player chooses to continue.
+- [x] **635. A private mirror check.** Ask for a moment alone with the mirror. Then request one adjustment or finish without being asked to praise the result.
 
 ## Help me decide and Write a letter
 
 [decide.js](../../../src/decide.js) · [letter-builder.js](../../../src/letter-builder.js) · [ui-rights.js](../../../src/ui-rights.js)
 
-- [ ] **636. I need more information.** Set a card aside as unknown. Returning it to a preference column leaves the other cards where they were.
-- [ ] **637. My deal breaker.** Mark a single non-negotiable preference. A preview names it without scoring options or choosing for the player.
-- [ ] **638. A supporter sees it differently.** Keep an invited second view on a separate temporary board. Closing it leaves the person’s original choices unchanged.
-- [ ] **639. A request without my reason.** Preview a letter with the reason hidden. The print view contains the request but no trace of the hidden sentence.
-- [ ] **640. A reply that misses the point.** Compare a fictional reply with the requested change. Draft a follow-up about just the unanswered part or leave it open.
+- [x] **636. I need more information.** Set a card aside as unknown. Returning it to a preference column leaves the other cards where they were.
+- [x] **637. My deal breaker.** Mark a single non-negotiable preference. A preview names it without scoring options or choosing for the player.
+- [x] **638. A supporter sees it differently.** Keep an invited second view on a separate temporary board. Closing it leaves the person’s original choices unchanged.
+- [x] **639. A request without my reason.** Preview a letter with the reason hidden. The print view contains the request but no trace of the hidden sentence.
+- [x] **640. A reply that misses the point.** Compare a fictional reply with the requested change. Draft a follow-up about just the unanswered part or leave it open.
 
 ## Where to extend coverage
 
