@@ -111,7 +111,19 @@
       ["bomber", "Bomber jacket"],
       ["denim", "Overshirt"],
       ["kurta", "Kurta"],
-      ["sari", "Sari"]
+      ["sari", "Sari"],
+      ["stripes", "Striped shirt"],
+      ["polo", "Polo shirt"],
+      ["shirt", "Button-up shirt"],
+      ["sweater", "Sweater"],
+      ["cardigan", "Cardigan"],
+      ["vest", "Puffy vest"]
+    ],
+    legs: [
+      ["pants", "Pants"],
+      ["shorts", "Shorts"],
+      ["skirt", "Skirt"],
+      ["long-skirt", "Long skirt"]
     ],
     pants: [
       ["slate", "Slate", "#344b5a"],
@@ -167,6 +179,7 @@
     glasses: "none",
     facial: "none",
     top: "tee",
+    legs: "pants",
     pants: "slate",
     outfit: "teal",
     accessory: "none"

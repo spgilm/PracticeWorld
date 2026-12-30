@@ -1,10 +1,10 @@
 "use strict";
 /** Every way a person can look, drawn in every pose (roadmap item 126). Uses a tiny stand-in for the browser's SVG element. */
 const test=require("node:test"), assert=require("node:assert/strict"), fs=require("node:fs"), path=require("node:path"), vm=require("node:vm");
-const avatarKit=require("../src/avatar.js"), characterProps=require("../src/character-props.js"), townPeople=require("../src/town-people.js");
+const avatarKit=require("../src/avatar.js"), characterProps=require("../src/character-props.js"), clothes=require("../src/clothes.js"), townPeople=require("../src/town-people.js");
 class Node{ constructor(){ this.dataset={}; this.attrs={}; this.innerHTML=""; this.classList={add(){},remove(){}}; this.style={setProperty(){}}; } setAttribute(k,v){ this.attrs[k]=v; } }
-const box=vm.createContext({document:{createElementNS:()=>new Node()},avatarKit,characterProps,console});
-vm.runInContext(fs.readFileSync(path.join(__dirname,"..","src","ui-character.js"),"utf8")+"\n;globalThis.draw=characterIllustration;globalThis.crop=cropCharacter;globalThis.cast=avatarPalettes;",box);
+const box=vm.createContext({document:{createElementNS:()=>new Node()},avatarKit,characterProps,clothes,console});
+vm.runInContext(fs.readFileSync(path.join(__dirname,"..","src","ui-character.js"),"utf8")+"\n;globalThis.draw=characterIllustration;globalThis.crop=cropCharacter;globalThis.cast=avatarPalettes;globalThis.worn=wornBelow;",box);
 /** Draws the player with this look. */
 const figure=(change={},doing)=>box.draw("Player","listening",undefined,{...avatarKit.start(),...change},doing);
 /** The drawing is complete, with nothing missing. */
@@ -93,4 +93,49 @@ test("looking toward someone turns the eyes and face only, never a chair, walker
     assert.equal(still(left).length-ahead.length,"</g>".length,JSON.stringify(change));
   }
   assert.doesNotMatch(look({}),/face-front/);
+});
+test("everyone in town can be known by their clothes",()=>{
+  const looks=new Map(), tees=[];
+  for(const [name,[,,color,pants,,more={}]] of Object.entries(box.cast)){
+    if(name==="Player") continue;
+    const top=more.top||"tee"; assert.ok(clothes.known(top),name+" wears "+top);
+    if(top==="tee") tees.push(name);
+    // The same top in the same color would make two people look like one.
+    const look=top+" "+color; assert.equal(looks.get(look),undefined,name+" and "+looks.get(look)); looks.set(look,name);
+    assert.notEqual(pants,color,name);
+    if(more.stance) assert.ok(clothes.stances.includes(more.stance),name);
+  }
+  assert.ok(tees.length<=6,"a plain T-shirt: "+tees);
+});
+test("only two free hands go in a pocket, on a hip or together, and doing something comes first",()=>{
+  const stands=Object.entries(box.cast).filter(([,p])=>p[5]?.stance).map(([name])=>name);
+  assert.ok(stands.length>=12);
+  for(const name of stands){
+    const more=box.cast[name][5];
+    assert.ok(!["walker","crutches","wheelchair","power-chair"].includes(more.mobility)&&!["device","board","cane","guide-dog"].includes(more.accessory)&&more.arms!=="short-arm",name);
+    /** How many arms hang down. */
+    const hanging=doing=>box.draw(name,"listening",undefined,undefined,doing).innerHTML.split(/class="(?:avatar-gesture|resting-arm)"/).length-1;
+    assert.equal(hanging(),more.stance==="together"?0:1,name);
+    // Trips ask for arms that hang down, because they draw things in the hands.
+    assert.equal(hanging("rest|rest"),2,name);
+    assert.equal(hanging("wave"),1,name);
+  }
+});
+test("someone who sits wears the same pants, shorts or skirt",()=>{
+  for(const [kind] of avatarKit.options.legs) for(const y of [500,318]){
+    const look={color:"#123456",skin:"#dca878",shoes:"#a24830"}, seated=clothes.lap(kind,look,y), standing=clothes.legs(kind,look);
+    for(const art of [seated,standing]){ assert.ok(art.includes("#123456")&&art.includes("#a24830"),kind); assert.doesNotMatch(art,/undefined|NaN/); }
+    // Skin shows below shorts and a skirt, and not below pants.
+    assert.equal(standing.includes("#dca878"),["shorts","skirt"].includes(kind),kind);
+    assert.equal(seated.includes("translate(0 -182)"),y===318);
+  }
+  assert.equal(box.worn("Rosa").kind,"skirt"); assert.equal(box.worn("Player").kind,"pants"); assert.equal(box.worn("Nobody").color,box.cast.Jordan[3]);
+  // A saved look from before there were skirts still works.
+  assert.equal(avatarKit.sanitize({top:"hoodie",pants:"sand"}).legs,"pants");
+});
+test("in the snow, neighbors wear long sleeves and cover their legs, and the player keeps their own look",()=>{
+  /** Someone's skin color, and how often it shows. */
+  const shows=(name,draft)=>box.draw(name,"listening",undefined,draft).innerHTML.split('"'+box.cast[name][0]+'"').length-1;
+  for(const name of ["Nia","Riley","Kofi","Jamie","Andre"]) assert.ok(shows(name,{cold:true})<shows(name),name);
+  assert.equal(figure({legs:"shorts",cold:true}).innerHTML,figure({legs:"shorts"}).innerHTML);
 });

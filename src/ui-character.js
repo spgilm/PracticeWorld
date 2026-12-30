@@ -23,42 +23,55 @@ function characterRepairControls(send, replay) {
 
 // Original vector artwork is deliberately local, responsive and independent of speech availability.
 const avatarPalettes = Object.freeze({
-  Jordan: ["#b77e59","#342c29","#b8862f","#344b5a","waves"],
-  Sam: ["#e2b18d","#815c43","#776aab","#414b5f","bob"],
-  Alex: ["#986244","#292728","#456fa5","#32425c","short"],
-  Morgan: ["#d4a17d","#51332b","#b56d49","#454b58","curls"],
-  Casey: ["#edc19e","#8c6749","#58916f","#344c50","sweep"],
-  Riley: ["#b57c61","#332c39","#97638e","#38475d","cap"],
-  Taylor:["#694332","#242430","#366c8b","#425276","coils"],
-  Jamie:["#bf8865","#423434","#993f53","#435671","bun",{glasses:"round"}],
-  Robin:["#cf9062","#c9c5c0","#4e6a73","#323851","long",{age:"older",glasses:"square"}],
-  Drew:["#f3cba7","#e6e2dc","#526184","#434875","sweep",{age:"older",facial:"beard"}],
-  Pat:["#90634b","#8d8a8f","#2c736c","#314358","braids",{age:"older"}],
-  Rosa:["#c9946f","#d9d4ce","#7b4a6c","#3d4152","bun",{age:"older",glasses:"round"}],
-  Walt:["#e9c4a2","#ece9e4","#4a6b88","#4b4b55","sweep",{age:"older",facial:"mustache",glasses:"square"}],
-  Dana:["#7a4e38","#2a2422","#a35b3b","#34405a","coils",{accessory:"device"}],
-  Lee:["#d8a27e","#2b2a33","#3e7b6f","#2f3b55","short",{mobility:"wheelchair",glasses:"square"}],
+  Jordan: ["#b77e59","#342c29","#b8862f","#3b4a5c","waves",{top:"stripes",shoes:"#a24830",stance:"pocket"}],
+  Sam: ["#e2b18d","#815c43","#776aab","#a58a63","bob",{top:"bomber",shoes:"#e1ded5"}],
+  Alex: ["#986244","#292728","#456fa5","#8f7a5c","short",{top:"denim",shoes:"#3a3d47",stance:"pocket"}],
+  Morgan: ["#d4a17d","#51332b","#b56d49","#4c5743","curls",{top:"denim",shoes:"#e1ded5",stance:"hip"}],
+  Casey: ["#edc19e","#8c6749","#58916f","#486691","sweep",{top:"sweater",shoes:"#5b4636",stance:"pocket"}],
+  Riley: ["#b57c61","#332c39","#97638e","#59606f","cap",{top:"hoodie",legs:"shorts",shoes:"#e1ded5"}],
+  Taylor:["#694332","#242430","#366c8b","#3a3d47","coils",{top:"vest",shoes:"#a24830",stance:"hip"}],
+  Jamie:["#bf8865","#423434","#993f53","#435671","bun",{glasses:"round",top:"cardigan",legs:"skirt",shoes:"#3a3d47",stance:"together"}],
+  Robin:["#cf9062","#c9c5c0","#4e6a73","#6b5a4a","long",{age:"older",glasses:"square",top:"shirt",shoes:"#5b4636",stance:"pocket"}],
+  Drew:["#f3cba7","#e6e2dc","#526184","#8f7a5c","sweep",{age:"older",facial:"beard",top:"vest",shoes:"#5b4636",stance:"together"}],
+  Pat:["#90634b","#8d8a8f","#2c736c","#4b4556","braids",{age:"older",top:"cardigan",shoes:"#3a3d47",stance:"together"}],
+  Rosa:["#c9946f","#d9d4ce","#7b4a6c","#3d4a66","bun",{age:"older",glasses:"round",top:"sweater",legs:"skirt",shoes:"#5b4636",stance:"together"}],
+  Walt:["#e9c4a2","#ece9e4","#4a6b88","#8f7a5c","sweep",{age:"older",facial:"mustache",glasses:"square",top:"polo",shoes:"#5b4636",stance:"hip"}],
+  Dana:["#7a4e38","#2a2422","#a35b3b","#486691","coils",{accessory:"device",shoes:"#e1ded5"}],
+  Lee:["#d8a27e","#2b2a33","#3e7b6f","#8f7a5c","short",{mobility:"wheelchair",glasses:"square",top:"shirt",shoes:"#a24830"}],
   // Town guide and the wider cast: ages, bodies and disabilities drawn as everyday parts of town life.
-  Gus:["#8f5f45","#2f2a2a","#2f5d8a","#2b3446","short",{accessory:"cap",facial:"mustache"}],
-  Mei:["#e8c39f","#d8d3cc","#7a5b9a","#3d4152","bob",{age:"older",accessory:"hearing-aid"}],
-  Andre:["#7b4f37","#1f1b1d","#3d7a5a","#2f3b55","fade",{mobility:"prosthetic"}],
-  Priya:["#a8714f","#231d1f","#b0563f","#34405a","long",{accessory:"guide-dog"}],
-  Sofia:["#d9a983","#5a3a2c","#9a4b6e","#344b5a","waves",{mobility:"power-chair"}],
-  Kwame:["#5e3b2b","#1f1a1a","#c27a2c","#2f3b55","short",{facial:"beard",build:"broad"}],
-  Lena:["#f0caa8","#8a5a3a","#4c7a9a","#3d4152","braids",{accessory:"board"}],
-  Ray:["#c99572","#e2ded8","#5b6e4f","#4b4b55","sweep",{age:"older",accessory:"cane"}],
-  Nia:["#8d5a3e","#2a2224","#e0a33a","#344b5a","coils",{age:"younger"}],
-  Omar:["#c48d68","#2d2626","#526e8f","#3a3f4c","short",{build:"broad",glasses:"square",facial:"beard"}],
+  Gus:["#8f5f45","#2f2a2a","#2f5d8a","#2b3446","short",{accessory:"cap",facial:"mustache",top:"shirt"}],
+  Mei:["#e8c39f","#d8d3cc","#7a5b9a","#4b4556","bob",{age:"older",accessory:"hearing-aid",top:"cardigan",shoes:"#517768",stance:"together"}],
+  Andre:["#7b4f37","#1f1b1d","#3d7a5a","#59606f","fade",{mobility:"prosthetic",legs:"shorts",shoes:"#e1ded5",stance:"hip"}],
+  Priya:["#a8714f","#231d1f","#b0563f","#34405a","long",{accessory:"guide-dog",top:"hoodie",shoes:"#5b4636"}],
+  Sofia:["#d9a983","#5a3a2c","#9a4b6e","#486691","waves",{mobility:"power-chair",top:"stripes",shoes:"#e1ded5"}],
+  Kwame:["#5e3b2b","#1f1a1a","#c27a2c","#4c5743","short",{facial:"beard",build:"broad",top:"polo",shoes:"#e1ded5",stance:"pocket"}],
+  Lena:["#f0caa8","#8a5a3a","#4c7a9a","#6b4a5e","braids",{accessory:"board",legs:"skirt",shoes:"#e1ded5"}],
+  Ray:["#c99572","#e2ded8","#5b6e4f","#6f6a66","sweep",{age:"older",accessory:"cane",top:"vest",shoes:"#5b4636"}],
+  Nia:["#8d5a3e","#2a2224","#e0a33a","#486691","coils",{age:"younger",top:"stripes",legs:"shorts",shoes:"#e1ded5",stance:"hip"}],
+  Omar:["#c48d68","#2d2626","#b23a3a","#3a3f4c","short",{build:"broad",glasses:"square",facial:"beard",top:"polo",stance:"pocket"}],
   // More neighbors, out and about in town.
-  Amina:["#a8714f","#2f6f77","#8a5f9e","#3a3f4c","hijab"],
-  Harjit:["#a5714d","#c27a2c","#33507c","#3d4152","turban",{facial:"beard"}],
-  Ines:["#e2b18d","#4a3226","#c9503f","#344b5a","bob",{face:"soft",glasses:"round"}],
-  Tomas:["#c48d68","#cfcac4","#5b6e4f","#4b4b55","short",{age:"older",mobility:"walker"}],
-  Bea:["#f0caa8","#aa5336","#2c736c","#344b5a","longwaves",{mobility:"crutches"}],
-  Kofi:["#5e3b2b","#1f1a1a","#526e8f","#2f3b55","fade",{arms:"short-arm"}],
+  Amina:["#a8714f","#2f6f77","#8a5f9e","#3a3f5c","hijab",{top:"cardigan",legs:"long-skirt",shoes:"#5b4636"}],
+  Harjit:["#a5714d","#c27a2c","#33507c","#6f6a66","turban",{facial:"beard",top:"shirt",shoes:"#5b4636",stance:"together"}],
+  Ines:["#e2b18d","#4a3226","#c9503f","#486691","bob",{face:"soft",glasses:"round",top:"stripes",shoes:"#e1ded5",stance:"hip"}],
+  Tomas:["#c48d68","#cfcac4","#5b6e4f","#4b4b55","short",{age:"older",mobility:"walker",top:"polo",shoes:"#5b4636"}],
+  Bea:["#f0caa8","#aa5336","#2c736c","#59606f","longwaves",{mobility:"crutches",top:"sweater",shoes:"#a24830"}],
+  Kofi:["#5e3b2b","#1f1a1a","#526e8f","#8f7a5c","fade",{arms:"short-arm",top:"stripes",legs:"shorts",shoes:"#a24830"}],
   Player: ["#dca878","#47352b","#286c62","#344b5a","short"]
 });
 const outfitColors = Object.freeze({teal:"#286c62",blue:"#385a93",plum:"#85476d",gold:"#94601e",work:"#2f4f6f",sports:"#b23a3a",dressy:"#26262e",winter:"#2f6b4a",summer:"#e07a5f",weekend:"#4a6d94"});
+
+/**
+ * What someone in town wears below the waist, for clothes.legs and clothes.lap.
+ * @param {string} name Someone in town, or "Player".
+ * @param {object} [draft] A look that isn't chosen yet, for the avatar studio.
+ */
+function wornBelow(name, draft) {
+  const mine = name === "Player" ? avatarKit.sanitize(draft || globalThis.practiceAvatarProfile) : null,
+    [skin,,,color,,more = {}] = avatarPalettes[Object.hasOwn(avatarPalettes, name) ? name : "Jordan"];
+  return mine
+    ? {kind: mine.legs, color: avatarKit.color(mine, "pants"), skin: avatarKit.color(mine, "skin"), shoes: avatarKit.color(mine, "shoes")}
+    : {kind: more.legs || "pants", color, skin, shoes: more.shoes || "#253448"};
+}
 
 /** Which hands the drawing can move without letting go of an aid or changing an arm. */
 function characterGestureHands({mobility, accessory, arms} = avatarKit.sanitize(globalThis.practiceAvatarProfile)) {
@@ -72,7 +85,7 @@ function characterGestureHands({mobility, accessory, arms} = avatarKit.sanitize(
  * @param {string} name Authored character identity.
  * @param {string} pose Authored display pose, not an inferred emotion.
  * @param {string} outfit Optional participant avatar outfit ID.
- * @param {object} draft Optional unsaved avatar, for the editor.
+ * @param {object} draft Optional unsaved avatar, for the editor. For someone in town, {cold:true} is a winter day outdoors.
  * @param {string} doing Optional: "wave", or a thing to hold from character-props.js.
  * @param {string} [look] "left" or "right": the eyes and face turn toward someone at that side of the picture (881). The
  *   body, the arms and anything someone uses to move or talk stay where they are.
@@ -85,7 +98,7 @@ function characterIllustration(name, pose = "listening", outfit, draft, doing, l
   if(profile){trousers=avatarKit.color(profile,"pants");skin=avatarKit.color(profile,"skin");hair=avatarKit.color(profile,"hair");style=profile.style;}
   const eyes=profile?avatarKit.color(profile,"eyes"):"#302b28";
   // Authored cast traits (age look, glasses, facial hair, aids) mirror the player's allowlisted choices.
-  const traits=profile?{age:profile.age,glasses:profile.glasses,facial:profile.facial,accessory:profile.accessory,mobility:profile.mobility,build:profile.build,arms:profile.arms}:(avatarPalettes[key][5]||{});
+  const traits=profile?{age:profile.age,glasses:profile.glasses,facial:profile.facial,accessory:profile.accessory,mobility:profile.mobility,build:profile.build,arms:profile.arms,top:profile.top}:(avatarPalettes[key][5]||{});
   // Wheelchair users are drawn seated: the upper body lowers into a front-view chair.
   const seated=traits.mobility==="wheelchair"||traits.mobility==="power-chair";
   const power=traits.mobility==="power-chair", prosthetic=traits.mobility==="prosthetic"&&!seated;
@@ -131,8 +144,11 @@ function characterIllustration(name, pose = "listening", outfit, draft, doing, l
     turban:'<path d="M63 68Q48 6 120 0Q192 6 177 68Q150 42 120 42Q90 42 63 68Z"/><path d="M66 58Q92 14 150 6M80 48Q112 18 170 24M100 43Q136 28 176 48" stroke="#fff" stroke-width="2.6" fill="none" opacity=".3" stroke-linecap="round"/>',
     cap:'<path d="M65 61Q65 26 120 23Q173 25 174 63H65Z"/><path d="M66 61H187Q190 67 176 71H69Z"/>'
   };
-  const top=profile?.top || ({Sam:"bomber",Morgan:"denim",Riley:"hoodie",Alex:"denim"})[key] || "tee";
-  const shoes=profile ? avatarKit.color(profile,"shoes") : "#253448";
+  // What they wear (clothes.js). A vest has sleeves in a color of their own.
+  const top=traits.top || "tee", cold=Boolean(!profile&&draft?.cold), long=cold||clothes.longSleeves(top), sleeve=clothes.sleeve(top,shirt);
+  const lower={...wornBelow(key,draft),prosthetic};
+  // Nobody in town stands in the snow in shorts or with bare legs.
+  if(cold){if(lower.kind==="shorts")lower.kind="pants";lower.skin="#3a3d47";}
   const accessory=traits.accessory;
   if(accessory && accessory!=="none")svg.dataset.accessory=accessory;
   // Someone who already uses their hands (a talk device, a board) keeps them there. A cane or a guide dog keeps its side.
@@ -147,64 +163,36 @@ function characterIllustration(name, pose = "listening", outfit, draft, doing, l
   const mirrored=(art,right)=>right?`<g transform="translate(240 0) scale(-1 1)">${art}</g>`:art;
   // A prosthetic hand keeps its color when someone covers their ears or picks something up.
   const handColor=right=>!right&&traits.arms==="prosthetic-arm"?"#8d9aa8":skin;
-  const raised=(pose,right)=>mirrored(characterProps.arm(pose,handColor(right),shirt,top!=="tee"),right);
+  const raised=(pose,right)=>mirrored(characterProps.arm(pose,handColor(right),sleeve,long),right);
   const busyArms=busy?(both?raised(busy,false)+raised(busy,true):raised(busy,busyRight))
     :pair?pair.map((d,i)=>d==="rest"?"":raised(d,i===1)).join(""):"";
-  const isBusy=right=>pair?pair[right?1:0]!=="rest":busy&&(both||right===busyRight);
+  // Nothing to do with two free hands: people in town stand in a way of their own (clothes.js). Trips ask for "rest|rest".
+  const stance=!doing&&!seated&&hands==="both"?traits.stance:null;
+  const relaxed=stance?clothes.stand(stance,{hand:skin,sleeve,long,color:trousers,arm:raised("bent",false)}):"";
+  const isBusy=right=>pair?pair[right?1:0]!=="rest":stance?!right||stance==="together":busy&&(both||right===busyRight);
   // Draw paired limbs in local coordinates so the sleeve follows the speaking hand.
   function arm(right){
     // A shorter arm ends below the sleeve. A prosthetic arm has a gray forearm and hand.
-    if(!right&&shorter) return `<path fill="${skin}" d="M20 210Q14 246 34 250Q54 250 56 216Z"/><path fill="${shirt}" d="M62 135Q33 140 27 169L15 211L58 224L74 166Z"/><path fill="#081d34" opacity=".28" d="M17 206L59 218L58 224L15 211Z"/>`;
+    if(!right&&shorter) return `<path fill="${skin}" d="M20 210Q14 246 34 250Q54 250 56 216Z"/><path fill="${sleeve}" d="M62 135Q33 140 27 169L15 211L58 224L74 166Z"/><path fill="#081d34" opacity=".28" d="M17 206L59 218L58 224L15 211Z"/>`;
     const hand=handColor(right);
     return `<g transform="${right?"translate(240 0) scale(-1 1)":"translate(0 0)"}">
       <g class="${right?"avatar-gesture":"resting-arm"}">
        <path fill="${hand}" d="M46 169L24 222Q15 243 17 264L21 337Q12 370 28 388Q38 397 41 383L38 360Q48 375 48 363L41 333L49 253L68 184Z"/>
        <path fill="#401d28" opacity=".18" d="M44 207L25 254L30 329L23 354L33 390L40 385L38 359L41 333L49 253L65 199Z"/>
-       <path fill="${shirt}" d="M62 135Q33 140 27 169L15 211${top==="tee"?"L58 224":"L10 262L13 314L18 332L45 331L52 312L59 233"}L74 166Z"/>
-       <path fill="#081d34" opacity=".28" d="${top==="tee"?"M17 206L59 218L58 224L15 211Z":"M57 194L34 247L48 240L23 270L39 264L28 303L14 310L18 332L45 331L52 312L59 233Z"}"/>
-       ${top==="tee"?"":'<path d="M16 316L46 315M18 328L45 327M20 233L38 242" stroke="#fff" opacity=".26" stroke-width="3"/>'}
+       <path fill="${sleeve}" d="M62 135Q33 140 27 169L15 211${!long?"L58 224":"L10 262L13 314L18 332L45 331L52 312L59 233"}L74 166Z"/>
+       <path fill="#081d34" opacity=".28" d="${!long?"M17 206L59 218L58 224L15 211Z":"M57 194L34 247L48 240L23 270L39 264L28 303L14 310L18 332L45 331L52 312L59 233Z"}"/>
+       ${!long?"":'<path d="M16 316L46 315M18 328L45 327M20 233L38 242" stroke="#fff" opacity=".26" stroke-width="3"/>'}
       </g></g>`;
   }
-  /** One shoe; `right` mirrors it for the right foot. */
-  function shoe(right){
-    return `<g transform="${right?"translate(240 0) scale(-1 1)":"translate(0 0)"}">
-      <path fill="${shoes}" d="M47 603H91L95 651H14Q9 641 20 635L42 622Z"/>
-      <path fill="#101c32" opacity=".38" d="M81 612L64 636L25 641L14 650H95L91 612Z"/>
-      <path fill="#f4efe6" d="M13 646Q57 650 95 644V656Q55 661 13 655Z"/>
-      <path d="M45 620L61 624M38 625L54 630M31 630L47 635" stroke="#eef3ff" stroke-width="3"/>
-    </g>`;
-  }
-  // Long clothes end at the knees or the ankles, and higher up when the person is sitting.
-  const long=seated?384:432, floor=seated?440:604;
-  const layers={
-    tee:'<path d="M87 124Q120 177 153 124" fill="none" stroke="#102033" opacity=".32" stroke-width="9"/><path d="M136 185H170V221L153 228L136 221Z" fill="#071832" opacity=".16"/><path d="M136 189H170" stroke="#fff" opacity=".42" stroke-width="2"/>',
-    hoodie:`<path fill="${shirt}" d="M49 141Q22 89 100 100L120 138L140 100Q218 89 191 141L120 172Z"/>
-      <path fill="#10203c" opacity=".28" d="M51 112L120 161L189 112L121 173ZM81 240H159L180 279V292H60V279Z"/>
-      <path d="M99 151V208M141 151V191M81 242L62 278M160 242L178 278" fill="none" stroke="#efe9de" stroke-width="4" stroke-linecap="round"/>`,
-    bomber:'<path fill="#ece7dc" d="M90 120L105 309H136L150 120Z"/><path fill="#13233c" d="M88 115L99 125L112 316H101ZM152 115L141 125L129 316H140ZM52 296Q113 306 188 296V318H52Z"/><path stroke="#c7d5db" stroke-width="3" d="M54 305H186M65 272L86 243M175 272L154 243"/><path fill="#f5ba70" d="M148 179L173 173V190L160 199L148 192Z"/>',
-    denim:'<path fill="#fdf5e4" d="M78 127L99 318H141L162 127Z"/><path fill="#0d2038" opacity=".46" d="M94 108L67 145L97 171L109 145ZM146 108L173 145L143 171L131 145ZM55 185H88V220L71 227L55 220ZM152 185H185V220L168 227L152 220Z"/><path d="M54 185L71 196L89 185M151 185L168 196L186 185" stroke="#fff" stroke-width="2" opacity=".62" fill="none"/>',
-    kurta:`<path fill="${shirt}" d="M56 280H184L198 ${long}Q120 ${long+14} 42 ${long}Z"/><path fill="#0d2038" opacity=".16" d="M160 282H184L198 ${long}L170 ${long+4}Z"/>
-      <path d="M100 116Q120 136 140 116L132 132H108Z" fill="#fff" opacity=".22"/><path d="M120 132V226" stroke="#f0d48a" stroke-width="7"/><path d="M120 140V220" stroke="#7a5a1e" stroke-width="3" stroke-dasharray="3 17" stroke-linecap="round"/>
-      <path d="M44 ${long-8}Q120 ${long+6} 196 ${long-8}" fill="none" stroke="#f0d48a" stroke-width="5"/>`,
-    sari:`<path fill="${shirt}" d="M56 280H184L206 ${floor}Q120 ${floor+18} 34 ${floor}Z"/><path fill="none" opacity=".16" d="M120 290L98 ${floor+8}M140 290L128 ${floor+12}M160 290L158 ${floor+8}" stroke="#fff" stroke-width="4"/>
-      <path fill="${shirt}" d="M60 300L176 118L198 146L186 214L92 330Z"/><path d="M60 300L176 118M92 330L188 208" fill="none" stroke="#f0d48a" stroke-width="6" stroke-linecap="round"/>
-      <path d="M36 ${floor-10}Q120 ${floor+8} 204 ${floor-10}" fill="none" stroke="#f0d48a" stroke-width="8"/><path d="M56 282H184" stroke="#f0d48a" stroke-width="5"/>`
-  };
   const shadow='<ellipse cx="120" cy="654" rx="118" ry="15" fill="#102338" opacity=".24"/>';
-  const prostheticLeg=prosthetic?`<path fill="#5d6875" d="M140 486H188L182 528H146Z"/><rect x="157" y="524" width="13" height="84" rx="4" fill="#a9b4bf"/><rect x="157" y="524" width="4" height="84" fill="#fff" opacity=".35"/>`:"";
-  const legs=prosthetic?`${shoe(false)}${shoe(true)}
-    <path fill="${trousers}" d="M57 289H183L194 384L189 492Q163 502 136 492L119 375L105 484L98 609L91 621H41L47 490L44 443Z"/>${prostheticLeg}
-    <path d="M47 603H96M80 331L51 356M160 331L187 356" stroke="#fff" stroke-width="3" opacity=".31"/>`:`${shoe(false)}${shoe(true)}
-    <path fill="${trousers}" d="M57 289H183L194 384L187 477L199 604L194 621H144L132 491L119 375L105 484L98 609L91 621H41L47 490L44 443Z"/>
-    <path fill="#071524" opacity=".3" d="M51 319L47 388L87 334L114 355L74 467L89 459L68 490L86 498L69 600L44 606L41 621H91L98 609L105 484L119 375L132 491L144 621H194L199 604L157 599L147 497L171 490L144 477L152 401L134 342L185 359L184 312Z"/>
-    <path d="M47 603H96M144 603H198M80 331L51 356M160 331L187 356" stroke="#fff" stroke-width="3" opacity=".31"/>`;
   const upper=`${isBusy(false)?"":arm(false)}${isBusy(true)?"":arm(true)}
     <path fill="${shirt}" d="M95 117L50 139L57 227L48 300L53 319Q120 332 187 319L192 300L183 227L190 139L145 117Z"/>
     <path fill="#0b1631" opacity=".23" d="M50 139L68 211L62 274L84 265L58 294L102 303L56 306L53 319L48 300L57 227ZM190 139L167 225L179 273L145 259L190 299L183 227Z"/>
     <path fill="#fff" opacity=".1" d="M56 142L96 120L169 134L71 167Z"/>
-    ${layers[top]}
+    ${clothes.top(top,shirt,seated)}
     <path fill="${skin}" d="M99 86H141L144 124Q121 156 96 124Z"/>
     <path fill="#48202d" opacity=".32" d="M99 95L141 100L143 121L107 135L97 125Z"/>
+    ${clothes.neck(top,shirt)}
     ${accessory==="bag"?'<path d="M63 134L181 296" stroke="#182339" stroke-width="19"/><rect x="137" y="262" width="80" height="86" rx="16" fill="#9e5937"/><path d="M140 282H213" stroke="#f0bc76" stroke-width="4"/>':""}
     ${accessory==="device"?'<path d="M100 126L90 222M140 126L150 222" stroke="#1c2b40" stroke-width="4" fill="none"/><rect x="80" y="214" width="80" height="62" rx="9" fill="#1f2d44"/><rect x="86" y="220" width="68" height="50" rx="5" fill="#e3f3f8"/><path fill="#f2b15d" d="M90 224h18v13H90z"/><path fill="#7cc7a4" d="M111 224h18v13h-18z"/><path fill="#89aee6" d="M132 224h18v13h-18z"/><path fill="#e88a8a" d="M90 240h18v13H90z"/><path fill="#c4a5e6" d="M111 240h18v13h-18z"/><path fill="#9fd3e0" d="M132 240h18v13h-18z"/><path d="M92 260h56" stroke="#5c6f86" stroke-width="5" stroke-linecap="round"/>':""}
     ${accessory==="board"?'<path d="M96 126L84 236M144 126L156 236" stroke="#1c2b40" stroke-width="4" fill="none"/><rect x="62" y="226" width="116" height="84" rx="8" fill="#f4efe2" stroke="#33465e" stroke-width="5"/><g>'+[0,1,2,3].map(c=>[0,1].map(r=>`<rect x="${72+c*26}" y="${236+r*34}" width="20" height="26" rx="4" fill="${["#e7b44f","#6fa35a","#4f86c6","#d0674f"][c]}"/>`).join("")).join("")+'</g>':""}
@@ -212,7 +200,7 @@ function characterIllustration(name, pose = "listening", outfit, draft, doing, l
     ${accessory==="necklace"?'<path d="M98 122Q120 150 142 122" stroke="#e8b84a" stroke-width="3" fill="none"/><circle cx="120" cy="140" r="5" fill="#5fb3a6"/>':""}
     ${accessory==="badge"?'<rect x="146" y="170" width="30" height="38" rx="4" fill="#f4efe2" stroke="#33465e" stroke-width="3"/><rect x="152" y="178" width="18" height="6" fill="#4f86c6"/><rect x="152" y="190" width="18" height="3" fill="#33465e"/>':""}
     ${accessory==="scarf"?'<path fill="#bb5735" d="M81 107Q120 135 159 107L169 140L135 163L154 251L117 260L107 163L71 142Z"/><path d="M82 131L112 150L161 124M117 242L151 234" stroke="#ffd6a2" stroke-width="6" fill="none"/>':""}
-    ${pair?busyArms:busy&&busy!=="ears"?(both?characterProps.held(busy,true,seated)+busyArms:busyArms+characterProps.held(busy,busyRight,seated)):""}`;
+    ${relaxed}${pair?busyArms:busy&&busy!=="ears"?(both?characterProps.held(busy,true,seated)+busyArms:busyArms+characterProps.held(busy,busyRight,seated)):""}`;
   // Hands over the ears go in front of the head.
   const front=busy==="ears"?`<g class="hands-on-ears"${seated?' transform="translate(0 182)"':""}>${busyArms}</g>`:"";
   const jaw={
@@ -267,18 +255,14 @@ function characterIllustration(name, pose = "listening", outfit, draft, doing, l
     ${accessory==="hat"?'<path d="M66 55Q64 12 120 11Q176 12 174 55Z" fill="#213451"/><path d="M65 50Q120 42 189 57L181 63L65 57Z" fill="#425979"/>':""}
     ${accessory==="headphones"?'<path d="M64 88V62Q64 10 120 10Q176 10 176 62V88" fill="none" stroke="#233149" stroke-width="9"/><path d="M68 77V99M172 77V99" stroke="#22324c" stroke-width="21" stroke-linecap="round"/><path d="M63 77V99M177 77V99" stroke="#66c9c6" stroke-width="6" stroke-linecap="round"/>':""}
   </g>`;
-  const frame="#2d3846", rim="#8d9aa8";
+  const frame="#2d3846", rim="#8d9aa8", lap=seated?clothes.lap(lower.kind,lower):"";
   const chairBack=`<path d="M50 330H190V545H50Z" fill="${frame}"/><path d="M58 338H182V530H58Z" fill="#46566a"/>
     <path d="M52 336V300M188 336V300" stroke="${frame}" stroke-width="9" stroke-linecap="round"/>
     <path d="M44 300H60M180 300H196" stroke="#1b222b" stroke-width="12" stroke-linecap="round"/>
     ${[26,214].map(x=>`<ellipse cx="${x}" cy="540" rx="22" ry="112" fill="none" stroke="#1d2633" stroke-width="13"/><ellipse cx="${x}" cy="540" rx="13" ry="98" fill="none" stroke="${rim}" stroke-width="4"/><path d="M${x} 440V640" stroke="${rim}" stroke-width="2.5"/>`).join("")}`;
   const seatedLegs=`<path fill="${frame}" d="M40 520H200V536H40Z"/>
-    <path fill="${trousers}" d="M50 500H190L198 572Q120 586 42 572Z"/>
-    <path fill="${trousers}" d="M56 566H106L101 628H62ZM134 566H184L178 628H139Z"/>
-    <path fill="#071524" opacity=".28" d="M50 500H190L194 528Q120 540 46 528ZM92 566H106L101 628H90ZM170 566H184L178 628H166Z"/>
     <path d="M60 560L58 640M180 560L182 640" stroke="${frame}" stroke-width="6"/>
     <path d="M44 640H112M128 640H196" stroke="${frame}" stroke-width="9" stroke-linecap="round"/>
-    <rect x="54" y="622" width="56" height="18" rx="8" fill="${shoes}"/><rect x="130" y="622" width="56" height="18" rx="8" fill="${shoes}"/>
     ${[70,170].map(x=>`<ellipse cx="${x}" cy="652" rx="9" ry="12" fill="#1d2633"/>`).join("")}
     <path d="M22 502H66M174 502H218" stroke="${frame}" stroke-width="10" stroke-linecap="round"/>`;
   // A power chair, seen from the front: a headrest, a wide back, two thick drive wheels, a motor box and one footplate.
@@ -287,11 +271,7 @@ function characterIllustration(name, pose = "listening", outfit, draft, doing, l
     ${[4,196].map(x=>`<rect x="${x}" y="580" width="40" height="76" rx="15" fill="#1d2633"/><path d="M${x+9} 598H${x+31}M${x+9} 614H${x+31}M${x+9} 630H${x+31}" stroke="#52606f" stroke-width="5" stroke-linecap="round"/>`).join("")}
     <path d="M46 560Q46 546 60 546H180Q194 546 194 560V612Q194 632 174 632H66Q46 632 46 612Z" fill="#2f6690"/><path d="M58 612Q60 622 70 622H170Q180 622 182 612" fill="none" stroke="#9cc6e0" stroke-width="4" stroke-linecap="round"/>`;
   const powerSeat=`<path fill="${frame}" d="M34 520H206V540H34Z"/>
-    <path fill="${trousers}" d="M50 500H190L198 572Q120 586 42 572Z"/>
-    <path fill="${trousers}" d="M56 566H106L101 628H62ZM134 566H184L178 628H139Z"/>
-    <path fill="#071524" opacity=".28" d="M50 500H190L194 528Q120 540 46 528ZM92 566H106L101 628H90ZM170 566H184L178 628H166Z"/>
-    <path d="M52 644H188" stroke="${frame}" stroke-width="13" stroke-linecap="round"/>
-    <rect x="54" y="622" width="56" height="18" rx="8" fill="${shoes}"/><rect x="130" y="622" width="56" height="18" rx="8" fill="${shoes}"/>`;
+    <path d="M52 644H188" stroke="${frame}" stroke-width="13" stroke-linecap="round"/>`;
   // In front of the arms: the armrests the hands lie on, and the joystick beside one hand.
   const powerFront=`<rect x="6" y="566" width="44" height="17" rx="8" fill="${frame}"/><rect x="190" y="566" width="44" height="17" rx="8" fill="${frame}"/>
     <g class="joystick"><rect x="214" y="550" width="22" height="20" rx="6" fill="#1b222b"/><path d="M225 552V536" stroke="#1b222b" stroke-width="6"/><circle cx="225" cy="530" r="9" fill="#c0563f"/></g>`;
@@ -308,8 +288,8 @@ function characterIllustration(name, pose = "listening", outfit, draft, doing, l
   if(traits.build==="short"&&!seated) svg.dataset.short="true";
   const small=traits.build==="short"&&!seated, wrap=art=>small?'<g transform="translate(16.8 91.6) scale(.86)">'+art+"</g>":art;
   svg.innerHTML=seated
-    ? shadow+(power?powerChair+powerSeat:chairBack+seatedLegs)+'<g class="seated-upper" transform="translate(0 182)">'+body+upper+"</g>"+face+"</g>"+front+(power?powerFront:"")+serviceDog
-    : wrap(shadow+body+legs+upper+"</g>"+face+front+walkWith+guideDog+serviceDog);
+    ? shadow+(power?powerChair+powerSeat+lap:chairBack+seatedLegs+lap)+'<g class="seated-upper" transform="translate(0 182)">'+body+upper+"</g>"+face+"</g>"+front+(power?powerFront:"")+serviceDog
+    : wrap(shadow+body+clothes.legs(lower.kind,lower)+upper+"</g>"+face+front+walkWith+guideDog+serviceDog);
 
   return svg;
 }
@@ -383,7 +363,9 @@ function sceneWithPeople(setting, cls, people = [], when, state) {
     const name = typeof person === "string" ? person : person.name;
     // The first person holds something that fits the place, unless the scene is about how someone feels.
     const suits = i === 0 && !people.some(p => typeof p === "object") ? characterProps.suits[svg.dataset.setting] : undefined;
-    const figure = characterIllustration(name, "listening", undefined, undefined, typeof person === "object" ? person.doing : suits);
+    // Neighbors dress for winter outdoors. The player's own look never changes by itself.
+    const winter = svg.dataset.season === "winter" && name !== "Player";
+    const figure = characterIllustration(name, "listening", undefined, winter ? {cold: true} : undefined, typeof person === "object" ? person.doing : suits);
     if (typeof person === "object" && person.feeling) setExpression(figure, person.feeling);
     const group = document.createElementNS("http://www.w3.org/2000/svg", "g");
     group.setAttribute("transform", "translate(" + spots[i][0] + " " + spots[i][1] + ") scale(" + (spots[i][2] || .34) + ")");
@@ -396,8 +378,8 @@ function sceneWithPeople(setting, cls, people = [], when, state) {
     group.innerHTML = figure.innerHTML;
     // In a story the mouth can open while that person's words are read aloud (acting.js).
     if (!/role-scene/.test(cls)) group.querySelectorAll(".avatar-mouth-open").forEach(node => node.remove());
-    // Neighbors wear a scarf outdoors in winter. The player's own look never changes by itself.
-    if (svg.dataset.season === "winter" && figure.dataset.character !== "Player") {
+    // And they wear a scarf.
+    if (winter) {
       const scarf = document.createElementNS("http://www.w3.org/2000/svg", "g"), colors = ["#c9503f", "#e0a434", "#4f8fd0", "#6a62a6", "#3f8f76"];
       scarf.setAttribute("class", "scene-scarf");
       scarf.setAttribute("transform", "translate(0 " + (/chair/.test(figure.dataset.mobility) ? 182 : 0) + ")");

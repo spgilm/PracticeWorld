@@ -39,13 +39,65 @@ const placeArt=(()=>{
  function tileFloor(color,line){
   return rect(0,240,720,120,color)+repeat(9,i=>path(`M${i*90-2} 240H${i*90+2}L${i*120-80} 360H${i*120-84}Z`,line))+rect(0,286,720,3,line)+rect(0,330,720,3,line);
  }
+ /** A line with round ends. */
+ const stroke=(d,color,w)=>`<path d="${d}" fill="none" stroke="${color}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+ const fade=(art,opacity)=>`<g opacity="${opacity}">${art}</g>`;
+ /** Pictures for signs, about 40 wide around 0,0. A sign shows a picture, because a line without words tells nobody anything. */
+ const symbols={
+  cup:path("M-14 -8H9V6Q9 15 0 15H-5Q-14 15 -14 6Z",paper)+stroke("M9 -5H13Q18 -5 18 0T10 7",paper,3.4)+stroke("M-8 -20Q-4 -17 -8 -13M2 -20Q6 -17 2 -13",paper,3),
+  book:path("M0 -9Q-10 -17 -21 -12V12Q-10 7 0 15Q10 7 21 12V-12Q10 -17 0 -9Z",paper)+stroke("M0 -8V13M-15 -6L-6 -4M-15 1L-6 3M15 -6L6 -4M15 1L6 3",teal,2.6),
+  apple:path("M0 -7Q-15 -15 -16 2Q-14 17 -5 17Q0 14 5 17Q14 17 16 2Q15 -15 0 -7Z","#e2604f")+stroke("M0 -8Q0 -14 4 -18",wood,3)+path("M4 -12Q10 -22 18 -17Q14 -9 4 -12Z","#8cc27a"),
+  carrot:path("M-14 16Q-12 -2 2 -8L9 -1Q4 13 -14 16Z","#ef9a45")+stroke("M5 -5L10 -17M7 -4L18 -13M8 -2L20 -3","#8cc27a",4),
+  bottle:path("M-5 -18H5V-9Q10 -5 10 2V17H-10V2Q-10 -5 -5 -9Z",paper)+rect(-10,2,20,9,"#4f8fbf"),
+  wash:circle(0,0,16,paper)+path("M-12 1Q-6 -4 0 1T12 1Q11 12 0 12T-12 1Z","#6fb0d0")+circle(-4,-6,2.4,"#6fb0d0")+circle(5,-7,1.8,"#6fb0d0"),
+  pill:`<g transform="rotate(-38)">${rect(-19,-8,38,16,paper,8)}${path("M0 -8H11A8 8 0 0 1 11 8H0Z","#ef8a7a")}</g>`,
+  mail:rect(-20,-13,40,27,paper,3)+stroke("M-18 -11L0 4L18 -11","#3d6cb3",3),
+  scissors:stroke("M-9 -17L7 8M9 -17L-7 8",paper,4.4)+`<g fill="none" stroke="${paper}" stroke-width="3.8"><circle cx="-10" cy="12" r="5.6"/><circle cx="10" cy="12" r="5.6"/></g>`,
+  key:`<g fill="none" stroke="${paper}" stroke-width="5"><circle cx="-10" cy="0" r="8"/></g>`+stroke("M-2 0H18V8M10 0V7",paper,5),
+  paw:oval(0,8,11,9,paper)+oval(-14,-3,4.6,6,paper)+oval(-5,-11,4.6,6.4,paper)+oval(5,-11,4.6,6.4,paper)+oval(14,-3,4.6,6,paper),
+  cross:rect(-6,-17,12,34,"#d6503f",2)+rect(-17,-6,34,12,"#d6503f",2),
+  heart:path("M0 15Q-20 1 -17 -9Q-11 -19 0 -8Q11 -19 17 -9Q20 1 0 15Z","#e2604f"),
+  coin:circle(0,0,16,gold)+circle(0,0,12,"#f6cf8b")+stroke("M5 -4Q3 -7 -1 -6.5Q-5 -5.5 -4 -2.5Q-3 0 0 0Q4 .5 4.5 3Q5 6 1 6.5Q-3 7 -5 4M0 -9.5V9.5",ink,2.4),
+  person:circle(0,-9,8,paper)+path("M-15 17Q-15 2 0 2T15 17Z",paper),
+  camera:rect(-19,-10,38,25,paper,5)+rect(-7,-16,14,8,paper,2)+circle(0,3,8,ink)+circle(0,3,4,"#8fd0e0"),
+  weight:rect(-13,-3,26,6,paper)+rect(-19,-11,7,22,paper,3)+rect(12,-11,7,22,paper,3),
+  pins:repeat(3,i=>at(i*12-12,i===1?-2:2,path("M-3 -14Q0 -19 3 -14Q4 -8 2 -5Q6 2 4 12H-4Q-6 2 -2 -5Q-4 -8 -3 -14Z",paper)+rect(-2.6,-7,5.2,2.4,"#d6503f"))),
+  house:path("M-19 1L0 -17L19 1H13V16H-13V1Z",paper)+rect(-4,4,8,12,"#a86f4c"),
+  note:stroke("M-6 10V-14L11 -17V7",paper,4)+oval(-10,11,6,4.6,paper)+oval(7,8,6,4.6,paper),
+  ball:circle(0,0,15,paper)+path("M0 -7L7 -2L4 6H-4L-7 -2Z",ink)+stroke("M0 -7V-14M7 -2L14 -4M4 6L9 12M-4 6L-9 12M-7 -2L-14 -4",ink,2),
+  leaf:path("M-13 14Q-17 -13 15 -16Q17 13 -13 14Z","#8cc27a")+stroke("M-13 15Q-3 1 7 -7","#4f8a49",2.6),
+  brush:stroke("M14 -16L-1 0",wood,5)+path("M-3 -3L4 4Q0 15 -15 15Q-8 9 -9 3Q-8 -3 -3 -3Z","#ef8a7a")
+ };
+ /** A sign on the wall with one picture or a few. */
+ const sign=(x,y,w,h,color,names,size=1)=>rect(x,y,w,h,color,9)+names.map((name,i)=>at(x+w*(i+.5)/names.length,y+h/2,symbols[name],size)).join("");
+ /** A note on a board: colored paper with a pin and a picture in the color of the board's symbols. */
+ const pinned=(x,y,w,h,color,name)=>rect(x,y,w,h,color,2)+at(x+w/2,y+h/2+2,symbols[name],.62)+circle(x+w/2,y+3,3,"#d6503f");
+ /** A framed picture. */
+ const frame=(x,y,w,h,art)=>rect(x+3,y+4,w,h,"#00000022",3)+rect(x,y,w,h,ink,3)+rect(x+5,y+5,w-10,h-10,paper,1)+at(x+5,y+5,art);
+ /** The room itself: a wall in its own color, a light skirting board and the floor. */
+ const shell=(wall,floor)=>rect(0,0,720,226,wall)+floor+rect(0,222,720,16,"#f8f2e7")+rect(0,222,720,2,"#ffffff")+rect(0,237,720,4,"#21395133");
+ /** A wooden floor. The boards run toward the back. */
+ const planks=(color,line)=>rect(0,238,720,122,color)+repeat(11,i=>path(`M${i*72-1} 240H${i*72+1}L${i*98-128} 360H${i*98-131}Z`,line))+
+  repeat(10,i=>{const y=[262,300,334][i%3],k=(y-240)/120,left=x=>x*72+(x*98-130-x*72)*k;return path(`M${left(i)} ${y}H${left(i+1)}V${y+2}H${left(i)}Z`,line);});
+ /** A curtain beside a window, gathered at the side. */
+ const curtain=(x,y,w,h,color)=>path(`M${x} ${y}H${x+w}Q${x+w-5} ${y+h*.55} ${x+w+3} ${y+h}H${x-3}Q${x+5} ${y+h*.55} ${x} ${y}Z`,color)+fade(repeat(3,i=>stroke(`M${x+w*(i+1)/4} ${y+4}Q${x+w*(i+1)/4+(i-1)*3} ${y+h*.55} ${x+w*(i+1)/4} ${y+h-4}`,ink,2.4)),.16);
+ /** A lamp that hangs from the ceiling. It shines when it is dark outside. */
+ const pendant=(x,y,color,dark)=>rect(x-1.5,0,3,y,ink)+(dark?fade(circle(x,y+18,46,gold),.28):"")+path(`M${x-27} ${y+20}Q${x-24} ${y-3} ${x} ${y-3}T${x+27} ${y+20}Z`,color)+oval(x,y+20,15,4.5,dark?"#ffe9a8":"#fff6df");
+ /** A chair for waiting, seen from the front. */
+ const seat=(x,y,color,edge)=>rect(x,y-46,54,50,color,13)+rect(x+7,y-39,40,30,"#ffffff22",8)+rect(x-3,y,60,13,edge,6)+rect(x+4,y+13,6,34,ink,2)+rect(x+44,y+13,6,34,ink,2);
+ const clock=(x,y,r=17)=>circle(x,y,r,ink)+circle(x,y,r-4,"#ffffff")+stroke(`M${x} ${y-r*.5}V${y}L${x+r*.36} ${y+r*.2}`,ink,2.8);
+ /** A computer screen on a foot. */
+ const monitor=(x,y,color="#9fd3e0")=>rect(x+27,y+44,12,14,ink)+rect(x+15,y+55,36,5,ink,2)+rect(x,y,66,46,ink,5)+rect(x+5,y+5,56,36,color,2)+path(`M${x+5} ${y+5}H${x+34}L${x+16} ${y+41}H${x+5}Z`,"#ffffff33");
  const added={};
  /** The inside of a place: floor, walls and the things that belong to that kind of place, lit for the time of day. */
  function inside(kind,phase,season){
-  const base=rect(0,0,720,360,"#ede3d1")+rect(0,213,720,28,"#74999a")+rect(0,240,720,120,"#c8b194")+
+  const dark=phase==="evening"||phase==="night";
+  const base=rect(0,0,720,360,"#ede3d1")+rect(0,213,720,28,"#93aca9")+rect(0,213,720,3,"#ffffff66")+rect(0,235,720,6,"#21395126")+rect(0,240,720,120,"#c8b194")+
    path("M0 252H720V273H0ZM0 322H720V325H0ZM166 240H170L87 360H80ZM550 240H554L640 360H633Z","#b59b80")+
    path("M0 0H720V22H0ZM0 0L132 242H0Z","#283b5114");
   const window=at(42,38,windowView(phase,season));
+  // By day the large window on the left lights the floor.
+  const sun=phase==="day"?fade(path("M70 240H250L420 360H170Z","#fff1c4"),.22):"";
   const counter=rect(340,166,369,95,teal)+rect(331,157,387,14,wood,3)+repeat(9,i=>rect(349+40*i,174,4,83,"#175858"));
   const desk=rect(368,137,140,13,wood)+rect(382,150,110,12,ink);
   // Rooms that load with their feature (town-art.js).
@@ -53,8 +105,8 @@ const placeArt=(()=>{
   switch(kind){
    case "store":
     // Grocery aisle: produce bins on the left, a drinks cooler on the right, an aisle sign overhead.
-    return base+tileFloor("#dcd6c8","#c7bfae")+rect(286,0,4,40,ink)+rect(430,0,4,40,ink)+rect(266,36,188,42,teal,8)+rect(286,52,98,9,paper,3)+rect(394,52,40,9,gold,3)+
-     rect(28,104,214,40,"#4f8a49",8)+rect(46,118,120,10,paper,3)+
+    return base+tileFloor("#dcd6c8","#c7bfae")+rect(286,0,4,40,ink)+rect(430,0,4,40,ink)+sign(266,32,188,50,teal,["bottle","apple","carrot"],.92)+
+     sign(28,96,214,48,"#3f7a45",["apple","carrot","apple"])+
      repeat(3,i=>at(24+i*76,176,rect(0,14,70,58,"#8a5a3c",6)+rect(4,18,62,8,"#a87452",3)+
       repeat(7,j=>circle(10+(j%4)*16,8+Math.floor(j/4)*12,9,["#c9503f","#e8963a","#6fa35a"][i]))+rect(22,52,26,12,paper,2)))+
      rect(20,248,236,12,wood,4)+rect(30,260,10,52,ink)+rect(236,260,10,52,ink)+
@@ -65,7 +117,7 @@ const placeArt=(()=>{
     // Checkout lane: snack rack, lane light, conveyor belt, register screen and card reader.
     return base+tileFloor("#dcd6c8","#c7bfae")+rect(0,0,720,213,"#eef0ea")+
      rect(28,92,150,150,ink,6)+repeat(3,r=>rect(36,100+r*46,134,36,"#344c60")+repeat(6,j=>rect(40+j*22,106+r*46,18,28,covers[(j+r)%5],3)))+
-     rect(228,30,8,206,ink)+rect(210,20,44,40,teal,8)+circle(232,40,11,paper)+
+     rect(228,30,8,206,ink)+sign(206,16,52,46,teal,["coin"])+
      rect(326,206,394,74,"#2f5d6b",8)+rect(318,194,402,16,"#cfd8dc",5)+rect(336,176,250,20,"#2b2f36",6)+repeat(10,i=>rect(346+i*24,180,3,12,"#444b55"))+
      rect(368,150,30,28,gold,3)+rect(410,146,18,32,teal,4)+circle(450,166,11,"#c9503f")+rect(476,158,36,20,"#f4f4f0",3)+
      rect(606,128,12,68,ink)+rect(574,90,78,50,ink,6)+rect(581,97,64,36,"#9fd3e0",3)+rect(640,150,26,36,"#556685",5)+rect(645,156,16,9,"#bfe3ea",2)+
@@ -84,7 +136,7 @@ const placeArt=(()=>{
        circle(50,58,30,"#7f97a3")+circle(50,58,23,dryer?"#3c4b5e":"#bfe0ea")+(dryer?"":path("M30 62Q50 52 70 62V72Q50 84 30 72Z","#7da7c4")));
      return base+rect(0,0,720,213,"#dbe9ee")+tileFloor("#e7e2d6","#d3ccbb")+
       [14,130].map(x=>machine(x,14,true)).join("")+[490,606].map(x=>machine(x,14,true)).join("")+
-      rect(256,32,208,52,teal,8)+rect(280,50,110,10,paper,3)+circle(430,58,14,paper)+
+      sign(256,30,208,56,teal,["wash","wash","wash"],1.15)+
       repeat(6,i=>machine(14+i*116,124,false))+
       rect(20,262,206,14,wood,4)+rect(30,276,8,60,ink)+rect(208,276,8,60,ink)+
       at(60,226,path("M0 10H96L88 38H8Z","#d8b56d")+repeat(3,i=>rect(10+i*28,0,26,12,["#d9574a","#4f8fbf","#7cb26a"][i],3)))+
@@ -92,8 +144,7 @@ const placeArt=(()=>{
    case "hallway":
     // Custodial job: a school or office hallway with doors and lockers, a cleaning cart and a wet floor sign.
     return base+rect(0,0,720,213,"#e8edf0")+tileFloor("#d8dde0","#c3cacf")+
-     [[40,"#7f97a3"],[300,"#5b8fb0"],[560,"#7f97a3"]].map(([x,c])=>at(x,60,rect(0,0,110,180,"#c9d3d8",4)+rect(8,8,94,172,c,3)+circle(88,96,6,"#e8edf0")+rect(30,24,50,30,"#f4f6f7",4))).join("")+
-     at(330,84,circle(25,15,12,"#203145")+rect(15,28,20,22,"#203145",4))+
+     [[40,"#7f97a3","brush"],[300,"#5b8fb0","person"],[560,"#7f97a3","book"]].map(([x,c,name])=>at(x,60,rect(0,0,110,180,"#c9d3d8",4)+rect(8,8,94,172,c,3)+circle(88,96,6,"#e8edf0")+sign(26,20,58,44,teal,[name],.9))).join("")+
      repeat(4,i=>rect(170+i*30,70,26,140,i%2?"#4f8fbf":"#5b9bcb",3))+
      at(30,232,rect(0,0,120,70,"#3d6a87",8)+rect(10,-36,46,40,"#f0c24f",6)+rect(70,-24,16,28,"#7cb26a",4)+rect(90,-24,16,28,"#d9574a",4)+rect(56,-90,6,96,"#8a5a3c")+path("M44 2H74L70 14H48Z","#bbb")+circle(18,78,10,"#203145")+circle(102,78,10,"#203145"))+
      at(620,226,path("M0 90L30 0H50L80 90Z","#f1d04b")+rect(22,30,36,6,ink)+rect(26,46,28,6,ink));
@@ -106,28 +157,42 @@ const placeArt=(()=>{
      at(600,262,rect(0,0,90,60,"#4f8fbf",8)+circle(16,68,8,"#203145")+circle(74,68,8,"#203145"))+
      at(420,276,rect(0,20,70,50,"#cb9061",3)+rect(10,-10,50,32,"#d8a372",3)+rect(30,20,10,14,paper));
    case "library":
-    return base+at(24,34,shelf(false))+at(509,34,shelf(false))+
-     rect(264,41,192,47,teal,4)+rect(293,59,135,10,paper)+at(560,223,plant(),.74);
-   case "office":case "classroom":
-    return base+window+rect(330,40,340,147,ink,6)+rect(337,47,326,133,kind==="office"?paper:"#286261")+
-     repeat(3,i=>rect(365,69+i*34,176-i*26,7,kind==="office"?teal:paper))+rect(570,68,62,80,gold)+
-     rect(327,185,351,8,wood)+at(32,166,plant())+rect(443,232,238,50,ink)+rect(431,222,261,15,wood,5)+
-     (kind==="office"?rect(511,164,92,58,"#577389",5)+rect(550,187,12,10,paper):rect(529,208,77,14,"#c35d4d"));
+    // Library: tall shelves on both sides, a sign with a book, and a reading chair with a lamp by the window.
+    return shell("#efdfc4",planks("#c8b194","#b59b80"))+at(280,72,windowView(phase,season),.74)+at(24,24,shelf(false))+at(509,24,shelf(false))+
+     sign(300,14,120,46,teal,["book"],1.1)+
+     rect(300,216,120,12,wood,4)+rect(308,228,8,34,ink)+rect(404,228,8,34,ink)+repeat(3,i=>rect(318+i*2,206-i*9,46-i*5,9,covers[i+1],2))+rect(388,176,5,40,ink)+path("M372 180L380 156H402L410 180Z",gold)+(dark?fade(circle(391,176,38,gold),.3):"")+
+     at(222,206,plant(),.86)+at(636,240,rect(0,0,74,50,"#8a5a3c",5)+rect(5,5,64,18,"#a8704a",3)+repeat(4,i=>rect(9+i*15,[-22,-26,-19,-24][i],13,[27,31,24,29][i],covers[(i+2)%5],2))+circle(14,56,8,ink)+circle(60,56,8,ink));
+   case "office":
+    // Office: a desk with a computer and a lamp, a board with notes, and a shelf with folders.
+    return shell("#dfe6dd",planks("#c8b194","#b59b80")+sun)+window+rect(30,30,240,8,wood,4)+
+     rect(318,34,214,124,wood,5)+rect(326,42,198,108,"#e9d3ad",2)+pinned(338,52,50,42,teal,"person")+pinned(400,52,50,42,"#556685","mail")+pinned(462,52,50,42,"#bf674c","cup")+pinned(338,104,50,40,"#3d6cb3","note")+rect(400,104,112,40,paper,2)+repeat(4,i=>rect(412+i*24,[126,118,122,110][i],15,[14,22,18,30][i],[gold,teal,"#bf674c","#3d6cb3"][i]))+
+     rect(556,92,146,9,wood,3)+rect(556,44,146,9,wood,3)+repeat(7,i=>rect(562+i*14,58,12,34,covers[i%5],2)+rect(565+i*14,78,6,6,paper,1))+at(676,72,plant(),.2)+repeat(3,i=>rect(566+i*40,[26,20,28][i],30,[18,24,16][i],["#cb9061","#789d90","#e9d3ad"][i],3))+
+     // The chair is behind the desk.
+     rect(520,150,72,92,"#3d4f66",16)+rect(528,158,56,60,"#51678a",10)+
+     rect(428,222,268,14,wood,5)+rect(440,236,96,58,"#8a5a3c",4)+repeat(2,i=>rect(448,242+i*25,80,20,"#a8704a",3)+rect(480,250+i*25,16,4,ink,2))+rect(676,236,10,58,"#8a5a3c")+
+     monitor(604,164)+rect(546,214,46,7,"#e9eef2",2)+path("M446 222H474L470 216H450Z",ink)+stroke("M460 216L452 186L474 170",ink,4)+path("M466 160L492 176L478 190Z",gold)+(dark?fade(circle(486,186,34,gold),.3):"")+at(506,212,symbols.cup,.6)+at(18,196,plant(),.98);
+   case "classroom":
+    // Classroom: a green board with chalk drawings, a desk with a globe and books, and a window.
+    return shell("#f0e3cb",planks("#c8b194","#b59b80")+sun)+window+rect(30,30,240,8,wood,4)+
+     rect(318,28,372,150,wood,5)+rect(327,37,354,132,"#286261",2)+fade(stroke("M352 146Q396 118 440 146T528 146",paper,4)+stroke("M468 66L494 112H442Z",paper,4)+`<g fill="none" stroke="${paper}" stroke-width="4"><circle cx="386" cy="86" r="17"/><rect x="532" y="68" width="42" height="42" rx="3"/></g>`+repeat(8,i=>stroke(`M${386+23*Math.cos(i*.785)} ${86+23*Math.sin(i*.785)}L${386+30*Math.cos(i*.785)} ${86+30*Math.sin(i*.785)}`,paper,4))+stroke("M612 60L618 76L636 77L622 88L627 105L612 95L597 105L602 88L588 77L606 76Z",paper,4),.9)+rect(330,172,348,8,"#8a5a3c",3)+repeat(3,i=>rect(400+i*26,167,18,5,["#ffffff","#ffd65a","#ff9fb2"][i],2))+
+     rect(428,222,268,14,wood,5)+rect(440,236,244,54,"#8a5a3c",4)+rect(452,244,220,38,"#a8704a",3)+
+     stroke("M622 178A26 26 0 1 1 610 216",wood,4)+circle(628,196,20,"#5fa3c6")+path("M614 188Q622 178 632 184Q628 194 618 196ZM628 200Q640 194 645 204Q638 214 630 210Z","#7cb26a")+rect(612,217,32,6,ink,3)+
+     repeat(3,i=>rect(470+i*3,212-i*10,60-i*6,10,covers[i],2)+rect(476+i*3,214-i*10,44-i*6,5,paper))+at(560,210,symbols.apple,.62)+at(18,196,plant(),.98);
    case "bank":
-    // Teller counter behind glass, a queue rope and an ATM: recognizable without any words.
-    return base+rect(0,0,720,213,"#e6e9ee")+rect(236,30,250,50,ink,8)+'<circle cx="361" cy="55" r="17" fill="'+gold+'"/>'+rect(357,43,8,24,ink,2)+
-     rect(300,96,404,70,"#cfe9f2")+repeat(5,i=>rect(300+i*100,96,5,70,ink))+rect(292,160,420,14,wood,3)+rect(300,174,404,86,"#5d6f86")+
-     repeat(4,i=>rect(322+i*100,182,56,70,"#4b5b70",4))+rect(330+0,150,30,10,paper,2)+rect(530,150,30,10,paper,2)+
-     rect(34,104,88,150,"#3c4b5e",10)+rect(46,118,64,40,"#9fd3e0",4)+rect(52,166,52,34,paper,4)+repeat(3,i=>rect(57+i*16,171,10,8,"#8a9aab",2))+rect(56,214,44,7,ink,3)+
-     rect(166,232,7,58,ink,2)+rect(262,232,7,58,ink,2)+rect(160,286,19,6,ink,3)+rect(256,286,19,6,ink,3)+
-     '<path d="M173 242Q217 266 262 242" fill="none" stroke="#a33b3b" stroke-width="6" stroke-linecap="round"/>'+at(620,182,plant(),.7);
+    // Bank: tellers behind glass, a rope for the line and a cash machine. A coin on the sign says where you are.
+    return shell("#e3e7ee",tileFloor("#c8b194","#b9a184"))+rect(236,20,286,56,ink,10)+at(292,48,symbols.coin)+at(379,48,symbols.coin,1.25)+at(466,48,symbols.coin)+
+     rect(300,92,404,72,"#cfe9f2")+path("M316 92H372L338 164H300V124ZM520 92H560L526 164H486Z","#ffffff55")+repeat(5,i=>rect(300+i*100,92,5,72,ink))+rect(296,86,412,8,ink,3)+rect(292,158,420,15,wood,4)+rect(300,173,404,83,"#5d6f86")+
+     repeat(4,i=>rect(322+i*100,182,56,66,"#4b5b70",4)+rect(330+i*100,150,36,9,paper,2))+
+     rect(30,84,104,168,"#2f5d8a",12)+rect(30,84,104,30,"#244a70",12)+at(82,99,symbols.coin,.72)+rect(42,122,80,46,"#9fd3e0",4)+rect(50,130,64,30,paper,3)+repeat(3,i=>rect(56+i*19,138,14,14,["#6fa35a","#e0a434","#c9604a"][i],3))+rect(48,178,30,24,"#c9d3d8",3)+repeat(9,i=>rect(51+(i%3)*9,181+Math.floor(i/3)*7,6,5,ink,1))+rect(86,182,34,6,ink,3)+rect(54,214,56,9,ink,4)+rect(60,217,44,12,"#8cc394",2)+
+     rect(170,228,7,62,wood,3)+rect(262,228,7,62,wood,3)+circle(173.5,226,7,gold)+circle(265.5,226,7,gold)+oval(173.5,292,15,5,ink)+oval(265.5,292,15,5,ink)+stroke("M176 238Q219 270 263 238","#a33b3b",7)+at(634,192,plant(),.84);
    case "clinic":
-    // Waiting room with a reception desk and a health cross sign; chairs leave room for people.
-    return base+rect(0,0,720,213,"#e3eff3")+rect(300,30,96,96,"#ffffff",14)+rect(336,44,24,68,"#d64545",3)+rect(314,66,68,24,"#d64545",3)+
-     rect(432,170,270,90,"#eef6f8")+rect(424,160,286,14,"#7fb3c2",4)+rect(560,112,76,46,ink,5)+rect(566,118,64,34,"#9fd3e0",2)+rect(592,158,12,6,ink)+
-     repeat(3,i=>rect(442+i*86,184,64,6,"#c3dde5",3))+rect(470,140,40,20,paper,3)+
-     repeat(3,i=>rect(36+i*78,192,62,46,teal,8)+rect(36+i*78,232,62,14,"#15504e",5)+rect(42+i*78,246,6,40,ink)+rect(86+i*78,246,6,40,ink))+
-     at(268,166,plant(),.8)+rect(36,40,170,104,"#ffffff",8)+rect(46,52,150,8,"#7fb3c2")+repeat(4,i=>rect(46,70+i*16,120-i*18,6,"#c3d1d9"));
+    // Waiting room: a desk to check in at, a cross on the wall, chairs, and room for people in the middle.
+    return shell("#dcebea",tileFloor("#c8b194","#b9a184"))+rect(0,150,720,72,"#cfe2e0")+rect(0,146,720,5,"#8fb8b8")+
+     rect(300,26,96,96,"#ffffff",16)+at(348,74,symbols.cross,1.9)+
+     frame(34,34,84,88,rect(0,0,74,78,"#e6f2ec")+at(37,30,symbols.heart,1.2)+stroke("M8 62H22L28 50L36 72L42 62H66","#196c69",3.4))+frame(140,34,84,88,rect(0,0,74,78,"#fdf0dc")+at(22,24,symbols.apple,.8)+at(53,26,symbols.carrot,.8)+at(24,58,symbols.leaf,.72)+oval(52,58,12,9,"#e8b05c"))+
+     rect(432,170,270,86,"#eef6f8",6)+repeat(3,i=>rect(444+i*86,182,72,62,"#d5e7ea",5))+rect(424,158,286,15,"#7fb3c2",5)+monitor(604,100)+rect(462,142,38,17,paper,2)+rect(512,134,14,25,"#8fd0e0",3)+rect(515,128,8,8,ink,2)+
+     clock(560,60,22)+sign(452,34,66,52,"#2f7f86",["person"])+
+     repeat(3,i=>seat(34+i*78,226,teal,"#15504e"))+at(262,170,plant(),.9);
    case "kitchen":
     // Home kitchen: cabinets, a window over the sink, a stove with a pot, a fruit bowl and a fridge with notes on it.
     return rect(0,0,720,360,"#f1e7d3")+rect(0,120,720,100,"#dfe9e4")+repeat(18,i=>rect(i*42,120,2,100,"#c9d8d1"))+rect(0,168,720,2,"#c9d8d1")+tileFloor("#d9cdb8","#c4b59c")+
@@ -153,82 +218,118 @@ const placeArt=(()=>{
      '<path d="M0 22Q90 58 180 26T360 26T540 26T720 22" fill="none" stroke="#241f4a" stroke-width="3"/>'+repeat(17,i=>{const x=16+i*43,y=34+Math.sin(i*1.35)*9;return circle(x,y,12,["#ffd65a","#ff9fb2","#8fe0d4"][i%3]).replace("/>",' opacity=".2"/>')+circle(x,y,5.5,["#ffd65a","#ff9fb2","#8fe0d4"][i%3]);})+
      path("M226 330Q222 286 262 288Q306 288 300 330Z","#e8833a")+path("M226 330Q224 306 262 306T300 330Z","#f19a55");
    case "cafe":
-    return base+window+counter+desk+rect(377,46,267,76,ink,4)+repeat(3,i=>rect(393,59+i*20,177-i*14,5,paper)+rect(598,59+i*20,25,5,gold))+
-     at(600,78,plant(),.7)+repeat(3,i=>at(78+105*i,0,rect(0,0,3,47,ink)+path("M-25 64L-10 42H12L27 64Z",gold)))+
-     rect(39,215,201,13,wood,6)+rect(115,228,19,66,ink)+rect(82,289,84,8,ink);
+    // Café: a counter with an espresso machine and a pastry case, a board with pictures of what they sell, and a table by the window.
+    return shell("#f1dcbf",planks("#c8b194","#b59b80")+sun)+rect(0,0,720,10,"#a8683f")+rect(296,116,424,106,"#e6c79f")+repeat(8,i=>rect(300+i*54,116,2,106,"#d6b387"))+
+     window+rect(30,27,240,14,"#a8452f",4)+repeat(8,i=>path(`M${30+i*30} 41H${60+i*30}Q${60+i*30} 60 ${45+i*30} 60T${30+i*30} 41Z`,i%2?"#fff6df":"#c9604a"))+
+     rect(372,24,246,78,wood,6)+rect(379,31,232,64,"#2d4a4a",3)+at(420,66,symbols.cup)+
+     at(495,66,path("M-23 8Q-20 -14 0 -15T23 8Q12 0 0 2T-23 8Z","#e8b05c")+stroke("M-11 -10L-8 3M0 -14V2M11 -10L8 3","#b97c36",2.6))+at(570,66,path("M-20 2Q-18 -15 0 -15T20 2Z","#e0a45a")+rect(-21,1,42,5,"#8cc27a",2)+rect(-20,6,40,4,"#e2604f",2)+rect(-20,10,40,7,"#e0a45a",3))+
+     counter+rect(340,254,370,7,"#0f4a48")+
+     // The pastry case on one end and the machine on the other. Whoever works here stands in the middle.
+     rect(346,110,88,48,"#cfe9ee",6)+rect(346,132,88,3,"#8fb0b8")+repeat(3,i=>oval(364+i*26,127,9,6,["#e0a45a","#c98b4b","#f2c9a0"][i])+oval(364+i*26,150,9,6,["#f7c9d6","#8a5a3c","#e8b05c"][i]))+path("M350 112H372L356 156H350Z","#ffffff55")+
+     rect(626,96,78,62,"#c9403a",7)+rect(626,96,78,14,"#a5302b",7)+rect(636,116,58,12,"#dfe6ea",3)+rect(645,128,7,9,ink)+rect(677,128,7,9,ink)+path("M640 142H657L655 156H642ZM672 142H689L687 156H674Z",paper)+circle(642,103,3,gold)+circle(653,103,3,"#8fe0d4")+repeat(4,i=>rect(638+i*14,86,12,10,paper,2))+
+     [318,666].map(x=>pendant(x,14,"#c9604a",dark)).join("")+
+     // A table for two.
+     rect(16,196,40,46,"#8a5a3c",9)+rect(14,240,44,9,"#6f4630",4)+rect(19,249,6,46,ink)+rect(47,249,6,46,ink)+rect(212,196,40,46,"#8a5a3c",9)+rect(210,240,44,9,"#6f4630",4)+rect(215,249,6,46,ink)+rect(243,249,6,46,ink)+
+     rect(127,232,14,72,ink)+oval(134,306,40,8,ink)+oval(134,230,76,14,"#a8683f")+oval(134,226,76,13,wood)+at(112,214,symbols.cup,.72)+oval(160,223,16,5,paper)+oval(160,219,10,5,"#e0a45a");
    case "pharmacy":
-    // Pharmacy: a pick-up counter with a sign, medicine shelves behind it and waiting chairs.
-    return base+tileFloor("#e4e8ea","#cfd6da")+rect(0,0,720,213,"#eef3f1")+
-     rect(300,30,400,130,"#dfe9e6",6)+repeat(3,r=>rect(312,48+r*38,376,6,"#9fb4bd")+repeat(14,j=>rect(318+j*26,28+r*38,16,20,["#f4f4f0","#d9574a","#4f8fbf","#f0c24f"][(j+r)%4],3)))+
-     counter+rect(470,58,120,40,teal,8)+rect(484,72,92,12,paper,3)+
-     repeat(3,i=>at(40+i*74,232,rect(0,0,56,10,"#4f8fbf",4)+rect(4,-34,48,36,"#5f9bd0",6)+rect(6,10,6,34,ink)+rect(44,10,6,34,ink)));
+    // Pharmacy: medicine on shelves, a counter to pick it up at, and chairs to wait in. The sign has a pill.
+    return shell("#e6efea",tileFloor("#e4e8ea","#cfd6da"))+
+     rect(300,18,404,140,"#bcd3cb",6)+repeat(3,r=>rect(308,60+r*42,388,7,"#8fb0a6",2)+repeat(13,j=>j>4&&j<8&&r<2?"":(j+r)%3?rect(314+j*29,36+r*42,17,24,["#ffffff","#d9574a","#4f8fbf","#f0c24f"][(j+r)%4],3)+rect(314+j*29,46+r*42,17,7,["#4f8fbf","#ffffff","#ffffff","#ffffff"][(j+r)%4]):rect(314+j*29,42+r*42,22,18,["#8cc394","#f2c6b4","#cfd8ee"][j%3],2)))+
+     sign(452,26,96,72,"#2f8a5f",["pill"],1.6)+counter+rect(340,254,370,7,"#0f4a48")+
+     monitor(626,100)+path("M364 158V128H398V158Z",paper)+path("M364 128L370 122H392L398 128Z","#e0d4b6")+at(381,144,symbols.pill,.6)+
+     clock(64,62,24)+frame(120,34,110,88,rect(0,0,100,78,"#7fb3c2")+at(30,40,symbols.bottle,1.2)+at(70,40,symbols.heart,1.1))+
+     repeat(3,i=>seat(34+i*76,226,"#5f9bd0","#3f78ab"));
    case "salon":
-    // Hair salon: chairs facing mirrors, a wash sink and a wall of style photos.
-    return base+tileFloor("#efe6ea","#dccfd5")+rect(0,0,720,213,"#f6ecef")+
-     repeat(3,i=>at(60+i*200,30,rect(0,0,120,150,"#cfe3ea",10)+rect(6,6,108,138,"#e8f4f7",8)+path("M20 30L60 10M30 60L90 20","none").replace("/>",' stroke="#fff" stroke-width="5"/>')))+
-     repeat(3,i=>at(80+i*200,206,rect(0,0,80,40,"#2b2f36",10)+rect(8,-50,64,54,"#3d4450",12)+rect(34,40,12,44,"#9aa3ad")+rect(16,80,48,8,"#9aa3ad",3)))+
-     at(620,230,rect(0,0,80,36,"#f4f4f0",12)+rect(36,-30,8,34,"#9aa3ad"));
+    // Hair salon: mirrors with lights, chairs that turn, a shelf with bottles and a sink to wash hair.
+    return shell("#f3e0e6",tileFloor("#efe6ea","#dccfd5"))+
+     repeat(3,i=>at(56+i*172,24,rect(-4,-4,128,154,"#c98a9d",13)+rect(4,4,112,138,"#e4f2f6",9)+path("M22 4H52L20 100L4 118V62ZM74 4H86L28 142H14Z","#ffffff88")+repeat(4,j=>circle(0,18+j*36,5,dark?"#ffe9a8":"#fff6df")+circle(120,18+j*36,5,dark?"#ffe9a8":"#fff6df"))))+
+     rect(40,182,500,12,wood,4)+repeat(3,i=>at(62+i*172,182,rect(0,-24,11,24,["#4f8fbf","#c9604a","#6fa35a"][i],3)+rect(2,-31,7,8,ink,2)+rect(17,-18,13,18,["#e0a434","#8cc394","#8f7fc0"][i],3)+rect(84,-20,20,20,"#dfe6ea",3)+stroke("M88 -20L85 -36M94 -20V-40M99 -20L104 -35",ink,3)))+
+     repeat(3,i=>at(76+i*172,196,rect(6,0,68,58,"#33414f",13)+rect(14,7,52,42,"#465869",9)+rect(-4,50,88,20,"#33414f",9)+rect(34,70,12,30,"#9aa3ad")+rect(14,98,52,8,"#9aa3ad",4)))+
+     sign(580,24,112,56,"#a5486a",["scissors"],1.25)+rect(586,104,104,9,wood,3)+repeat(5,i=>rect(592+i*20,80+(i%2)*5,13,24-(i%2)*5,["#8fd0e0","#f2c6d6","#e0a434","#8cc394","#c9a0dc"][i],3))+
+     path("M590 204H704L694 238H600Z","#ffffff")+rect(584,196,126,11,"#e6ebee",5)+stroke("M646 196V176Q646 166 658 166T668 176","#9aa3ad",6)+rect(632,238,32,54,"#e6ebee",3);
    case "gym":
-    // Gym: front desk, treadmills, a weight rack and a cleaning spray station.
-    return base+rect(0,0,720,213,"#e8edf0")+rect(0,240,720,120,"#5b6573")+rect(0,213,720,28,"#3d4450")+
-     at(20,140,rect(0,0,170,80,teal,6)+rect(-6,-8,182,12,wood,3)+rect(20,20,60,30,"#9fd3e0",3))+
-     repeat(2,i=>at(240+i*140,150,path("M0 90L110 70L116 84L6 104Z","#2b2f36")+rect(90,0,8,78,"#9aa3ad")+rect(70,-6,48,24,"#3d4450",4)+rect(78,0,32,12,"#9fd3e0",2)))+
-     at(540,120,rect(0,0,8,110,"#9aa3ad")+rect(150,0,8,110,"#9aa3ad")+repeat(3,r=>rect(0,20+r*34,158,6,"#9aa3ad")+repeat(5,j=>circle(18+j*30,16+r*34,9,"#2b2f36"))))+
-     at(470,40,rect(0,0,60,80,"#f4f4f0",6)+rect(14,20,14,40,"#4f8fbf",4)+rect(34,26,14,34,"#6fa35a",4));
+    // Gym: a desk by the door, two treadmills in front of a mirror, weights on a rack, a big ball and a mat.
+    return shell("#dfe7ec",rect(0,238,720,122,"#5b6573")+repeat(6,i=>rect(0,254+i*20,720,1.6,"#67727f")))+rect(0,166,720,56,"#c3d0d8")+rect(0,162,720,5,"#e0a434")+
+     rect(212,26,292,132,"#9fb4bd",6)+rect(218,32,280,120,"#d3e6ec",3)+path("M240 32H290L248 152H218V94ZM380 32H404L362 152H338Z","#ffffff66")+
+     sign(34,24,134,52,"#b23a3a",["weight","heart"])+
+     rect(20,168,166,86,teal,8)+rect(12,156,182,14,wood,4)+rect(30,182,68,58,"#1f7f7a",5)+rect(106,182,68,58,"#1f7f7a",5)+monitor(26,98)+repeat(3,i=>rect(118+i*20,132,13,25,["#8fd0e0","#ffffff","#8fd0e0"][i],3)+rect(121+i*20,127,7,7,ink,2))+
+     repeat(2,i=>at(226+i*138,150,path("M-4 112L104 88L112 100L4 126Z","#2b2f36")+path("M6 110L98 90L102 95L10 116Z","#454d5a")+stroke("M96 92L84 12",  "#c9d3d8",7)+stroke("M84 34L46 40","#c9d3d8",6)+rect(62,-6,46,28,"#2b2f36",5)+rect(68,-1,34,15,"#9fd3e0",2)))+
+     at(536,92,rect(0,0,8,152,"#8d9aa8",3)+rect(158,0,8,152,"#8d9aa8",3)+repeat(3,r=>rect(0,34+r*44,166,7,"#8d9aa8",2)+repeat(3,j=>at(32+j*51,24+r*44,rect(-12,-3,24,6,"#c9d3d8")+rect(-20,-11,10,22,["#c9503f","#3d6cb3","#4f8a49"][r],3)+rect(10,-11,10,22,["#c9503f","#3d6cb3","#4f8a49"][r],3)))))+
+     circle(668,296,34,"#e0a434")+fade(oval(658,284,12,8,"#ffffff"),.4)+path("M30 306H172L194 330H16Z","#6a62a6")+path("M36 311H168L172 316H32Z","#837bbd");
    case "postoffice":
-    // Post office: counter with a scale, P.O. boxes on the wall and a "take a number" sign.
-    return base+tileFloor("#e1e4e8","#cbd0d6")+rect(0,0,720,213,"#e9eef3")+
-     at(24,30,rect(0,0,250,170,"#b9c4cf",6)+repeat(5,r=>repeat(7,j=>rect(8+j*34,8+r*32,28,26,"#d7dee6",3)+circle(30+j*34,21+r*32,3,ink))))+
-     counter+at(420,140,rect(0,0,70,14,"#9aa3ad",3)+rect(10,-12,50,12,"#cfd8dc",3)+rect(24,6,22,8,"#2b2f36",2))+
-     at(560,40,rect(0,0,130,60,"#3d6cb3",8)+rect(12,14,106,12,paper,3)+circle(65,44,10,"#e0a434"));
+    // Post office: a wall of mailboxes, a counter with a scale and packages, and a sign with an envelope.
+    return shell("#e2eaf2",tileFloor("#e1e4e8","#cbd0d6"))+
+     at(24,22,rect(0,0,252,182,"#8fa3b5",7)+repeat(5,r=>repeat(6,j=>rect(9+j*40,9+r*34,35,29,"#c9d6e2",3)+rect(16+j*40,16+r*34,15,6,"#ffffff",1)+circle(36+j*40,27+r*34,3,gold))))+
+     sign(330,22,250,60,"#2f5ea8",["mail","mail","mail"])+rect(330,76,250,8,"#c9403a",3)+
+     rect(606,30,92,76,wood,5)+repeat(2,i=>rect(612,60+i*36,80,5,"#8a5a3c"))+repeat(2,i=>rect(616+i*38,40,30,20,["#cb9061","#d8a372"][i],2)+rect(616+i*38,74,30,22,["#ffffff","#cb9061"][i],2))+
+     counter+rect(340,254,370,7,"#0f4a48")+
+     rect(356,132,62,27,"#9aa3ad",5)+rect(350,124,74,9,"#cfd8dc",4)+circle(387,146,8,"#ffffff")+stroke("M387 146L391 141",ink,2)+rect(362,92,50,32,"#cb9061",3)+rect(382,92,10,32,paper)+
+     monitor(628,98)+repeat(3,i=>rect(572,150-i*7,40,7,["#ffffff","#f3e6c8","#ffffff"][i],1))+
+     at(56,250,rect(0,0,190,12,wood,4)+rect(12,12,8,58,ink)+rect(170,12,8,58,ink)+rect(24,-26,58,26,"#cb9061",3)+rect(48,-26,10,26,paper)+rect(98,-8,46,8,"#ffffff",1)+stroke("M156 -2L168 -20",ink,4));
    case "restaurant":
-    // Sit-down restaurant: booths, a host stand and a menu board.
-    return base+tileFloor("#d8c3a8","#c4ad90")+rect(0,0,720,213,"#f3e4d4")+
-     rect(40,40,180,110,"#2b2f36",6)+repeat(4,i=>rect(56,58+i*22,120,8,paper,3)+rect(184,58+i*22,24,8,gold,3))+
-     repeat(2,i=>at(270+i*230,150,rect(0,0,200,20,"#b4544a",6)+rect(0,-70,24,90,"#9b3f37",6)+rect(176,-70,24,90,"#9b3f37",6)+rect(40,-14,120,12,wood,3)+rect(92,-2,16,60,ink)))+
-     at(40,200,rect(0,0,70,90,wood,6)+rect(-6,-8,82,12,"#8a5a3c",3)+rect(16,16,38,22,paper,3));
+    // Sit-down restaurant: two booths with lamps above them, a stand by the door where someone meets you, and a board with pictures of the food.
+    {const booth=x=>rect(x,146,38,142,"#a5433b",14)+rect(x+6,154,26,70,"#bd574d",9)+rect(x+168,146,38,142,"#a5433b",14)+rect(x+174,154,26,70,"#bd574d",9)+rect(x+30,236,30,16,"#bd574d",6)+rect(x+146,236,30,16,"#bd574d",6)+
+      rect(x+97,216,12,72,ink)+rect(x+80,284,46,6,ink,3)+rect(x+48,206,110,12,"#8a5a3c",4)+path(`M${x+50} 204H${x+156}V214H${x+50}Z`,paper)+oval(x+78,202,15,4.5,"#ffffff")+oval(x+78,198,9,5,"#e8963a")+oval(x+128,202,15,4.5,"#ffffff")+oval(x+128,198,9,5,"#6fa35a")+rect(x+98,186,9,18,"#8fd0e0",2);
+    return shell("#f3dcbf",planks("#cdb08c","#b9996f"))+rect(0,150,720,72,"#4f7a6a")+rect(0,146,720,6,"#3a5f52")+repeat(12,i=>rect(i*62+8,160,46,54,"#5b8a79",3))+
+     at(262,30,windowView(phase,season),.5)+
+     rect(26,24,206,100,wood,6)+rect(33,31,192,86,"#2d4a4a",3)+repeat(3,i=>at(66+i*62,74,oval(0,8,25,9,"#ffffff")+[path("M-17 5Q-12 -14 0 -14T17 5Z","#e8b05c")+circle(-6,-4,2.4,"#c9503f")+circle(5,-7,2.4,"#6fa35a"),oval(0,2,16,8,"#c98b4b")+stroke("M-8 0Q0 -8 8 0","#8a5a3c",2.6),path("M-16 5Q-14 -10 0 -8T16 5Z","#6fa35a")+circle(-5,-3,4,"#e2604f")+circle(6,-2,4,"#e2604f")][i]))+
+     frame(404,42,74,60,rect(0,0,64,50,"#f7c9a0")+circle(22,20,9,"#e2604f")+path("M0 50Q18 26 38 40T64 30V50Z","#4f7a6a"))+frame(622,36,62,74,rect(0,0,52,64,"#dfeae4")+at(26,36,symbols.leaf,1.1))+
+     booth(272)+booth(494)+[375,597].map(x=>pendant(x,82,"#d98b3a",dark)).join("")+
+     path("M52 206H132L124 292H60Z","#8a5a3c")+rect(44,196,96,13,wood,4)+at(92,250,symbols.cup)+path("M62 196L74 176H118L124 196Z",paper)+stroke("M80 184H110M78 190H114","#9fb0bd",2.6)+circle(126,188,6,gold)+at(4,196,plant(),.66);}
    case "theater":
-    // Movie theater: a glowing screen, dim rows of seats and an aisle light strip.
-    return rect(0,0,720,360,"#1e2233")+rect(60,24,600,170,"#e8eef6",6)+rect(60,24,600,170,"#bcd2f0",6).replace("/>",' opacity=".5"/>')+
-     path("M120 160Q260 70 380 120T620 90","none").replace("/>",' stroke="#9bb4d8" stroke-width="10" opacity=".6"/>')+
-     repeat(3,r=>repeat(9,j=>at(24+j*76,214+r*46,rect(0,0,64,34,"#7a2e3a",10)+rect(4,-16,56,22,"#8f3644",10))))+
-     rect(0,350,720,6,"#e0a434").replace("/>",' opacity=".7"/>');
+    // Movie theater: a big screen between red curtains, rows of seats and small lights along the floor.
+    return rect(0,0,720,360,"#232740")+rect(0,0,720,18,"#1a1d31")+rect(112,22,496,166,"#11131f",8)+rect(120,30,480,150,"#7fb8dc",3)+rect(120,30,480,60,"#f3b98a")+rect(120,76,480,34,"#eeb0a0")+circle(300,98,30,"#ffe9a8")+path("M120 122Q190 78 262 112T404 96T600 116V180H120Z","#5c7fa8")+path("M120 146Q220 112 330 140T600 134V180H120Z","#3f6f73")+
+     path("M452 150Q470 128 496 150Z",paper)+rect(472,120,3,30,ink)+path("M476 122L494 142H476Z","#e2604f")+
+     repeat(2,s=>`<g${s?' transform="translate(720 0) scale(-1 1)"':""}>${path("M0 0H112Q104 90 118 206H0Z","#9b2f3a")}${repeat(4,i=>path(`M${14+i*26} 0H${24+i*26}Q${20+i*26} 100 ${26+i*26} 206H${12+i*26}Z`,"#7d2430"))}${rect(0,150,116,10,gold,4)}</g>`)+
+     fade(path("M120 180H600L690 250H30Z","#f3d7b0"),.12)+
+     repeat(3,r=>repeat(9,j=>at(20+j*78-(r%2)*16,214+r*44,rect(0,-16,62,42,"#a53a48",12)+rect(7,-9,48,24,"#b94c5a",8)+rect(-3,16,68,20,"#7a2834",8))))+repeat(12,i=>circle(30+i*60,350,3.4,"#ffd98a"));
    case "centerhall":
-    // Community center: a bulletin board, a sign-up sheet on a table and folding chairs.
-    return base+tileFloor("#e6dccb","#d2c6b0")+window+
-     at(300,36,rect(0,0,220,130,"#c9a77a",6)+rect(8,8,204,114,"#d9b98d",4)+repeat(6,i=>rect(18+(i%3)*66,18+Math.floor(i/3)*54,54,42,[paper,"#ffd65a","#cfe3ea","#ffd6de","#d2f6d9",paper][i],2)))+
-     at(560,190,rect(0,0,140,14,wood,3)+rect(10,14,8,60,ink)+rect(122,14,8,60,ink)+rect(30,-10,60,12,paper,2))+
-     repeat(4,i=>at(40+i*60,230,rect(0,0,40,8,"#9aa3ad",3)+rect(0,-30,40,32,"#b6c6e2",4)+rect(2,8,4,40,"#9aa3ad")+rect(34,8,4,40,"#9aa3ad")));
+    // Community center: flags, a board with pictures of what is on, a table with drinks and chairs to pull up.
+    return shell("#f3e0c6",tileFloor("#e6dccb","#d2c6b0")+sun)+window+rect(30,30,240,8,wood,4)+
+     stroke("M0 8Q180 34 360 12T720 8","#8a5a3c",2.6)+repeat(17,i=>{const x=22+i*42,y=8+Math.abs(Math.sin(x/115))*11;return path(`M${x-12} ${y}H${x+12}L${x} ${y+22}Z`,["#c9604a","#e0a434","#196c69","#3d6cb3"][i%4]);})+
+     rect(300,40,224,130,wood,5)+rect(308,48,208,114,"#dcbd8f",2)+[[teal,"ball"],["#a5486a","brush"],["#3d6cb3","note"],["#6b4a5e","cup"],["#4f7a6a","person"],["#bf674c","book"]].map(([c,name],i)=>pinned(318+(i%3)*66,56+Math.floor(i/3)*54,56,46,c,name)).join("")+
+     rect(556,198,152,13,wood,4)+rect(566,211,9,72,ink)+rect(690,211,9,72,ink)+path("M560 211H704V228Q632 240 560 228Z","#c9604a")+rect(640,148,46,50,"#aebac2",8)+rect(640,148,46,12,"#8d9aa8",6)+rect(660,184,8,8,ink,2)+repeat(3,i=>rect(576+i*18,184,13,14,paper,2))+
+     clock(618,82,24)+
+     repeat(4,i=>at(26+i*62,232,rect(0,-34,44,36,"#7f9fc9",7)+rect(-2,2,48,9,"#5d7fae",4)+rect(3,11,5,42,"#8d9aa8")+rect(36,11,5,42,"#8d9aa8")));
    case "leasing":
-    // Apartment office: a leasing desk, a rent drop box and a notice board.
-    return base+tileFloor("#dcd3c2","#c8bda8")+window+desk+rect(360,150,160,100,"#a86f4c",4)+
-     at(560,60,rect(0,0,140,110,"#c9a77a",6)+repeat(4,i=>rect(10+(i%2)*66,10+Math.floor(i/2)*50,58,40,[paper,"#ffd65a","#cfe3ea",paper][i],2)))+
-     at(200,170,rect(0,0,60,80,"#556685",6)+rect(10,12,40,6,"#2b2f36",2)+rect(16,30,28,14,paper,2));
+    // Apartment office: a desk, keys on hooks, a plan of an apartment on the wall and a box to put the rent in.
+    return shell("#ebe3d3",planks("#dcd3c2","#c8bda8")+sun)+window+rect(30,30,240,8,wood,4)+
+     sign(318,24,86,64,"#2f5d8a",["house"],1.3)+
+     rect(426,24,132,116,"#ffffff",4)+`<g fill="none" stroke="${ink}" stroke-width="4"><path d="M436 34H548V130H436ZM492 34V70M436 86H474M492 94V130M520 94H548"/></g>`+rect(442,42,30,18,"#8fb0cf",3)+rect(504,102,34,20,"#8cc394",3)+circle(528,56,9,"#e0a434")+
+     rect(582,24,118,96,wood,5)+rect(589,31,104,82,"#e9d3ad",2)+repeat(6,i=>at(609+(i%3)*32,50+Math.floor(i/3)*38,circle(0,-8,3,ink)+circle(0,2,6,["#e0a434","#8d9aa8","#c9604a"][i%3])+circle(0,2,2.4,"#e9d3ad")+rect(-2,7,4,13,["#e0a434","#8d9aa8","#c9604a"][i%3])+rect(1,14,5,3,["#e0a434","#8d9aa8","#c9604a"][i%3])))+
+     rect(536,146,72,90,"#3d4f66",16)+rect(544,154,56,60,"#51678a",10)+rect(388,212,312,15,wood,5)+rect(398,227,292,62,"#8a5a3c",4)+repeat(3,i=>rect(408+i*94,236,82,44,"#a8704a",3))+monitor(612,154)+rect(420,200,46,12,paper,2)+rect(424,194,46,8,"#ffffff",2)+stroke("M480 208L492 190",ink,4)+
+     rect(276,170,64,92,"#4f6f8f",7)+rect(286,184,44,8,"#22334a",3)+at(308,224,symbols.coin,.95)+at(18,196,plant(),.98);
    case "idoffice":
-    // ID office: a ticket machine, numbered service windows and a photo spot.
-    return base+tileFloor("#e1e4e8","#cbd0d6")+rect(0,0,720,213,"#e9eef3")+
-     repeat(3,i=>at(220+i*160,40,rect(0,0,130,120,"#cfd8dc",6)+rect(10,10,110,70,"#e8f4f7",4)+rect(40,90,50,22,"#3d6cb3",4)+rect(56,96,18,10,paper,2)))+
-     at(40,120,rect(0,0,60,120,"#2b2f36",8)+rect(10,14,40,30,"#9fd3e0",3)+rect(18,56,24,8,"#e0a434",2))+
-     at(620,180,rect(0,0,80,100,"#b6c6e2",4)+circle(40,-10,10,ink));
+    // ID office: a machine that gives you a number, three windows marked with one, two and three dots, and a spot for your photo.
+    return shell("#e2e8f0",tileFloor("#e1e4e8","#cbd0d6"))+
+     sign(30,22,122,54,"#2f5ea8",["person","camera"],.95)+
+     repeat(3,i=>at(176+i*142,30,rect(0,0,130,38,"#2f5ea8",7)+repeat(i+1,j=>circle(65-i*13+j*26,19,8,paper))+rect(0,42,130,110,"#8fa3b5",5)+rect(8,50,114,86,"#e3f1f6",3)+path("M8 50H54L20 136H8Z","#ffffff66")+rect(74,92,38,26,ink,3)+rect(78,96,30,18,"#9fd3e0",2)+rect(88,118,10,10,ink)))+
+     rect(168,178,428,14,wood,4)+rect(176,192,412,62,"#4f6f9f")+repeat(3,i=>rect(188+i*142,200,106,46,"#3f5d8a",4)+rect(214+i*142,170,42,9,paper,2))+
+     rect(44,118,76,138,ink,10)+rect(54,130,56,42,"#9fd3e0",4)+repeat(3,i=>circle(68+i*14,151,4.6,ink))+rect(64,186,36,8,gold,3)+path("M70 192H94V214L90 210L86 214L82 210L78 214L74 210L70 214Z",paper)+rect(34,252,96,10,"#152238",5)+
+     rect(616,24,92,206,"#8fb8d8",4)+rect(616,24,92,10,wood,3)+rect(616,224,92,8,"#7ba4c4")+oval(662,262,38,9,"#8a5a3c")+rect(658,264,8,30,ink)+at(596,214,rect(-15,-20,30,22,ink,4)+circle(0,-9,7,"#8fd0e0")+stroke("M0 2V44M0 26L-14 62M0 26L14 62",ink,4),.9);
    case "urgentcare":
-    // Urgent care: check-in desk, waiting chairs and a doorway to an exam room.
-    return base+tileFloor("#e8eef0","#d2dade")+rect(0,0,720,213,"#eef5f6")+
-     at(30,140,rect(0,0,200,80,"#4f8fbf",6)+rect(-6,-8,212,12,"#cfd8dc",3)+rect(20,20,50,30,"#9fd3e0",3))+
-     at(250,30,rect(0,0,90,90,"#fff",8)+rect(38,16,14,58,"#d6503f")+rect(16,38,58,14,"#d6503f"))+
-     repeat(3,i=>at(380+i*70,224,rect(0,0,56,10,"#6fa35a",4)+rect(4,-34,48,36,"#86bd73",6)+rect(6,10,6,34,ink)+rect(44,10,6,34,ink)))+
-     at(610,40,rect(0,0,90,190,"#cfd8dc",4)+rect(8,8,74,182,"#e8f4f7",3));
+    // Urgent care: a check-in desk under a big cross, chairs to wait in, and the door to an exam room.
+    return shell("#dcebee",tileFloor("#e8eef0","#d2dade"))+rect(0,150,720,8,"#7fb3c2")+
+     rect(40,22,182,82,"#ffffff",12)+rect(40,22,182,12,"#d6503f",6)+at(92,68,symbols.cross,1.25)+at(166,68,symbols.heart,1.3)+
+     rect(22,166,226,86,"#4f8fbf",8)+rect(14,154,242,15,"#cfd8dc",5)+rect(34,182,60,56,"#3f7aa8",5)+rect(104,182,60,56,"#3f7aa8",5)+rect(174,182,60,56,"#3f7aa8",5)+monitor(36,96)+rect(122,140,36,16,paper,2)+rect(172,132,12,24,"#8fd0e0",3)+rect(174,126,8,8,ink,2)+at(196,112,plant(),.42)+
+     frame(300,36,70,86,rect(0,0,60,76,"#e6f2ec")+at(30,30,symbols.apple,1)+stroke("M12 62H48","#7fb3c2",5))+clock(420,66,22)+frame(470,36,70,86,rect(0,0,60,76,"#7fb3c2")+at(30,38,symbols.wash,1.3))+
+     repeat(3,i=>seat(322+i*74,228,"#6fa35a","#4f8a49"))+
+     rect(590,34,112,210,"#a9bcc4",5)+rect(599,43,94,201,"#f4f8f9",3)+rect(618,58,56,58,"#bfe0ea",4)+path("M618 58H650L630 116H618Z","#ffffff55")+circle(682,152,6,"#7f97a3")+sign(616,128,48,40,"#2f6f8f",["heart"],.86);
    case "hotelroom":
-    // Hotel room: a made bed with a headboard, a side table lamp, a window and a housekeeping cart.
-    return base+tileFloor("#d9cfe0","#c6bacd")+window+
-     at(250,120,rect(0,0,260,30,"#6d4232",6)+rect(-10,30,280,90,"#f4f4f0",10)+rect(-10,30,280,26,"#cfe3ea",10)+rect(20,40,70,26,"#fff",10)+rect(170,40,70,26,"#fff",10))+
-     at(540,150,rect(0,0,60,70,"#a86f4c",4)+rect(20,-40,20,40,"#ffd65a",8)+rect(28,0,4,10,ink))+
-     at(40,200,rect(0,0,120,90,"#9aa3ad",6)+rect(10,10,100,24,"#f4f4f0",4)+rect(10,40,100,24,"#cfe3ea",4)+circle(16,96,8,ink)+circle(104,96,8,ink));
+    // Hotel room: a made bed with a headboard, a lamp, curtains, a picture, and the cart with clean towels.
+    return shell("#e6dfec",planks("#d3c3b4","#bda997")+sun)+window+rect(24,28,252,7,ink,3)+curtain(28,32,34,180,"#7a6aa8")+curtain(240,32,34,180,"#7a6aa8")+
+     frame(372,24,124,66,rect(0,0,114,56,"#f7d3b0")+circle(82,20,10,"#fff6df")+path("M0 56Q30 18 58 40T114 30V56Z","#6f8fae"))+
+     rect(300,106,274,134,"#6d4232",12)+rect(310,116,254,60,"#845240",8)+
+     rect(302,164,270,116,"#ffffff",14)+rect(320,150,104,42,"#f1f4f8",14)+rect(450,150,104,42,"#f1f4f8",14)+fade(stroke("M330 184Q372 194 414 184M460 184Q502 194 544 184",ink,2.6),.14)+
+     path("M302 214Q437 200 572 214V272Q572 282 562 282H312Q302 282 302 272Z","#8f7fc0")+path("M302 214Q437 200 572 214V232Q437 218 302 232Z","#f1edf8")+rect(310,280,12,18,ink)+rect(552,280,12,18,ink)+
+     rect(598,204,92,78,"#845240",5)+rect(606,214,76,26,"#9b6450",3)+rect(638,224,12,5,gold,2)+rect(606,246,76,26,"#9b6450",3)+(dark?fade(circle(644,152,56,gold),.3):"")+rect(641,164,6,34,ink)+oval(644,202,18,5,ink)+path("M616 166L628 128H660L672 166Z","#ffd98a")+
+     at(36,214,rect(0,0,132,84,"#8d9aa8",7)+rect(9,30,114,46,"#75828f",4)+repeat(3,i=>rect(12+i*38,-14+(i%2)*4,32,40-(i%2)*4,["#ffffff","#cfe3ea","#f2d9e2"][i],5)+rect(12+i*38,2,32,4,"#b6c6d2"))+repeat(2,i=>rect(24+i*30,42,18,28,["#6fa35a","#4f8fbf"][i],4)+rect(29+i*30,36,8,8,ink,2))+circle(18,90,9,ink)+circle(114,90,9,ink));
    case "kennel":
-    // Animal shelter: kennel runs with gates, a water bowl and a food bin.
-    return base+rect(0,0,720,213,"#e6efe8")+tileFloor("#cfd8cf","#b9c4b9")+
-     repeat(3,i=>at(30+i*230,60,rect(0,0,200,180,"#dfe9e0",6)+repeat(9,j=>rect(8+j*22,0,5,180,"#9aa3ad"))+rect(0,0,200,8,"#7c8690")+
-      path("M60 150Q80 120 110 130Q140 120 150 150Z",["#8a5a3c","#d08a4c","#d9d2c7"][i])+circle(130,126,14,["#8a5a3c","#d08a4c","#d9d2c7"][i])+rect(20,160,36,12,"#4f8fbf",6)))+
-     at(620,250,rect(0,0,80,60,"#6fa35a",8)+rect(10,-10,60,14,"#4f8a49",6));
+    // Animal shelter: three clean pens with a low gate, and a pet, a bed and water in each, a sign with a paw and a bin of food.
+    {const pen=(x,kind,bed)=>at(x,44,rect(0,0,196,196,"#c3d4c9",8)+rect(8,10,180,178,"#eef4ee",5)+oval(98,160,68,15,bed)+at(98,146,globalThis.petCare?.art?.(kind,"grown")||symbols.paw,1.15)+path("M14 164H50L45 180H19Z","#4f8fbf")+oval(32,164,18,4.5,"#bfe3f2")+
+      rect(0,0,8,196,"#8d9ba3",3)+rect(188,0,8,196,"#8d9ba3",3)+rect(0,0,196,9,"#75848d",4)+repeat(9,j=>rect(16+j*20.5,140,4,50,"#8d9ba3",2))+rect(0,134,196,9,"#75848d",4)+rect(0,187,196,9,"#75848d",4)+rect(92,130,14,20,"#5f6d76",4));
+    return shell("#dcebe0",tileFloor("#cfd8cf","#b9c4b9"))+pen(20,"dog","#c9604a")+pen(262,"cat","#8f7fc0")+pen(504,"rabbit","#e0a434")+sign(226,2,268,36,"#2f7f5f",["paw","paw","paw"],.8)+
+     at(612,254,rect(0,0,86,62,"#6fa35a",8)+rect(-5,-10,96,15,"#4f8a49",6)+at(43,34,symbols.paw,.8))+at(28,270,path("M0 0H56L50 38H6Z","#8d9aa8")+stroke("M4 2Q28 -34 52 2","#5f6d76",4)+oval(28,2,28,6,"#c98b4b"));}
    case "carwash":
     // Car wash: a bay with brushes and spray arches, a car and a hose reel.
     return rect(0,0,720,360,"#dfe9f0")+rect(0,240,720,120,"#8d98a3")+rect(0,300,720,6,"#e6c34a")+
@@ -238,23 +339,30 @@ const placeArt=(()=>{
      repeat(8,i=>circle(260+i*28,170+(i%3)*8,5,"#fff").replace("/>",' opacity=".8"/>'))+
      at(650,180,circle(0,0,26,"#4f8a49")+circle(0,0,10,"#2b2f36"));
    case "bowling":
-    // Bowling alley: lanes running back to a row of pins, a ball return and a score screen.
-    return base+rect(0,150,720,210,"#d9b27c")+repeat(4,i=>path(`M${120+i*130} 150H${200+i*130}L${230+i*150} 360H${40+i*150}Z`,i%2?"#e8c48e":"#f0d3a3"))+
-     repeat(4,i=>repeat(4,j=>at(140+i*130+j*12,128,rect(0,0,8,22,"#fff",4)+rect(0,6,8,3,"#d6503f")))) +
-     rect(40,40,180,70,ink,6)+rect(50,50,160,50,"#163a52",4)+repeat(3,i=>rect(62+i*48,62,36,26,gold,3))+
-     at(600,250,rect(0,0,90,40,"#5c3b30",8)+circle(22,4,14,"#3d6cb3")+circle(50,4,14,"#d6503f")+circle(76,6,12,"#4f8a49"));
+    // Bowling alley: lanes that run back to the pins, balls in a rack and a sign with pins above.
+    return rect(0,0,720,360,"#3f3a6b")+rect(0,96,720,60,"#2c284f")+repeat(4,i=>rect(118+i*130,102,96,52,"#17142e",4))+rect(0,152,720,208,"#8f6442")+
+     repeat(4,i=>path(`M${122+i*130} 152H${210+i*130}L${238+i*152} 360H${26+i*152}Z`,i%2?"#e8c48e":"#f0d3a3")+repeat(3,j=>path(`M${144+i*130+j*22} 152H${145+i*130+j*22}L${80+i*152+j*52} 360H${78+i*152+j*52}Z`,"#c99f66"))+repeat(3,j=>path(`M${124+i*140+j*26} 262l7 -14l7 14Z`,"#a5433b")))+
+     repeat(4,i=>repeat(4,j=>at(137+i*130+j*19,118+(j%2)*3,path("M-4 -12Q0 -18 4 -12Q5 -5 3 -1Q8 8 5 26H-5Q-8 8 -3 -1Q-5 -5 -4 -12Z",paper)+rect(-3.6,-3,7.2,3,"#d6503f"))))+
+     sign(240,14,240,68,"#a5433b",["pins","pins"],1.35)+repeat(12,i=>circle(250+i*20,10,3.4,"#ffd65a"))+
+     rect(24,24,170,62,ink,6)+rect(31,31,156,48,"#2f6f8f",3)+repeat(4,i=>rect(39+i*37,39,30,32,paper,3)+(i<3?stroke(`M${46+i*37} 47l16 16m0 -16l-16 16`,"#d6503f",4):circle(54+i*37,55,7,gold)))+
+     at(588,252,rect(0,14,116,34,"#33304f",10)+rect(8,48,12,34,ink)+rect(96,48,12,34,ink)+repeat(4,i=>circle(18+i*27,8,14,["#3d6cb3","#d6503f","#4f8a49","#8f5fb0"][i])+circle(14+i*27,3,2,"#ffffff88")+circle(20+i*27,2,2,"#ffffff88")));
    default:
-    return base+window+rect(381,149,288,100,teal,18)+rect(360,192,330,83,"#24605e",18)+rect(402,184,245,51,"#57928b",10)+
-     path("M415 164L466 154L477 205L426 212Z",gold)+at(25,157,plant())+rect(426,42,126,84,ink)+
-     rect(434,50,110,68,paper)+path("M434 118L469 76L490 99L511 68L544 118Z","#759999");
+    // Living room: a sofa with cushions and a blanket, pictures, a lamp, curtains and a rug. Most stories at home happen here.
+    return shell("#f4dfc4",planks("#c8b194","#b59b80")+sun)+window+rect(18,27,264,7,ink,3)+circle(18,30.5,6,gold)+circle(282,30.5,6,gold)+curtain(24,32,38,182,"#d98a5b")+curtain(238,32,38,182,"#d98a5b")+
+     oval(486,310,232,36,"#c9735a")+oval(486,308,214,30,"#efcfa4")+oval(486,307,188,24,"#dd9a72")+
+     frame(404,28,46,56,rect(0,0,36,46,"#dfeae4")+at(18,26,symbols.leaf,.8))+frame(466,20,124,76,rect(0,0,114,66,"#bfe0ea")+circle(86,18,9,"#ffe9a8")+path("M0 66L30 26L50 46L74 18L114 66Z","#6f97a0")+path("M0 66Q30 44 62 56T114 52V66Z","#5c9a5a"))+frame(606,28,46,56,rect(0,0,36,46,"#fbe3cf")+at(18,24,symbols.heart,.74))+
+     // The lamp stands behind the sofa.
+     (dark?fade(circle(692,84,62,gold),.3):"")+rect(690,96,5,146,ink)+oval(692,244,20,5,ink)+path("M664 104L676 62H708L720 104Z","#ffd98a")+
+     // The sofa: back, seat, arms, two cushions and a blanket over one arm.
+     rect(374,144,296,104,"#1f7570",24)+rect(388,156,132,72,"#2f8a83",16)+rect(524,156,132,72,"#2f8a83",16)+rect(380,206,284,42,"#46a097",13)+rect(520,208,4,38,"#2f8a83")+rect(372,240,300,32,"#1b6661",10)+
+     rect(348,180,44,92,"#1f7570",18)+rect(352,184,36,30,"#2f8a83",14)+rect(652,180,44,92,"#1f7570",18)+rect(656,184,36,30,"#2f8a83",14)+rect(364,270,14,18,"#8a5a3c",3)+rect(666,270,14,18,"#8a5a3c",3)+
+     path("M404 166L456 158L464 208L412 216Z",gold)+stroke("M412 174L454 200M452 168L418 206","#d08f4b",3)+path("M598 160L646 170L636 218L588 208Z","#e2785f")+
+     path("M650 178Q674 170 700 180L702 244H654Z","#f3e6cf")+repeat(3,i=>rect(652,194+i*15,50,5,["#c9735a","#e0a434","#c9735a"][i]))+
+     at(12,192,plant(),1.06);
   }
  }
- // Shared finishing pass (art style guide): soft top light, floor shade and edge vignette on every scene.
- function finish(outdoor){
-  return '<g class="scene-finish" pointer-events="none">'+rect(0,0,720,120,"#ffffff",0).replace("/>",' opacity=".06"/>')+
-   rect(0,312,720,48,ink).replace("/>",' opacity=".09"/>')+rect(0,0,28,360,ink).replace("/>",' opacity=".05"/>')+rect(692,0,28,360,ink).replace("/>",' opacity=".05"/>')+
-   (outdoor?"":path("M120 40L250 40L420 360L210 360Z","#fff5d6").replace("/>",' opacity=".07"/>'))+'</g>';
- }
+ // Shared finishing pass (art style guide): a little shade at the front of every floor.
+ const finish=()=>'<g class="scene-finish" pointer-events="none">'+fade(rect(0,312,720,48,ink),.09)+'</g>';
  // Town growth: things the town gains as stickers add up (town-growth.js). Drawn at the edges so the
  // middle ground stays clear for people.
  function growth(ids){
@@ -291,12 +399,15 @@ const placeArt=(()=>{
    svg.setAttribute("aria-hidden","true");svg.dataset.setting=kind;
    if(outdoor){svg.dataset.phase=sky.phase;svg.dataset.season=sky.season;}
    if(grown.length) svg.dataset.growth=grown.join(" ");
-   svg.innerHTML=(outdoor?outdoorArt.draw(kind,sky.phase,sky.season,growth(grown),shops||undefined):inside(kind,sky.phase,sky.season))+finish(outdoor);
+   svg.innerHTML=(outdoor?outdoorArt.draw(kind,sky.phase,sky.season,growth(grown),shops||undefined):inside(kind,sky.phase,sky.season))+finish();
    cache.set(key,svg);
   }
   const copy=cache.get(key).cloneNode(true);copy.classList.add(...cls.split(" "));return copy;
  }
+ /** The color at the very front of a room's floor, for a picture that is taller than the room (trip-art.js). It is the floor with the shade from finish(). */
+ const front=kind=>({store:"#cbc8bd",checkout:"#cbc8bd",warehouse:"#abb0b2",laundromat:"#d5d3ca",hallway:"#c8ced3",pharmacy:"#d2d8dc",salon:"#dcd6dc",gym:"#566170",breakroom:"#d4d0c4",centerhall:"#d4cdc0",kitchen:"#c8c0af",classroom:"#b9a68e",
+  home:"#b9a68e",cafe:"#b9a68e",office:"#b9a68e",library:"#b9a68e",bank:"#b9a68e",clinic:"#b9a68e"})[kind];
  /** Adds rooms: {name:(tools,phase,season)=>svg}. */
  const add=rooms=>Object.assign(added,rooms);
- return {draw,add,has:kind=>Object.hasOwn(added,kind)};
+ return {draw,add,front,has:kind=>Object.hasOwn(added,kind)};
 })();

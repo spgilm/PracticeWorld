@@ -16,9 +16,10 @@ const tripArt = (() => {
   /** Bold centered words at x, y, for signs and labels. */
   const words = (x, y, t, size = 34, c = ink) =>
     `<text x="${x}" y="${y}" font-size="${size}" font-weight="700" text-anchor="middle" fill="${c}">${t}</text>`;
-  /** One of the app's rooms. It is 360 high, so its floor goes on to the bottom of the picture. */
+  /** One of the app's rooms. It is 360 high, so its floor goes on to the bottom of the picture. `floor` is for places outdoors. */
   const room = (kind, floor) =>
-    sceneWithPeople(kind, "trip-" + kind, [], { phase: "day", season: "none" }).innerHTML + rect(0, 358, 720, 78, floor);
+    sceneWithPeople(kind, "trip-" + kind, [], { phase: "day", season: "none" }).innerHTML +
+    rect(0, 358, 720, 78, placeArt.front(kind) || floor);
   /** A chair for someone drawn with `sits` and their feet at 322. */
   const chair = x =>
     rect(x - 46, 206, 92, 92, "#7b5237", 12) + rect(x - 38, 214, 76, 50, "#a3704a", 8) + rect(x - 48, 292, 96, 15, "#5f3d28", 5);

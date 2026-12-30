@@ -50,7 +50,8 @@ const avatarCategories = [
   ["accessory", "Accessory"],
   ["top", "Top style"],
   ["outfit", "Clothing color"],
-  ["pants", "Pants color"],
+  ["legs", "Pants or skirt"],
+  ["pants", "Pants or skirt color"],
   ["shoes", "Shoes"]
 ];
 const avatarCrops = {
@@ -59,6 +60,10 @@ const avatarCrops = {
   arms: "-8 110 256 300",
   accessory: "-8 0 256 356",
   top: "-8 110 256 340",
+  legs: "-8 270 256 400",
+  // Someone who sits or is shorter has their legs lower in the drawing, and cropCharacter moves the window down with their head.
+  seatedLegs: "-8 262 256 236",
+  shortLegs: "-8 236 256 344",
   face: "35 0 170 165",
   portrait: "0 0 240 248"
 };
@@ -238,7 +243,15 @@ function renderAvatarEditor() {
         b.prepend(swatch);
       } else {
         const sample = characterIllustration("Player", "waiting", avatarDraft.outfit, avatarKit.update(avatarDraft, avatarCategory, id));
-        cropCharacter(sample, avatarCrops[avatarCategory] || avatarCrops.face);
+        const crop =
+          avatarCategory !== "legs"
+            ? avatarCategory
+            : /chair/.test(sample.dataset.mobility)
+              ? "seatedLegs"
+              : sample.dataset.short
+                ? "shortLegs"
+                : "legs";
+        cropCharacter(sample, avatarCrops[crop] || avatarCrops.face);
         b.prepend(sample);
       }
       grid.append(b);

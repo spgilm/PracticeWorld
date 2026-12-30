@@ -38,6 +38,7 @@ A file named `ui-….js` draws screens. The others hold rules, words or pictures
 | [hobby-art.js](../src/hobby-art.js) | Scenes for hobbies and outings: the lake, mini golf, the music room, the gallery, the wardrobe, the pet room, the art studio, the bowling lane and the town square with bunting. |
 | [places-art.js](../src/places-art.js) | Shared original environments. No IDs, remote images or player text in SVG markup. |
 | [character-props.js](../src/character-props.js) | What people in scenes do with their hands: wave, or hold something that fits the place. Pure SVG strings in the standing figure's coordinates (240 by 680). ui-character.js draws them. |
+| [clothes.js](../src/clothes.js) | What people wear: tops, pants, shorts, skirts, shoes and socks, and how someone stands when their hands are free. Pure SVG strings in the standing figure's coordinates (240 by 680). |
 | [front-door.js](../src/front-door.js) | Front door: who is visiting, and where they land. Pure. |
 | [guide.js](../src/guide.js) | Gus, the town guide: tips and what's new. Pure. |
 | [personal-world.js](../src/personal-world.js) | Session-local shared wallet, apartment, garden, bowling, pet, souvenir and collection state. Fictional purchases are bounded and reversible choices remain available. |

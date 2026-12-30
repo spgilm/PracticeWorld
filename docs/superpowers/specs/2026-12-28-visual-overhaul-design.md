@@ -78,10 +78,12 @@ I drew all 36 places and all 32 people on one sheet. Outdoors, the hobbies, the 
 What changes:
 
 - **Everyone gets their own clothes,** with a color and a shape to know them by, and some stand with a hand in a pocket or on a hip. Faces, hair, skin tones and what they use to walk, hear or talk stay exactly the same.
-- **The player can wear the new clothes too.** The avatar studio gets five more tops, and shorts and skirts.
+- **The player can wear the new clothes too.** The avatar studio gets six more tops, and shorts and skirts.
 - **Each room gets its own wall color and two or three large things that say where you are.** Signs have a picture on them, never a blank line. The middle stays calm, because people stand there.
 
 **Not chosen: a new style of people.** They are respectful adults with real proportions, and players know them. **Not chosen: pictures made by AI or bought.** Our drawings are small, sharp at every size and work without internet.
+
+**Done on December 30.** How it works now is in the [style guide](../../STYLE_GUIDE.md#people-and-places).
 
 ## How we split it
 

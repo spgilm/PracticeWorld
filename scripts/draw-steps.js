@@ -492,6 +492,7 @@ function world(mobility, arms) {
     "avatar",
     "places-outdoors",
     "hobby-art",
+    "clothes",
     "ui-character",
     "places-art",
     "town-art",

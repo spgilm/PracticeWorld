@@ -6,7 +6,7 @@ Sizes are what a visitor downloads: without comments, and after compression. The
 
 | At the start | Files | Size | Compressed |
 | --- | --- | --- | --- |
-| Scripts | 89 (joined into 4) | 611.7 KB | 194.7 KB |
+| Scripts | 90 (joined into 4) | 638.3 KB | 204.9 KB |
 | Styles | 12 (joined into 1) | 290.6 KB | 55.7 KB |
 
 | Group | Loads first | Files | Size | Compressed |
@@ -30,7 +30,7 @@ Sizes are what a visitor downloads: without comments, and after compression. The
 | **health** | picks | [body-map.js](../src/body-map.js), [health-cards.js](../src/health-cards.js), [food-labels.js](../src/food-labels.js), [calm-plan.js](../src/calm-plan.js), [ui-health.js](../src/ui-health.js) | 37.7 KB | 12.7 KB |
 | **picks** | – | [ui-pick-row.js](../src/ui-pick-row.js) | 0.7 KB | 0.4 KB |
 | **paint** | – | [paint.js](../src/paint.js) | 12.8 KB | 5.3 KB |
-| **hobbyBase** | – | [hobby-rules.js](../src/hobby-rules.js), [ui-hobby-play.js](../src/ui-hobby-play.js) | 31.5 KB | 11.6 KB |
+| **hobbyBase** | – | [hobby-rules.js](../src/hobby-rules.js), [ui-hobby-play.js](../src/ui-hobby-play.js) | 31.1 KB | 11.5 KB |
 | **fishing** | hobbyBase | [ui-fishing.js](../src/ui-fishing.js) | 7.9 KB | 3.4 KB |
 | **miniGolf** | hobbyBase, picks | [ui-golf.js](../src/ui-golf.js) | 9.6 KB | 3.8 KB |
 | **bowling** | hobbyBase, picks | [ui-bowling.js](../src/ui-bowling.js) | 9.5 KB | 4.0 KB |
@@ -42,7 +42,7 @@ Sizes are what a visitor downloads: without comments, and after compression. The
 | **crossStreet** | hobbyBase | [cross-street.js](../src/cross-street.js), [ui-cross-street.js](../src/ui-cross-street.js) | 5.6 KB | 2.3 KB |
 | **rideBus** | hobbyBase, tripArt, townArt, travelRoutes | [ride-bus.js](../src/ride-bus.js), [ui-ride-bus.js](../src/ui-ride-bus.js) | 15.2 KB | 5.3 KB |
 | **myDoor** | hobbyBase | [at-my-door.js](../src/at-my-door.js), [ui-at-my-door.js](../src/ui-at-my-door.js) | 14.8 KB | 5.1 KB |
-| **tripArt** | – | [trip-art.js](../src/trip-art.js) | 2.9 KB | 1.4 KB |
+| **tripArt** | – | [trip-art.js](../src/trip-art.js) | 3.0 KB | 1.4 KB |
 | **interviewRide** | hobbyBase, tripArt | [interview-ride.js](../src/interview-ride.js), [ui-interview-ride.js](../src/ui-interview-ride.js) | 10.4 KB | 3.5 KB |
 | **interviewDay** | hobbyBase, tripArt | [interview-day.js](../src/interview-day.js), [ui-interview-day.js](../src/ui-interview-day.js) | 10.0 KB | 3.9 KB |
 | **planMeeting** | hobbyBase, tripArt | [plan-meeting.js](../src/plan-meeting.js), [ui-plan-meeting.js](../src/ui-plan-meeting.js) | 20.0 KB | 7.0 KB |

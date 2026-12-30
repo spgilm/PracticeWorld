@@ -4,6 +4,12 @@ The short version for visitors is the [What's new](https://practiceworld.onrende
 
 ## December 30, 2026
 
+- **New drawings of people.** Everyone in town wears their own clothes now: Jordan’s gold stripes, Taylor’s blue vest, Rosa’s zigzag sweater. Some stand with a hand in a pocket or on a hip. In winter they dress warmly outdoors.
+
+- **New drawings of places.** Twenty rooms are drawn new, from the living room and the café to the clinic, the animal shelter and the movie theater. Signs show a picture of what the place is for.
+
+- **More clothes for you.** The avatar studio has six new tops, and pants, shorts, a skirt or a long skirt. Someone who sits wears them too.
+
 - **Check in for a visit** has four new rounds. Find the newer of two letters and ask for another time. Ask about your interpreter and your ride. Find a new door, get a number instead of a name, and choose how long a friend stays. Fix your name on the list, and give two forms two different answers.
 
 - **At my plan meeting** has two new rounds. Put your own item first, keep your own words, check what someone wrote, write down that you don’t agree, and choose who does the next thing.

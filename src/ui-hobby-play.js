@@ -27,19 +27,17 @@ const hobbyPlay = (() => {
    * @param {string} [look] "left" or "right", toward the person they talk with (881).
    */
   function person(name, x, floor, tall, sits, doing, look) {
-    const figure = characterIllustration(name, undefined, undefined, undefined, doing, look),
+    // Trips put things in hanging hands, such as a leash or a bag, so arms hang down here unless they do something.
+    const figure = characterIllustration(name, undefined, undefined, undefined, doing || "rest|rest", look),
       s = tall / 650;
     /** The figure, `height` tall, standing at x on the floor; the player is marked so the drawing can find them. */
     const place = (height, art) =>
       `<g${name === "Player" ? ' data-player="true"' : ` data-person="${name}"`} transform="translate(${x - 120 * s} ${floor - height * s}) scale(${s})">${art}</g>`;
     if (!sits || usesWheels(figure.dataset.mobility)) return place(650, figure.innerHTML);
-    const legs =
-      name === "Player" ? avatarKit.color(avatarKit.sanitize(globalThis.practiceAvatarProfile), "pants") : avatarPalettes[name][3];
+    const worn = wornBelow(name);
     return place(
       458,
-      `<path fill="${legs}" d="M50 318H190L198 390Q120 404 42 390ZM56 384H106L101 446H62ZM134 384H184L178 446H139Z"/>` +
-        '<path fill="#071524" opacity=".28" d="M50 372H190L197 392Q120 404 43 392Z"/>' +
-        '<rect x="54" y="440" width="56" height="18" rx="8" fill="#26303c"/><rect x="130" y="440" width="56" height="18" rx="8" fill="#26303c"/>' +
+      clothes.lap(worn.kind, worn, 318) +
         // Only the legs are cut off. A raised hand goes past the side.
         `<svg x="-80" width="400" height="380" viewBox="-80 0 400 380">${figure.innerHTML}</svg>`
     );

@@ -1,14 +1,14 @@
 [
-  {"picture":"letters","open":"tile:check-in","press":[".trip-rounds summary","4. My visit has moved","[data-tap=new]"]},
-  {"picture":"interpreter","open":"tile:check-in","press":[".trip-rounds summary","4. My visit has moved","[data-tap=new]","[data-tap=other]","[data-tap=friday]","[data-tap=wait]","[data-tap=interpreter]"],"dark":true},
-  {"picture":"number","open":"tile:check-in","press":[".trip-rounds summary","6. A new door","[data-tap=meet]","[data-tap=number]","[data-tap=window]"],"mobility":"wheelchair"},
-  {"picture":"name-close","open":"tile:check-in","press":[".trip-rounds summary","7. My name and two forms","Close view"],"width":320},
-  {"picture":"forms","open":"tile:check-in","press":[".trip-rounds summary","7. My name and two forms","[data-tap=show]","[data-tap=yes]","[data-tap=yes]","[data-tap=copy]","What the symbols mean"]},
-  {"picture":"meeting-list","open":"tile:plan-meeting","press":[".trip-rounds summary","4. My item first"]},
-  {"picture":"meeting-page","open":"tile:plan-meeting","press":[".trip-rounds summary","5. Is that what I said?","[data-tap=read]","[data-tap=again]","[data-tap=own]"]},
-  {"picture":"body-more","open":"fn:openBodyMap","press":[".body-list button:nth-child(3)","[data-value=comes]"],"height":1300},
-  {"picture":"body-two","open":"fn:openBodyMap","press":[".body-list button:nth-child(3)","[data-value=comes]","[data-value=no]","[data-value=lot]","Make my card","Add another place",".body-list button:nth-child(6)","[data-value=sore]","Make my card"],"height":1000},
-  {"picture":"card-parts","open":"fn:openHealthCards","press":["[data-value=\"Will it hurt?\"]","[data-value=\"I show a card\"]"],"height":1500},
-  {"picture":"after-visit","open":"fn:openHealthCards","press":["[data-value=\"Will it hurt?\"]","[data-value=\"Can I say no?\"]","After the visit","[data-value=\"Will it hurt?\"]"]},
-  {"picture":"signal","open":"fn:openBreakSignal","press":["I put my hand up"]}
+  {"picture":"home","open":"page:home"},
+  {"picture":"studio-top","open":"fn:openAvatarEditor","press":["Top style","Striped shirt"],"height":1300},
+  {"picture":"practice","open":"more:practice","height":1500,"dark":true},
+  {"picture":"story-work","open":"in:openSkillsPractice:skill-first-day"},
+  {"picture":"haircut","open":"tile:haircut"},
+  {"picture":"pharmacy","open":"in:openTownPlace:pharmacy","dark":true},
+  {"picture":"restaurant","open":"in:openTownPlace:restaurant"},
+  {"picture":"urgentcare","open":"in:openTownPlace:urgentcare","width":1280,"height":900},
+  {"picture":"chat-cafe","open":"in:openLearnerChat:cafe"},
+  {"picture":"chat-friend","open":"in:openLearnerChat:friend","contrast":true},
+  {"picture":"talk-lunch","open":"in:openConversation:cv-lunch"},
+  {"picture":"feelings","open":"fn:openFeelingsPractice"}
 ]

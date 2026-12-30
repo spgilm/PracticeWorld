@@ -49,7 +49,7 @@ A story is a graph of steps. `src/engine.js` walks it. A choice can lead somewhe
 
 ## Pictures
 
-People, places and things are drawn in code as SVG, so they fit any size and theme. `sceneWithPeople(place, class, people)` makes a scene. `characterIllustration()` draws a person from the options in `src/avatar.js`. A picture is decoration unless it has a name; the words around it carry the meaning.
+People, places and things are drawn in code as SVG, so they fit any size and theme. `sceneWithPeople(place, class, people)` makes a scene. `characterIllustration()` draws a person from the options in `src/avatar.js`, in clothes from `src/clothes.js`. Rooms are in `src/places-art.js`, places outdoors in `src/places-outdoors.js`. A picture is decoration unless it has a name; the words around it carry the meaning.
 
 ## What features tell each other
 
