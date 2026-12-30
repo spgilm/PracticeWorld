@@ -41,10 +41,15 @@ const checkoutTrip = (() => {
       checked: "“You’re right,” says Mei. “It’s " + money(shelfPrice) + ".” Do you still want the soup?",
       sack: "“A paper bag is " + money(bagPrice) + ". A used box is free,” says Mei.",
       reader: "It’s " + money(total) + ". Hold your card to the reader.",
-      stopped: "The reader stopped. It didn’t say “Paid.”",
+      stopped: "The reader stopped. It didn’t say “Paid.” Did the payment go through?",
       paid: "Mei looks at her screen. It says “Paid” one time, " + money(total) + ". You don’t need to pay again.",
-      late: "On Monday you took back shampoo. Today is Friday. The " + money(pending) + " isn’t on your card yet.",
-      status: "“Your " + money(pending) + " is on its way,” says Mei. “It isn’t there yet.” You have " + money(onCard) + " today.",
+      late:
+        "You returned shampoo on Monday. It’s Friday. Your " +
+        money(pending) +
+        " refund isn’t on your card yet. You have " +
+        money(onCard) +
+        " to spend.",
+      status: "“Your " + money(pending) + " refund is on its way,” says Mei. “It isn’t there yet.” You have " + money(onCard) + " today.",
       done:
         round === 3
           ? "You paid " +
@@ -58,7 +63,7 @@ const checkoutTrip = (() => {
                 : "You keep your receipt. You have " + money(onCard) + ". ") +
               "The " +
               money(pending) +
-              " is still on its way."
+              " is still on its way. You can’t spend it yet."
             : home
               ? "You went home. You can come back with the receipt another day."
               : round === 2
@@ -118,7 +123,7 @@ const checkoutTrip = (() => {
     if (step === "sack" && ["paper", "box", "none"].includes(id)) return go("reader", { sack: id });
     if (step === "reader" && id === "card") return go("stopped");
     if (step === "stopped") {
-      if (id === "again") return stay("Look first. If the first time worked, you’d pay twice.");
+      if (id === "again") return stay("Look first. Ask Mei what her screen says. If it says “Paid” and you pay again, you’d pay twice.");
       if (id === "look") return go("paid");
     }
     if (step === "late") {

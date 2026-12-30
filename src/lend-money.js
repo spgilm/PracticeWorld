@@ -165,7 +165,7 @@ const lendMoneyTrip = (() => {
             ...(state.cheap ? [] : [["one", "One game", "Play one game for " + dollars(ONE_GAME)]]),
             ["later", "Another day", "Pick a day when Alex can come"]
           ],
-          message: "It costs more now. Can we look at it again before we pay?"
+          message: "That’s " + dollars(share) + " each now. Can we check before we pay?"
         };
       }
       case "done":

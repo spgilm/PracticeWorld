@@ -62,7 +62,20 @@ What is different at the store today is in `groceryTrip`: a sale on yogurt, smal
 
 [pay-checkout.spec.js](../../../browser-tests/pay-checkout.spec.js) · [order-counter.spec.js](../../../browser-tests/order-counter.spec.js) · [lend-money.spec.js](../../../browser-tests/lend-money.spec.js) · [living-phase6.spec.js](../../../browser-tests/living-phase6.spec.js)
 
-**Arithmetic, December 28.** Every amount is a made-up number of cents. Claude checked the sums by hand and in the tests above. A second reader hasn’t yet: does each round say the right total, and is the wording about the card reader and the refund plain enough?
+## Second reading, December 30
+
+ChatGPT checked Claude’s December 28 examples from the lists, prices, spoken lines, cards, drawing sheets and receipts. These are made-up amounts. Groceries, checkout, bowling and jars use integer cents. The counter and Omar’s lunch use whole dollars. The [jar screen](../../../src/ui-living.js) is in Everyday money.
+
+| What I checked | My sums and reading |
+| --- | --- |
+| 561–565 | Two milks, rice, bananas and yogurt cost $6.98 + $2.49 + $1.49 + $1.25 = $12.21. With $18 available that leaves $5.79. Two yogurts cost $2, a saving of 50¢. One costs $1.25 again. One milk, one yogurt and a pound of rice cost $6.23. The other pound and bananas stay off the receipt. |
+| 563 after changing a choice | Pizza, ice cream, milk, pasta and rice cost $17.65 on the list. Two $1.49 bags replace one $2.49 bag. The cart is now $18.14. Keeping $2 for the bus used to allow checkout anyway. Both ways to pay now wait. Return a small bag and $16.65 fits. Hand over $17 and get 35¢ back. That leaves $1.35 to spend and $2 for the bus. Only bananas sold out? Take the list away without paying. |
+| 566–570 | $20 − $12.50 leaves $7.50. The $24 basket becomes $15, $16 or $17 when the $9, $8 or $7 item comes off. The extra milk takes $11 back to $7. Milk and bread cost $7. With corrected soup it’s $11.50. Paper adds 10¢ once to either total. Ask Mei what her screen says before another tap. Only one payment appears. The $7 refund is separate from the $16 on the card. Coffee leaves $8. Coffee and chicken would cost $17. Waiting leaves $16. |
+| 571–575 | Leaving before ordering costs nothing. A change to takeout adds no second meal. For order 36, $6 soup plus either $8 second item plus a $2 roll is $16. Getting the $2 back leaves $14. Order 63 stays behind. |
+| 576–578 | Lending $20 from $25 leaves $5. The earlier $3 debt is separate. Of Omar’s $9 loan, $4 came back and he owes $5. A gift leaves no debt. $24 split three ways is $8 each, two ways $12. For $15 the shares are $5 or $7.50. The card now states the new share. Saying the cost went up was wrong when switching from $12 to $7.50. |
+| 579–580 | $50 less $5 leaves nine $5 deposits. Ten weeks **includes** the break. A $3 and $2 split adds $5 once. Starting with $5 leaves $10 combined. |
+
+Added regression coverage in the linked checks. Drawing sheets for checkout, ordering and lending were generated standing and in a power chair. No real payments or information are involved. Live reading remains separate.
 
 [Review and completion rules](../../ROADMAP-501-1000.md#how-an-upgrade-earns-a-check) · [Shared handoff](../../TOGETHER.md)
 

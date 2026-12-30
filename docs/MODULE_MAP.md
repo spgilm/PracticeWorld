@@ -74,7 +74,7 @@ Sizes are what a visitor downloads: without comments, and after compression. The
 | **joinIn** | hobbyBase | [join-in.js](../src/join-in.js), [ui-join-in.js](../src/ui-join-in.js) | 12.4 KB | 4.9 KB |
 | **firstShift** | hobbyBase, townArt | [first-shift.js](../src/first-shift.js), [ui-first-shift.js](../src/ui-first-shift.js) | 12.3 KB | 4.8 KB |
 | **checkIn** | hobbyBase | [check-in.js](../src/check-in.js), [ui-check-in.js](../src/ui-check-in.js) | 10.2 KB | 4.1 KB |
-| **payCheckout** | hobbyBase | [pay-checkout.js](../src/pay-checkout.js), [ui-pay-checkout.js](../src/ui-pay-checkout.js) | 23.8 KB | 8.1 KB |
+| **payCheckout** | hobbyBase | [pay-checkout.js](../src/pay-checkout.js), [ui-pay-checkout.js](../src/ui-pay-checkout.js) | 23.9 KB | 8.1 KB |
 | **paintStudio** | picks, paint | [ui-paint.js](../src/ui-paint.js) | 9.8 KB | 3.6 KB |
 | **jigsaw** | picks, townArt | [jigsaw.js](../src/jigsaw.js), [ui-jigsaw.js](../src/ui-jigsaw.js) | 11.0 KB | 4.5 KB |
 | **words** | picks | [word-games.js](../src/word-games.js), [ui-word-games.js](../src/ui-word-games.js) | 14.7 KB | 5.3 KB |
@@ -108,7 +108,7 @@ Sizes are what a visitor downloads: without comments, and after compression. The
 | **mainStreet** | placeSounds, stories, chapters | [town-memory.js](../src/town-memory.js), [ui-main-street.js](../src/ui-main-street.js) | 6.8 KB | 2.9 KB |
 | **talk** | conversations, player, townArt | [phone-sims.js](../src/phone-sims.js), [ai-partner.js](../src/ai-partner.js), [advocacy-cards.js](../src/advocacy-cards.js), [tone.js](../src/tone.js), [ui-talk.js](../src/ui-talk.js) | 48.8 KB | 15.9 KB |
 | **tools** | – | [my-tools.js](../src/my-tools.js), [ui-my-tools.js](../src/ui-my-tools.js) | 24.9 KB | 8.0 KB |
-| **living** | talk, tools, games | [recipes.js](../src/recipes.js), [money2.js](../src/money2.js), [chores.js](../src/chores.js), [grocery-trip.js](../src/grocery-trip.js), [med-routine.js](../src/med-routine.js), [time-skills.js](../src/time-skills.js), [ui-living.js](../src/ui-living.js) | 48.2 KB | 15.4 KB |
+| **living** | talk, tools, games | [recipes.js](../src/recipes.js), [money2.js](../src/money2.js), [chores.js](../src/chores.js), [grocery-trip.js](../src/grocery-trip.js), [med-routine.js](../src/med-routine.js), [time-skills.js](../src/time-skills.js), [ui-living.js](../src/ui-living.js) | 49.3 KB | 15.8 KB |
 | **supporter** | stories, chapters | [goals.js](../src/goals.js), [ui-supporter.js](../src/ui-supporter.js) | 13.2 KB | 4.6 KB |
 | **supporterCorner** | supporter, stories | [supporter-tips.js](../src/supporter-tips.js), [ui-supporter-corner.js](../src/ui-supporter-corner.js) | 10.7 KB | 4.4 KB |
 | **work** | picks, stories, resume, supporter | [careers.js](../src/careers.js), [job-shadow.js](../src/job-shadow.js), [benefits.js](../src/benefits.js), [workday-sim.js](../src/workday-sim.js), [job-coach.js](../src/job-coach.js), [ui-work.js](../src/ui-work.js) | 35.8 KB | 12.5 KB |

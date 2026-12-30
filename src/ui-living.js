@@ -190,6 +190,7 @@ function openChores() {
 /** A trip in four parts: make a list, check the budget, shop and pay, then put things away. */
 function openGroceryTrip() {
   const G = groceryTrip,
+    { fmt, small } = G,
     budget = 2000;
   const dialog = dayWorkspace.open("Grocery trip");
   dialog.classList.add("lessons", "grocery-trip");
@@ -211,19 +212,12 @@ function openGroceryTrip() {
   /** The name of a thing, from its short id. */
   const label = id => G.find(id).label;
   /** The money for this trip, without the bus money while that is set aside. */
-  const canSpend = () => G.spend(budget, keepsFare);
+  const current = () => G.cartBudget(cart, budget, keepsFare);
+  const pounds = n => n + (n === 1 ? " pound" : " pounds");
   /** "Rice, 1 pound" for something counted in pounds, or "2 Milk" when both lists want one. */
-  const amount = ({ id, left }) =>
-    id === G.small.id ? label(id) + ", " + left + (left === 1 ? " pound" : " pounds") : (left > 1 ? left + " × " : "") + label(id);
+  const amount = ({ id, left }) => (id === small.id ? label(id) + ", " + pounds(left) : (left > 1 ? left + " × " : "") + label(id));
   /** Who a thing is for, when there are two lists. */
-  const forWhom = id =>
-    !lists.home.length
-      ? ""
-      : G.wanted(lists, id) === 2
-        ? "one for me, one for our home"
-        : lists.home.includes(id)
-          ? "for our home"
-          : "for me";
+  const forWhom = id => (G.wanted(lists, id) === 2 ? "one for me, one for our home" : lists.home.includes(id) ? "for our home" : "for me");
   /** Pick what to buy, on my own list or on our home's list. */
   function makeList() {
     const note = el("p", undefined, "vs-note"),
@@ -238,19 +232,15 @@ function openGroceryTrip() {
         /** One thing to buy. Pressing it puts it on the open list, or takes it off that list only. */
         ...G.items.map(it => {
           const on = lists[who].includes(it.id);
-          const b = button(
-            "",
-            () => {
-              lists = G.toggle(lists, who, it.id);
-              cart = G.fit(lists, cart);
-              draw();
-              grid.querySelector('[data-item="' + it.id + '"]')?.focus();
-            },
-            "goal-tile" + (on ? " is-on" : "")
-          );
+          const b = pictureTile(it.pic, it.label + " " + fmt(it.price), () => {
+            lists = G.toggle(lists, who, it.id);
+            cart = G.fit(lists, cart);
+            draw();
+            grid.querySelector('[data-item="' + it.id + '"]')?.focus();
+          });
+          b.classList.toggle("is-on", on);
           b.dataset.item = it.id;
           b.setAttribute("aria-pressed", String(on));
-          b.append(el("span", it.pic, "goal-pic"), el("span", it.label + " " + G.fmt(it.price)));
           return b;
         })
       );
@@ -276,9 +266,10 @@ function openGroceryTrip() {
   /** Compares the list with the money to spend. Bus money can be set aside first, and put back. */
   function checkBudget() {
     const cost = G.cost(G.planned(lists)),
-      left = canSpend() - cost;
+      actual = current(),
+      left = actual.available - cost;
     const fare = button(
-      "Keep " + G.fmt(G.FARE) + " for the bus",
+      "Keep " + fmt(G.FARE) + " for the bus",
       /** Sets the bus money aside, or puts it back with the rest. */
       () => {
         keepsFare = !keepsFare;
@@ -290,19 +281,14 @@ function openGroceryTrip() {
     fare.setAttribute("aria-pressed", String(keepsFare));
     const go = button("Go shopping", shop, "vs-primary");
     go.disabled = left < 0;
-    const words = el(
-      "p",
-      (keepsFare
-        ? "You have " + G.fmt(budget) + ". " + G.fmt(G.FARE) + " stays for the bus, so you can spend " + G.fmt(canSpend()) + ". "
-        : "") +
-        "That's " +
-        G.fmt(cost) +
-        ". " +
-        (left < 0
-          ? "It's " + G.fmt(-left) + " more than you can spend. Take something off."
-          : "You'll have " + G.fmt(left) + " left" + (keepsFare ? ", and your bus money." : " of your " + G.fmt(budget) + " budget.")),
-      left < 0 ? "place-note" : "vs-note"
-    );
+    const words = el("p", undefined, left < 0 || actual.left < 0 ? "place-note" : "vs-note");
+    let note = keepsFare ? `You have ${fmt(budget)}. Keep ${fmt(G.FARE)} for the bus, so you can spend ${fmt(actual.available)}. ` : "";
+    note += cart.length ? `List price ${fmt(cost)}. Your cart now costs ${fmt(actual.total)}. ` : `That's ${fmt(cost)}. `;
+    if (left < 0) note += `The list is ${fmt(-left)} over budget. Take something off.`;
+    else if (actual.left < 0) note += "Go shopping to put something back.";
+    else if (!cart.length)
+      note += `You'll have ${fmt(left)} left` + (keepsFare ? ", and your bus money." : ` of your ${fmt(budget)} budget.`);
+    words.textContent = note;
     words.setAttribute("role", "status");
     body.replaceChildren(stepHead(2, "Check the budget"), words, fare, button("Change my list", makeList), go);
     body.querySelector("h3").focus();
@@ -313,9 +299,9 @@ function openGroceryTrip() {
     const wants = id => G.wanted(lists, id) > 0,
       one = G.find(G.sale.id);
     return [
-      wants(G.sale.id) && "Sale: " + one.label.toLowerCase() + ". One is " + G.fmt(one.price) + ". Two are " + G.fmt(G.sale.two) + ".",
+      wants(G.sale.id) && "Sale: " + one.label.toLowerCase() + ". One is " + fmt(one.price) + ". Two are " + fmt(G.sale.two) + ".",
       wants(G.soldOut) && label(G.soldOut) + " are sold out today.",
-      wants(G.small.id) && "Rice: only small bags today."
+      wants(small.id) && "Rice: only small bags today."
     ].filter(Boolean);
   }
   /** What a row of the cart says: the thing, how many, what it costs and who it is for. */
@@ -326,38 +312,39 @@ function openGroceryTrip() {
       (row.pack === "small" ? "Small rice, 1 pound" : it.label) +
       (row.n > 1 ? " × " + row.n : "") +
       " · " +
-      G.fmt(cost) +
-      (off ? " (" + G.fmt(off) + " off)" : "")
+      fmt(cost) +
+      (off ? " (" + fmt(off) + " off)" : "")
     );
   }
+  /** Draws the shelf again and goes back to what was pressed. */
+  const again = name => {
+    shop();
+    body.querySelector('[aria-label="' + name + '"]')?.focus();
+  };
   /** Find the things on the shelf. The order changes with the length of the list. */
   function shop() {
     later = [];
     const shelf = el("div", undefined, "find-scene"),
-      wantedIds = G.items.filter(it => G.wanted(lists, it.id)).map(it => it.id);
-    const left = G.missing(lists, cart),
+      wantedIds = new Set([...lists.mine, ...lists.home]);
+    const actual = current(),
+      left = G.missing(lists, cart),
       isMissing = id => left.some(row => row.id === id);
-    /** Draws the shelf again and goes back to what was pressed. */
-    const again = name => {
-      shop();
-      body.querySelector('[aria-label="' + name + '"]')?.focus();
-    };
     // A button for each thing in the store, on a list or not. Finding the right ones is the practice.
-    for (const it of memoryGame.shuffle(G.items, memoryGame.rng(wantedIds.length + 7))) {
-      const has = cart.filter(row => row.id === it.id).reduce((sum, row) => sum + row.n, 0),
+    for (const it of memoryGame.shuffle(G.items, memoryGame.rng(wantedIds.size + 7))) {
+      const has = cart.find(row => row.id === it.id)?.n || 0,
         got = has > 0 && !isMissing(it.id);
       const b = button(
         it.pic,
         /** A shelf item: adds it to the cart when it is on a list. A sale, a small bag or an empty shelf each say so. */
         () => {
-          if (!wantedIds.includes(it.id)) return announce(it.label + " isn't on your list.");
+          if (!wantedIds.has(it.id)) return announce(it.label + " isn't on your list.");
           if (it.id === G.soldOut) return announce(it.label + " are sold out. You can get them at another shop.");
-          if (it.id === G.small.id) return isMissing(it.id) ? smallBag() : announce("You have all the rice on your list.");
+          if (it.id === small.id) return isMissing(it.id) ? smallBag() : announce("You have all the rice on your list.");
           // One more than the list says is fine for the sale, up to the two it is for.
           const most = it.id === G.sale.id ? 2 : G.wanted(lists, it.id);
           if (has >= most) return announce(it.label + " is in your cart.");
           const next = G.change(cart, it.id, 1);
-          if (G.cost(next) > canSpend()) return announce("That's more than you can spend. Put something back first.");
+          if (G.cost(next) > actual.available) return announce("That's more than you can spend. Put something back first.");
           cart = next;
           again(it.label);
         },
@@ -371,7 +358,7 @@ function openGroceryTrip() {
     for (const row of cart) {
       const line = el("li"),
         words = el("span", rowWords(row));
-      if (forWhom(row.id)) words.append(el("small", forWhom(row.id)));
+      if (lists.home.length) words.append(el("small", forWhom(row.id)));
       const back = button("Put one back", () => {
         cart = G.change(cart, row.id, -1, row.pack);
         again(label(row.id));
@@ -381,14 +368,15 @@ function openGroceryTrip() {
       inCart.append(line);
     }
     const pay = button("Go to the checkout", checkout, "vs-primary");
-    pay.disabled = left.length > 0;
+    pay.disabled = left.length > 0 || actual.left < 0;
     const actions = [pay];
-    if (left.length && cart.length)
+    if (left.length && actual.left >= 0 && (cart.length || isMissing(G.soldOut)))
       actions.push(
         /** Pays for what is in the cart now. The rest goes on a list for another shop. */
         button("Get the rest at another shop", () => {
           later = left;
-          checkout();
+          if (cart.length) checkout();
+          else putAway(0);
         })
       );
     actions.push(button("Change my list", makeList));
@@ -398,31 +386,31 @@ function openGroceryTrip() {
       ...signs().map(words => el("p", words, "shelf-sign")),
       shelf,
       ...(cart.length
-        ? [inCart, el("p", "Your cart: " + G.fmt(G.cost(cart)) + ". You can spend " + G.fmt(canSpend()) + ".", "cart-total")]
+        ? [
+            inCart,
+            el("p", `Your cart: ${fmt(actual.total)}. You can spend ${fmt(actual.available)}.`, "cart-total"),
+            actual.left < 0
+              ? el("p", `That’s ${fmt(-actual.left)} too much. Put something back.`, "place-note")
+              : el("p", fmt(actual.left) + " left to spend.", "vs-note")
+          ]
         : []),
       ...actions
     );
   }
   /** Only small bags are left: what one or two cost, and what would still be missing. */
   function smallBag() {
-    const full = G.find(G.small.id),
-      room = canSpend() - G.cost(cart);
-    /** "1 pound" or "2 pounds". */
-    const pounds = n => n + (n === 1 ? " pound" : " pounds");
+    const full = G.find(small.id),
+      room = current().left;
+    const price = (weight, cents) => pounds(weight) + " for " + fmt(cents);
     const ways = el("div", undefined, "cart-ways");
     // One small bag, and two when that isn't too much. Each says its price and what is still missing.
     for (const way of G.smaller(lists, cart)) {
       const words =
-        pounds(way.n * G.small.pounds) +
-        " for " +
-        G.fmt(way.cost) +
-        ". " +
-        (way.left ? "You still need " + pounds(way.left) + "." : "That's all you need.");
+        price(way.n * small.pounds, way.cost) + ". " + (way.left ? "You still need " + pounds(way.left) + "." : "That's all you need.");
       const box = el("div", undefined, "cart-way"),
         take = button("Take " + (way.n === 1 ? "one small bag" : "two small bags"), () => {
-          cart = G.change(cart, G.small.id, way.n, "small");
-          shop();
-          body.querySelector('[aria-label="' + full.label + '"]')?.focus();
+          cart = G.change(cart, small.id, way.n, "small");
+          again(full.label);
         });
       take.disabled = way.cost > room;
       box.append(el("p", words), take);
@@ -434,44 +422,38 @@ function openGroceryTrip() {
       el(
         "p",
         "The big bag of rice is " +
-          pounds(G.small.full) +
-          " for " +
-          G.fmt(full.price) +
+          price(small.full, full.price) +
           ". It's sold out. A small bag is " +
-          pounds(G.small.pounds) +
-          " for " +
-          G.fmt(G.small.price) +
+          price(small.pounds, small.price) +
           ".",
         "vs-note"
       ),
       ways,
-      button("Leave the rice", () => {
-        shop();
-        body.querySelector('[aria-label="' + full.label + '"]')?.focus();
-      })
+      button("Leave the rice", () => again(full.label))
     );
     body.querySelector("h3").focus();
   }
   /** Pay with pretend bills until there is enough. */
   function checkout() {
-    const total = G.cost(cart);
+    const { total, available } = current();
+    if (total > available) return shop();
     let given = 0;
-    const status = el("p", "Total: " + G.fmt(total) + ". Hand over money.", "vs-note");
+    const status = el("p", "Total: " + fmt(total) + ". Hand over money.", "vs-note");
     status.setAttribute("role", "status");
     const bills = el("div", undefined, "lemon-money");
     // The bills in the wallet. Each press hands over one more.
-    for (const [c, label] of [
-      [2000, "$20 bill"],
-      [1000, "$10 bill"],
-      [500, "$5 bill"],
-      [100, "$1 bill"]
-    ])
+    for (const c of [2000, 1000, 500, 100])
       bills.append(
         button(
-          label,
+          `$${c / 100} bill`,
           () => {
+            if (given + c > available) {
+              status.textContent =
+                "You have " + fmt(available - given) + " left to give. " + (given >= total ? "You can pay now." : "Try a smaller bill.");
+              return;
+            }
             given += c;
-            status.textContent = "Total: " + G.fmt(total) + ". You gave " + G.fmt(given) + ".";
+            status.textContent = "Total: " + fmt(total) + ". You gave " + fmt(given) + ".";
           },
           "lemon-coin"
         )
@@ -481,38 +463,46 @@ function openGroceryTrip() {
       () => {
         const r = G.handOver(total, given);
         if (r.ok) {
-          announce("Paid. Your change is " + G.fmt(r.change) + ".");
-          putAway();
-        } else status.textContent = "Add " + G.fmt(r.short) + " more.";
+          announce("Paid. Your change is " + fmt(r.change) + ".");
+          putAway(given);
+        } else status.textContent = "Add " + fmt(r.short) + " more.";
       },
       "vs-primary"
     );
     body.replaceChildren(
       stepHead(4, "Pay"),
+      el("p", "You have " + fmt(available) + " to spend." + (keepsFare ? " Your bus money is separate." : "")),
       status,
       bills,
       pay,
       button("Start over with money", () => {
         given = 0;
-        status.textContent = "Total: " + G.fmt(total) + ". Hand over money.";
+        status.textContent = "Total: " + fmt(total) + ". Hand over money.";
       })
     );
   }
   /** The receipt: only what is in the cart, the sale if there was one, and the total. */
-  function receipt() {
+  function receipt(given) {
     const paper = el("section", undefined, "grocery-receipt"),
       rows = el("ul");
     paper.setAttribute("aria-label", "Your receipt");
     // One line for each row of the cart.
     for (const row of cart) rows.append(el("li", rowWords(row)));
-    paper.append(el("h4", "Your receipt"), rows, el("p", "Total " + G.fmt(G.cost(cart))));
+    const { total, left } = current();
+    paper.append(
+      el("h4", "Your receipt"),
+      rows,
+      el("p", "Total " + fmt(total)),
+      el("p", `You gave ${fmt(given)}. Change ${fmt(given - total)}.`),
+      el("p", fmt(left) + " left to spend.")
+    );
     return paper;
   }
   /** Each thing goes to the fridge, the freezer or the cupboard. `held` is the one picked up. */
-  function putAway() {
+  function putAway(given) {
     let held = null;
     // Two of a thing go in the same place, so each thing is put away once.
-    const bought = [...new Set(cart.map(row => row.id))];
+    const bought = cart.map(row => row.id);
     const status = el("p", "Put each thing where it goes.", "vs-note");
     status.setAttribute("role", "status");
     const items = el("div", undefined, "sort-items"),
@@ -570,18 +560,16 @@ function openGroceryTrip() {
         })
       );
     };
-    const after = [
-      later.length && "For another shop: " + later.map(amount).join(" · ") + ".",
-      keepsFare && "You still have " + G.fmt(G.FARE) + " for the bus."
-    ].filter(Boolean);
-    body.replaceChildren(
-      stepHead(5, "Put things away"),
-      status,
-      items,
-      places,
-      ...after.map(words => el("p", words, "shelf-sign")),
-      receipt()
-    );
+    const notes = [];
+    if (later.length) notes.push(el("p", "For another shop: " + later.map(amount).join(" · ") + ".", "shelf-sign"));
+    if (keepsFare) notes.push(el("p", "You still have " + fmt(G.FARE) + " for the bus.", "shelf-sign"));
+    if (!bought.length) {
+      const h = stepHead(5, "For another shop");
+      body.replaceChildren(h, el("p", `You paid nothing. You still have ${fmt(budget)}.`), ...notes, button("Go back to the shop", shop));
+      h.focus();
+      return;
+    }
+    body.replaceChildren(stepHead(5, "Put things away"), status, items, places, ...notes, receipt(given));
     draw();
   }
   makeList();
@@ -1022,7 +1010,12 @@ function openMoney2() {
         more = weeks === 1 ? " more week." : " more weeks.";
       if (!weeks) return j.other ? "You reached both goals!" : "You reached your goal!";
       return j.rest
-        ? "Nothing goes in next week. Your " + dollars(M.together(j)) + " stays. After that, saving $5 a week, it’s about " + weeks + more
+        ? "Nothing goes in next week. Your " +
+            dollars(M.together(j)) +
+            " stays. Counting the week off, it’s about " +
+            weeks +
+            more +
+            " That’s with $5 a week after the break."
         : "Saving $5 a week, that's about " + weeks + more;
     };
     /** One deposit for two jars. Moving a dollar from one side to the other never changes the $5. */

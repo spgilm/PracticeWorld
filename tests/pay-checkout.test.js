@@ -130,6 +130,7 @@ test("after the reader stops I look at the screen first, and I pay one time (567
   const stopped=follow(C.start(3),"skip box card"), total=C.view(stopped).total;
   stays(stopped,"again",/Look first.*pay twice/);
   stays(stopped,"take",/didn’t say/);
+  stays(stopped,"again",/Ask Mei what her screen says/);
   const paid=follow(stopped,"look");
   assert.match(C.view(paid).words,/“Paid” one time.*don’t need to pay again/);
   assert.equal(C.view(paid).total,total);
@@ -137,6 +138,7 @@ test("after the reader stops I look at the screen first, and I pay one time (567
 test("a refund on its way is never money I can spend today (570)",()=>{
   const late=C.start(4);
   assert.equal(C.view(late).have,C.onCard);
+  assert.match(C.view(late).words,/\$7 refund.*\$16 to spend/);
   const status=follow(late,"ask");
   assert.match(C.view(status).words,/isn’t there yet.*\$16 today/);
   assert.ok(C.prices.coffee+C.prices.chicken<=C.onCard+C.pending&&C.prices.coffee+C.prices.chicken>C.onCard,"only the refund would make it enough");

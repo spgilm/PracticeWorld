@@ -94,6 +94,40 @@ test("two lists, a sale, a small bag, bus money and something sold out (561–56
   await expect(d).toContainText("You still have $2.00 for the bus.");
 });
 
+test("reserving bus money after a rice swap protects the fare at the shelf and till",async({page})=>{
+  await page.goto(url);
+  await page.evaluate(()=>openGroceryTrip());
+  const d=page.locator("dialog.grocery-trip"), key=name=>d.getByRole("button",{name,exact:true});
+  for(const id of ["pizza","icecream","milk","pasta","rice"]) await d.locator('[data-item="'+id+'"]').click();
+  for(const name of ["Check my budget","Go shopping","Frozen pizza","Ice cream","Milk","Pasta","Rice","Take two small bags","Change my list","Check my budget","Keep $2.00 for the bus"]) await key(name).press("Enter");
+  await expect(d).toContainText("Your cart now costs $18.14");
+  await key("Go shopping").press("Enter");
+  await expect(d).toContainText("$0.14 too much");
+  await expect(key("Go to the checkout")).toBeDisabled();
+  await expect(key("Get the rest at another shop")).toHaveCount(0);
+  await key("Put back one Rice").press("Enter");
+  await key("Get the rest at another shop").press("Enter");
+  await key("$20 bill").press("Enter");
+  await expect(d).toContainText("$18.00 left to give");
+  for(const name of ["$10 bill","$5 bill","$1 bill","$1 bill","Pay"]) await key(name).press("Enter");
+  await expect(d.locator(".grocery-receipt")).toContainText("You gave $17.00. Change $0.35.");
+  await expect(d.locator(".grocery-receipt")).toContainText("$1.35 left to spend.");
+  await expect(d).toContainText("You still have $2.00 for the bus.");
+});
+
+test("an empty shelf can end the trip without a payment or an empty receipt",async({page})=>{
+  await page.goto(url);
+  await page.evaluate(()=>openGroceryTrip());
+  const d=page.locator("dialog.grocery-trip");
+  await d.locator('[data-item="bananas"]').click();
+  for(const name of ["Check my budget","Go shopping","Get the rest at another shop"]) await d.getByRole("button",{name,exact:true}).click();
+  await expect(d).toContainText("You paid nothing. You still have $20.00.");
+  await expect(d).toContainText("For another shop: Bananas.");
+  await expect(d.locator(".grocery-receipt")).toHaveCount(0);
+  await d.getByRole("button",{name:"Go back to the shop"}).click();
+  await expect(d).toContainText("Bananas are sold out today.");
+});
+
 test("skip a week and divide one deposit between two jars (579, 580)",async({page})=>{
   await page.goto(url);
   await page.evaluate(()=>openMoney2());
@@ -104,6 +138,7 @@ test("skip a week and divide one deposit between two jars (579, 580)",async({pag
   await press("Skip next week");
   await expect(d).toContainText("Your $5 stays.");
   await expect(d).toContainText("about 10 more weeks");
+  await expect(d).toContainText("Counting the week off");
   // The check mark of a pressed button is part of its name for Playwright, so this one is found by its words.
   await d.getByRole("button",{name:/Skip next week/}).click();
   await press("Save for two things");

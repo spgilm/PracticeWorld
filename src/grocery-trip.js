@@ -71,6 +71,12 @@ const groceryTrip = (() => {
   const cost = rows => rows.reduce((sum, row) => sum + price(row).cost, 0);
   /** Money to spend: the bus fare is kept out of it for as long as it is set aside. */
   const spend = (cents, keepsFare) => cents - (keepsFare ? FARE : 0);
+  /** Recheck the actual cart when the fare changes. Two small bags can cost more than the big one on the list. */
+  function cartBudget(cart, cents, keepsFare) {
+    const total = cost(cart),
+      available = spend(cents, keepsFare);
+    return { total, available, left: available - total };
+  }
   /** Puts one more in the cart, or takes one out. A row with nothing left goes away. */
   function change(cart, id, by, pack = "full") {
     const at = cart.findIndex(row => row.id === id && row.pack === pack);
@@ -119,6 +125,7 @@ const groceryTrip = (() => {
     planned,
     cost,
     spend,
+    cartBudget,
     change,
     missing,
     fit,

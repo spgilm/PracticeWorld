@@ -2,6 +2,11 @@
 
 The short version for visitors is the [What's new](https://practiceworld.onrender.com/whats-new.html) page. Details for each piece are in [the roadmap](docs/ROADMAP.md) and [the handoff](docs/PHASE_8_HANDOFF.md).
 
+## December 30, 2026
+
+- **Money practice.** The grocery trip keeps bus money safe even if the bags in your cart cost more than the list. You can leave with a list for another shop when nothing is in stock. See what you gave, your change and what you can still spend.
+- **Checking the amount.** Ask Mei what her screen says when the card reader stops. See how much you can spend while waiting for a refund. The bowling card shows your new share and the savings plan counts a week off once.
+
 ## December 29, 2026
 
 - **One set of pictures.** The small pictures (emoji) now look the same on every phone, in the flat colors of the scenes.

@@ -84,6 +84,19 @@ test("what is sold out goes on another list, and I pay only for what I took (565
   assert.equal(grocery.cost(cart),349);
   assert.deepEqual(grocery.handOver(349,300),{ok:false,short:49});
 });
+test("changing the fare checks the small bags in the cart, even when the original list fits (562–563)",()=>{
+  const lists={mine:["pizza","icecream","milk","pasta","rice"],home:[]};
+  const planned=grocery.planned(lists);
+  assert.equal(grocery.cost(planned),1765);
+  const cart=grocery.change(planned.filter(row=>row.id!=="rice"),"rice",2,"small");
+  assert.deepEqual(grocery.missing(lists,cart),[]);
+  assert.deepEqual(grocery.cartBudget(cart,2000,true),{total:1814,available:1800,left:-14});
+  assert.deepEqual(grocery.cartBudget(cart,2000,false),{total:1814,available:2000,left:186});
+  const one=grocery.change(cart,"rice",-1,"small");
+  assert.deepEqual(grocery.cartBudget(one,2000,true),{total:1665,available:1800,left:135});
+  assert.deepEqual(grocery.missing(lists,one),[{id:"rice",left:1}]);
+});
+
 test("skipping a week keeps what is saved and moves the guess by one week (579)",()=>{
   const jar=money2.cleanJar({goal:"Headphones",target:5000,saved:1000}), rest=money2.skip(jar);
   assert.equal(rest.saved,1000);

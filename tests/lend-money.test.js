@@ -89,6 +89,8 @@ test("a gift is picked before the money is handed over, and nothing is owed on F
 test("when a friend drops out, the new share is shown again before anyone pays (578)",()=>{
   const share=start(4), after=take(share,"ok");
   assert.deepEqual(trip.plan(share),{price:2400,people:3,share:800});
+  assert.match(view(after).message,/\$12 each/);
+  assert.match(view(take(after,"one")).message,/\$7\.50 each/);
   assert.deepEqual(trip.plan(after),{price:2400,people:2,share:1200});
   assert.match(view(after).words,/Alex can’t come.*\$12 each.*Nobody has paid yet/);
   assert.match(view(take(after,"one")).words,/One game is \$15.*\$7\.50 each.*Nobody has paid yet/);
