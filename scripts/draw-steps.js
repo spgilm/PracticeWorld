@@ -285,12 +285,15 @@ const TRIPS = {
   },
   haircut: {
     open: "openHaircut",
-    presses: "photo scissors next hand rest next say stop",
+    presses: "photo scissors next hand rest next say stop mirror ears keep card off card cut comb card check alone finish",
     also: [
       "photo hear scissors",
       "say yes next stop headphones next fine even",
       "little scissors next hand more next fine stop",
-      "photo scissors next hand headphones"
+      "photo scissors next hand headphones",
+      "round 4: chin trim word loose cut comb word check alone adjust",
+      "round 4: ears change chin keep card loose leave",
+      "round 4: ears trim word off word leave"
     ]
   },
   smokeAlarm: {
@@ -339,7 +342,15 @@ const TRIPS = {
   joinIn: {
     open: "openJoinIn",
     presses: "watch over card drink back play next when later next no next private",
-    also: ["over wave wait watch next ok else next wave next game", "over hi wait play next when home next hug next game"]
+    also: [
+      "over wave wait watch next ok else next wave next game",
+      "over hi wait play next when home next hug next game",
+      "watch stay bye next quiet ines break next no space near far near next private",
+      "watch stay leave next quiet kwame next wave space far next game",
+      "over card wait once handBack next quiet break",
+      "over card wait play nia point",
+      "over hi wait play sam tell"
+    ]
   },
   firstShift: {
     open: "openFirstShift",

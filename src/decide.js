@@ -6,7 +6,8 @@ const decideKit = (() => {
   const bins = Object.freeze([
     ["good", "Good for me", "👍"],
     ["hard", "Hard for me", "👎"],
-    ["none", "Doesn’t matter to me", "🤷"]
+    ["none", "Doesn’t matter to me", "🤷"],
+    ["unknown", "I need more information", "❓"]
   ]);
   /** One decision to practice, frozen: its id, title, picture and its cards, each with a side and words. */
   const d = (id, title, pic, ...cards) =>
@@ -101,6 +102,17 @@ const decideKit = (() => {
     bins,
     items: example.cards.map(([id, text, pic]) => [id, text, pic, bins.map(b => b[0]), ""])
   });
+  /** A decision preview belongs to one person. Moving a card or marking one priority never ranks the choices. */
+  function summary(cards, placed, priority) {
+    /** List cards for one column in the original order. */
+    const inBin = id => cards.filter(([key]) => placed[key] === id).map(([, name]) => name);
+    return {
+      good: inBin("good"),
+      hard: inBin("hard"),
+      unknown: inBin("unknown"),
+      priority: cards.find(([key]) => key === priority)?.[1] || ""
+    };
+  }
   const find = id => examples.find(e => e.id === id);
   /** The person's own words, without code and at most `n` letters. */
   const text = (v, n) =>
@@ -146,6 +158,6 @@ const decideKit = (() => {
       return false;
     }
   };
-  return { KEY, MAX, bins, examples, ask, choices, board, find, clean, load, save };
+  return { KEY, MAX, bins, examples, ask, choices, board, summary, find, clean, load, save };
 })();
 if (typeof module === "object" && module.exports) module.exports = decideKit;

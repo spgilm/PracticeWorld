@@ -49,6 +49,8 @@ const kitsPeople = Object.freeze({
           max: 1,
           options: [
             ["sat", "Saturday afternoon", "🌤️"],
+            ["two", "Saturday, 1 to 2 PM. I leave at 2", "🕑"],
+            ["three", "Saturday, 1 to 3 PM. I leave at 3", "🕒"],
             ["eve", "One evening this week", "🌙"],
             ["you", "“When is good for you?”", "❓"]
           ]
@@ -61,6 +63,39 @@ const kitsPeople = Object.freeze({
             ["fine", "“It’s fine if you can’t”", "🙂"],
             ["time", "“You can tell me later”", "⏳"],
             ["other", "“We could do something else, too”", "🔄"]
+          ]
+        }
+      ],
+      asks: [
+        {
+          when: "two",
+          label: "Stay until three?",
+          text: "Your friend points to 2 PM on your invitation. “Can you stay until three?”",
+          choices: [
+            { label: "Point to two", say: "“See you at one, then,” they say. You still leave at two." },
+            { label: "Three works for me", say: "You both agree to three. The invitation changes.", off: "two", on: ["when", "three"] },
+            { label: "Let me check first", say: "Two stays on the card while you decide. You can get back to them." }
+          ]
+        },
+        {
+          label: "Two places at once",
+          text: "Another Saturday. Tea with Nia is 2 to 4 PM. Cards with Sam are 3 to 5 PM. It takes 30 minutes to get there. What fits?",
+          choices: [
+            {
+              label: "Tea until 3, then cards at 3:30",
+              say: "You show them your plan. Nia knows you leave at 3 PM. Sam saves you a place for 3:30 PM. You have 30 minutes for the trip."
+            },
+            { label: "Just tea", say: "You tell Sam you can’t make it. You have tea with Nia until 4 PM." },
+            { label: "Pass on both", say: "You turn down both invitations. Saturday is open." }
+          ]
+        },
+        {
+          label: "A friend cancels twice",
+          text: "Last time Jordan couldn’t come. Today you get another message. “Sorry, I can’t make it.”",
+          choices: [
+            { label: "Offer Sunday", say: "You send a practice note about Sunday. Jordan can reply when ready. Sunday is still open." },
+            { label: "What changed?", say: "“My shifts changed,” Jordan writes. You can ask about a day off if you want." },
+            { label: "Your turn to invite me", say: "Jordan can suggest a day next time. You don’t need to write again." }
           ]
         }
       ],
@@ -188,6 +223,20 @@ const kitsPeople = Object.freeze({
             ["late", "Call late at night", "🌙"],
             ["many", "Send lots in a row", "🔁"],
             ["share", "Show my messages to others", "🙈"]
+          ]
+        }
+      ],
+      asks: [
+        {
+          label: "I haven’t replied yet",
+          text: "A message from Nia. “Want to meet after work?” You’re still thinking.",
+          choices: [
+            {
+              label: "Leave it for later",
+              say: "After work, the message is still there. You haven’t answered. Nia has no yes or no from you."
+            },
+            { label: "Show “I need time”", say: "“Sure,” Nia writes. She waits for your answer. Nothing is booked." },
+            { label: "No, thanks", say: "“Okay,” Nia writes. She knows you said no for today." }
           ]
         }
       ],
@@ -676,6 +725,17 @@ const kitsPeople = Object.freeze({
             ["talk", "Talk to someone", "💬"],
             ["show", "Watch my show", "📺"],
             ["same", "A normal day", "☀️"]
+          ]
+        }
+      ],
+      asks: [
+        {
+          label: "Remember in different ways",
+          text: "You and Sam miss a friend. You could look at pictures. Sam could play a song. You can each choose.",
+          choices: [
+            { label: "Show Sam a photo", say: "Sam points to the music instead. You look at photos while Sam listens with headphones." },
+            { label: "Ask about the song", say: "Sam wants a quiet day and skips the song. You can still look at your photos." },
+            { label: "Nothing for me today", say: "You take time for yourself. Sam plays the song in another room." }
           ]
         }
       ],

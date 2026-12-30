@@ -35,8 +35,33 @@ function openJoinIn(round) {
     switch (state.step) {
       case "watch": {
         const over = tap("over", "Go over to the table", "Go over", 238, 464, 115);
-        return state.watching ? [over] : [tap("watch", "Watch first", "Watch", 9, 207, 125), over];
+        return state.watching
+          ? [tap("stay", "Stay to watch the whole game", "Stay", 9, 207, 125), over]
+          : [tap("watch", "Watch first", "Watch", 9, 207, 125), over];
       }
+      case "goodbye":
+        return [tap("bye", "Wave goodbye", "Wave", 10, 340, 247), tap("leave", "Leave quietly", "Leave", 370, 340, 247)];
+      case "returnDeck":
+        return [tap("handBack", "Hand the deck back to Ines", "Hand back", 195, 330, 224)];
+      case "pair":
+        return [
+          tap("break", "Take a break alone", "Break", 7, 215, 255),
+          tap("kwame", "Show Kwame the invitation", "Kwame", 229, 187, 98),
+          tap("ines", "Show Ines the invitation", "Ines", 423, 159, 98)
+        ];
+      case "declined":
+        return hobbyPlay.answerRow([
+          ["break", "Break", "Take a break alone"],
+          ["ok", "Plans", "Choose another plan"]
+        ]);
+      case "spots":
+        return [
+          tap("far", "Move my marker farther away", "Farther", 6, 226, 252),
+          tap("near", "Move my marker closer", "Closer", 244, 228, 252),
+          tap("next", "Keep this much space", "Keep", 486, 228, 252)
+        ];
+      case "newcomer":
+        return [tap("point", "Point to Ines", "Point", 161, 298, 174), tap("tell", "Say whose turn it is", "Say it", 472, 227, 237)];
       case "table":
         return [
           tap("hi", "Say hi", "Hi", 4, 132, 250),
@@ -49,9 +74,17 @@ function openJoinIn(round) {
       case "drink":
         return [tap("back", "Go back to the table", "Go back", 288, 357, 153)];
       case "deal":
-        return [tap("play", "Play a card", "Play", 49, 328, 221), tap("watch", "Just watch", "Watch", 387, 304, 246)];
+        return [
+          tap("play", "Play a card", "Play", 8, 224, 221),
+          tap("once", "Offer to deal once", "Deal once", 239, 246, 246),
+          tap("watch", "Just watch", "Watch", 492, 219, 246)
+        ];
       case "busy":
-        return [tap("ok", "OK, maybe later", "OK, later", 14, 290, 256), tap("when", "Ask when", "When?", 371, 320, 207)];
+        return [
+          tap("ok", "OK, maybe later", "OK, later", 5, 240, 256),
+          tap("quiet", "Ask for a quiet chat", "Quiet", 252, 216, 239),
+          tap("when", "Ask when", "When?", 475, 239, 207)
+        ];
       case "plans":
         return [
           tap("later", "Come back later", "Later", 6, 191, 268),
@@ -65,7 +98,7 @@ function openJoinIn(round) {
           tap("no", "No, thanks", "No, thanks", 451, 263, 251)
         ];
       case "reply":
-        return [tap("next", "Continue", "Next", 225, 270, 267)];
+        return [tap("space", "Try two distances", "Space", 41, 293, 267), tap("next", "Continue", "Next", 386, 293, 267)];
       case "address":
         return [
           tap("address", "Tell Kofi my address", "Address", 6, 215, 265),
@@ -73,11 +106,18 @@ function openJoinIn(round) {
           tap("game", "Talk about the game", "Game", 482, 220, 265)
         ];
       case "done":
+        if (state.ending === "play")
+          return [
+            tap("nia", "Welcome Nia", "Nia", 8, 217, 260),
+            tap("sam", "Welcome Sam", "Sam", 244, 217, 260),
+            tap("next", "Next round", "Next", 480, 230, 284)
+          ];
         return [tap("next", last ? "Start again" : "Next round", last ? "Again" : "Next", 218, 284, 284)];
     }
   }
   const room =
-    sceneWithPeople("centerhall", "group-hall", [], { phase: "day", season: "none" }).innerHTML + rect(0, 358, 720, 78, "#e0d7c5", 0);
+    sceneWithPeople("centerhall", "group-hall", [], { phase: "day", season: "none" }).innerHTML +
+    rect(0, 358, 720, 78, placeArt.front("centerhall"), 0);
   const bubble = hobbyPlay.bubble;
   const ellipse = (x, y, rx, ry, c) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${c}"/>`;
   const suit = '<path d="M0 16C-35 -5 -12 -24 0 -10C12 -24 35 -5 0 16" fill="#b8373b"/>';
@@ -114,7 +154,7 @@ function openJoinIn(round) {
     let group =
       ellipse(460, 323, 193, 18, "#b9af9e") +
       person("Kwame", 334, 311, 216) +
-      person("Ines", 463, 312, 216) +
+      person("Ines", 463, 312, 216, false, state.step === "returnDeck" ? "out" : state.ending === "bye" ? "wave" : undefined) +
       person("Kofi", 612, 317, 222);
     group +=
       rect(341, 248, 30, 75, "#735038") +
@@ -128,13 +168,56 @@ function openJoinIn(round) {
     if (played) group += at(410, 247, '<g transform="rotate(-15)">' + card + "</g>", 0.75);
     return group;
   }
-  /** The same three players keep their places, including when the visitor steps away. */
+  /** A closer look at the current turn. The newcomer chooses what they would like to do. */
+  function welcome() {
+    const { guest, step, choice } = state;
+    const line = step === "newcomer" ? "Whose turn?" : guest === "Nia" ? "I’ll watch." : "I’ll wait.";
+    return (
+      room +
+      person("Player", 105, 340, 241, false, choice === "point" ? "point" : undefined, "right") +
+      person("Ines", 352, 332, 229) +
+      person(guest, 600, 340, 240, false, undefined, "left") +
+      rect(350, 294, 24, 46, "#735038") +
+      ellipse(362, 289, 108, 34, ink) +
+      ellipse(362, 284, 103, 31, teal) +
+      at(362, 278, fan, 0.75) +
+      bubble(line, 404, 16, 300, 594, 103) +
+      rect(252, 17, 142, 57, teal, 14) +
+      text(323, 56, "Ines", 32, white)
+    );
+  }
+  /** Everyone stays at the table unless they accept the invitation. */
   function cards() {
     const { step, ending, greeting, asked } = state;
-    const distant = step === "watch" || step === "drink" || ["watch", "home", "else"].includes(ending);
+    if (state.guest) return welcome();
+    if (ending === "kwame" || ending === "break") {
+      const windowView =
+        rect(119, 20, 468, 236, ink, 14) +
+        rect(128, 29, 450, 218, "#b7dfef") +
+        ellipse(356, 233, 210, 35, "#a3ceaa") +
+        rect(128, 208, 450, 40, "#a3ceaa") +
+        rect(349, 28, 9, 220, white);
+      return (
+        room +
+        windowView +
+        person("Player", 213, 342, 258, false, undefined, "right") +
+        (ending === "kwame" ? person("Kwame", 490, 342, 253, false, undefined, "left") + bubble("Yes.", 321, 45, 127, 451, 111) : "")
+      );
+    }
+    const distant =
+      ["goodbye", "pair", "declined"].includes(step) ||
+      ["bye", "leave"].includes(ending) ||
+      step === "watch" ||
+      step === "drink" ||
+      ["watch", "home", "else"].includes(ending);
     let art = room + table(step === "deal" || ending === "play", ending === "play");
-    const visitor = person("Player", distant ? 88 : 206, 338, 240);
+    const visitor = person("Player", distant ? 88 : 206, 338, 240, false, ending === "bye" ? "wave" : undefined);
     art += visitor;
+    if (step === "pair") art += bubble("Quiet chat?", 11, 14, 266, 94, 105);
+    if (step === "declined") art += bubble("I’ll stay.", 339, 13, 237, 463, 97);
+    if (step === "returnDeck") art += at(326, 244, back, 0.87) + bubble("Just once.", 329, 14, 261, 462, 94);
+    if (ending === "handBack") art += at(443, 225, back, 0.79) + bubble("I’ve got it.", 320, 14, 271, 462, 94);
+    if (ending === "bye") art += bubble("Bye!", 14, 14, 176, 91, 104) + bubble("Bye!", 359, 14, 174, 462, 94);
     if (step === "table") art += bubble("Can I join?", 290, 278, 258, 419, 354);
     if (step === "invite") {
       art += bubble("Next round!", 334, 16, 278, 461, 93) + at(78, 280, cup);
@@ -174,7 +257,19 @@ function openJoinIn(round) {
   function space() {
     const { step, choice, ending } = state;
     if (step === "reply" && choice === "hug") return room + hug();
-    let art = room + person("Player", 108, 340, 268) + person("Kofi", 612, 340, 268);
+    const x = state.distance === "near" ? 358 : 108;
+    let art = room;
+    if (step === "spots") {
+      // Each marker stays on the floor. The bright ring shows the player’s choice.
+      for (const spot of [108, 358, 612])
+        art += ellipse(spot, 338, 99, 20, ink) + ellipse(spot, 338, 91, 14, spot === x ? gold : spot === 612 ? teal : white);
+    }
+    art += person("Player", x, 340, 268) + person("Kofi", 612, 340, 268);
+    if (step === "spots") return art;
+    if (state.distance === "near") {
+      if (step === "address") return art + bubble("Where do you live?", 63, 3, 403, 561, 111) + at(112, 240, lock);
+      return art + bubble("No problem.", 160, 3, 294, 555, 111) + at(112, 240, ending === "private" ? lock : fan);
+    }
     if (step === "hug") return art + bubble("A hug?", 254, 76, 237, 548, 119) + at(342, 265, wave, 0.9);
     if (step === "reply") {
       const answer = { wave: "A wave?", no: "No, thanks." }[choice];

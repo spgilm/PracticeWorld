@@ -1,10 +1,48 @@
 /** haircut.js — The player chooses a style, can try a sound without agreeing to it and decides when to stop. */
 const haircutTrip = (() => {
   "use strict";
-  const rounds = ["How I want it", "That’s too much", "I don’t like it"];
-  const start = (round = 0) => ({ round, step: ["style", "ear", "short"][round] });
+  const rounds = ["How I want it", "That’s too much", "I don’t like it", "Plan in the mirror"];
+  /** The first three visits still open in their original order. The mirror is a separate, optional visit. */
+  const start = (round = 0) => (round === 3 ? { round, step: "length", plan: true } : { round, step: ["style", "ear", "short"][round] });
+  /** The mirror is a preview. No tool or change to the avatar follows from pointing to a length. */
+  function planView({ step, length, top, signal, cape, ending }) {
+    const sides = length === "ears" ? "to your ears" : "to your chin";
+    const plan = "Sides " + sides + ". " + (top === "keep" ? "Leave the top alone." : "Trim the top a little.");
+    const card = signal === "card",
+      cue = card ? "show the card" : "say stop";
+    const pause = card ? "You show the card." : "You say stop.";
+    const done = ending === "adjust" ? "Tomas trims a little more off the sides." : "You finish here.";
+    const result = ending === "adjust" ? "Sides just above your " + (length === "ears" ? "ears" : "chin") + "." : "Sides " + sides + ".";
+    const look = result + (top === "keep" ? " The top is unchanged." : " The top has a small trim.");
+    const [words, message] = {
+      length: ["Point to a length for the sides in the mirror. Tomas waits.", "Let me show you how long."],
+      top: ["“Sides " + sides + "?” Tomas waits. What about the top?", "Please leave the top alone."],
+      signal: ["Tomas checks with you. “" + plan + " How will you tell me to stop?”", "I want a stop signal first."],
+      cape: ["“I’ll stop when you " + cue + ",” says Tomas. The cape feels tight. Nothing has been cut.", "The cape feels tight."],
+      ready: [
+        "Tomas " + (cape === "off" ? "takes off" : "loosens") + " the cape and waits. “" + plan + " May I start?”",
+        "Please wait until I’m ready."
+      ],
+      rest: [pause + " Tomas puts the scissors down. Nothing has been cut.", "Wait. I’ll tell you if I want to go on."],
+      cut: ["Tomas finishes with the scissors. " + look + " “Would you like me to use the comb?”", "I’d like to check the mirror first."],
+      comb: ["Tomas starts to comb your hair. You can still " + cue + " to stop.", "Stop, please."],
+      stopped: [pause + " Tomas sets the comb down. He waits.", "Leave the comb down, please."],
+      check: [look + " Would you like a moment alone with the mirror?", "Can I check on my own?"],
+      alone: [
+        "You have the mirror to yourself. " + look + " Finish here or call Tomas back for one change.",
+        "I’ll let you know when I’m done."
+      ],
+      done:
+        ending === "uncut"
+          ? ["You finish without a cut. Your hair stays the same.", "No haircut today."]
+          : [done + " " + look, "I’m finished."]
+    }[step];
+    return { words, message, last: true };
+  }
   /** Only the player can say what feels all right. A raised hand counts as a stop. */
-  function view({ round, step, method, signal, fine, ending }) {
+  function view(state) {
+    if (state.plan) return planView(state);
+    const { round, step, method, signal, fine, ending } = state;
     const intro = { photo: "You show Tomas a picture.", say: "You say what you want.", little: "You ask for a small trim." }[method];
     const words = {
       style: "Tomas asks, “What would you like today?”",
@@ -45,6 +83,50 @@ const haircutTrip = (() => {
       case "style":
         if (["photo", "say", "little"].includes(id)) return go("tools", { method: id });
         break;
+      case "length":
+        if (["ears", "chin"].includes(id)) return go("top", { length: id });
+        if (id === "leave") return done("uncut");
+        break;
+      case "top":
+        if (["keep", "trim"].includes(id)) return go("signal", { top: id });
+        if (id === "change") return go("length");
+        break;
+      case "signal":
+        if (["card", "word"].includes(id)) return go("cape", { signal: id });
+        if (id === "change") return go("length");
+        break;
+      case "cape":
+        if (["off", "loose"].includes(id)) return go("ready", { cape: id });
+        if (id === "leave") return done("uncut");
+        break;
+      case "ready":
+        if (id === state.signal) return go("rest");
+        if (id === "cut") return go("cut");
+        if (id === "leave") return done("uncut");
+        break;
+      case "rest":
+        if (id === "cut") return go("cut");
+        if (id === "leave") return done("uncut");
+        break;
+      case "cut":
+        if (id === "comb") return go("comb");
+        if (id === "check") return go("check");
+        break;
+      case "comb":
+        if (id === state.signal) return go("stopped");
+        if (id === "check") return go("check");
+        break;
+      case "stopped":
+        if (id === "check") return go("check");
+        if (id === "finish") return done("finish");
+        break;
+      case "check":
+        if (id === "alone") return go("alone", { privateCheck: true });
+        if (id === "adjust" || id === "finish") return done(id);
+        break;
+      case "alone":
+        if (id === "adjust" || id === "finish") return done(id);
+        break;
       case "tools":
         if (id === "hear") return { state, preview: true, heard: "Tomas hasn’t started. You still choose. Clippers or scissors?" };
         if (id === "yes" || id === "scissors") return done(id);
@@ -66,7 +148,8 @@ const haircutTrip = (() => {
         if (id === "even" || id === "stop") return done(id);
         break;
       case "done":
-        if (id === "next") return { state: start((state.round + 1) % rounds.length) };
+        if (state.round === 2 && id === "mirror") return { state: start(3) };
+        if (id === "next") return { state: start(state.round >= 2 ? 0 : state.round + 1) };
     }
     return stay(view(state).words);
   }

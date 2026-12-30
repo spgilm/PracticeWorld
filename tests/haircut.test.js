@@ -119,3 +119,38 @@ test("a cancelled preview cannot start after a delayed audio resume or continue 
   assert.equal(sample(current),false);
   assert.equal(starts,1);
 });
+
+test("pointing to a length is only a preview, and a cape change gives no permission to cut (631–634)",()=>{
+  const mirror=start(3);
+  assert.deepEqual(take(start(2),"say stop mirror"),mirror);
+  assert.equal(take(mirror,"chin change ears keep change chin").length,"chin");
+  assert.equal(take(mirror,"leave").ending,"uncut");
+  for(const length of ["ears","chin"]) for(const top of ["keep","trim"]) for(const signal of ["word","card"]){
+    const cape=take(mirror,[length,top,signal].join(" "));
+    hint(cape,"cut",/Nothing has been cut/);
+    for(const action of ["off","loose"]){
+      const ready=take(cape,action);
+      assert.match(view(ready).words,action==="off"?/takes off/:/loosens/);
+      assert.ok(view(ready).words.includes("Sides to your "+length));
+      assert.match(view(ready).words,top==="keep"?/Leave the top alone/:/Trim the top/);
+      const rest=take(ready,signal);
+      assert.match(view(rest).words,/scissors down.*Nothing has been cut/);
+      assert.match(view(take(rest,"leave")).words,/without a cut/);
+      const comb=take(rest,"cut comb");
+      hint(comb,signal==="card"?"word":"card",/comb/);
+      const stopped=take(comb,signal);
+      assert.match(view(stopped).words,signal==="word"?/say stop.*comb down/:/show the card.*comb down/);
+      assert.deepEqual(take(stopped,"finish next"),start());
+    }
+  }
+});
+
+test("check privately, finish or ask for one more trim to the sides (632, 635)",()=>{
+  const alone=take(start(3),"ears keep card loose cut check alone");
+  assert.match(view(alone).words,/yourself.*to your ears.*top is unchanged/);
+  assert.match(view(take(alone,"finish")).words,/finish here.*to your ears/);
+  const adjusted=take(alone,"adjust");
+  assert.match(view(adjusted).words,/above your ears.*top is unchanged/);
+  hint(adjusted,"adjust",/above your ears/);
+  assert.deepEqual(take(adjusted,"next"),start());
+});

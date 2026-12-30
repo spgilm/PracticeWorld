@@ -88,3 +88,32 @@ test("choosing where I live: the trip to work, a question at a viewing, bills, a
   // 560: an evening visit for every home, kept apart from the first look.
   for(const h of H.homes){ assert.ok(H.evening[h.id]); assert.notEqual(H.evening[h.id],h.about); }
 });
+
+test("hiding a reason removes both kinds of reason and keeps only requests in a follow-up (639–640)",()=>{
+  const [fix,date,receipt]=L.who[0].wants.map(x=>x[1]);
+  const draft={who:"landlord",problems:["The heat does not work."],ownProblem:"private detail",wants:[date,fix,receipt],ownWant:"please knock",name:"Sam"};
+  const privateCopy={...draft,hideReason:true};
+  assert.deepEqual(L.letter(privateCopy),["Hello,",[fix,date,receipt,"Please knock."].join(" "),"Sam"]);
+  assert.match(L.letter(draft).join(" "),/heat.*Private detail/);
+  assert.deepEqual(L.unanswered(privateCopy),[fix,date,"Please knock."]);
+  assert.deepEqual(L.followUp(privateCopy,receipt),[]);
+  assert.deepEqual(L.followUp(privateCopy,"Private detail."),[]);
+  assert.deepEqual(L.followUp(privateCopy,date),["Hello,","Thanks for writing back. I still have this request.",date]);
+  assert.deepEqual(L.requests({...privateCopy,wants:[],ownWant:""}),[]);
+});
+
+test("a question can move and a single priority does not choose an answer (636–638)",()=>{
+  const example=D.find("job"), cards=example.cards, [money,early,buses]=cards.map(c=>c[0]);
+  const mine={[money]:"good",[early]:"hard",[buses]:"unknown"};
+  const before=D.summary(cards,mine,buses);
+  assert.deepEqual(before,{good:["More money"],hard:["I start at 6 in the morning"],unknown:["Two buses to get there"],priority:"Two buses to get there"});
+  const changed=D.summary(cards,{...mine,[buses]:"hard"},money);
+  assert.deepEqual(changed.hard,[...before.hard,...before.unknown]);
+  assert.deepEqual(changed.unknown,[]);
+  assert.equal(changed.priority,"More money");
+  assert.equal(D.summary(cards,mine,"").priority,"");
+  const guest=G.start(D.board(example));
+  assert.equal(G.drop(G.hold(guest,money),"hard").placed[money],"hard");
+  assert.deepEqual(D.summary(cards,mine,buses),before);
+  assert.deepEqual(G.drop(G.hold(guest,buses),"unknown").placed,{[buses]:"unknown"});
+});

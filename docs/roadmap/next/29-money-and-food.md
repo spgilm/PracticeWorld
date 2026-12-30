@@ -75,7 +75,7 @@ ChatGPT checked Claude’s December 28 examples from the lists, prices, spoken l
 | 576–578 | Lending $20 from $25 leaves $5. The earlier $3 debt is separate. Of Omar’s $9 loan, $4 came back and he owes $5. A gift leaves no debt. $24 split three ways is $8 each, two ways $12. For $15 the shares are $5 or $7.50. The card now states the new share. Saying the cost went up was wrong when switching from $12 to $7.50. |
 | 579–580 | $50 less $5 leaves nine $5 deposits. Ten weeks **includes** the break. A $3 and $2 split adds $5 once. Starting with $5 leaves $10 combined. |
 
-Added regression coverage in the linked checks. Drawing sheets for checkout, ordering and lending were generated standing and in a power chair. No real payments or information are involved. Live reading remains separate.
+The [fixes](https://github.com/spgilm/PracticeWorld/commit/721033781e7ce0846c002d0f965cd7d865051e5a) passed [PracticeWorld checks](https://github.com/spgilm/PracticeWorld/actions/runs/52747913654). Drawing sheets for checkout, ordering and lending were generated standing and in a power chair. No real payments or information are involved. Live reading remains separate.
 
 [Review and completion rules](../../ROADMAP-501-1000.md#how-an-upgrade-earns-a-check) · [Shared handoff](../../TOGETHER.md)
 

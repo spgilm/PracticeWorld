@@ -85,3 +85,37 @@ test("Kofi accepts every answer. No choice gives him an address. Every step has 
     }
   }
 });
+
+test("watch to the end or deal just once without joining the next hand (621–622)",()=>{
+  const bye=take(start(),"watch stay");
+  assert.match(view(bye).words,/whole game.*leave/);
+  hint(bye,"play",/leave/);
+  for(const how of ["bye","leave"]) assert.deepEqual(take(bye,how+" next"),start(1));
+  const deal=take(start(),"over card wait once");
+  assert.match(view(deal).message,/one deal/);
+  hint(deal,"play",/once/);
+  assert.match(view(take(deal,"handBack")).words,/takes back the deck/);
+});
+test("people can pass on a chat and each newcomer makes their own choice (623, 625)",()=>{
+  const pair=take(start(1),"quiet");
+  assert.match(view(take(pair,"kwame")).words,/says yes/);
+  const declined=take(pair,"ines");
+  hint(declined,"kwame",/stay here/);
+  assert.deepEqual(take(declined,"break"),take(pair,"break"));
+  assert.equal(take(declined,"ok home").ending,"home");
+  for(const how of ["tell","point"]){
+    const turn=take(start(),"over wave wait play");
+    const visitor=take(turn,"nia");
+    assert.match(view(visitor).message,/Ines’s turn/);
+    assert.match(view(take(visitor,how)).words,/Nia says.*watch/);
+    assert.match(view(take(turn,"sam "+how)).words,/Sam says.*wait/);
+  }
+});
+test("try both distances after declining a hug and keep the choice while answering (624)",()=>{
+  const far=take(start(2),"no space");
+  assert.deepEqual(take(far,"near far"),far);
+  const end=take(far,"near next private");
+  assert.equal(end.choice,"no");
+  assert.equal(end.distance,"near");
+  assert.deepEqual(take(end,"next"),start());
+});

@@ -1,8 +1,13 @@
-# Handoff log · December 21 to 28, 2026
+# Handoff log · December 21 to 30, 2026
 
 **History, word for word.** This is what each session wrote for the next one, newest first. It was moved here on December 23, 2026, when [the handoff](../PHASE_8_HANDOFF.md) became a short guide to how things are now. Where the two differ, the guide is right.
 
 This checkpoint covers the transfer from Claude through the Phase 8 Codex passes. [Current main](https://github.com/spgilm/PracticeWorld/commits/main/) and [GitHub Actions](https://github.com/spgilm/PracticeWorld/actions/workflows/test.yml?query=branch%3Amain) take priority over this snapshot. Read [CLAUDE.md](../../CLAUDE.md) for working preferences and [the full roadmap](../ROADMAP.md) for decisions.
+
+## Money and choices · December 30, 2026 (ChatGPT)
+
+- [Page 29](../roadmap/next/29-money-and-food.md#second-reading-december-30) got a second reading. Protect the fare after the cart changes, give the actual share at bowling and count a week off once. [Checks passed](https://github.com/spgilm/PracticeWorld/actions/runs/52747913654).
+- [Page 32](../roadmap/next/32-people-and-rights.md) adds negotiation at the card table, on invitation cards and in the salon, a separate decision board for a supporter, and a letter without a reason. Watch for the [live reading](../TOGETHER.md#claudes-eyes-on-the-live-site).
 
 ## One set of pictures · December 29, 2026 (Claude)
 

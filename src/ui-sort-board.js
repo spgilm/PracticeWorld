@@ -3,10 +3,12 @@
  * keyboard and switch. Used by Sort it, the sharing circles and the job tasks.
  * @param {HTMLElement} host Emptied and filled.
  * @param {string|object} from A set name from game-sort.js, or a set of the same shape.
- * @param {{tell?:Function,onDone?:Function,onTry?:Function,done?:string,again?:string}} [opts] `tell` says what happened. `onTry` hears about each wrong place.
+ * @param {{tell?:Function,onDone?:Function,onTry?:Function,done?:string,again?:string,itemsLabel?:string,binsLabel?:string,placed?:object,onPlace?:Function}} [opts] `tell` says what happened. `onTry` hears about each wrong place.
  */
 function sortBoard(host, from, opts = {}) {
   let state = sortGame.start(from);
+  // A decision board can reopen with cards in place. Other games always start empty.
+  if (opts.placed) state.placed = { ...opts.placed };
   const set = sortGame.setOf(state),
     items = el("div", undefined, "sort-items"),
     bins = el("div", undefined, "sort-bins");
@@ -69,7 +71,22 @@ function sortBoard(host, from, opts = {}) {
         for (const [itemId, binId] of Object.entries(state.placed))
           if (binId === id) {
             const it = set.items.find(x => x[0] === itemId);
-            inside.append(pictured(el("li"), it[2], it[1]));
+            const row = pictured(el("li"), it[2], it[1]);
+            if (opts.placed) {
+              /** Pick up just this card. Other placements stay where the person put them. */
+              const move = button("Move", () => {
+                const placed = { ...state.placed };
+                delete placed[itemId];
+                state = sortGame.hold({ ...state, placed }, itemId);
+                opts.onPlace?.(placed);
+                draw();
+                tell(it[1] + ". Pick a new place.");
+                bins.querySelector("button").focus();
+              });
+              move.setAttribute("aria-label", "Move " + it[1]);
+              row.append(move);
+            }
+            inside.append(row);
           }
         box.append(b, inside);
         return box;
@@ -85,6 +102,7 @@ function sortBoard(host, from, opts = {}) {
       return;
     }
     state = sortGame.drop(state, binId);
+    if (state.event !== "try") opts.onPlace?.(state.placed);
     draw();
     if (state.event === "try") {
       tell("Try another place. " + state.hint);

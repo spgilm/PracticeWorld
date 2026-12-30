@@ -112,20 +112,30 @@ const letterKit = (() => {
     const t = text(v);
     return t ? t[0].toUpperCase() + t.slice(1) + (/[.!?]$/.test(t) ? "" : ".") : "";
   };
-  /** @param {{who:string,problems:string[],wants:string[],ownProblem?:string,ownWant?:string,thanks?:string,name?:string}} parts @returns {string[]} Paragraphs. */
+  /** Match the recipient to the list of example lines. */
+  const recipient = parts => who.find(x => x.id === parts.who) || who[0];
+  /** Only lines picked for this person, in their original order, then any words the writer adds. */
+  const lines = (list, picked, own) => [...list.map(x => x[1]).filter(t => (picked || []).includes(t)), sentence(own)].filter(Boolean);
+  /** Requests are independent of the optional reason. */
+  const requests = parts => lines(recipient(parts).wants, parts.wants, parts.ownWant);
+  /** Use this same selection in the preview, speech, clipboard and printout. */
   function letter(parts) {
-    const to = who.find(x => x.id === parts.who) || who[0],
-      keep = (list, picked) => list.map(x => x[1]).filter(t => (picked || []).includes(t));
-    const problem = [...keep(to.problems, parts.problems), sentence(parts.ownProblem)].filter(Boolean),
-      want = [...keep(to.wants, parts.wants), sentence(parts.ownWant)].filter(Boolean);
+    const to = recipient(parts);
     return [
       to.hello,
-      problem.join(" "),
-      want.join(" "),
+      parts.hideReason ? "" : lines(to.problems, parts.problems, parts.ownProblem).join(" "),
+      requests(parts).join(" "),
       thanks.some(t => t[1] === parts.thanks) ? parts.thanks : "",
       text(parts.name).slice(0, 40)
     ].filter(Boolean);
   }
-  return { TEXT, who, thanks, sentence, letter };
+  /** This pretend reply only confirms receipt. The writer chooses which outstanding request, if any, to repeat. */
+  const unanswered = parts => requests(parts).filter(t => t !== "Please write back so I know you got this.");
+  /** A follow-up can repeat only one unanswered line from this draft. */
+  function followUp(parts, request) {
+    if (!unanswered(parts).includes(request)) return [];
+    return [recipient(parts).hello, "Thanks for writing back. I still have this request.", request];
+  }
+  return { TEXT, who, thanks, sentence, letter, requests, unanswered, followUp };
 })();
 if (typeof module === "object" && module.exports) module.exports = letterKit;

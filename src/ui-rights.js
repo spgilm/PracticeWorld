@@ -192,7 +192,7 @@ function openDecide(from) {
     }
     page.replaceChildren(el("p", "Pick something to think about. This page doesn’t tell you what to do. You decide."), grid, past);
   }
-  /** The decision board: put each card under good for me or hard for me, add my own card, then decide. */
+  /** Sort the example and personal cards. The optional priority and a second view last only for this visit. */
   function board(e) {
     const h = rightsHead(e.title),
       host = el("div"),
@@ -201,32 +201,82 @@ function openDecide(from) {
       cards = [...e.cards];
     own.maxLength = 60;
     label.append(own);
-    /** The board as it is now. It's built again each time, because cards can be added. */
+    let mine = {},
+      priority = "";
+    const preview = el("p", undefined, "vs-note"),
+      next = button(
+        "Who can I ask?",
+        () => {
+          const summary = D.summary(cards, mine, priority);
+          ask(e, summary);
+        },
+        "vs-primary"
+      );
+    preview.setAttribute("role", "status");
+    const markLabel = el("details");
+    /** One card or none. A second press on the same card clears the choice. */
+    function mark(id) {
+      priority = priority === id ? "" : id;
+      preview.textContent = priority ? "This matters most to me. " + D.summary(cards, mine, priority).priority : "No deal breaker picked.";
+    }
+    /** Keep all other placements when a new card comes in or one goes back for a second look. */
     const draw = () => {
-      page.querySelector(".decide-next")?.remove();
-      const set = { ...D.board({ ...e, cards }) };
-      sortBoard(host, set, {
+      markLabel.replaceChildren(
+        el("summary", "My deal breaker (optional)"),
+        el("p", "Pick one thing you won’t give up. Pick it again to clear it."),
+        pickRow("My deal breaker", cards, () => [priority], mark)
+      );
+      next.hidden = cards.some(([id]) => !mine[id]);
+      sortBoard(host, D.board({ ...e, cards }), {
+        placed: mine,
         itemsLabel: "Things to think about",
         binsLabel: "What it means to me",
-        done: "All placed. Look at both sides.",
-        /** Every card placed: what is good and what is hard for me, then who to ask. */
-        onDone: state => {
-          const of = bin => cards.filter(c => state.placed[c[0]] === bin).map(c => c[1]);
-          page.append(next(of("good"), of("hard")));
-          page.lastChild.querySelector("button").focus();
+        done: "All placed. You can still move a card.",
+        /** Moving or adding a card makes the board incomplete until the last card has a place. */
+        onPlace: placed => {
+          mine = placed;
+          next.hidden = true;
+        },
+        /** All cards have a place. The person can still move one. */
+        onDone: () => {
+          next.hidden = false;
+          next.focus();
         }
       });
     };
-    /** The button that goes on to who can I ask. */
-    const next = (good, hard) => {
-      const box = el("div", undefined, "day-actions decide-next");
-      box.append(button("Who can I ask?", () => ask(e, good, hard), "vs-primary"));
-      return box;
-    };
+    /** Start with a blank copy of the example cards. Personal cards and the original choices stay off this screen. */
+    const invite = button("Invite a second view", () => {
+      stopSpeech();
+      const heading = rightsHead("A supporter’s view"),
+        copy = el("div"),
+        /** Put the original board back with its selections and focus. */
+        back = button("Close this view", () => {
+          stopSpeech();
+          page.replaceChildren(...original);
+          invite.focus();
+        });
+      const original = [...page.childNodes];
+      page.replaceChildren(
+        heading,
+        el("p", "Use the example cards. Nothing here is saved. Close this view to return to my choices."),
+        back,
+        copy
+      );
+      sortBoard(copy, D.board(e), {
+        placed: {},
+        done: "These are your thoughts. The person still decides.",
+        onDone: () => back.focus()
+      });
+      heading.focus();
+    });
     page.replaceChildren(
       h,
       el("p", "Put each card where it fits for you. There is no right place."),
       host,
+      markLabel,
+      preview,
+      invite,
+      next,
       label,
       /** Adds my own card, up to twelve. */
       button("Add the card", () => {
@@ -251,8 +301,10 @@ function openDecide(from) {
     h.focus();
   }
   /** Who could help me think: pick people to ask. Asking is fine; I still decide. */
-  function ask(e, good, hard) {
-    const h = rightsHead("Who could help me think?");
+  function ask(e, summary) {
+    const original = [...page.childNodes],
+      hBoard = page.querySelector("h3"),
+      h = rightsHead("Who could help me think?");
     let who = [];
     page.replaceChildren(
       h,
@@ -267,12 +319,17 @@ function openDecide(from) {
         },
         true
       ),
-      button("I’m ready to decide", () => choose(e, good, hard), "vs-primary")
+      button("I’m ready to decide", () => choose(e, summary.good, summary.hard, undefined, summary), "vs-primary"),
+      /** Going back keeps the original arrangement, including the unknowns. */
+      button("Back to my board", () => {
+        page.replaceChildren(...original);
+        hBoard.focus();
+      })
     );
     h.focus();
   }
   /** What do I want: the good and hard cards side by side, then a choice, including not today. */
-  function choose(e, good, hard, at) {
+  function choose(e, good, hard, at, summary) {
     const h = rightsHead(e.title + ": what do I want?"),
       two = el("div", undefined, "shop-compare"),
       picks = el("div", undefined, "lesson-choices");
@@ -308,7 +365,10 @@ function openDecide(from) {
           "lesson-answer"
         )
       );
-    page.replaceChildren(h, two, picks, button("Not today", list));
+    const extra = [];
+    if (summary?.priority) extra.push(el("h4", "My deal breaker"), el("p", summary.priority));
+    if (summary?.unknown.length) extra.push(el("p", "I need more information about " + summary.unknown.join(", ") + "."));
+    page.replaceChildren(h, ...extra, two, picks, button("Not today", list));
     h.focus();
   }
   if (from && typeof from === "object")
@@ -630,7 +690,22 @@ function openHomeChoice() {
 function openLetterBuilder(to) {
   const L = letterKit,
     { page } = rightsPage("Write a letter", "letter-builder"),
-    parts = { who: "", problems: [], wants: [], ownProblem: "", ownWant: "", thanks: "", name: "" };
+    parts = { who: "", problems: [], wants: [], ownProblem: "", ownWant: "", thanks: "", name: "", hideReason: false };
+  let printed;
+  /** Only clear this letter’s previous printout. Other activities own their own sheets. */
+  function clearPrint() {
+    printed?.remove();
+    printed = null;
+  }
+  /** Make the paper from the visible paragraphs. Remember which copy belongs to this draft. */
+  function printLetter(lines) {
+    printSheet(
+      "My letter",
+      lines.map(t => el("p", t))
+    );
+    printed = document.getElementById("print-sheet");
+  }
+  page.closest("dialog").addEventListener("close", clearPrint, { once: true });
   /** The letter: who it is for. */
   function who() {
     const h = rightsHead("Who is it for?"),
@@ -642,7 +717,7 @@ function openLetterBuilder(to) {
           w.pic + " " + w.name,
           /** Writes to this person, from the start. */
           () => {
-            Object.assign(parts, { who: w.id, problems: [], wants: [] });
+            Object.assign(parts, { who: w.id, problems: [], wants: [], ownProblem: "", ownWant: "", hideReason: false });
             build();
           },
           "lesson-entry"
@@ -659,7 +734,12 @@ function openLetterBuilder(to) {
     note.setAttribute("role", "status");
     out.setAttribute("aria-label", "My letter");
     out.setAttribute("role", "region");
-    const draw = () => out.replaceChildren(...L.letter(parts).map(p => el("p", p)));
+    /** A changed letter invalidates its older print view. */
+    const draw = () => {
+      clearPrint();
+      note.textContent = "";
+      out.replaceChildren(...L.letter(parts).map(p => el("p", p)));
+    };
     /** One part of the letter: a few ready lines, or your own words. */
     const row = (title, list, key, own) => {
       const f = el("fieldset", undefined, "card-field"),
@@ -718,14 +798,28 @@ function openLetterBuilder(to) {
     const tools = el("div", undefined, "day-actions"),
       text = () => L.letter(parts).join("\n\n"),
       /** Runs `fn` when the letter has enough in it to make sense. If not, it says what is missing. */
-      ready = fn => () => {
-        if (L.letter(parts).length < 3) {
-          note.textContent = "Pick what’s wrong and what you want first.";
-          page.querySelector(".pick-chip").focus();
-          return;
-        }
-        fn();
-      };
+      ready =
+        (fn, needsRequest = false) =>
+        () => {
+          if (!L.requests(parts).length && (needsRequest || L.letter(parts).length < 3)) {
+            note.textContent = "Pick or write what you want first.";
+            wants.querySelector(".pick-chip").focus();
+            return;
+          }
+          fn();
+        };
+    const wants = row("What do I want?", w.wants, "wants", "ownWant");
+    const privacy = button(
+      parts.hideReason ? "Put my reason back" : "Leave my reason out",
+      /** Stop speech before removing the editor and every visible copy of the reason. */
+      () => {
+        stopSpeech();
+        parts.hideReason = !parts.hideReason;
+        build();
+        page.querySelector(".letter-privacy").focus();
+      },
+      "letter-privacy"
+    );
     tools.append(
       button(
         "Read aloud",
@@ -746,18 +840,22 @@ function openLetterBuilder(to) {
       ),
       button(
         "Print it",
-        ready(() => printSheet("My letter", [...out.cloneNode(true).children]))
+        ready(() => printLetter(L.letter(parts)))
       ),
+      button("Try a reply", ready(reply, true)),
       /** Writes to someone else. */
       button("Pick someone else", () => {
+        stopSpeech();
+        clearPrint();
         who();
         page.querySelector("button").focus();
       })
     );
     page.replaceChildren(
       h,
-      row("What’s wrong?", w.problems, "problems", "ownProblem"),
-      row("What do I want?", w.wants, "wants", "ownWant"),
+      privacy,
+      ...(parts.hideReason ? [] : [row("What’s wrong?", w.problems, "problems", "ownProblem")]),
+      wants,
       thanks,
       nl,
       el("h4", "My letter"),
@@ -766,6 +864,47 @@ function openLetterBuilder(to) {
       note
     );
     draw();
+    h.focus();
+  }
+  /** Compare only the requests with the pretend answer. No message leaves the page. */
+  function reply() {
+    stopSpeech();
+    clearPrint();
+    const h = rightsHead("A pretend reply"),
+      unanswered = L.unanswered(parts);
+    page.replaceChildren(
+      h,
+      el("h4", "What I asked for"),
+      ...L.requests(parts).map(t => el("p", t)),
+      el("h4", "Their reply"),
+      el("p", "“We got your letter. Thank you.”"),
+      el("p", unanswered.length ? "They got it. What would you still like an answer about?" : "They told you they got the letter.")
+    );
+    // Each outstanding line can start its own follow-up.
+    for (const request of unanswered) page.append(button(request, () => follow(request)));
+    page.append(
+      /** Return without drafting or sending a reply. */
+      button("Leave it open", () => {
+        build();
+        page.querySelector('[role="status"]').textContent = "You left the reply open. Nothing was sent.";
+      })
+    );
+    h.focus();
+  }
+  /** A second draft contains one request only. Going back leaves the first letter intact. */
+  function follow(request) {
+    const lines = L.followUp(parts, request),
+      h = rightsHead("My follow-up"),
+      out = el("div", undefined, "letter-paper");
+    out.append(...lines.map(t => el("p", t)));
+    page.replaceChildren(
+      h,
+      out,
+      el("p", "Practice only. Nothing was sent."),
+      button("Print follow-up", () => printLetter(lines)),
+      button("Back to the reply", reply),
+      button("Back to my letter", build)
+    );
     h.focus();
   }
   if (L.who.some(w => w.id === to)) {

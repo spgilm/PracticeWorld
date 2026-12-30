@@ -29,6 +29,11 @@ const INSIDE=[
 ];
 /** Screens with no door of their own: what to call, then which buttons to press, in order. A press is a label or a selector. */
 const DEEP={
+  "hair-length":[["openHaircut",3]],
+  "group-space":[["openJoinIn",2],"[data-tap=no]","[data-tap=space]","[data-tap=near]"],
+  "another-view":[["openDecide","job"],"Invite a second view"],
+  "letter-reply":[["openLetterBuilder","landlord"],"Please fix it this week.","Try a reply"],
+  "invite-time":[["openKits","invite"],"Skip this part","Tea or coffee","Next","[data-value=two]","Next","See my card","Stay until three?"],
   "talk-wait":[["openConversation","cv-lunch"],".say-it summary","I’m still saying it"],
   "bus-pictures":[["openConversation","cv-bus"],"It sure is!","I get off at two","Ask me with pictures"],
   "talk-edit":[["openTalkBoard","core"],"Clear",".talk-cell:nth-child(1)",".talk-cell:nth-child(7)","Edit message"],

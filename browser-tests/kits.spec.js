@@ -96,3 +96,22 @@ test("a quiet evening and a proposal stay beside the house agreement, which only
   await expect(d.locator(".kit-card")).toContainText("After 10 at night");
   await expect(d.locator(".kit-card")).not.toContainText("After 9 at night");
 });
+
+test("an invitation keeps my leaving time until I agree to change it",async({page})=>{
+  const d=await start(page,"invite");
+  await press(d,"Skip this part");
+  await d.locator('[data-value="tea"]').click(); await press(d,"Next");
+  await d.locator('[data-value="two"]').click(); await press(d,"Next"); await press(d,"See my card");
+  for(const answer of ["Point to two","Three works for me"]){
+    await press(d,"Stay until three?");
+    await d.getByRole("button",{name:answer}).press("Enter");
+    await press(d,"Go on");
+    await expect(d.locator(".kit-card")).toContainText(answer==="Point to two"?"I leave at 2":"I leave at 3");
+  }
+  await press(d,"Two places at once");
+  await press(d,"Pass on both");
+  await expect(d.locator(".kit-done")).toContainText("turn down both");
+  await press(d,"Go on");
+  await expect(d.locator(".kit-card")).toContainText("I leave at 3");
+  await expect(d.locator(".kit-card")).toContainText("Tea or coffee");
+});

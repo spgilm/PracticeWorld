@@ -113,3 +113,29 @@ test("I can show a refusal without choosing it or giving personal details",async
   await show("What game are you playing?");
   await expect(say).toContainText("No problem");
 });
+
+test("watch, take a solo break, then move only my own marker",async({page})=>{
+  const d=page.locator("dialog.join-in[open]"), say=d.locator(".hobby-say");
+  /** Follow the picture controls in order. */
+  async function tap(ids){
+    for(const id of ids.split(" ")) await d.locator('[data-tap="'+id+'"]').tap();
+  }
+  await tap("watch stay");
+  await expect(say).toContainText("whole game");
+  await expect(d.locator("[data-tap=play]")).toHaveCount(0);
+  await tap("leave next quiet ines");
+  await expect(say).toContainText("stay here");
+  await tap("break");
+  await expect(say).toContainText("by yourself");
+  await tap("next no space");
+  const me=d.locator(".hobby-stage [data-player=true]"), kofi=d.locator('.hobby-stage [data-person="Kofi"]');
+  const before=await me.getAttribute("transform"), other=await kofi.getAttribute("transform");
+  expect(other).toBeTruthy();
+  await tap("near");
+  await expect(me).not.toHaveAttribute("transform",before);
+  await expect(kofi).toHaveAttribute("transform",other);
+  await tap("far");
+  await expect(me).toHaveAttribute("transform",before);
+  await tap("near next private next over card wait play nia point");
+  await expect(say).toContainText("I’ll watch");
+});

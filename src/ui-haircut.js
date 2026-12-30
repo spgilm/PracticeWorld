@@ -35,8 +35,50 @@ function openHaircut(round) {
   const text = (x, y, t, s = 32, c = ink) =>
     `<text x="${x}" y="${y}" font-size="${s}" font-weight="700" text-anchor="middle" fill="${c}">${t}</text>`;
   const at = (x, y, art, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})">${art}</g>`;
+  /** The same signal is available with scissors and comb. Point directly to either sample in the mirror. */
+  function planTargets() {
+    const row = hobbyPlay.answerRow,
+      leave = ["leave", "No cut", "Finish without a cut"],
+      change = ["change", "Change", "Pick a different length"],
+      card = ["card", "Card", "Show the stop card"],
+      word = ["word", "Stop", "Say stop"],
+      signal = state.signal === "card" ? card : word,
+      start = ["cut", "Start", "Start with the scissors"],
+      check = ["check", "Mirror", "Stop and see the mirror"],
+      finish = ["finish", "Finish", "Finish here"],
+      adjust = ["adjust", "Shorter", "Ask for a little more off the sides"];
+    switch (state.step) {
+      case "length":
+        return [
+          tap("leave", leave[2], leave[1], 4, 183, 255),
+          tap("ears", "Sides to my ears", "Ears", 192, 177, 100),
+          tap("chin", "Sides to my chin", "Chin", 374, 188, 100)
+        ];
+      case "top":
+        return row([["keep", "Leave it", "Leave the top alone"], ["trim", "Trim", "Trim the top a little"], change]);
+      case "signal":
+        return row([["card", "Card", "Agree on the stop card"], ["word", "Say stop", "Agree to say stop"], change]);
+      case "cape":
+        return row([["loose", "Loosen", "Loosen the cape"], ["off", "Take off", "Take off the cape"], leave]);
+      case "ready":
+        return row([signal, start, leave]);
+      case "rest":
+        return row([start, leave]);
+      case "cut":
+        return row([["comb", "Comb", "Yes, use the comb"], check]);
+      case "comb":
+        return row([signal, check]);
+      case "stopped":
+        return row([check, finish]);
+      case "check":
+        return row([["alone", "Alone", "Look in the mirror alone"], adjust, finish]);
+      case "alone":
+        return row([adjust, finish]);
+    }
+  }
   /** Every way to communicate and both ways to finish have the same size of control. */
   function targets(last) {
+    if (state.plan && state.step !== "done") return planTargets();
     switch (state.step) {
       case "style":
         return [
@@ -67,10 +109,16 @@ function openHaircut(round) {
       case "finish":
         return [tap("even", "Even it out", "Even it out", 28, 317, 160), tap("stop", "Stop here", "Stop here", 375, 315, 160)];
       case "done":
+        if (state.round === 2)
+          return hobbyPlay.answerRow([
+            ["next", "Again", "Start again"],
+            ["mirror", "Mirror", "Plan another visit in the mirror"]
+          ]);
         return [tap("next", last ? "Start again" : "Next round", last ? "Again" : "Next", 254, 212, 271)];
     }
   }
-  const room = sceneWithPeople("salon", "my-hair", [], { phase: "day", season: "none" }).innerHTML + rect(0, 358, 720, 78, "#dccfd5", 0);
+  const room =
+    sceneWithPeople("salon", "my-hair", [], { phase: "day", season: "none" }).innerHTML + rect(0, 358, 720, 78, placeArt.front("salon"), 0);
   const bubble = hobbyPlay.bubble;
   const scissors =
     '<g stroke-linecap="round" fill="none"><path d="M-36 34L55 -65M36 34L-55 -65" stroke="#243c52" stroke-width="19"/><path d="M-36 34L55 -65M36 34L-55 -65" stroke="#b6ced5" stroke-width="9"/><g stroke="#137063" stroke-width="14"><circle cx="-48" cy="47" r="22"/><circle cx="48" cy="47" r="22"/></g><circle cy="-7" r="8" fill="#263e53"/></g>';
@@ -102,11 +150,63 @@ function openHaircut(round) {
   const footrest = x =>
     rect(x - 7, 292, 14, 42, "#9aa3ad", 2) + rect(x - 38, 287, 76, 11, "#5b6572", 5) + rect(x - 40, 329, 80, 12, "#3d4450", 6);
   const spoken = (line, w) => (state.step === "tools" ? bubble(line, 535 - w, 7, w, 614, 97) : bubble(line, 489 - w, 8, w, 510, 94));
+  /** A sample in the mirror, seen from behind. The sides, top and optional extra trim change independently. */
+  function mirror(length, top, adjust = false) {
+    const side = (length === "chin" ? 61 : 8) - (adjust ? 14 : 0),
+      crown = top === "trim" ? -65 : -86;
+    return (
+      rect(-94, -119, 188, 238, ink, 40) +
+      rect(-87, -112, 174, 224, "#d8eeee", 35) +
+      '<path d="M-70 94Q0 38 70 94" fill="#426879"/>' +
+      rect(-22, 29, 44, 48, "#b98157", 9) +
+      rect(-43, -42, 86, 94, "#b98157", 39) +
+      rect(-54, -11, 108, 26, "#b98157", 11) +
+      `<path d="M-57 ${side}V-29Q-57 ${crown} 0 ${crown}Q57 ${crown} 57 -29V${side}Q0 ${side + 10} -57 ${side}" fill="#493126"/>
+      <path d="M-29 -39L-31 ${side - 12}M3 -46V${side - 7}M31 -36L32 ${side - 11}" stroke="#97705b" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <path d="M-78 ${side}h18m120 0h18" stroke="#13685f" stroke-width="9"/>`
+    );
+  }
+  const cape = '<path d="M-39 -77Q0 -24 39 -77L86 60Q0 94 -86 60Z" stroke="#16344c" stroke-width="8" fill="#42639c"/>';
+  const comb = rect(-72, -32, 144, 22, teal) + Array.from({ length: 10 }, (_, i) => rect(i * 15 - 72, -18, 9, 60, teal, 4)).join("");
+  /** The cape and tools are separate props so the player’s body and aids always stay visible. */
+  function planScene(base) {
+    const { step, length, top, signal, ending } = state,
+      sample = mirror(length, top, ending === "adjust");
+    const sign =
+      signal === "card"
+        ? example(hand, 259, 85, 0.48)
+        : step === "ready" || step === "comb"
+          ? rect(191, 34, 145, 64, teal, 12) + text(263, 78, "Stop", 36, white)
+          : bubble("Stop", 178, 8, 140, 146, 111);
+    if (step === "length") return base + at(277, 219, mirror("ears"), 0.86) + at(464, 219, mirror("chin"), 0.86);
+    if (step === "cape") return base + spoken("I’ll wait.", 211) + example(cape, 345, 225, 0.96);
+    if (step === "ready" || step === "comb") return base + sign + example(step === "comb" ? comb : scissors, 356, 240, 0.84);
+    if (step === "stopped" || step === "rest") return base + sign + example(pause, 356, 240, 0.81);
+    if (step === "alone") return base + at(420, 183, sample, 1.4);
+    if (state.privateCheck && ending === "finish") return base + at(420, 183, sample, 1.4);
+    if (ending === "uncut") return base + spoken("No cut.", 174) + example(pause, 339, 230, 0.87);
+    const prompt =
+      step === "top"
+        ? length === "ears"
+          ? "To your ears?"
+          : "To your chin?"
+        : step === "signal"
+          ? "How to stop?"
+          : step === "cut"
+            ? "Comb?"
+            : step === "check"
+              ? "A moment?"
+              : "All done.";
+    return base + spoken(prompt, 327) + at(343, 221, sample, 1.03);
+  }
   /** Tomas keeps his walker. The player keeps their own hair and any mobility aid, even at the end. */
   function scene() {
     const { step, signal, ending, fine } = state;
     const chair = hobbyPlay.playerWheels();
-    const sitting = chair || step !== "done" || !["rest", "stop"].includes(ending);
+    // The seated crop would hide the lower part of a walker, crutches or a guide dog behind the controls.
+    const standing =
+      hobbyPlay.playerHas("guide-dog") || ["walker", "crutches"].includes(avatarKit.sanitize(globalThis.practiceAvatarProfile)?.mobility);
+    const sitting = chair || (!standing && (step !== "done" || !["rest", "stop"].includes(ending)));
     const player = person(
       "Player",
       step === "tools" ? 91 : 119,
@@ -119,8 +219,13 @@ function openHaircut(round) {
     const tomas =
       step === "ear"
         ? person("Tomas", 243, chair ? 346 : 313, 254, false, "point|rest")
-        : person("Tomas", step === "tools" ? 622 : 551, 337, 254);
-    const base = room + tomas + (sitting && !chair ? footrest(step === "tools" ? 91 : 119) : "") + player;
+        : person("Tomas", ["tools", "length"].includes(step) ? 622 : 551, 337, 254);
+    const base =
+      room +
+      (step === "alone" || (state.privateCheck && ending === "finish") ? "" : tomas) +
+      (sitting && !chair ? footrest(step === "tools" ? 91 : 119) : "") +
+      player;
+    if (state.plan) return planScene(base);
     if (step === "style") return base + spoken("What style?", 273) + at(325, 224, samplePicture, 1.17);
     if (step === "tools")
       return (
@@ -142,7 +247,7 @@ function openHaircut(round) {
       even: "I’ll even it.",
       stop: "We’ll stop."
     }[ending];
-    const worn = ending === "headphones" ? at(119, chair ? 146 : 104, phones, 0.5) : "";
+    const worn = ending === "headphones" ? at(119, chair ? 146 : standing ? 120 : 104, phones, standing && !chair ? 0.42 : 0.5) : "";
     return base + worn + spoken(reply, ending === "scissors" || ending === "rest" ? 347 : 269) + example(item, 320, 235, 1);
   }
 
@@ -169,7 +274,7 @@ function openHaircut(round) {
   function show() {
     const v = trip.view(state);
     title.textContent = state.round + 1 + " of " + trip.rounds.length + " · " + trip.rounds[state.round];
-    if (v.last && state.step === "done") side.append(story);
+    if (state.round === 2 && state.step === "done") side.append(story);
     else story.remove();
     draw(title.textContent + ". " + v.words, scene(), targets(v.last), v.message);
     if (!sampled) tell(v.words);

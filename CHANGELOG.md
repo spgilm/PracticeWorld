@@ -4,6 +4,16 @@ The short version for visitors is the [What's new](https://practiceworld.onrende
 
 ## December 30, 2026
 
+- **Join a group.** Watch the whole game, deal once, invite someone for a quiet chat or welcome a newcomer. Try moving closer and farther away while Kofi stays in place.
+
+- **Keeping in touch.** Pick a leaving time, work out two visits with travel in between or leave a reply until later. Friends can remember someone in different ways.
+
+- **A haircut my way.** Show Tomas how long to leave the sides and top. Change the cape, agree on a stop signal and check the mirror alone.
+
+- **Help me decide.** Move a card, mark what you won’t give up and invite a supporter to use a separate board.
+
+- **Write a letter.** Keep your reason private. Try a pretend reply and follow up on one request.
+
 - **New drawings of people.** Everyone in town wears their own clothes now: Jordan’s gold stripes, Taylor’s blue vest, Rosa’s zigzag sweater. Some stand with a hand in a pocket or on a hip. In winter they dress warmly outdoors.
 
 - **New drawings of places.** Twenty rooms are drawn new, from the living room and the café to the clinic, the animal shelter and the movie theater. Signs show a picture of what the place is for.

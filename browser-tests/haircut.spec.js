@@ -119,3 +119,41 @@ test("a blocked sound leaves an explanation and all three choices, and a round c
   await expect(dialog.getByText("Sound unavailable.",{exact:false})).toBeHidden();
   await expect(dialog.locator(".hobby-say")).toContainText("bends your ear");
 });
+
+test("the stop card works for both tools and Tomas leaves the mirror to me",async({page})=>{
+  const d=page.locator("dialog.haircut[open]"), say=d.locator(".hobby-say"), tomas=d.locator('.hobby-stage [data-person="Tomas"]');
+  /** Follow the picture choices without using speech. */
+  async function tap(ids){
+    for(const id of ids.split(" ")) await d.locator('[data-tap="'+id+'"]').tap();
+  }
+  await d.locator(".trip-rounds summary").tap();
+  await d.getByRole("button",{name:/Plan in the mirror/}).tap();
+  await tap("chin change ears keep card off");
+  await expect(say).toContainText("takes off the cape and waits");
+  await expect(say).toContainText("Leave the top alone.");
+  await tap("card");
+  await expect(say).toContainText("Nothing has been cut");
+  await tap("cut comb card");
+  await expect(say).toContainText("comb down");
+  await tap("check");
+  await expect(tomas).toHaveCount(1);
+  await tap("alone");
+  await expect(tomas).toHaveCount(0);
+  await tap("adjust");
+  await expect(tomas).toHaveCount(1);
+  await expect(say).toContainText("above your ears. The top is unchanged.");
+  await tap("next");
+  await expect(say).toContainText("What would you like today?");
+});
+
+test("leave the haircut before scissors by keyboard",async({page})=>{
+  const d=page.locator("dialog.haircut[open]"), keys=d.locator(".hobby-keys");
+  await d.locator(".trip-rounds summary").press("Enter");
+  await d.getByRole("button",{name:/Plan in the mirror/}).press("Enter");
+  if(!await keys.evaluate(k=>k.open)) await keys.locator("summary").press("Enter");
+  for(const id of ["ears","keep","card","loose","leave"])
+    await keys.locator('[data-action="'+id+'"]').press("Enter");
+  await expect(d.locator(".hobby-say")).toContainText("without a cut");
+  await page.keyboard.press("Escape");
+  await expect(d).toHaveCount(0);
+});

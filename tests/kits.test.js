@@ -161,3 +161,33 @@ test("what comes up after the house agreement: tonight only stays beside it, and
   assert.match(choose("Look at quiet time again after a week","Not yet").note,/after 10.*after 9.*Not agreed/);
   assert.deepEqual(K.settle(a,picks,choose("Look at quiet time again after a week","We both agree to 10")).quiet,["ten"]);
 });
+
+test("a longer visit needs a yes and the two pretend invitations leave travel time (626–627)",()=>{
+  const invite=by("invite"), start=K.start(invite), picks=K.pick(invite,start,"when","two");
+  const [longer,overlap]=K.asks(invite,picks);
+  assert.ok(!K.asks(invite,start).includes(longer));
+  assert.match(K.lines(invite,picks)[0].items[0].text,/leave at 2/);
+  for(const i of [0,2]) assert.deepEqual(K.settle(invite,picks,longer.choices[i]),picks);
+  const changed=K.settle(invite,picks,longer.choices[1]);
+  assert.deepEqual(changed.when,["three"]);
+  assert.deepEqual(picks.when,["two"]);
+  assert.ok(!K.asks(invite,changed).includes(longer));
+  assert.match(overlap.text,/2 to 4 PM.*3 to 5 PM.*30 minutes/);
+  assert.match(overlap.choices[0].say,/3 PM.*3:30 PM.*30 minutes/);
+  assert.match(overlap.choices[2].say,/turn down both/);
+  for(const choice of overlap.choices) assert.deepEqual(K.settle(invite,picks,choice),picks);
+});
+
+test("waiting, declining and remembering differently leave each person a choice (628–630)",()=>{
+  /** Get the endings from the last situation on each card. */
+  const answers=id=>K.asks(by(id),K.start(by(id))).at(-1).choices.map(c=>c.say);
+  const [slow,,no]=answers("touch");
+  assert.match(slow,/haven’t answered/);
+  assert.match(no,/said no/);
+  const [day,why,leave]=answers("invite");
+  assert.match(day,/Jordan can reply/); assert.match(why,/You can ask/); assert.match(leave,/Jordan can suggest/);
+  const remember=by("remember"), plan=K.pick(remember,K.start(remember),"do","photo");
+  const [,sam,me]=answers("remember");
+  assert.match(sam,/skips the song.*your photos/); assert.match(me,/time for yourself.*Sam plays/);
+  for(const c of K.asks(remember,plan)[0].choices) assert.deepEqual(K.settle(remember,plan,c),plan);
+});
