@@ -3522,6 +3522,8 @@ const jobCommunity = (() => {
   });
 
   const placeKinds = [
+    "marketbusy",
+    "marketquiet",
     "street",
     "blockparty",
     "crossing",

@@ -49,13 +49,13 @@
   function actionIcon(label) {
     if (/^Pick up /i.test(label)) return icon("pick");
     if (/^Place /i.test(label)) return icon("place");
-    // An arrow to the left means one screen back. The one other place is Move west, in the middle of a walking pad.
+    // An arrow to the left means one screen back. The other places are Move west, in the middle of a walking pad, and Move earlier.
     if (/^(Back$|Back to |Return to |End practice$)/i.test(label)) return icon("back");
     if (/^(Return |Retrieve )/i.test(label)) return icon("return");
     if (/^(Talk to |Approach |Move closer to )/i.test(label)) return icon("person");
     // A direction gets its own arrow. "Move back" gets none: a forward arrow would say the opposite.
-    const way = /^Move (up|down|north|south|east|west|back)\b/i.exec(label)?.[1].toLowerCase();
-    if (way) return icon({ up: "up", north: "up", down: "down", south: "down", west: "left", east: "move" }[way]);
+    const way = /^Move (up|down|north|south|east|west|back|earlier)\b/i.exec(label)?.[1].toLowerCase();
+    if (way) return icon({ up: "up", north: "up", down: "down", south: "down", west: "left", east: "move", earlier: "left" }[way]);
     if (/^(Go to |Move (?!my )|Explore on foot)/i.test(label)) return icon("move");
     if (/^(Take a break|Pause practice)$/i.test(label)) return icon("pause");
     if (/^Resume /i.test(label)) return icon("resume");

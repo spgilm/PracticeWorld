@@ -10,11 +10,6 @@ function townEventBanner() {
   go.dataset.secondaryScan = "true";
   const gift = button("Today’s surprise", () => openSurprise(), "town-event-gift");
   gift.dataset.secondaryScan = "true";
-  box.append(
-    pictureTiles.figure([event.setting, "Gus/wave"], { wide: true, phase: event.id === "lights" ? "evening" : "day" }),
-    text,
-    go,
-    gift
-  );
+  box.append(pictureTiles.figure([event.setting, "Gus/wave"], { wide: true, phase: event.hour || "day" }), text, go, gift);
   return box;
 }

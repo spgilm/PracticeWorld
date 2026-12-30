@@ -1,10 +1,11 @@
 /**
  * town-events.js — A different town event each week, chosen by the ISO week number. Seasonal events
  * only appear in season (holiday lights in December, snow days in winter, the summer fair in
- * summer). Each event has a scene, two short stories in the engine's format and a sticker.
+ * summer). Each event has a scene, two or three short stories in the engine's format and a sticker. `hour` is
+ * for an event whose words say when it is. Some have two ways to go (town-event-ways.js).
  */
 const townEvents = (() => {
-  /** The two stories of each event load with the story screens (town-event-stories.js), so Home stays small. */
+  /** The stories of each event load with the story screens (town-event-stories.js), so Home stays small. */
   const told = () =>
     typeof module === "object" && module.exports ? require("./town-event-stories.js") : globalThis.townEventStories || {};
   const events = Object.freeze(
@@ -13,14 +14,16 @@ const townEvents = (() => {
         id: "market",
         title: "Farmers market",
         months: [4, 5, 6, 7, 8, 9, 10, 11],
-        setting: "park",
+        hour: "day",
+        setting: "marketbusy",
         cast: ["Mei", "Kwame"],
-        blurb: "Stalls of fruit, bread and flowers fill the square on Saturday morning."
+        blurb: "Stalls of fruit, bread and flowers fill the park on Saturday morning."
       },
       {
         id: "talent",
         title: "Talent show",
         months: "all",
+        hour: "evening",
         setting: "street",
         cast: ["Nia", "Andre"],
         blurb: "Neighbors sing, juggle and tell jokes on the little stage in the square."
@@ -29,6 +32,7 @@ const townEvents = (() => {
         id: "bowling",
         title: "Bowling night",
         months: "all",
+        hour: "evening",
         setting: "bowling",
         cast: ["Ray", "Lena"],
         blurb: "Lanes are half price and the snack bar has nachos."
@@ -69,6 +73,7 @@ const townEvents = (() => {
         id: "lights",
         title: "Holiday lights",
         months: [12],
+        hour: "evening",
         setting: "street",
         cast: ["Nia", "Gus"],
         blurb: "Lights are up all over town and there's music in the square."
@@ -85,6 +90,7 @@ const townEvents = (() => {
         id: "movie",
         title: "Movie in the park",
         months: [6, 7, 8, 9],
+        hour: "evening",
         setting: "park",
         cast: ["Amina", "Lee"],
         blurb: "A big screen, blankets and popcorn when the sun goes down."

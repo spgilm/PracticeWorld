@@ -1,4 +1,7 @@
-/** ui-street.js — Walk down Main Street, look at the town map, plan a trip with a pretend map app, pack for the weather and book a ride (roadmap items 121–123, 128, 129 and 138). */
+/**
+ * ui-street.js — Walk down Main Street, pack for the weather and book a ride (roadmap items 121–123, 128 and 741–745).
+ * The town map and the pretend map app are in ui-town-map.js.
+ */
 /** What each door opens. Everything else is a place on Main Street with its own page. */
 function openDoor(id) {
   document.querySelector("dialog.street-walk[open]")?.close();
@@ -30,8 +33,11 @@ const svgNode = (tag, attrs = {}, html = "") => {
   n.innerHTML = html;
   return n;
 };
-/** Where the player stands on the street, kept while the page is open. */
+/** Where the player stands on the street, the door they marked and where they are going, kept while the page is open. */
 let streetState = null;
+/** The picture on a door's sign, as a small picture of its own. Used on the map, on the way there and on paper. */
+const signPicture = (id, cls = "sign-picture") =>
+  svgNode("svg", { viewBox: "44 5 44 36", "aria-hidden": "true", class: cls }, streetArt.sign(id));
 /** Walk down Main Street: one block at a time, with doors to go in, people outside and a clue game. */
 function openStreet(at) {
   const S = townStreet,
@@ -47,11 +53,19 @@ function openStreet(at) {
     W = narrow ? 430 : 720,
     day = Math.floor(Date.now() / 864e5);
   streetState = S.goTo(streetState || S.start(), at || "");
+  // A closed sidewalk is only for one walk.
+  streetState = { ...streetState, closed: undefined, note: "" };
   let packed = streetState.packed || "",
+    // Whether Walk left and Walk right go to the next door or to the next corner.
+    by = "door",
     // Clues to follow, or null. Nothing is counted and any clue can be skipped.
     trail = null;
   const hunt = el("div", undefined, "street-clue");
   hunt.setAttribute("role", "status");
+  // What just happened on the way, such as a closed sidewalk, and how far it still is.
+  const news = el("div", undefined, "street-news"),
+    trip = el("div", undefined, "street-trip");
+  news.setAttribute("role", "status");
   /** The next clue of the street hunt, or a note when the last one is found. */
   function clue() {
     if (!trail) return hunt.replaceChildren();
@@ -100,15 +114,18 @@ function openStreet(at) {
     ),
     near = svgNode("g", { class: "street-slide" }),
     me = svgNode("g", { class: "street-slide street-me" }),
-    front = svgNode("g", { class: "street-weather" }, townWeather.art(now.weather));
+    front = svgNode("g", { class: "street-weather" }, townWeather.art(now.weather)),
+    // The flag on the marked door, and the closed part of the sidewalk.
+    flag = svgNode("g", {}, streetArt.flag),
+    barrier = svgNode("g", {}, streetArt.barrier);
   svg.append(far, hills, near, me, front);
   if (still) svg.classList.add("is-still");
   // Out walking: the people whose day has them on the street now, between the doors.
   const out = townPeople.at("street", now.phase),
     spots = out.map((name, i) => ({ name, door: (i * 7 + day) % S.doors.length }));
-  /** A person's figure with the mouth closed, for walking down the street. */
-  const body = (name, doing) => {
-    const p = characterIllustration(name, "listening", undefined, undefined, doing);
+  /** A person's figure with the mouth closed, for walking down the street. `look` turns the head to the left or right. */
+  const body = (name, doing, look) => {
+    const p = characterIllustration(name, "listening", undefined, undefined, doing, look);
     p.querySelectorAll(".avatar-mouth-open").forEach(n => n.remove());
     return p.innerHTML;
   };
@@ -132,12 +149,28 @@ function openStreet(at) {
     near.style.transform = "translateX(" + -cam + "px)";
     hills.style.transform = "translateX(" + -cam * 0.3 + "px)";
     me.style.transform = "translateX(" + (S.xOf(streetState.at) - cam - 34) + "px)";
+    const marked = S.doors.findIndex(d => d.id === streetState.mark);
+    if (marked >= 0) {
+      flag.setAttribute("transform", "translate(" + (S.xOf(marked) + 40) + " 62)");
+      near.append(flag);
+    } else flag.remove();
+    if (S.isClosed(streetState)) {
+      barrier.setAttribute("transform", "translate(" + (S.xOf(streetState.closed) + S.SPACE / 2) + " 262)");
+      near.append(barrier);
+    } else barrier.remove();
   };
-  me.innerHTML = '<g transform="translate(0 132) scale(.27)">' + body("Player", packed || undefined) + "</g>";
+  /** Draws the player, with what they carry, looking the way they walk. */
+  const drawMe = () => {
+    const look = streetState.face ? S.around(streetState).way : undefined;
+    me.innerHTML = '<g transform="translate(0 132) scale(.27)">' + body("Player", packed || undefined, look) + "</g>";
+  };
+  drawMe();
   /** Moves along the street and says what is here now. */
   function step(change, focus) {
-    const old = streetState.at;
+    const old = streetState.at,
+      face = streetState.face;
     streetState = { ...change(streetState), packed };
+    if (streetState.face !== face) drawMe();
     place();
     if (!still && old !== streetState.at) {
       me.classList.remove("is-walking");
@@ -148,8 +181,53 @@ function openStreet(at) {
     clue();
     if (focus) info.querySelector("h3").focus();
   }
-  const left = button("Walk left", () => step(s => S.walk(s, -1)), "street-step"),
-    right = button("Walk right", () => step(s => S.walk(s, 1)), "street-step");
+  const left = button("Walk left", () => step(s => S.walk(s, -1, by)), "street-step"),
+    right = button("Walk right", () => step(s => S.walk(s, 1, by)), "street-step");
+  /** Why the walk stopped (743, 745). A closed sidewalk offers the way around and the way back. */
+  function tell() {
+    const note = streetState.note,
+      goal = streetState.goal && townMap.the(streetState.goal);
+    news.replaceChildren();
+    if (note === "end")
+      news.append(el("p", "This is the end of Main Street. Walk " + (S.facing(streetState) > 0 ? "left" : "right") + " to go back."));
+    if (note === "around") news.append(el("p", "You crossed, walked past the closed part and crossed back."));
+    if (note !== "closed") return;
+    const row = el("div", undefined, "day-actions"),
+      back = streetState.at <= streetState.closed ? "left" : "right";
+    row.append(
+      button("Cross and go around", () => step(S.detour, true), "vs-primary"),
+      button("Go back " + back, () => step(s => S.walk(s, back === "left" ? -1 : 1), true))
+    );
+    news.append(el("p", "The sidewalk is closed here." + (goal ? " You can still get to " + goal + "." : " Don’t walk in the road.")), row);
+  }
+  /** How far it still is (744): the signs of the doors on the way, and the same in words. */
+  function drawTrip() {
+    const far = S.toGo(streetState);
+    trip.replaceChildren();
+    trip.hidden = !far;
+    if (!far) return;
+    const name = S.doors.find(d => d.id === streetState.goal).name,
+      row = el("div", undefined, "street-signs"),
+      doors = far.count + (far.count === 1 ? " door" : " doors") + " to the " + far.way;
+    row.setAttribute("aria-hidden", "true");
+    // The sign of each door on the way, at most five, and always the one they are going to.
+    const shown = far.doors.length > 6 ? [...far.doors.slice(0, 4), null, far.doors.at(-1)] : far.doors;
+    for (const id of shown) row.append(id ? signPicture(id) : el("span", "+" + (far.doors.length - 5), "street-more"));
+    if (far.way === "left") row.classList.add("is-left");
+    trip.append(
+      el(
+        "p",
+        far.count ? (far.behind ? "You walked past it. Turn around. " : "") + name + ": " + doors + "." : "You’re there: " + name + "."
+      ),
+      ...(far.count ? [row] : []),
+      button(far.count ? "Stop going there" : "Done", () => {
+        streetState = { ...streetState, goal: undefined };
+        where.value = "";
+        draw();
+        info.querySelector("h3").focus();
+      })
+    );
+  }
   /** What is at the current door: the place, whether it is open, who is there and who is nearby. */
   function draw() {
     const door = S.doors[streetState.at],
@@ -158,9 +236,25 @@ function openStreet(at) {
       near = spots.filter(s => s.door === streetState.at).map(s => s.name),
       h = el("h3", door.name);
     h.tabIndex = -1;
-    left.disabled = streetState.at === 0;
-    right.disabled = streetState.at === S.doors.length - 1;
-    const lines = [];
+    // Which hand the doors are on, and the sign to look for next (742).
+    const look = S.around(streetState, by),
+      lines = [
+        el(
+          "p",
+          "The sign shows " +
+            S.signs[door.id] +
+            ". The doors are on your " +
+            look.side +
+            "." +
+            (look.ahead
+              ? " Ahead of you: " + townMap.the(look.ahead) + ". Look for " + S.signs[look.ahead] + "."
+              : " The street ends here."),
+          "street-around"
+        )
+      ];
+    tell();
+    drawTrip();
+    drawMark();
     if (who.length)
       lines.push(el("p", (who.length > 1 ? who.slice(0, -1).join(", ") + " and " + who.at(-1) + " are" : who[0] + " is") + " here now."));
     if (!open) lines.push(el("p", "It’s closed at this hour. You can still go in to practice.", "vs-note"));
@@ -184,9 +278,67 @@ function openStreet(at) {
     info.replaceChildren(
       h,
       ...lines,
-      button(door.id === "home" ? "Go home" : "Go in", () => openDoor(door.id), "vs-primary street-enter")
+      button(door.id === "home" ? "Go home" : "Go in", () => openDoor(door.id), "vs-primary street-enter"),
+      // One press back to the door someone marked, from anywhere on the street (741).
+      ...(streetState.mark && streetState.mark !== door.id
+        ? [button("Back to " + townMap.the(streetState.mark), () => step(s => S.goTo(s, s.mark), true), "street-back")]
+        : [])
     );
   }
+  // Find my way: how far one press walks, turning round, a marked door, a place to walk to and a closed sidewalk.
+  const help = el("details", undefined, "street-tool street-help"),
+    where = el("select"),
+    whereLabel = el("label", "Walk to", "vs-field"),
+    mark = button("", () => {
+      const here = S.doors[streetState.at].id;
+      streetState = { ...streetState, mark: streetState.mark === here ? undefined : here };
+      place();
+      draw();
+      announce(streetState.mark ? "There’s a flag on " + townMap.the(here) + "." : "The flag is gone.");
+    });
+  /** Says what the flag button does at this door. */
+  function drawMark() {
+    const here = S.doors[streetState.at].id;
+    mark.textContent = streetState.mark === here ? "Take the flag away" : "Put a flag on this door";
+  }
+  where.append(new Option("Nowhere special", ""));
+  // Every door, as a place to walk to.
+  for (const d of S.doors) where.append(new Option(d.name, d.id));
+  where.value = streetState.goal || "";
+  /** Shows the way to this door on every step. */
+  where.onchange = () => {
+    streetState = { ...streetState, goal: where.value || undefined };
+    draw();
+  };
+  whereLabel.append(where);
+  const ways = el("div", undefined, "day-actions");
+  ways.append(
+    button("Turn around", () => step(S.turn, true)),
+    mark,
+    button("Practice a closed sidewalk", () => {
+      step(S.close);
+      news.replaceChildren(el("p", "Part of the sidewalk is closed today. Keep walking, and see what you can do."));
+      view.scrollIntoView?.({ block: "nearest" });
+    })
+  );
+  help.append(
+    el("summary", "Find my way"),
+    whereLabel,
+    el("h4", "One press walks to"),
+    pickRow(
+      "One press walks to",
+      [
+        ["door", "The next door"],
+        ["corner", "The next corner"]
+      ],
+      () => [by],
+      v => {
+        by = v;
+        draw();
+      }
+    ),
+    ways
+  );
   view.append(svg);
   controls.append(left, right);
   controls.setAttribute("role", "group");
@@ -202,7 +354,9 @@ function openStreet(at) {
         view.scrollIntoView?.({ block: "nearest" });
       })
     );
-  const sky = el("p", now.weather.pic + " " + now.weather.say + " ", "street-sky"),
+  // Clear weather is named after the time of day, so the words fit the sky in the picture.
+  const clear = now.weather.id === "sun" && { evening: "🌙 It’s a clear evening.", night: "🌙 It’s a clear night." }[now.phase],
+    sky = el("p", (clear || now.weather.pic + " " + now.weather.say) + " ", "street-sky"),
     tools = el("div", undefined, "day-actions");
   tools.append(
     /** Opens the packing game for today's weather. */
@@ -211,7 +365,7 @@ function openStreet(at) {
       openPacking(now.weather, thing => {
         packed = thing || "";
         streetState = { ...streetState, packed };
-        me.innerHTML = '<g transform="translate(0 132) scale(.27)">' + body("Player", packed || undefined) + "</g>";
+        drawMe();
       })
     ),
     /** Starts a trail of clues to follow. */
@@ -226,7 +380,7 @@ function openStreet(at) {
   const page = el("div"),
     { scene, words } = storySpread(page);
   scene.append(sky, view, controls);
-  words.append(hunt, info, list, tools);
+  words.append(hunt, news, trip, info, help, list, tools);
   dialog.append(page);
   /** The left and right arrows walk along the street, unless typing or holding a key like Ctrl. */
   dialog.addEventListener("keydown", e => {
@@ -239,7 +393,7 @@ function openStreet(at) {
     )
       return;
     e.preventDefault();
-    step(s => S.walk(s, e.key === "ArrowRight" ? 1 : -1), true);
+    step(s => S.walk(s, e.key === "ArrowRight" ? 1 : -1, by), true);
   });
   soundFx.ambient("street", { recipe: placeSounds.recipe(now.weather.id === "rain" ? "rain" : "street") });
   dialog.addEventListener(
@@ -293,348 +447,6 @@ function openPacking(kind, done) {
       dialog.lastChild.focus();
     }
   });
-}
-/** @param {string} [from] Where you are. */
-function openTownMap(from) {
-  const M = townMap,
-    S = townStreet,
-    dialog = dayWorkspace.open("Town map"),
-    page = el("div");
-  dialog.classList.add("lessons", "town-map");
-  dialog.append(page);
-  const here = from || S.doors[streetState?.at ?? S.start().at].id,
-    been = new Set(
-      activityLog
-        .load()
-        .filter(e => e.type === "place-visited")
-        .map(e => e.id)
-    ),
-    phase = practiceSky.now().phase;
-  /** The roads between the places on the map, as SVG lines. */
-  function roads() {
-    /** Where a place is on the map, in pixels. */
-    const at = i => {
-        const p = M.place(i);
-        return [p.x * 7.2, p.y * 4.8];
-      },
-      n = S.doors.length;
-    let main = "";
-    // The main road through every place in order, curving round at the end of each row.
-    for (let i = 0; i < n; i++) {
-      const [x, y] = at(i);
-      main += i
-        ? M.spot(i).row !== M.spot(i - 1).row
-          ? "C" + (M.spot(i).col ? 700 : 20) + " " + at(i - 1)[1] + " " + (M.spot(i).col ? 700 : 20) + " " + y + " " + x + " " + y
-          : "L" + x + " " + y
-        : "M" + x + " " + y;
-    }
-    let cross = "";
-    // Short cuts between places that are not next to each other.
-    for (let i = 0; i < n; i++)
-      // Each place this one connects to.
-      for (const j of M.next(i))
-        if (j > i + 1) {
-          const [x, y] = at(i),
-            [, b] = at(j);
-          cross += "M" + x + " " + y + "V" + b;
-        }
-    return (
-      '<rect width="720" height="480" fill="#dcebd3"/><path d="M0 60Q200 20 380 70T720 40V0H0Z" fill="#cfe3c4"/><ellipse cx="560" cy="438" rx="96" ry="30" fill="#8fc6de"/><path d="' +
-      cross +
-      '" stroke="#c9b896" stroke-width="13" stroke-dasharray="7 6" fill="none"/><path d="' +
-      main +
-      '" stroke="#7c8b9c" stroke-width="26" fill="none" stroke-linejoin="round"/><path d="' +
-      main +
-      '" stroke="#fff3c9" stroke-width="2.4" stroke-dasharray="12 12" fill="none"/>' +
-      [
-        [60, 196],
-        [660, 140],
-        [212, 420],
-        [430, 132],
-        [360, 350],
-        [668, 300]
-      ]
-        .map(
-          ([x, y]) =>
-            '<g transform="translate(' +
-            x +
-            " " +
-            y +
-            ')"><circle r="17" fill="#6fa77c"/><circle cx="-6" cy="-6" r="8" fill="#8cc199"/></g>'
-        )
-        .join("")
-    );
-  }
-  /** The town map: a pin for each place and the same places as a list. */
-  function map(focus) {
-    const box = el("div", undefined, "map-picture"),
-      svg = svgNode("svg", { viewBox: "0 0 720 480", preserveAspectRatio: "none", "aria-hidden": "true" }, roads()),
-      list = el("div", undefined, "street-door-list"),
-      h = el("h3", "Where do you want to go?");
-    h.tabIndex = -1;
-    box.append(svg);
-    /** One map pin, placed by the place's position. */
-    S.doors.forEach((d, i) => {
-      const p = M.place(i),
-        b = button("", () => card(d.id), "map-pin");
-      b.dataset.pin = d.id;
-      b.style.left = p.x + "%";
-      b.style.top = p.y + "%";
-      const sign = streetArt.shops[d.id]?.sign;
-      b.append(
-        sign
-          ? svgNode("svg", { viewBox: "44 6 44 34", "aria-hidden": "true" }, sign)
-          : toolIcon({ home: "home", cafe: "cafe", library: "book", center: "play", bus: "bus" }[d.id] || "town")
-      );
-      b.setAttribute("aria-label", d.name + (d.id === here ? ", you are here" : "") + (been.has(d.id) ? ", visited" : ""));
-      if (been.has(d.id)) b.classList.add("is-visited");
-      if (d.id === here) b.classList.add("is-here");
-      box.append(b);
-      list.append(button(d.name + (d.id === here ? " (you are here)" : ""), () => card(d.id)));
-    });
-    const { scene, words } = storySpread(page, h);
-    scene.append(el("p", "Tap a place on the map, or pick it from the list. A flag means you’ve been there."), box);
-    words.append(el("h4", "The same places as a list"), list);
-    ((focus && box.querySelector('[data-pin="' + focus + '"]')) || h).focus();
-  }
-  /** A place's card: who is there now, how many stories it has, and ways to get there. */
-  function card(id) {
-    const h = el("h3", M.nameOf(id)),
-      who = townPeople.at(id, phase),
-      ways = el("div", undefined, "lesson-choices"),
-      count = globalThis.storyList?.groups[id]?.length || 0;
-    h.tabIndex = -1;
-    // A button for each way to get there: walk, bus or ride, with how long it takes.
-    for (const o of M.options(here, id))
-      ways.append(
-        button(
-          { walk: "🚶 ", bus: "🚌 ", ride: "🚐 " }[o.id] + o.name + " · about " + o.minutes + " minutes. " + o.text,
-          () => go(o.id, id),
-          "lesson-answer"
-        )
-      );
-    storySpread(page, h).words.append(
-      ...(who.length ? [el("p", "Here now: " + who.join(", ") + ".")] : []),
-      ...(count ? [el("p", "Stories to practice: " + count + ".")] : []),
-      ...(id === here
-        ? [el("p", "You’re already here."), button("Go in", () => openDoor(id), "vs-primary")]
-        : [el("h4", "How will you go?"), ways]),
-      button("Back to the map", () => map(id))
-    );
-    h.focus();
-  }
-  /** Goes to a place the chosen way. Walking opens the street with directions; the bus shows its steps before going in. */
-  function go(way, id) {
-    if (way === "walk") {
-      dialog.close();
-      openStreet(here);
-      openMapApp(here, id);
-      return;
-    }
-    if (way === "ride") {
-      openRideBooking();
-      return;
-    }
-    const o = M.options(here, id).find(x => x.id === "bus"),
-      h = el("h3", "By bus to " + M.the(id)),
-      ol = el("ol");
-    h.tabIndex = -1;
-    // Each step of taking the bus.
-    for (const t of [
-      "Walk to the stop. " + o.text.split(". ")[0] + ".",
-      "Check the number on the bus.",
-      "Pay or show your pass.",
-      o.text.split(". ")[1],
-      "Walk to " + M.the(id) + "."
-    ])
-      ol.append(el("li", t));
-    storySpread(page, h).words.append(
-      ol,
-      button("I’m there. Go in", () => openDoor(id), "vs-primary"),
-      button("Practice reading a bus schedule", () => openTravelTraining()),
-      button("Back to the map", () => map(id))
-    );
-    h.focus();
-  }
-  map();
-}
-/** A pretend map app: pick a place, follow the steps, notice a wrong turn and tell someone where you are. */
-function openMapApp(from = "home", to) {
-  const M = townMap,
-    S = townStreet,
-    dialog = dayWorkspace.open("Maps (pretend)"),
-    page = el("div");
-  dialog.classList.add("lessons", "map-app");
-  dialog.append(page);
-  let shared = false;
-  /** Type a place to find it, with matches listed as buttons. */
-  function pick() {
-    const h = el("h3", "Where to?"),
-      input = el("input"),
-      label = el("label", "Type a place", "vs-field"),
-      found = el("div", undefined, "street-door-list");
-    h.tabIndex = -1;
-    input.autocomplete = "off";
-    label.append(input);
-    /** The places that match what was typed. */
-    const draw = () => {
-      const t = input.value.trim().toLowerCase(),
-        hits = S.doors.filter(d => d.id !== from && (!t || d.name.toLowerCase().includes(t)));
-      found.replaceChildren(
-        ...(hits.length ? hits.map(d => button(d.name, () => follow(d.id))) : [el("p", "No place by that name. Try fewer letters.")])
-      );
-    };
-    input.oninput = draw;
-    draw();
-    page.replaceChildren(h, el("p", "You are at " + M.the(from) + "."), label, found);
-    h.focus();
-  }
-  /** The route as a line on the map, with a dot for where the person is. */
-  function line(path, at) {
-    /** Each place along the way, as a point on the map. */
-    const pts = path.map(id => {
-        const p = M.place(M.index(id));
-        return p.x * 7.2 + "," + p.y * 4.8;
-      }),
-      dot = M.place(M.index(at));
-    return svgNode(
-      "svg",
-      { viewBox: "0 0 720 480", "aria-hidden": "true", class: "route-map" },
-      '<rect width="720" height="480" rx="18" fill="#e6eedf"/>' +
-        [0, 1, 2, 3]
-          .map(r => '<path d="M60 ' + (72 + r * 112.8) + 'H660" stroke="#c6d0da" stroke-width="18" stroke-linecap="round"/>')
-          .join("") +
-        '<polyline points="' +
-        pts.join(" ") +
-        '" fill="none" stroke="#1f5fa8" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><circle cx="' +
-        pts.at(-1).split(",")[0] +
-        '" cy="' +
-        pts.at(-1).split(",")[1] +
-        '" r="15" fill="#c9302c" stroke="#fff" stroke-width="5"/><circle cx="' +
-        dot.x * 7.2 +
-        '" cy="' +
-        dot.y * 4.8 +
-        '" r="22" fill="#2f80ed" opacity=".25"/><circle cx="' +
-        dot.x * 7.2 +
-        '" cy="' +
-        dot.y * 4.8 +
-        '" r="12" fill="#2f80ed" stroke="#fff" stroke-width="4"/>'
-    );
-  }
-  /** Follow directions one turn at a time. Once, a wrong turn may happen to practice getting back. */
-  function follow(goal, begin = from, mayTurn = true) {
-    let steps = M.directions(begin, goal),
-      at = 0,
-      here = begin;
-    const wrong = mayTurn ? M.wrongTurn(begin, goal) : null;
-    /** Step `at` of the trip. */
-    const show = () => {
-      const s = steps[at],
-        end = at === steps.length - 1,
-        h = el("h3", end ? "You’re there!" : "Step " + (at + 1) + " of " + (steps.length - 1)),
-        nav = el("div", undefined, "day-actions"),
-        all = el("details"),
-        ol = el("ol");
-      h.tabIndex = -1;
-      // Each step, as a list.
-      for (const x of steps) ol.append(el("li", x.text));
-      all.append(el("summary", "All the steps as a list"), ol);
-      if (end)
-        nav.append(
-          button(
-            "Go in",
-            /** Closes the map and goes in the door at the end. */
-            () => {
-              dialog.close();
-              streetState = S.goTo(streetState || S.start(), goal);
-              openDoor(goal);
-            },
-            "vs-primary"
-          ),
-          /** Picks another place to go from here. */
-          button("Go somewhere else", () => {
-            from = goal;
-            pick();
-          })
-        );
-      else
-        nav.append(
-          button(
-            "I walked there",
-            /** Walked to the next place. On the first step, a wrong turn shows the dot leaving the line. */
-            () => {
-              here = s.at;
-              if (at === 0 && wrong && wrong.at !== s.at) return lost(goal, wrong);
-              at++;
-              show();
-            },
-            "vs-primary"
-          )
-        );
-      page.replaceChildren(
-        h,
-        line(M.way(begin, goal), here),
-        el("p", s.text, "fix-text"),
-        authoredLineButton("Read aloud", () => s.text),
-        nav,
-        all,
-        share()
-      );
-      h.focus();
-    };
-    show();
-  }
-  /** Off the route: stop and look at the map, ask someone the way, or keep going and see the dot get farther away. */
-  function lost(goal, wrong) {
-    const h = el("h3", "The blue dot left the line"),
-      say = el("p", undefined, "task-say"),
-      picks = el("div", undefined, "lesson-choices");
-    h.tabIndex = -1;
-    say.setAttribute("role", "status");
-    picks.append(
-      button("Stop and look at the map", () => follow(goal, wrong.at, false), "lesson-answer"),
-      button(
-        "Ask someone the way",
-        /** Someone says where this is. */
-        () => {
-          say.textContent = "“You’re at " + M.the(wrong.at) + ",” they say. Now press “Stop and look at the map” for the new way.";
-        },
-        "lesson-answer"
-      ),
-      button(
-        "Keep going",
-        /** Keeping on is not a good idea. */
-        () => {
-          say.textContent = "The dot gets farther from the line. Stopping is a good idea.";
-        },
-        "lesson-answer"
-      )
-    );
-    page.replaceChildren(
-      h,
-      line(M.way(from, goal), wrong.at),
-      el("p", "You turned the wrong way. It happens to everyone. What do you do?", "fix-text"),
-      picks,
-      say,
-      share()
-    );
-    h.focus();
-  }
-  /** A pretend "Share where I am" button. */
-  const share = () => {
-    /** Shares where I am with someone I trust, or stops. All pretend. */
-    const b = button(shared ? "Stop sharing where I am" : "Share where I am with someone I trust", () => {
-        shared = !shared;
-        b.textContent = shared ? "Stop sharing where I am" : "Share where I am with someone I trust";
-        note.textContent = shared ? "Pretend: Taylor can see your dot for one hour." : "No one can see your dot now.";
-      }),
-      note = el("p", shared ? "Pretend: Taylor can see your dot for one hour." : "", "vs-note"),
-      box = el("div", undefined, "map-share");
-    note.setAttribute("role", "status");
-    box.append(b, note);
-    return box;
-  };
-  to ? follow(to) : pick();
 }
 /** Book a pretend ride, see the half hour when the van can come, and cancel it. */
 function openRideBooking() {

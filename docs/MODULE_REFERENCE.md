@@ -20,7 +20,7 @@ A file named `ui-….js` draws screens. The others hold rules, words or pictures
 | [events.js](../src/events.js) | A tiny publish/subscribe hub. Features announce what happened (a place visited, a story ended); stickers, the album and town growth listen. A listener's error never stops others. |
 | [stickers.js](../src/stickers.js) | The sticker book. Stickers reward trying, exploring and finishing: never a right answer, never timed, never taken away. Each rule names an event and either an id or group to match, or a count of different things done. |
 | [town-growth.js](../src/town-growth.js) | The town grows as stickers add up. Features only ever get added: earning a sticker can open something new, and nothing closes again. |
-| [town-events.js](../src/town-events.js) | A different town event each week, chosen by the ISO week number. Seasonal events only appear in season (holiday lights in December, snow days in winter, the summer fair in summer). Each event has a scene, two short stories in the engine's format and a sticker. |
+| [town-events.js](../src/town-events.js) | A different town event each week, chosen by the ISO week number. Seasonal events only appear in season (holiday lights in December, snow days in winter, the summer fair in summer). |
 | [pet-care.js](../src/pet-care.js) | Pets 2.0: your companion grows (young, grown, older) as you care for it on different days, learns tricks through play, has a vet visit story and can come along on outings. Saved in this browser. Nothing is lost by missing a day: care only ever adds up. |
 | [town-places.js](../src/town-places.js) | Main Street: fourteen more places in town. Each has a scene, people, stories (in job-community.js, one group per place), a Gus tip and, where it fits, a My day routine. |
 | [album.js](../src/album.js) | The photo album saves fun moments as descriptions, not pictures: {key, setting, cast, caption, date}. Photos are drawn again when the album opens, so they take almost no space. The newest 200 are kept. The same moment again replaces its older photo. |
@@ -693,8 +693,8 @@ A file named `ui-….js` draws screens. The others hold rules, words or pictures
 
 | File | What it is |
 | --- | --- |
-| [apartment.js](../src/apartment.js) | My apartment (roadmap item 124): four rooms, what can be changed in each, and the pictures. Spots in a room open tools the app already has. |
-| [ui-apartment.js](../src/ui-apartment.js) | My apartment: look around four rooms, change them, and tap things to open tools (roadmap item 124). |
+| [apartment.js](../src/apartment.js) | My apartment (roadmap items 124 and 751–755): four rooms, what can be changed in each, the pictures by day and in the evening, and each room in words. Spots in a room open tools the app already has. |
+| [ui-apartment.js](../src/ui-apartment.js) | My apartment: look around four rooms, change them or try a look first, see them in the evening and hear them in words (roadmap items 124 and 751–755). |
 
 ### Rooms in town (`townArt`)
 
@@ -712,7 +712,8 @@ A file named `ui-….js` draws screens. The others hold rules, words or pictures
 | [weather.js](../src/weather.js) | Made-up weather for the town (roadmap item 123). It comes from the date and season, so it stays the same all day. It is not a real forecast. |
 | [town-map.js](../src/town-map.js) | A map of the town and ways to get around it (roadmap items 129 and 138). Main Street winds back and forth in four rows, with crossings between the rows. |
 | [ride-booking.js](../src/ride-booking.js) | Booking a door-to-door ride (roadmap item 128). Times are minutes after midnight. |
-| [ui-street.js](../src/ui-street.js) | Walk down Main Street, look at the town map, plan a trip with a pretend map app, pack for the weather and book a ride (roadmap items 121–123, 128, 129 and 138). |
+| [ui-street.js](../src/ui-street.js) | Walk down Main Street, pack for the weather and book a ride (roadmap items 121–123, 128 and 741–745). The town map and the pretend map app are in ui-town-map.js. |
+| [ui-town-map.js](../src/ui-town-map.js) | The town map and the pretend map app (roadmap items 129, 138 and 746–750). The street with its doors is in ui-street.js, and the ways between places are in town-map.js. |
 
 ### My rights and choices (`rights`)
 
@@ -880,7 +881,8 @@ A file named `ui-….js` draws screens. The others hold rules, words or pictures
 
 | File | What it is |
 | --- | --- |
-| [town-event-stories.js](../src/town-event-stories.js) | Two stories for each town event, in the engine's format. town-events.js reads them by event id. |
+| [town-event-stories.js](../src/town-event-stories.js) | Two or three stories for each town event, in the engine's format. town-events.js reads them by event id. |
+| [town-event-ways.js](../src/town-event-ways.js) | Two ways to go to some town events (roadmap items 757 and 760): the farmers market at a busy or a quiet hour, and the movie in the park on a dry night or in the rain. Loads with the event's own page. |
 | [story-paths-chapters.js](../src/story-paths-chapters.js) | More ways each chapter can go, and choices that carry into later chapters (roadmap items 216–245). `needs`, `unless` and `when` can read a flag that an earlier chapter set, so a story that was played another way opens other doors later. |
 | [chapters-more.js](../src/chapters-more.js) | Five more story series: riding the bus alone, a new friend, health, speaking up and a hospital stay (roadmap items 115–118 and 144). Same format as chapters.js, which joins them to its own list. |
 | [chapters-home.js](../src/chapters-home.js) | Two story series about home: a new person on my support team, and sharing an apartment with a friend. Same format as chapters-more.js, with the other ways to go (`or`, `needs`, `unless`, `when`) written right into each step. |

@@ -16,6 +16,19 @@ test("change a room by keyboard, find it again later, and open a tool from the r
   await d.locator(".room-edit summary").click(); await expect(gold).toHaveAttribute("aria-pressed","true");
   await press(d,"Recipes"); await expect(page.locator("dialog[open]").last()).toContainText("Recipes");
 });
+test("try a new look and put it back, see it in the evening and hear it in words (751–755)",async({page})=>{
+  await page.goto(url); await page.evaluate(()=>openApartment());
+  const d=page.getByRole("dialog",{name:"My apartment"}), said=d.locator(".room-said"), saved=()=>page.evaluate(()=>apartment.load(localStorage).living);
+  const before=await saved(), spot=()=>d.locator('[data-spot="album"]').evaluate(b=>b.style.left), left=await spot();
+  await d.locator(".room-edit summary").click(); await press(d,"Try a new look first"); await press(d,"Sofa on the right");
+  expect(await spot()).not.toBe(left); expect(await saved()).toEqual(before);
+  await press(d,"Put it back"); await expect(said).toContainText("back to how it was"); expect(await spot()).toBe(left);
+  await press(d,"Try a new look first"); await press(d,"Sofa on the right"); await press(d,"Keep this look"); await expect(said).toContainText("saved"); expect((await saved()).layout).toBe("right");
+  const light=d.getByRole("group",{name:"Light"}).last(), art=()=>d.locator(".room-picture svg").first().innerHTML();
+  await press(light,"Daylight"); const day=await art(); await press(light,"Evening"); expect((await art()).length).toBeGreaterThan(day.length); expect(await saved()).toEqual({...before,layout:"right"});
+  await press(d,"Tell me about my rooms"); await expect(d.locator(".room-tour")).toContainText("It’s on the right"); await press(d,"Next: Kitchen"); await expect(d.locator("h3")).toHaveText("Kitchen"); await expect(d.locator("h3")).toBeFocused();
+  await press(d,"Back to the picture"); await expect(d.locator(".room-picture")).toBeVisible();
+});
 test("no sound until Play is pressed, and every stop button stops it",async({page})=>{
   await page.goto(url); await page.evaluate(()=>openPlaceSounds());
   const d=page.getByRole("dialog",{name:"The sound of each place"}), words=d.locator(".noise-words");

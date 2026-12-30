@@ -112,7 +112,7 @@ In **Getting help**, try [I can’t find my group](https://practiceworld.onrende
 | **Make things** | Paint studio, comics, pictures and your own stories. **Make a mosaic**: pick one of six designs and color its twelve tiles. The gallery keeps up to twelve mosaics. Your photo album and stickers are here, too |
 | **Pets and garden** | **My garden** grows between visits. **Potted plants** grow right away: tap a pot to plant, water and pick, and offer some to Walt. **My pet** stays with you: tap your pet, the brush, the ball or the bed. It learns tricks and can go to pet school |
 | **Adventures** | Story chapters, a picnic, a market, the library and a live show. A day at the fair · A night of camping · Karaoke night · Fly a kite · A day at the pool |
-| **Go to town** | Walk down Main Street, go into 14 places, the town map, my apartment and this week's event |
+| **Go to town** | Walk down Main Street (Find my way has a flag, a place to walk to and a closed sidewalk to practice), go into 14 places, the town map, my apartment by day or in the evening, and this week's event |
 
 In [Karaoke night](https://practiceworld.onrender.com/#go=open:karaoke), choose **Just watch** to skip the list or **The hall** for a quieter spot. If you already signed up, **Not tonight** takes you off the list. You can stay with your friends without singing.
 

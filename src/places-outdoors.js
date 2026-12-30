@@ -793,6 +793,6 @@ const outdoorArt = (() => {
   /** The view through a window indoors. */
   const view = (phase = "day", season = "none") => sky(phase) + skyline(phase, season) + (season === "rain" ? grayed + rain : "");
   const shopKinds = Object.freeze({ cafe: 0, library: 1, store: 2, salon: 3, pets: 4, home: 5, bus: 6, center: 7 });
-  return { draw, layers, view, mix, shade, shopKinds, kinds: Object.keys(fronts), hours: Object.keys(hours) };
+  return { draw, layers, view, mix, shade, shopKinds, signs, kinds: Object.keys(fronts), hours: Object.keys(hours) };
 })();
 if (typeof module === "object" && module.exports) module.exports = outdoorArt;

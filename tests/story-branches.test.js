@@ -70,7 +70,7 @@ test("the map has a row for each step, never points up, and marks where you went
 });
 
 test("each town event story has three or more steps and endings, a choice that can go another way, and no dead branch",()=>{
-  assert.equal(eventStories.length,32);
+  assert.equal(eventStories.length,36);
   let later=0, remembers=0;
   for(const s of eventStories){
     const report=auditGraph(s), nodes=Object.values(s.nodes), known=new Set([...s.cast,...nodes.flatMap(n=>n.with||[])]);

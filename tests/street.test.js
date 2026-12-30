@@ -1,5 +1,5 @@
 "use strict";
-/** The walking street, people's days, weather, the map and rides (roadmap items 121–123, 127–129 and 138). */
+/** The walking street, people's days, weather, the map and rides (roadmap items 121–123, 127–129, 138 and 741–750). */
 const test=require("node:test");
 const assert=require("node:assert/strict");
 const S=require("../src/street.js"), P=require("../src/town-people.js"), W=require("../src/weather.js"), M=require("../src/town-map.js"), R=require("../src/ride-booking.js"), places=require("../src/town-places.js"), G=require("../src/game-sort.js"), props=require("../src/character-props.js");
@@ -56,4 +56,74 @@ test("a left-out ramp is never confirmed, and the ride home keeps its own time (
   const home=R.homeWindow(900);
   assert.deepEqual(home,{from:900,to:900+R.WINDOW});
   assert.notDeepEqual(home,R.pickup("clinic",600));
+});
+test("corners are the same from both sides, and the street says where it ends (743)",()=>{
+  /** Every corner met on the way, from one end to the other. */
+  const met=(from,step)=>{ const out=[]; let s={at:from}; for(let i=0;i<30;i++){ s=S.walk(s,step,"corner"); if(s.note==="end") return out; out.push(s.at); } return null; };
+  const last=S.doors.length-1, there=met(0,1), back=met(last,-1);
+  assert.ok(there&&back); assert.deepEqual([0,...there],[last,...back].reverse()); assert.equal(there.at(-1),last);
+  assert.ok(there.length<S.doors.length/2,"a corner is farther than a door");
+  // From the middle of a block, the next corner is never behind.
+  for(let at=1;at<last;at++){ assert.ok(S.walk({at},1,"corner").at>at); assert.ok(S.walk({at},-1,"corner").at<at); }
+});
+test("a flag and a goal stay while someone walks, turns and jumps (741, 744)",()=>{
+  const kept={at:3,mark:"cafe",goal:"gym"};
+  for(const s of [S.walk(kept,1),S.walk(kept,-1,"corner"),S.turn(kept),S.goTo(kept,"station"),S.goTo(kept,"nowhere"),S.detour(S.close(kept))]){ assert.equal(s.mark,"cafe"); assert.equal(s.goal,"gym"); }
+});
+test("turning around moves the doors to the other hand and names the next sign (742)",()=>{
+  S.doors.forEach((door,at)=>{
+    const ahead=S.around({at,face:1}), back=S.around(S.turn({at,face:1}));
+    assert.notEqual(ahead.side,back.side); assert.notEqual(ahead.way,back.way);
+    assert.equal(ahead.ahead,S.doors[at+1]?.id??null); assert.equal(back.ahead,S.doors[at-1]?.id??null);
+    assert.ok(S.signs[door.id],door.id+" has words for its sign"); assert.ok(A.sign(door.id),door.id+" has a sign to draw");
+  });
+  assert.equal(new Set(Object.values(S.signs)).size,S.doors.length);
+});
+test("the way to a door gets shorter with every step toward it, and says when it is behind (744)",()=>{
+  assert.equal(S.toGo({at:2}),null);
+  for(let at=0;at<S.doors.length;at++) S.doors.forEach((door,goal)=>{
+    const face=goal>=at?1:-1, far=S.toGo({at,face,goal:door.id});
+    assert.equal(far.count,Math.abs(goal-at)); assert.equal(far.doors.length,far.count);
+    if(!far.count) return;
+    assert.equal(far.doors.at(-1),door.id); assert.equal(far.behind,false); assert.equal(S.toGo({at,face:-face,goal:door.id}).behind,true);
+    assert.equal(S.toGo(S.walk({at,face,goal:door.id},face)).count,far.count-1);
+  });
+});
+test("nobody walks through a closed sidewalk, and going around gets past it (745)",()=>{
+  for(let at=0;at<S.doors.length;at++) for(const face of [1,-1]) for(const goal of [undefined,"bus","home","gym"]) for(const by of ["door","corner"]){
+    let s=S.close({at,face,goal}); const note=[at,face,goal,by].join(" ");
+    assert.ok(S.isClosed(s),note);
+    const way=s.at<=s.closed?1:-1, side=x=>x.at<=x.closed;
+    for(let i=0;i<S.doors.length&&s.note!=="closed";i++) s=S.walk(s,way,by);
+    assert.equal(s.note,"closed",note); assert.equal(side(s),way>0,note+": still on this side");
+    const past=S.detour(s); assert.notEqual(side(past),side(s),note); assert.equal(Math.abs(past.at-s.at),1); assert.equal(past.note,"around");
+    // Going back is always possible, unless the street ends there.
+    const back=S.walk(s,-way); assert.ok(back.note!=="closed",note);
+  }
+  assert.deepEqual(S.detour({at:4}),{at:4},"nothing to go around");
+});
+test("a stop on the way keeps the place someone was going to (746)",()=>{
+  for(const [from,stop,to] of [["home","bankbranch","gym"],["cafe","station","library"],["bus","home","theater"]]){
+    const plan=M.withStop(from,stop,to), at=plan.path.indexOf(stop);
+    assert.equal(plan.path[0],from); assert.equal(plan.path.at(-1),to); assert.ok(at>0); assert.ok(plan.stop);
+    assert.deepEqual(plan.path,[...M.way(from,stop),...M.way(stop,to).slice(1)]);
+    assert.equal(plan.steps.at(-1).at,to); for(const s of plan.steps) assert.doesNotMatch(s.text,/undefined|the my/);
+  }
+  // A stop where someone already is, where they are going, or nowhere, is no stop.
+  for(const stop of ["cafe","gym","","moon"]) assert.deepEqual(M.withStop("cafe",stop,"gym"),{path:M.way("cafe","gym"),steps:M.directions("cafe","gym"),stop:null});
+});
+test("two people can compare how far a place is, the same both ways (747)",()=>{
+  for(const a of S.doors) for(const b of S.doors) assert.equal(M.legs(a.id,b.id),M.legs(b.id,a.id),a.id+" "+b.id);
+  assert.equal(M.legs("cafe","cafe"),0); assert.ok(M.friends.length>=3);
+  for(const [name,home] of M.friends) assert.ok(P.names.includes(name)&&S.doors.some(d=>d.id===home),name);
+});
+test("the map key holds every place once, and a closer look shows each place in full (748, 749)",()=>{
+  assert.deepEqual(M.keys.flatMap(k=>k.places).sort(),S.doors.map(d=>d.id).sort());
+  const quarters=Object.keys(M.parts).filter(p=>p!=="all"), shown=new Set();
+  for(const part of quarters){
+    const [,right,down]=M.parts[part], here=S.doors.filter((_,i)=>M.inPart(i,part)); assert.ok(here.length>=4,part);
+    S.doors.forEach((d,i)=>{ if(!M.inPart(i,part)) return; shown.add(d.id); const p=M.place(i);
+      const x=p.x*M.ZOOM-right*(M.ZOOM-1)*100, y=p.y*M.ZOOM-down*(M.ZOOM-1)*100; assert.ok(x>8&&x<92&&y>8&&y<94,d.id+" in "+part+" "+x+","+y); });
+  }
+  assert.equal(shown.size,S.doors.length); assert.ok(S.doors.every((_,i)=>M.inPart(i,"all")));
 });

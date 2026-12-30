@@ -4,6 +4,16 @@ const url="http://127.0.0.1:8000/";
 /** Presses a button by its name. */
 const press=(dialog,name)=>dialog.getByRole("button",{name,exact:true}).click();
 
+test("go at a quiet hour, or to the hall when it rains (757, 760)",async({page})=>{
+  await page.goto(url); await page.evaluate(()=>openTownEvent("market"));
+  const market=page.getByRole("dialog",{name:"Farmers market"}), art=()=>market.locator(".role-scene").first().getAttribute("data-setting");
+  expect(await art()).toBe("marketbusy"); await press(market,"Quiet hour"); expect(await art()).toBe("marketquiet");
+  await expect(market.getByRole("button",{name:"Quiet hour"})).toBeFocused(); await expect(market).toContainText("only two stalls");
+  await press(market,"Paying at a stall"); expect(await art()).toBe("marketquiet"); await page.keyboard.press("Escape");
+  await page.evaluate(()=>openTownEvent("movie")); const movie=page.getByRole("dialog",{name:"Movie in the park"});
+  await expect(movie.getByRole("button",{name:"The movie moved inside"})).toHaveCount(0); await press(movie,"Rain"); await press(movie,"The movie moved inside"); await expect(movie).toContainText("full of wet coats");
+  await page.keyboard.press("Escape"); await page.evaluate(()=>openTownEvent("movie")); await press(movie,"Not today"); await expect(movie).toBeHidden();
+});
 test("the same choice can go another way on another day, and the map shows both endings",async({page})=>{
   await page.setViewportSize({width:360,height:780});
   await page.goto(url);

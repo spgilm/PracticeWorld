@@ -85,6 +85,59 @@ const townMap = (() => {
     const n = nameOf(id);
     return /^My /.test(n) ? "my " + n.slice(3) : "the " + (/^ID/.test(n) ? n : n[0].toLowerCase() + n.slice(1));
   };
+  /**
+   * The same way with a stop on it (746). The step at the stop names the place someone is really going to, so the stop
+   * never becomes the end. A stop that is the start or the goal isn't a stop.
+   */
+  function withStop(from, stop, to) {
+    if (index(stop) < 0 || stop === from || stop === to) return { path: way(from, to), steps: directions(from, to), stop: null };
+    const first = directions(from, stop).slice(0, -1),
+      then = directions(stop, to);
+    return {
+      path: [...way(from, stop), ...way(stop, to).slice(1)],
+      steps: [
+        ...first,
+        { text: "This is your stop: " + nameOf(stop) + ". Next you go to " + the(to) + ".", at: stop, stop: true },
+        ...then
+      ],
+      stop
+    };
+  }
+  /** How many places away two places are, walking the shortest way (747). */
+  const legs = (a, b) => Math.max(0, way(a, b).length - 1);
+  /** Friends to meet, each with a made-up place they start from (747). */
+  const friends = Object.freeze([
+    ["Nia", "gym"],
+    ["Walt", "bankbranch"],
+    ["Amina", "station"]
+  ]);
+  /** The map key (748): kinds of places. Every place is in one of them, and the first one's sign stands for the kind. */
+  const keys = Object.freeze([
+    { id: "food", name: "Food and shops", places: ["store", "cafe", "restaurant", "thrift", "salon"] },
+    { id: "health", name: "Health", places: ["urgentcare", "pharmacy", "gym"] },
+    { id: "travel", name: "Getting around", places: ["bus", "station", "rides"] },
+    { id: "papers", name: "Money and papers", places: ["bankbranch", "postoffice", "idoffice"] },
+    { id: "fun", name: "Things to do", places: ["theater", "library", "communitycenter", "center"] },
+    { id: "homes", name: "Homes", places: ["home", "apartmentoffice"] }
+  ]);
+  /** How much larger a part of the town is, and the parts (749): how far the picture moves left and up, in shares of the hidden part. */
+  const ZOOM = 1.75;
+  const parts = Object.freeze({
+    all: ["Whole town", 0, 0],
+    "top-left": ["Top left", 0, 0],
+    "top-right": ["Top right", 1, 0],
+    "bottom-left": ["Bottom left", 0, 1],
+    "bottom-right": ["Bottom right", 1, 1]
+  });
+  /** Whether a place can be seen in this part of the town. */
+  function inPart(i, part) {
+    if (part === "all" || !Object.hasOwn(parts, part)) return true;
+    const [, right, down] = parts[part],
+      { x, y } = place(i),
+      shown = 100 / ZOOM,
+      from = 100 - shown;
+    return x >= right * from && x <= right * from + shown && y >= down * from && y <= down * from + shown;
+  }
   /** A door just off the line, to practice a wrong turn. Null when there is none. */
   function wrongTurn(from, to) {
     const path = way(from, to);
@@ -117,6 +170,25 @@ const townMap = (() => {
       { id: "ride", name: "Ride service", minutes: Math.max(6, walk * 1), text: "Door to door. Book it the day before." }
     ];
   }
-  return { STOPS, index, nameOf, the, spot, place, next, way, directions, wrongTurn, options };
+  return {
+    STOPS,
+    ZOOM,
+    index,
+    nameOf,
+    the,
+    spot,
+    place,
+    next,
+    way,
+    directions,
+    withStop,
+    legs,
+    friends,
+    keys,
+    parts,
+    inPart,
+    wrongTurn,
+    options
+  };
 })();
 if (typeof module === "object" && module.exports) module.exports = townMap;

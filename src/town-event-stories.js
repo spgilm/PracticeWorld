@@ -1,5 +1,5 @@
 /**
- * town-event-stories.js — Two stories for each town event, in the engine's format. town-events.js reads them by event id.
+ * town-event-stories.js — Two or three stories for each town event, in the engine's format. town-events.js reads them by event id.
  * Every story branches for real (roadmap items 216–230): the same choice can go another way (`or`), an early choice comes
  * back later (`sets`, `when`, `needs`), and a later part can be another day, place or person (`time`, `at`, `with`).
  */
@@ -25,7 +25,7 @@ const townEventStories = (() => {
   });
   return Object.freeze({
     market: [
-      story("ev-market-pay", "Paying at a stall", "park", ["Mei"], {
+      story("ev-market-pay", "Paying at a stall", "marketbusy", ["Mei"], {
         start: n("Apples are $2 a bag. You have a $5 bill.", [
           c("Hand over the $5 and wait for change", "change", "Mei gives you your change and a smile.", {
             or: [or("change", "Mei is busy. She gives you some change and turns to the next person.", { sets: "short" })]
@@ -62,7 +62,7 @@ const townEventStories = (() => {
           ]
         })
       }),
-      story("ev-market-sample", "Trying a sample", "park", ["Kwame"], {
+      story("ev-market-sample", "Trying a sample", "marketbusy", ["Kwame"], {
         start: n("Kwame holds out some honey on a little stick. “Want to try it?”", [
           c("Say “Yes, please” and try it", "liked", "It’s sweet. Kwame says it comes from a farm nearby.", {
             or: [or("disliked", "It’s sticky and very sweet. You don’t like it much.")]
@@ -188,6 +188,51 @@ const townEventStories = (() => {
           apart: end("Andre doesn’t call for a few days. You can still say sorry. It’s not too late.", { time: "Later that week" })
         },
         "evening"
+      ),
+      story(
+        "ev-talent-late",
+        "Coming in late",
+        "street",
+        ["Nia", "Walt"],
+        {
+          start: n("The talent show has already started. Two acts are over. People are clapping.", [
+            c("Ask Nia “What comes next?”", "plan", "“Andre juggles. After that, two more acts,” whispers Nia."),
+            c("Stand at the back and look around", "plan", "Nia sees you. She holds up three fingers: three more acts."),
+            c("Go home, because I missed it", "door", "You turn around. Nia waves at you.")
+          ]),
+          door: n("“You’re not too late!” says Nia. “There are still three acts.”", [
+            c("Stay for one act", "seat", "“One is great,” says Nia."),
+            c("Say “Not tonight, thanks”", "home", "“Okay. See you around!” says Nia.")
+          ]),
+          plan: n("There’s a seat at the side and one in the middle of a row.", [
+            c("Sit at the side", "seat", "You sit down without anyone standing up."),
+            c("Wait for the clapping, then go to the middle", "seat", "Andre bows. People let you through."),
+            c("Stay at the back", "seat", "You can see everything, and you can leave when you want.")
+          ]),
+          seat: n("Andre finishes. Walt leans over. “Did you like the first singer?”", [
+            c("Say “I came in late. How was it?”", "told", "“She sang about her cat,” says Walt. He laughs."),
+            c("Say “I missed that one. I liked Andre!”", "told", "“Me too! He never dropped a ball,” says Walt."),
+            c("Say “Yes, very much”", "asked", "“Which song did you like best?” asks Walt.")
+          ]),
+          asked: n("You didn’t hear any song.", [
+            c("Say “I wasn’t here yet. I just said yes”", "told", "Walt smiles. “I do that too. Let me tell you about it.”"),
+            c("Say “I don’t know”", "told", "“They were all good,” says Walt. He looks back at the stage.")
+          ]),
+          told: n("“One more act,” whispers Nia.", [
+            c("Stay to the end", "stayed", "Everyone claps, and so do you."),
+            c("Leave now, between two acts", "left", "Walt moves his legs so you can get out.")
+          ]),
+          stayed: end(
+            "You saw the last three acts together. Nobody minds that you came late, and you enjoyed the part you were there for."
+          ),
+          left: end("You saw two acts, and that was enough for tonight. Nia waves. Leaving early is fine, too."),
+          home: end("You had a quiet evening. Next month you can come at the start, or in the middle again.", {
+            time: "Later that evening",
+            at: "home",
+            with: ["Player"]
+          })
+        },
+        "evening"
       )
     ],
     bowling: [
@@ -255,7 +300,45 @@ const townEventStories = (() => {
           at: "home",
           with: ["Player"]
         })
-      })
+      }),
+      story(
+        "ev-bowling-watch",
+        "Just watching",
+        "bowling",
+        ["Lena", "Ray"],
+        {
+          start: n("Your friend Lena is going to bowl. You came to watch, not to play.", [
+            c("Tell Ray “I’m here to watch”", "seat", "“Watching is free,” says Ray. “You don’t need shoes.”", {
+              or: [or("asked", "“Are you sure?” asks Ray. “It’s half price tonight.”")]
+            }),
+            c("Sit down behind Lena’s lane", "seat", "The chairs are soft. You can see all the pins."),
+            c("Ask Lena where I can sit", "seat", "Lena points on her board: “Here, next to my bag.”")
+          ]),
+          asked: n("Ray holds up a pair of shoes.", [
+            c("Say “Yes, I’m sure. Just watching”", "seat", "“Got it,” says Ray. He puts the shoes away."),
+            c("Shake my head and point to the chairs", "seat", "“Okay! Have a good time,” says Ray.")
+          ]),
+          seat: n("Lena knocks down nine pins. One is left.", [
+            c("Cheer", "turn", "Lena laughs and gives you a high five."),
+            c("Give her a thumbs-up", "turn", "Lena sees it and smiles."),
+            c("Hold her drink while she throws again", "turn", "Lena needs both hands. The last pin falls!")
+          ]),
+          turn: n("There’s an empty line on the screen. Lena’s board says, “Want a turn?”", [
+            c("Say “No, thanks. I like watching”", "end", "Lena nods and throws the next ball."),
+            c("Say “You take my turn”", "end", "Lena grins. She gets two turns in a row."),
+            c("Ask her to stop asking", "quiet", "Lena puts a hand on her heart. “Sorry,” says her board."),
+            c("Say “I’m going home now”", "early", "Lena waves with her free hand.")
+          ]),
+          early: end("You saw half of the game. Lena texts you: she won by four pins. You can leave when you want.", {
+            time: "Later",
+            at: "home",
+            with: ["Player"]
+          }),
+          quiet: end("Lena doesn’t ask again. You watch the rest of the game together, and it’s a good night."),
+          end: end("Lena wins by four pins. You never threw a ball, and you had a good time. Both are true.")
+        },
+        "evening"
+      )
     ],
     books: [
       story("ev-books-find", "Finding a book", "library", ["Priya"], {
@@ -338,6 +421,32 @@ const townEventStories = (() => {
           time: "A month later"
         }),
         later: end("The card is free any day. You can go back when you have what you need.")
+      }),
+      story("ev-books-swap", "A swap", "library", ["Ines"], {
+        start: n("Ines has a book about trains. It’s her own, not from the sale. You have a book about birds.", [
+          c("Ask “Do you want to swap?”", "look", "“Maybe,” says Ines. “Can I look at yours first?”", {
+            or: [or("no", "Ines holds her book tight. “No. I want to keep this one.”")]
+          }),
+          c("Ask “Can I look at your book?”", "look", "Ines hands it to you. She looks at your bird book."),
+          c("Offer her $1 for it", "no", "“It’s not for sale,” says Ines. “It’s mine.”")
+        ]),
+        look: n("You each look at the other one’s book. Nobody has said yes yet.", [
+          c("Ask “Is it a deal?”", "deal", "“Deal!” says Ines.", {
+            or: [or("no", "“No, I like mine better,” says Ines. She gives your book back.")]
+          }),
+          c("Give hers back. I want to keep mine", "kept", "“Okay,” says Ines. She gives you your bird book, too."),
+          c("Ask to swap for one week", "week", "“Good idea,” says Ines. You both write down the day.")
+        ]),
+        no: n("Ines said no. The train book is still hers, and the bird book is still yours.", [
+          c("Say “That’s okay”", "kept", "“Thanks for asking me,” says Ines."),
+          c("Ask Omar for a train book", "found", "Omar finds one on the sale table for $1."),
+          c("Ask her again and again", "tired", "Ines turns away. “I already said no.”")
+        ]),
+        deal: end("You both said yes, so now the books change owners. The train book is yours."),
+        week: end("You each lend a book. Next week they go back home.", { time: "A week later" }),
+        kept: end("Everyone keeps their own book. You can ask for a swap, and either of you can say no."),
+        found: end("Now you have a train book, and Ines has hers. You read them side by side."),
+        tired: end("Ines goes to another table. A no doesn’t need a reason. You can say sorry later.")
       })
     ],
     garden: [
@@ -850,6 +959,48 @@ const townEventStories = (() => {
           gohome: end("It’s quiet in the car. You and Lee pick a movie to watch at home next time.", { time: "On the way home" })
         },
         "night"
+      ),
+      story(
+        "ev-movie-rain",
+        "The movie moved inside",
+        "centerhall",
+        ["Amina", "Lee"],
+        {
+          start: n(
+            "It’s raining, so the movie is at the community center. The hall is full of wet coats.",
+            [
+              c("Ask Amina where to sit", "chairs", "“There are chairs in rows, and a rug in front,” says Amina."),
+              c("Ask where my wet coat goes", "chairs", "Lee shows you a rack by the door."),
+              c("Stop at the door for a moment", "door", "The lights are bright. It isn’t what you had in mind.")
+            ],
+            { season: "rain" }
+          ),
+          door: n("You planned a movie under the sky. This is different.", [
+            c("Give it ten minutes", "chairs", "Amina shows you a chair close to the door."),
+            c("Say “I’d rather go home”", "home", "“I get it,” says Amina. “It’s not the same.”"),
+            c("Tell Lee “I was looking forward to the park”", "chairs", "“Me too,” says Lee. “Let’s make the best of it.”")
+          ]),
+          chairs: n("The movie starts. It sounds much louder in here than outside.", [
+            c("Move to the back row", "stay", "It’s softer there, and nobody sits behind you."),
+            c("Ask Lee if they can turn it down", "stay", "Lee talks to the man with the remote. It gets a bit softer.", {
+              or: [or("loud", "“This is as low as it goes,” says the man.")]
+            }),
+            c("Leave after the first part", "home", "Lee walks you to the door. “Thanks for coming!”")
+          ]),
+          loud: n("It’s still too loud for you.", [
+            c("Put on my headphones and stay", "stay", "Now it’s fine."),
+            c("Ask if I can watch from the hallway", "hall", "Lee opens the door wide and puts a chair there."),
+            c("Say good night and go", "home", "“Good night! See you at the next one,” says Amina.")
+          ]),
+          hall: end("From the hallway you can still see the screen, and it’s quiet enough. You found your own spot."),
+          stay: end("The rain drums on the roof while you watch. It’s another kind of movie night, and it was a good one."),
+          home: end("You’re dry and warm at home. When a plan changes, you can pick again.", {
+            time: "Later",
+            at: "home",
+            with: ["Player"]
+          })
+        },
+        "evening"
       )
     ],
     chili: [

@@ -9,6 +9,8 @@ const photoAlbum = (() => {
   const settings = [
     "street",
     "blockparty",
+    "marketbusy",
+    "marketquiet",
     "park",
     "store",
     "cafe",

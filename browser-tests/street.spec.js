@@ -1,4 +1,4 @@
-/** Walking Main Street, packing, the map, the map app and a ride (roadmap items 121–123, 128, 129 and 138). */
+/** Walking Main Street, packing, the map, the map app and a ride (roadmap items 121–123, 128, 129, 138 and 741–750). */
 const {test,expect}=require("@playwright/test");
 test.use({storageState:{cookies:[],origins:[]},viewport:{width:390,height:844}});
 const url="http://127.0.0.1:8000/";
@@ -55,6 +55,34 @@ test("the map app gives a new way after a wrong turn, and works as a list",async
   await press(d,"Stop and look at the map");
   while(await d.getByRole("button",{name:"I walked there"}).isVisible()) await press(d,"I walked there");
   await expect(d.locator("h3")).toHaveText("You’re there!");
+});
+test("walk to a place past a closed sidewalk, and back to a flag (741–745)",async({page})=>{
+  await page.goto(url); await page.evaluate(()=>openStreet("cafe"));
+  const d=page.getByRole("dialog",{name:"Walk down Main Street"}), at=d.locator(".street-info h3"), trip=d.locator(".street-trip"), news=d.locator(".street-news");
+  await expect(trip).toBeHidden(); await d.locator(".street-help summary").click();
+  await press(d,"Put a flag on this door"); await expect(d.getByRole("button",{name:"Take the flag away"})).toBeVisible();
+  await d.getByLabel("Walk to").selectOption({label:"Restaurant"}); await expect(trip).toContainText("doors to the right");
+  await press(d,"Turn around"); await expect(trip).toContainText("Turn around"); await expect(d.locator(".street-around")).toContainText("on your right");
+  await press(d,"Turn around"); await press(d,"Practice a closed sidewalk");
+  // Walk until the sidewalk is closed, then go around it.
+  const around=d.getByRole("button",{name:"Cross and go around"});
+  for(let i=0;i<20&&!(await around.count());i++) await press(d,"Walk right");
+  await expect(news).toContainText("You can still get to the restaurant"); await around.click(); await expect(news).toContainText("crossed back"); await expect(at).toBeFocused();
+  while((await at.textContent())!=="Restaurant") await press(d,"Walk right");
+  await expect(trip).toContainText("You’re there"); await press(d,"Back to the café"); await expect(at).toHaveText("Café");
+});
+test("look closer, use the key, meet a friend and stop on the way (746–750)",async({page})=>{
+  await page.goto(url); await page.evaluate(()=>openTownMap("cafe"));
+  const d=page.getByRole("dialog",{name:"Town map"}), pins=d.locator(".map-pin");
+  await d.getByText("Look closer").click(); await press(d,"Bottom right"); await expect(d.getByRole("button",{name:"Bottom right"})).toBeFocused();
+  const few=await pins.count(); expect(few).toBeLessThan(12); await expect(d.locator(".street-door-list button")).toHaveCount(few); await expect(d.locator(".map-name")).toHaveCount(few);
+  await pins.first().click(); await press(d,"Back to the map"); await expect(pins).toHaveCount(few); await expect(d.locator(".map-pin.is-goal")).toHaveCount(1);
+  await press(d,"Show the whole town again"); await expect(pins).toHaveCount(20);
+  await d.getByText("Map key").first().click(); await press(d,"Health"); await expect(d.locator(".street-door-list button")).toHaveText(["Pharmacy","Gym","Urgent care"]);
+  await press(d,"Meet a friend"); await press(d,"Walt"); await expect(d).toContainText("Walt is at the bank"); await press(d,"Meet at the library"); await expect(d.locator(".task-say")).toContainText("You and Walt meet at the library");
+  await press(d,"Back to the map"); await d.locator('[data-pin="gym"]').click();
+  await d.getByLabel("Stop somewhere on the way").selectOption({label:"Pharmacy"}); await press(d,/On foot/);
+  const app=page.getByRole("dialog",{name:"Maps (pretend)"}); await app.locator("details summary").click(); await expect(app.locator("details")).toContainText("the pharmacy"); await expect(app.locator("details li").last()).toContainText("Gym");
 });
 test("book a ride, see the pick-up window and cancel it",async({page})=>{
   await page.goto(url); await page.evaluate(()=>openRideBooking());

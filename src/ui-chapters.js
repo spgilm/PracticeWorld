@@ -199,13 +199,36 @@ function openTownEvent(eventId) {
   dialog.addEventListener("close", stopSpeech, { once: true });
   const page = el("div");
   dialog.append(page);
+  // The way someone picked to go: a quieter hour, or the place it moved to in the rain (757, 760).
+  let way = "";
   /** The place, the people and what to join in with. */
   function home() {
-    const { scene, words } = storySpread(page);
-    scene.append(sceneWithPeople(event.setting, "role-scene", event.cast), el("p", event.blurb, "event-blurb"));
+    const { scene, words } = storySpread(page),
+      now = townEventWays.goingTo(event, way),
+      ways = townEventWays.ways[event.id],
+      clock = practiceSky.now(),
+      when = { phase: now.hour || clock.phase, season: now.sky || clock.season };
+    way = now.way;
+    scene.append(sceneWithPeople(now.setting, "role-scene", now.cast, when), el("p", now.blurb, "event-blurb"));
+    if (ways) {
+      const row = pickRow(
+        ways.name,
+        ways.list.map(w => [w.id, w.name]),
+        () => [way],
+        /** Shows the event this way: its picture, its words and its stories. */
+        v => {
+          way = v;
+          home();
+          page.querySelector('.event-ways [data-value="' + v + '"]').focus();
+          announce(ways.list.find(w => w.id === v).blurb);
+        }
+      );
+      row.classList.add("event-ways");
+      scene.append(el("h4", ways.name), row);
+    }
     const pick = el("div", undefined, "lesson-choices");
     // A button for each story at the event.
-    for (const s of event.stories)
+    for (const s of now.stories)
       pick.append(
         button(
           s.title,
@@ -220,6 +243,7 @@ function openTownEvent(eventId) {
         )
       );
     words.append(el("h3", "Things to do"), pick);
+    if (ways) words.append(button("Not today", () => dialog.close()));
     const past = T.recent(new Date()).filter(r => r.event.id !== event.id);
     if (past.length) {
       const box = el("details", undefined, "past-events");

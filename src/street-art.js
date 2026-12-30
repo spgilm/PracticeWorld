@@ -26,6 +26,13 @@ const streetArt=(()=>{
   });
   /** What to pass to outdoorArt for one block: its own kinds by number, and these by picture. */
   const block=ids=>ids.map(id=>shops[id]||outdoorArt.shopKinds[id]);
-  return {shops,block};
+  /** The picture on one door's sign, between x 44 and 88 and y 6 and 40. */
+  const sign=id=>shops[id]?.sign||outdoorArt.signs[outdoorArt.shopKinds[id]];
+  /** A flag on the roof of the door someone marked, so it can be seen from down the street. */
+  const flag=l("M0 40V0",ink,4)+p("M2 0L40 9L2 21Z","#ffd34d")+l("M2 0L40 9L2 21",ink,2);
+  /** The sidewalk is closed: a striped board and two cones. */
+  const barrier=r(-34,0,68,18,"#ffffff",3)+n(4,i=>p(`M${-30+i*17} 18L${-22+i*17} 0H${-13+i*17}L${-21+i*17} 18Z`,"#d9772b"))+r(-28,18,6,34,ink)+r(22,18,6,34,ink)+l("M-34 0H34V18H-34Z",ink,2.4)+
+    n(2,i=>`<g transform="translate(${i?52:-52} 22)">${p("M-5 0H5L12 26H-12Z","#d9772b")+r(-8,10,16,6,"#ffffff")+r(-16,26,32,5,ink,2)}</g>`);
+  return {shops,block,sign,flag,barrier};
 })();
 if(typeof module==="object"&&module.exports) module.exports=streetArt;

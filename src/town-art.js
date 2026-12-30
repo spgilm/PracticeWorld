@@ -10,6 +10,18 @@ const townArt=(()=>{
     pins:repeat(3,i=>at(i*12-12,i===1?-2:2,path("M-3 -14Q0 -19 3 -14Q4 -8 2 -5Q6 2 4 12H-4Q-6 2 -2 -5Q-4 -8 -3 -14Z",paper)+rect(-2.6,-7,5.2,2.4,"#d6503f"))),
     house:path("M-19 1L0 -17L19 1H13V16H-13V1Z",paper)+rect(-4,4,8,12,"#a86f4c")
   });
+  /** Market stalls: a striped roof on two posts, a table with a cloth and what is for sale. Each is [x, y, size, color, what]. */
+  const stalls=({repeat,rect,path,circle,oval,at,wood,paper,stroke},list)=>list.map(([x,y,size,color,what])=>at(x,y,
+    rect(8,14,7,132,wood)+rect(145,14,7,132,wood)+rect(14,88,132,54,color,4)+repeat(4,i=>path(`M${14+i*33} 90H${30+i*33}V142H${14+i*33}Z`,"#ffffff2e"))+rect(4,80,152,12,"#8a5a3c",3)+
+    [repeat(3,i=>path(`M${16+i*46} 80L${12+i*46} 62H${54+i*46}L${50+i*46} 80Z`,wood)+repeat(4,j=>circle(19+i*46+j*9.5,60-(j%2)*4,6,["#c9503f","#e8963a","#6fa35a"][i]))),
+     repeat(4,i=>oval(30+i*33,72,15,9,["#d69a52","#c48545"][i%2])+stroke(`M${24+i*33} 68L${28+i*33} 74M${31+i*33} 67L${35+i*33} 73`,"#8f5a2c",2)),
+     repeat(4,i=>rect(20+i*33,54,20,26,"#f2b84b",4)+rect(18+i*33,49,24,7,"#8a5a3c",2)+rect(23+i*33,62,14,9,paper,1)),
+     repeat(3,i=>rect(22+i*44,68,28,12,["#8fbcd0","#cd734b","#8f7fc0"][i],3)+repeat(3,j=>stroke(`M${28+i*44+j*8} 70V${62-(j%2)*4}`,"#4f8a49",2.4)+circle(28+i*44+j*8,60-(j%2)*4,6.5,["#f2b3c9","#ffd65a","#e2604f"][(i+j)%3])))][what]+
+    path("M-6 34L10 2H150L166 34Z",color)+repeat(4,i=>path(`M${26+i*32} 2H${42+i*32}L${46+i*35} 34H${28+i*35}Z`,paper))+repeat(5,i=>path(`M${-6+i*34.4} 34H${28.4+i*34.4}Q${28.4+i*34.4} 48 ${11+i*34.4} 48T${-6+i*34.4} 34Z`,i%2?paper:color)),size)).join("");
+  /** People farther away, as plain shapes with a bag. They have no faces, so nobody looks for someone they know. */
+  const shoppers=({rect,path,circle,at,stroke},list)=>list.map(([x,size],i)=>at(x,196,
+    rect(8,58,8,34,"#3b4a5c",3)+rect(20,58,8,34,"#3b4a5c",3)+path("M2 60V34Q2 20 18 20T34 34V60Z",["#7a5b9a","#2c736c","#b56d49","#526e8f","#a35b3b"][i%5])+circle(18,9,9.500,["#8f5f45","#e2b18d","#694332","#c99572","#a8714f"][i%5])+path("M8 8Q8 -3 18 -3T28 8Q18 3 8 8Z",["#2a2422","#815c43","#1f1a1a","#d9d4ce","#332c39"][i%5])+
+    rect(34,52,14,18,"#e9d3ad",2)+stroke("M37 52Q41 44 45 52","#8a5a3c",2),size)).join("").replaceAll("9.500","9.5");
   const rooms={
     // Racks of clothes, shelves of odds and ends, and a changing room with a curtain.
     thriftstore:({repeat,rect,path,circle,at,tileFloor,base,ink,wood,paper,gold})=>base+tileFloor("#e2d8c8","#cfc2ad")+rect(0,0,720,213,"#f1e6d6")+
@@ -152,7 +164,11 @@ const townArt=(()=>{
       rect(26,24,206,100,wood,6)+rect(33,31,192,86,"#2d4a4a",3)+repeat(3,i=>at(66+i*62,74,oval(0,8,25,9,"#ffffff")+[path("M-17 5Q-12 -14 0 -14T17 5Z","#e8b05c")+circle(-6,-4,2.4,"#c9503f")+circle(5,-7,2.4,"#6fa35a"),oval(0,2,16,8,"#c98b4b")+stroke("M-8 0Q0 -8 8 0","#8a5a3c",2.6),path("M-16 5Q-14 -10 0 -8T16 5Z","#6fa35a")+circle(-5,-3,4,"#e2604f")+circle(6,-2,4,"#e2604f")][i]))+
       frame(404,42,74,60,rect(0,0,64,50,"#f7c9a0")+circle(22,20,9,"#e2604f")+path("M0 50Q18 26 38 40T64 30V50Z","#4f7a6a"))+frame(622,36,62,74,rect(0,0,52,64,"#dfeae4")+at(26,36,symbols.leaf,1.1))+
       booth(272)+booth(494)+[375,597].map(x=>pendant(x,82,"#d98b3a",dark)).join("")+
-      path("M52 206H132L124 292H60Z","#8a5a3c")+rect(44,196,96,13,wood,4)+at(92,250,symbols.cup)+path("M62 196L74 176H118L124 196Z",paper)+stroke("M80 184H110M78 190H114","#9fb0bd",2.6)+circle(126,188,6,gold)+at(4,196,plant(),.66); }
+      path("M52 206H132L124 292H60Z","#8a5a3c")+rect(44,196,96,13,wood,4)+at(92,250,symbols.cup)+path("M62 196L74 176H118L124 196Z",paper)+stroke("M80 184H110M78 190H114","#9fb0bd",2.6)+circle(126,188,6,gold)+at(4,196,plant(),.66); },
+    // Farmers market in the park, when it is busy: four stalls and people with bags.
+    marketbusy:(tools,phase,season)=>outdoorArt.draw("park",phase,season)+stalls(tools,[[12,178,1,"#c9503f",0],[196,158,.72,"#3d6cb3",1],[414,158,.72,"#e0a434",2],[548,178,1,"#4f8a49",3]])+shoppers(tools,[[170,.8],[352,.7],[392,.74],[506,.8]]),
+    // The same market early in the day: fruit and honey, one other person and more room.
+    marketquiet:(tools,phase,season)=>outdoorArt.draw("park",phase,season)+stalls(tools,[[12,178,1,"#c9503f",0],[548,178,1,"#e0a434",2]])+shoppers(tools,[[424,.7]])
   };
   return {rooms,signs,kinds:Object.freeze(Object.keys(rooms))};
 })();

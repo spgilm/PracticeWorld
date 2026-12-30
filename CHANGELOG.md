@@ -14,6 +14,16 @@ The short version for visitors is the [What's new](https://practiceworld.onrende
 
 - **Write a letter.** Keep your reason private. Try a pretend reply and follow up on one request.
 
+- **Find my way on Main Street.** Put a flag on a door and go back to it in one press. Pick a place to walk to and see the signs on the way. Turn around, walk from corner to corner, and go around a closed sidewalk.
+
+- **The town map** has signs instead of small pictures. Look closer at a part of the town, light up one kind of place, compare two places to meet a friend, stop somewhere on the way, and print only your way.
+
+- **My apartment** is drawn new. See your rooms by day or in the evening, move the sofa, pick which of your paintings hangs on the wall, and try a new look before you keep it. Hear your rooms in words.
+
+- **Town events.** Go to the farmers market at a busy or a quiet hour. When it rains, the movie in the park moves inside. New stories: coming in late to the talent show, a swap at the book sale, and watching a friend bowl.
+
+- **Talk.** Your message stays in view while you scroll the board, and Move earlier points left.
+
 - **New drawings of people.** Everyone in town wears their own clothes now: Jordan’s gold stripes, Taylor’s blue vest, Rosa’s zigzag sweater. Some stand with a hand in a pocket or on a hip. In winter they dress warmly outdoors.
 
 - **New drawings of places.** Twenty rooms are drawn new, from the living room and the café to the clinic, the animal shelter and the movie theater. Signs show a picture of what the place is for.

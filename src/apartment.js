@@ -1,4 +1,7 @@
-/** apartment.js — My apartment (roadmap item 124): four rooms, what can be changed in each, and the pictures. Spots in a room open tools the app already has. */
+/**
+ * apartment.js — My apartment (roadmap items 124 and 751–755): four rooms, what can be changed in each, the pictures by day
+ * and in the evening, and each room in words. Spots in a room open tools the app already has.
+ */
 const apartment = (() => {
   "use strict";
   const KEY = "practiceworld.apartment.v1";
@@ -26,15 +29,16 @@ const apartment = (() => {
       name: "Living room",
       changes: [
         change("wall", wall[0], wall.slice(1)),
+        change("layout", "Where things are", ["middle", "right"]),
         change("sofa", "Sofa", strong),
         change("art", "Wall art", ["hills", "fish", "shapes", "mine", "none"]),
         change("rug", "Rug", [...strong, "none"]),
         change("extra", "In the corner", ["plant", "lamp", "guitar", "none"])
       ],
       spots: [
-        spot("phone", "Practice phone", 30, 66, "openPracticePhone"),
-        spot("album", "Photo album", 52, 29, "openPhotoAlbum"),
-        spot("books", "Stories to play", 87, 29, "openChapters"),
+        spot("phone", "Practice phone", 21, 70, "openPracticePhone"),
+        spot("album", "Photo album", 49, 27, "openPhotoAlbum"),
+        spot("books", "Stories to play", 85, 27, "openChapters"),
         spot("door", "Go outside", 8, 48, "openStreet")
       ]
     },
@@ -85,6 +89,8 @@ const apartment = (() => {
     }
   });
   const names = Object.freeze({
+    middle: "Sofa in the middle",
+    right: "Sofa on the right",
     hills: "Hills",
     fish: "A fish",
     shapes: "Shapes",
@@ -105,14 +111,40 @@ const apartment = (() => {
     candle: "A candle"
   });
   const nameOf = id => colors[id]?.[0] || names[id] || id;
-  /** The saved choices, with anything unknown set back to the first option. */
-  const clean = raw =>
-    Object.fromEntries(
-      Object.entries(rooms).map(([id, room]) => [
-        id,
-        Object.fromEntries(room.changes.map(c => [c.id, c.options.includes(raw?.[id]?.[c.id]) ? raw[id][c.id] : c.options[0]]))
-      ])
-    );
+  /**
+   * The saved choices, with anything unknown set back to the first option. `painting` in the living room is the id of the
+   * painting on the wall (753), or empty for the newest one.
+   */
+  const clean = raw => {
+    const home = Object.fromEntries(
+        Object.entries(rooms).map(([id, room]) => [
+          id,
+          Object.fromEntries(room.changes.map(c => [c.id, c.options.includes(raw?.[id]?.[c.id]) ? raw[id][c.id] : c.options[0]]))
+        ])
+      ),
+      painting = raw?.living?.painting;
+    home.living.painting = typeof painting === "string" ? painting.slice(0, 80) : "";
+    return home;
+  };
+  /**
+   * Which of someone's own paintings hangs on the wall. Null means there is none to hang: they have none, or the one they
+   * picked is gone. Another painting never takes its place by itself.
+   */
+  const paintingOf = (home, paintings) =>
+    (home.living.painting ? paintings.find(p => p.id === home.living.painting) : paintings[0]) || null;
+  /** Where the living room's things stand in each layout (751): the left edge of each, in the picture's units. */
+  const places = Object.freeze({
+    middle: { sofa: 206, art: 283, shelf: 546, table: 112, extra: 600, me: 508 },
+    right: { sofa: 410, art: 487, shelf: 132, table: 150, extra: 312, me: 232 }
+  });
+  /** The spots of a room, on the things as they stand now. In the living room they move along with the furniture. */
+  function spotsOf(id, choices) {
+    if (id !== "living") return rooms[id].spots;
+    const p = places[choices.layout] || places.middle,
+      /** A place across the picture, in percent. */
+      across = { phone: p.table + 39, album: p.art + 68, books: p.shelf + 64 };
+    return rooms.living.spots.map(s => (across[s.id] ? { ...s, x: Math.round((across[s.id] / 720) * 100) } : s));
+  }
   /** The apartment as it was left, or a new one. */
   const load = storage => {
     try {
@@ -156,14 +188,15 @@ const apartment = (() => {
         .join("")
     );
   };
-  /** The empty room: a wall and a floor. */
+  /** The empty room: a wall with a light skirting board, and a floor of boards that run toward the back. */
   const shell = (wall, floor) =>
     r(0, 0, 720, 280, wall) +
-    r(0, 0, 720, 14, shade(wall, 0.35)) +
-    r(0, 268, 720, 14, shade(wall, 0.55)) +
-    r(0, 280, 720, 120, floor) +
-    n(6, i => l(`M${i * 120 - 40} 280L${i * 160 - 160} 400`, shade(floor, -0.12), 2)) +
-    l("M0 326H720", shade(floor, -0.12), 2);
+    r(0, 0, 720, 12, shade(wall, 0.35)) +
+    r(0, 278, 720, 122, floor) +
+    n(11, i => p(`M${i * 72 - 1} 280H${i * 72 + 1}L${i * 98 - 128} 400H${i * 98 - 131}Z`, shade(floor, -0.13))) +
+    r(0, 262, 720, 18, "#f8f2e7") +
+    r(0, 262, 720, 2, "#ffffff") +
+    r(0, 278, 720, 4, ink, 0, ' opacity=".2"');
   /** A window with its frame and cross bars; `view` is what is outside, or plain sky. */
   const windowPane = (x, y, w, h, view) =>
     r(x - 8, y - 8, w + 16, h + 16, "#ffffff", 4) +
@@ -178,11 +211,12 @@ const apartment = (() => {
       p("M30 60Q-10 40 4 8Q36 22 32 56Q18 6 42 0Q56 24 36 58Q46 20 72 26Q70 54 34 64", "#2f7a5c") + p("M10 60H60L52 112H18Z", "#cd734b"),
       k
     );
+  /** What stands in the corner, between x 0 and 100. */
   const extras = {
-    plant: plant(604, 176, 1.25),
-    lamp: l("M640 326V150", "#5a4a3a", 7) + p("M600 152H680L664 96H616Z", "#f6e3a6") + o(640, 330, 30, 7, "#5a4a3a"),
+    plant: plant(6, 176, 1.25),
+    lamp: l("M46 326V150", "#5a4a3a", 7) + p("M6 152H86L70 96H22Z", "#f6e3a6") + o(46, 330, 30, 7, "#5a4a3a"),
     guitar: at(
-      618,
+      20,
       150,
       '<g transform="translate(30 106) scale(.42)">' +
         p(
@@ -199,6 +233,8 @@ const apartment = (() => {
     none: ""
   };
   const arts = {
+    // The frame of a painting that is gone. It waits for another one.
+    gone: r(0, 0, 120, 84, "#f4f1ea") + l("M60 28V56M46 42H74", "#8b97a3", 6),
     mine: r(0, 0, 120, 84, "#ffffff") + p("M44 30L60 46L76 30L82 36L66 52L82 68L76 74L60 58L44 74L38 68L54 52L38 36Z", "#dfe6ee"),
     hills: r(0, 0, 120, 84, "#cfe6ee") + o(92, 22, 10, 10, "#ffd98a") + p("M0 62L34 26L62 54L86 36L120 66V84H0Z", "#5d8f86"),
     fish:
@@ -215,62 +251,104 @@ const apartment = (() => {
       p("M20 74L58 14L74 74Z", "#edc461", ' opacity=".86"')
   };
   const draw = {
-    /** The living room with the chosen wall, sofa and light. `painting` is a picture the person painted. */
-    living: (h, sky, painting) =>
-      shell(hex(h.wall), "#c9a27c") +
-      at(
-        0,
-        0,
-        r(26, 96, 86, 184, "#6d4232", 4) +
-          r(36, 108, 66, 72, "#8a5a3c", 3) +
-          r(36, 190, 66, 80, "#8a5a3c", 3) +
-          o(100, 196, 5, 5, "#e6bd55")
-      ) +
-      (h.art === "none"
-        ? ""
-        : r(312, 62, 136, 100, dark, 3) +
-          (h.art === "mine" && painting
-            ? `<svg x="320" y="70" width="120" height="84" viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice">${painting}</svg>`
-            : at(320, 70, arts[h.art]))) +
-      (h.rug === "none"
-        ? ""
-        : o(330, 356, 230, 32, hex(h.rug)) + o(330, 356, 196, 24, shade(hex(h.rug), 0.35)) + o(330, 356, 160, 17, hex(h.rug))) +
-      r(196, 196, 330, 92, hex(h.sofa), 26) +
-      r(180, 226, 60, 86, shade(hex(h.sofa), -0.14), 20) +
-      r(482, 226, 60, 86, shade(hex(h.sofa), -0.14), 20) +
-      r(232, 244, 260, 58, shade(hex(h.sofa), 0.14), 14) +
-      l("M362 246V300", shade(hex(h.sofa), -0.12), 3) +
-      r(210, 308, 14, 20, dark) +
-      r(498, 308, 14, 20, dark) +
-      at(262, 212, p("M0 6L44 0L50 44L6 50Z", "#f0c86a")) +
-      // Phone on a small table, and a bookshelf.
-      r(170, 300, 94, 10, wood, 4) +
-      r(180, 310, 8, 54, dark) +
-      r(246, 310, 8, 54, dark) +
-      r(202, 268, 28, 34, "#1f2d44", 5) +
-      r(206, 272, 20, 24, "#8fd0e0", 2) +
-      r(560, 60, 128, 112, wood, 4) +
-      n(
-        2,
-        /** The bookshelf: two shelves of books. */
-        k =>
-          r(568, 68 + k * 52, 112, 42, "#8f5f43") +
-          n(7, i =>
-            r(
-              572 + i * 15,
-              76 + k * 52 - (i % 3) * 3,
-              11,
-              34 + (i % 3) * 3,
-              ["#c9503f", "#e9b949", "#3d6cb3", "#4f8a49", "#8a5f9e"][(i + k) % 5],
-              1
-            )
+    /**
+     * The living room with the chosen colors, layout and things. `sky` is what shows through the glass in the door, and
+     * `painting` the picture the person painted, or null when the one they picked is gone.
+     */
+    living: (h, sky, painting) => {
+      const at0 = places[h.layout] || places.middle,
+        sofa = hex(h.sofa),
+        art = h.art === "mine" ? (painting ? "" : painting === null ? arts.gone : arts.mine) : arts[h.art];
+      return (
+        shell(hex(h.wall), "#c9a27c") +
+        // The door, with a window in it.
+        r(20, 88, 92, 192, "#f8f2e7", 5) +
+        r(27, 95, 78, 185, "#6d4232", 3) +
+        `<svg x="38" y="108" width="56" height="66" viewBox="270 60 100 118" preserveAspectRatio="xMidYMid slice">${sky || r(270, 60, 100, 118, "#a9d8ec")}</svg>` +
+        l("M66 108V174M38 141H94", "#8a5a3c", 4) +
+        r(38, 188, 56, 80, "#8a5a3c", 3) +
+        o(97, 196, 5, 5, "#e6bd55") +
+        (h.art === "none"
+          ? ""
+          : at(
+              at0.art,
+              44,
+              r(4, 5, 136, 100, ink, 3, ' opacity=".16"') +
+                r(0, 0, 136, 100, dark, 3) +
+                (art
+                  ? at(8, 8, art)
+                  : `<svg x="8" y="8" width="120" height="84" viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice">${painting}</svg>`)
+            )) +
+        // Two shelves of books on the wall.
+        at(
+          at0.shelf,
+          44,
+          n(
+            2,
+            k =>
+              r(0, 52 + k * 56, 128, 9, wood, 3) +
+              n(8, i =>
+                r(
+                  7 + i * 14,
+                  (i % 3) * 4 + k * 56 + 10,
+                  11,
+                  42 - (i % 3) * 4,
+                  ["#c9503f", "#e9b949", "#3d6cb3", "#4f8a49", "#8a5f9e"][(i + k * 2) % 5],
+                  1
+                )
+              )
           )
-      ) +
-      extras[h.extra],
+        ) +
+        (h.rug === "none"
+          ? ""
+          : at(
+              at0.sofa - 206,
+              0,
+              o(352, 350, 226, 36, hex(h.rug)) + o(352, 349, 200, 28, shade(hex(h.rug), 0.4)) + o(352, 348, 172, 21, hex(h.rug))
+            )) +
+        // The phone on its small table.
+        at(
+          at0.table,
+          0,
+          r(0, 288, 78, 9, wood, 4) +
+            r(8, 297, 7, 52, dark) +
+            r(63, 297, 7, 52, dark) +
+            r(26, 254, 28, 35, "#1f2d44", 5) +
+            r(30, 258, 20, 25, "#8fd0e0", 2)
+        ) +
+        // The sofa: back, seat, arms and two cushions.
+        at(
+          at0.sofa,
+          0,
+          r(18, 176, 254, 106, sofa, 24) +
+            r(30, 188, 112, 74, shade(sofa, 0.1), 16) +
+            r(148, 188, 112, 74, shade(sofa, 0.1), 16) +
+            r(24, 238, 242, 44, shade(sofa, 0.24), 13) +
+            r(143, 240, 4, 40, shade(sofa, 0.06)) +
+            r(16, 274, 258, 32, shade(sofa, -0.2), 10) +
+            r(0, 212, 42, 96, sofa, 18) +
+            r(4, 216, 34, 30, shade(sofa, 0.12), 14) +
+            r(248, 212, 42, 96, sofa, 18) +
+            r(252, 216, 34, 30, shade(sofa, 0.12), 14) +
+            r(16, 306, 13, 17, dark, 3) +
+            r(261, 306, 13, 17, dark, 3) +
+            p("M52 198L100 191L108 238L60 246Z", "#f0c86a") +
+            l("M60 206L100 230M96 200L66 236", "#d08f4b", 3) +
+            p("M196 192L240 200L232 246L188 238Z", "#e2785f")
+        ) +
+        at(at0.extra, 0, extras[h.extra])
+      );
+    },
     /** The kitchen. */
-    kitchen: h =>
+    kitchen: (h, sky) =>
       shell(hex(h.wall), "#d9cfc0") +
-      windowPane(392, 58, 150, 92) +
+      windowPane(
+        392,
+        58,
+        150,
+        92,
+        sky && at(392, 58, `<svg width="150" height="92" viewBox="230 60 240 147" preserveAspectRatio="xMidYMid slice">${sky}</svg>`)
+      ) +
       r(40, 70, 110, 86, "#fffdf4", 3) +
       n(4, i => r(56, 88 + i * 15, 60 - i * 8, 5, "#9fb0bd") + r(126, 86 + i * 15, 9, 9, i < 2 ? "#4f8a49" : "#dfe6ee", 2)) +
       r(180, 34, 190, 96, hex(h.cabinets), 4) +
@@ -313,7 +391,13 @@ const apartment = (() => {
     /** The bedroom. */
     bedroom: (h, sky) =>
       shell(hex(h.wall), "#c4a587") +
-      windowPane(46, 58, 120, 110, sky) +
+      windowPane(
+        46,
+        58,
+        120,
+        110,
+        sky && `<svg x="46" y="58" width="120" height="110" viewBox="250 40 200 183" preserveAspectRatio="xMidYMid slice">${sky}</svg>`
+      ) +
       p("M30 44Q66 110 40 190H28V44ZM182 44Q146 110 172 190H186V44Z", shade(hex(h.bed), 0.45)) +
       l("M22 44H192", dark, 6) +
       o(440, 96, 30, 30, "#ffffff") +
@@ -406,6 +490,73 @@ const apartment = (() => {
       p("M596 238Q606 208 630 224Q646 202 668 222L676 238Z", "#8fbcd0") +
       p("M620 226Q640 214 652 232Z", "#e0a434")
   };
-  return { KEY, colors, rooms, nameOf, clean, load, save, draw };
+  /** Where the light comes from in the evening: across, down and how far it reaches. */
+  function lampsOf(id, h) {
+    if (id === "living") return h.extra === "lamp" ? [[(places[h.layout] || places.middle).extra + 46, 130, 150]] : [[360, 0, 230]];
+    if (id === "bedroom")
+      return h.light === "lamp"
+        ? [[522, 206, 130]]
+        : h.light === "moon"
+          ? [[545, 180, 110]]
+          : [
+              [260, 50, 90],
+              [420, 60, 90],
+              [560, 50, 80]
+            ];
+    return id === "kitchen" ? [[300, 0, 230]] : [[331, 62, 150]];
+  }
+  /**
+   * The evening over a room (752): everything a little darker, and a warm light around the lamps. The room itself is drawn
+   * the same way, so wall and furniture keep their colors.
+   */
+  const evening = (id, h) =>
+    r(0, 0, 720, 400, "#16213f", 0, ' opacity=".28"') +
+    lampsOf(id, h)
+      .map(([x, y, far]) => o(x, y, far, far, "#ffd98a", ' opacity=".18"') + o(x, y, far * 0.62, far * 0.62, "#ffe6a8", ' opacity=".26"'))
+      .join("");
+  /**
+   * A room in words (755): every choice in a short sentence, with the places someone left empty on purpose.
+   * @param {string} id Which room.
+   * @param {object} h The choices in it.
+   * @param {boolean} hung Whether a painting of their own is on the wall.
+   */
+  function describe(id, h, hung) {
+    /** "sage green", for a sentence. */
+    const low = v => nameOf(v).toLowerCase(),
+      lines = ["The walls are " + low(h.wall) + "."];
+    if (id === "living")
+      lines.push(
+        "The sofa is " + low(h.sofa) + (h.layout === "right" ? ". It’s on the right." : ". It’s in the middle."),
+        h.art === "none"
+          ? "You left the wall empty."
+          : h.art === "mine"
+            ? hung
+              ? "Your own painting hangs on the wall."
+              : "A frame on the wall waits for a painting."
+            : "On the wall there’s a picture: " + low(h.art) + ".",
+        h.rug === "none" ? "There’s no rug." : "The rug is " + low(h.rug) + ".",
+        h.extra === "none" ? "You left the corner empty." : "In the corner there’s " + low(h.extra) + "."
+      );
+    if (id === "kitchen")
+      lines.push(
+        "The cabinets are " + low(h.cabinets) + ".",
+        h.counter === "none" ? "You left the counter empty." : "On the counter: " + low(h.counter) + ".",
+        "The towel is " + low(h.towel) + "."
+      );
+    if (id === "bedroom")
+      lines.push(
+        "The blanket is " + low(h.bed) + ".",
+        { lamp: "The light is a lamp.", string: "The lights are string lights.", moon: "The light looks like a moon." }[h.light],
+        h.friend === "none" ? "You left the bed empty." : "On the bed there’s " + low(h.friend) + "."
+      );
+    if (id === "bathroom")
+      lines.push(
+        "The shower curtain is " + low(h.curtain) + ".",
+        "The mat is " + low(h.mat) + ".",
+        h.shelf === "none" ? "You left the shelf empty." : "On the shelf there’s " + low(h.shelf) + "."
+      );
+    return lines;
+  }
+  return { KEY, colors, rooms, places, nameOf, clean, load, save, paintingOf, spotsOf, draw, evening, describe };
 })();
 if (typeof module === "object" && module.exports) module.exports = apartment;

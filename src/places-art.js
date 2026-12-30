@@ -85,7 +85,7 @@ const placeArt=(()=>{
  /** What a room that loads later draws with. */
  const tools={repeat,rect,path,circle,oval,at,tileFloor,plant,shelf,windowView,ink,wood,teal,paper,gold,covers,stroke,fade,symbols,sign,pinned,frame,shell,planks,curtain,pendant,seat,clock,monitor};
  /** The rooms in town-art.js. They come with stories and places in town, because few pages need them at the start. */
- const late=new Set(["thriftstore","trainstation","busride","breakroom","eyeclinic","ward","sortline","townhall","hotelroom","leasing","bowling","idoffice","postoffice","urgentcare","theater","kennel","mailroom","carwash","gym","restaurant"]);
+ const late=new Set(["thriftstore","trainstation","busride","breakroom","eyeclinic","ward","sortline","townhall","hotelroom","leasing","bowling","idoffice","postoffice","urgentcare","theater","kennel","mailroom","carwash","gym","restaurant","marketbusy","marketquiet"]);
  /** The inside of a place: floor, walls and the things that belong to that kind of place, lit for the time of day. */
  function inside(kind,phase,season){
   const dark=phase==="evening"||phase==="night";

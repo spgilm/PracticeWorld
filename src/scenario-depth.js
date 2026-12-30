@@ -495,6 +495,10 @@ ev-block-dance|social|A second person invites you to dance when you want to watc
 ev-bowling-shoes|service|The available rental shoes are not comfortable.|Return them before starting|Ask the desk for another size or arrangement
 ev-books-find|service|The book you wanted is checked out.|Look for another title or wait|Ask the librarian about reserving it
 ev-books-card|service|Your library card application needs another piece of information.|Keep track of what the desk asked for|Ask if there are accepted alternatives
+ev-talent-late|social|Next month you come late again, and the only free seat is in the middle of a row.|Wait for a break before going to the seat|Ask someone near the door where I can sit
+ev-bowling-watch|social|Your friend's team is one player short and asks you again.|Say whether I still want to only watch|Ask what they can do without another player
+ev-books-swap|social|A week after a swap you want your old book back.|Remember that the swap was a yes from both of us|Ask if they would swap back, and accept a no
+ev-movie-rain|access|The next outdoor movie is moved inside again an hour before it starts.|Decide again if I want to go|Ask if there is a quieter place to sit
 ev-garden-gloves|service|The replacement garden gloves don't fit.|Wait to do the task until it is safe|Ask the organizer for suitable gloves
 ev-repair-wait|service|The repair appointment may finish after the event closes.|Choose whether I can wait or return later|Ask the organizer about the next repair session
 ev-movie-loud|access|The volume increases again during the event.|Choose a quieter place or decide to leave|Ask staff about sound or accessible seating

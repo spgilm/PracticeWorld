@@ -148,7 +148,8 @@ const practiceLoader = (() => {
       "src/weather.js",
       "src/town-map.js",
       "src/ride-booking.js",
-      "src/ui-street.js"
+      "src/ui-street.js",
+      "src/ui-town-map.js"
     ],
     rights: ["src/voting.js", "src/decide.js", "src/home-choice.js", "src/letter-builder.js", "src/work-supports.js", "src/ui-rights.js"],
     kits: [
@@ -238,6 +239,7 @@ const practiceLoader = (() => {
     ],
     chapters: [
       "src/town-event-stories.js",
+      "src/town-event-ways.js",
       "src/story-paths-chapters.js",
       "src/chapters-more.js",
       "src/chapters-home.js",
@@ -326,7 +328,7 @@ const practiceLoader = (() => {
     player: ["storyPaths"],
     depth: ["storyPaths"],
     stories: ["resume", "player", "townArt", "storyPaths"],
-    chapters: ["player", "townArt", "storyPaths"],
+    chapters: ["player", "townArt", "storyPaths", "picks"],
     storyMaker: ["player", "linkCode"],
     phone: ["games", "talk"],
     jobTasks: ["games", "townArt"],

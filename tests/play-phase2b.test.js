@@ -5,6 +5,7 @@ const assert=require("node:assert/strict");
 const E=require("../src/engine.js");
 const chapters=require("../src/chapters.js");
 const events=require("../src/town-events.js");
+const going=require("../src/town-event-ways.js");
 const pets=require("../src/pet-care.js");
 const album=require("../src/album.js");
 const placesArt=require("node:fs").readFileSync(require("node:path").join(__dirname,"../src/places-art.js"),"utf8");
@@ -66,7 +67,7 @@ test("every week of a year maps to an in-season event, and event stories pass th
   }
   assert.equal(seen.size,events.events.length);
   for(const e of events.events){
-    assert.equal(e.stories.length,2,e.id);
+    assert.ok(e.stories.length>=2&&e.stories.length<=3,e.id);
     for(const s of e.stories){ assert.ok(E.validate(s),s.id); assert.ok(endings(s)>=2); }
     assert.ok(/case "/.test(placesArt)&&(placesArt.includes('case "'+e.setting+'"')||require("../src/town-art.js").kinds.includes(e.setting)||require("../src/places-outdoors.js").kinds.includes(e.setting)),e.id+" scene");
   }
@@ -103,4 +104,26 @@ test("the album keeps descriptions only, replaces repeats and holds the newest 2
   assert.deepEqual(album.photoFor("event-joined",{id:"talent"},look).setting,"street");
   assert.equal(album.photoFor("game-tried",{id:"memory"},look),null);
   for(const e of events.events) assert.ok(album.settings.includes(e.setting),e.id);
+});
+
+test("an event with two ways to go keeps its picture, words and stories together (757, 760)",()=>{
+  const known=new Set([...require("../src/town-art.js").kinds,...require("../src/places-outdoors.js").kinds,...[...placesArt.matchAll(/case "(\w+)"/g)].map(m=>m[1])]);
+  for(const [id,{name,list}] of Object.entries(going.ways)){
+    const event=events.find(id); assert.ok(event,id); assert.match(name,/\?$/); assert.equal(list.length,2);
+    assert.equal(new Set(list.map(w=>w.setting)).size,2,id+": the pictures differ");
+    for(const w of list){ const now=going.goingTo(event,w.id); assert.equal(now.way,w.id); assert.ok(known.has(w.setting),w.setting); assert.ok(now.stories.length,w.id); assert.ok(now.hour,w.id); for(const s of now.stories) assert.equal(s.setting,w.setting,s.id+" happens where the picture is"); }
+    // Every story of the event can be reached by one way or the other.
+    assert.deepEqual([...new Set(list.flatMap(w=>going.goingTo(event,w.id).stories.map(s=>s.id)))].sort(),event.stories.map(s=>s.id).sort());
+    assert.equal(going.goingTo(event,"nonsense").way,list[0].id);
+  }
+  // Without two ways, the event is what Home says it is.
+  const plain=events.find("books"), now=going.goingTo(plain); assert.deepEqual([now.setting,now.cast,now.blurb,now.stories],[plain.setting,plain.cast,plain.blurb,plain.stories]);
+});
+test("a no in a story stays a no: the swap, the lane and the way home (756, 758, 759, 760)",()=>{
+  const story=id=>events.events.flatMap(e=>e.stories).find(s=>s.id===id);
+  /** Every ending someone can get to from this step. */
+  const from=(s,id,out=new Set())=>{ const node=s.nodes[id]; if(node.end) return out.add(id); for(const ch of node.choices) for(const next of [ch.next,...(ch.or||[]).map(o=>o.next)]) from(s,next,out); return out; };
+  const swap=story("ev-books-swap"); assert.ok(!from(swap,"no").has("deal"),"after a no, the books never change owners"); assert.ok(from(swap,"look").has("deal")&&from(swap,"look").has("kept"));
+  const lane=story("ev-bowling-watch"); for(const node of Object.values(lane.nodes)) for(const ch of node.choices||[]) assert.doesNotMatch(ch.label,/^(Bowl|Throw|Play|Take a turn)/,"watching never turns into playing");
+  for(const id of ["ev-talent-late","ev-movie-rain"]) assert.ok(from(story(id),"start").has("home"),id+": someone can go home");
 });

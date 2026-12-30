@@ -53,7 +53,11 @@ const DEEP={
   "my-pet-chosen":[["openMyPet"],"Choose rabbit"],
   "mosaic-designs":[["openMosaic"],".mosaic-designs summary","Boat",".mosaic-designs summary","Show me an idea"],
   "potted-basket":[["openPottedPlants"],".hobby-keys summary",'[data-plant="mint"]','[data-plant="mint"]','[data-plant="mint"]','[data-plant="mint"]'],
-  "bowling-friend":[["openBowling"],"Me and Morgan"]
+  "bowling-friend":[["openBowling"],"Me and Morgan"],
+  "street-way":[["openStreet","park"],".street-help summary","Turn around","Practice a closed sidewalk"],
+  "map-closer":[["openTownMap"],'.map-looks [data-value="top-left"]'], "map-key":[["openTownMap"],'.map-looks [data-value="health"]'], "map-friend":[["openTownMap"],"Meet a friend"],
+  "room-try":[["openApartment","living"],"Evening",".room-edit summary","Try a new look first"], "room-tour":[["openApartment","kitchen"],"Tell me about my rooms"],
+  "event-quiet":[["openTownEvent","market"],"Quiet hour"], "event-rain":[["openTownEvent","movie"],"Rain"]
 };
 /** The Account window asks which ways to sign in are on. Answering here keeps it the same every time, with no wait. */
 const sameAccount=page=>page.route("**/auth/v1/settings",r=>r.fulfill({json:{external:{anonymous_users:true,google:false,email:true}}}));
