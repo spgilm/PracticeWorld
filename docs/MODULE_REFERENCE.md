@@ -84,7 +84,7 @@ A file named `ui-….js` draws screens. The others hold rules, words or pictures
 | [ui-hobby.js](../src/ui-hobby.js) | Puts people and pets into the hobby scenes from hobby-art.js, for the recreation, personal and market screens. Decorative: the same facts are always in the text and buttons below the picture. |
 | [ui-recreation.js](../src/ui-recreation.js) | Illustrated recreational activities and preference panel. Audio playback is explicitly requested, local and cancellable; movement effects respect reduced motion. |
 | [ui-cartoon.js](../src/ui-cartoon.js) | Original SVG stickers, portraits and illustrated welcome scenes. Authored artwork only; no user input is interpolated into markup. |
-| [ui-avatar.js](../src/ui-avatar.js) | One-category-at-a-time avatar editor. Drafts change preview only until explicitly applied; saving is voluntary and separate. |
+| [ui-avatar.js](../src/ui-avatar.js) | How the player looks, ready from the start: reads the saved look, wears it everywhere, and gives the hands in small pictures the same skin tone. The studio where it is changed loads when it opens (ui-avatar-studio.js). |
 | [ui-aac.js](../src/ui-aac.js) | The Talk board: one place to build and say a message, from any screen. It is in the first load, so it opens at once and works without internet. The message and words added "for now" stay in memory and clear with the session. |
 | [ui-print.js](../src/ui-print.js) | Print a clean paper sheet (a schedule, step cards, About me, a summary). Only the sheet prints; the app itself is hidden on paper. Pictures are given a moment to load first. @param {string} title Sheet heading. @param {Node[]} parts Content nodes. |
 | [ui-arrive.js](../src/ui-arrive.js) | A window opens from the picture that was tapped, so it's clear where it came from (roadmap item 105). Only the position and size move, for a quarter of a second. Nothing moves with reduced motion or in Quiet space. |
@@ -204,6 +204,12 @@ A file named `ui-….js` draws screens. The others hold rules, words or pictures
 | File | What it is |
 | --- | --- |
 | [ui-sticker-book.js](../src/ui-sticker-book.js) | The sticker book itself. It loads when someone opens it; earning stickers is in ui-stickers.js. |
+
+### The avatar studio (`avatarStudio`)
+
+| File | What it is |
+| --- | --- |
+| [ui-avatar-studio.js](../src/ui-avatar-studio.js) | The avatar studio: one part of the look at a time, beside a mirror. A draft changes only the mirror until the player chooses Use this avatar. Saving on this device is voluntary and separate. |
 
 ### Try a look, and check the voice (`comfort`)
 
@@ -694,7 +700,7 @@ A file named `ui-….js` draws screens. The others hold rules, words or pictures
 
 | File | What it is |
 | --- | --- |
-| [town-art.js](../src/town-art.js) | More rooms, added to places-art.js when stories load: a thrift store, a train station, the inside of a bus, a break room at work, an eye clinic, a hospital room, a recycling line and a town hall. |
+| [town-art.js](../src/town-art.js) | More rooms, added to places-art.js when stories or a place in town load: shops, offices, a gym, a restaurant, a hotel room and others that few pages need at the start. A new one also goes in the `late` list in places-art.js. |
 
 ### Main Street, the town map and rides (`street`)
 

@@ -23,6 +23,7 @@ const practiceDoors = (() => {
     personalRooms: ["openPersonal"],
     leisure: ["openLeisure"],
     stickerBook: ["openStickerBook"],
+    avatarStudio: ["openAvatarEditor"],
     comfort: ["openLookPreview", "openSoundCheck", "openMyTiles"],
     depth: ["openScenarioFollowup"],
     storyMaker: ["openStoryMaker", "openSharedStory"],

@@ -69,10 +69,8 @@ const pictureTiles=(()=>{
     const box=el("span",undefined,"launch-figure picture-figure");
     box.setAttribute("aria-hidden","true"); box.dataset.setting=setting;
     if(icon) box.append(icon);
-    // Some rooms load on demand (town-art.js).
-    const ready=/^(thriftstore|trainstation|busride|breakroom|eyeclinic|ward|sortline|townhall)$/.test(setting)?job=>practiceLoader.loadGroup("townArt").then(job,job):job=>job();
-    /** Draws the people and pets once the tile is near the screen and the drawing code is ready. */
-    whenNear(box,()=>ready(()=>{
+    /** Draws the people and pets once the tile is near the screen. */
+    whenNear(box,()=>{
       const crowd=people.filter(p=>!p.startsWith("pet:")), pets=people.filter(p=>p.startsWith("pet:"));
       const named=crowd.map(p=>{ const [name,doing]=p.split("/"); return doing?{name,doing}:name; });
       const scene=sceneWithPeople(setting,"picture-scene",named,{phase,season:practiceSky.now().season});
@@ -87,7 +85,7 @@ const pictureTiles=(()=>{
         holder.innerHTML=petCare.art(pet.slice(4),"older"); scene.append(holder);
       });
       box.append(scene);
-    }));
+    });
     return box;
   }
   /** Turns a button into a picture tile and keeps its action, name and data. */

@@ -56,7 +56,7 @@ Drawings of people and rooms are what players look at first, so each person and 
 - **The clothes themselves** are in `src/clothes.js`: tops, collars, legs, and laps for people who sit. A new top there also needs a line in `src/avatar.js`, so the player can choose it.
 - **Hands.** With two free hands, someone in town stands with a hand in a pocket, on a hip, or both together. A gesture or a thing to hold comes first, and an aid keeps its hand. In picture trips arms hang down, because the trip puts things in them.
 - **Winter.** Outdoors in the snow, neighbors wear long sleeves and cover their legs. The player’s own look never changes by itself.
-- **Rooms** are in `src/places-art.js` and `src/town-art.js`, 720 by 360. Start with `shell(wall, floor)`. Give a room its own wall color and two or three large things that say where you are, at the left (up to 260) and the right (from 570). People stand between them, so keep the middle calm.
+- **Rooms** are in `src/places-art.js`, 720 by 360. The ones that few pages need at the start are in `src/town-art.js` and load with stories and places in town. Until then such a room is an empty room, and it fills itself in. Put a new room there, and its name in the `late` list. Start with `shell(wall, floor)`. Give a room its own wall color and two or three large things that say where you are, at the left (up to 260) and the right (from 570). People stand between them, so keep the middle calm.
 - **A sign shows a picture** (`sign` and `symbols`), never a line that stands for words. Words aren’t drawn in rooms.
 - **The floor** goes on below the room in a picture trip. Its color is in `front()` in the same file, and `tests/rooms.test.js` compares the two.
 

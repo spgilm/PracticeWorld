@@ -12,14 +12,14 @@ const video=require("../src/video-store.js");
 const {stories,tracks,placeKinds}=require("../src/job-community.js");
 const day=require("../src/day.js");
 const events=require("../src/town-events.js");
-const art=require("node:fs").readFileSync(require("node:path").join(__dirname,"../src/places-art.js"),"utf8");
+const art=require("node:fs").readFileSync(require("node:path").join(__dirname,"../src/places-art.js"),"utf8"), laterRooms=require("../src/town-art.js").kinds;
 
 test("career cards: 27, each with 3+ skills, a drawn scene and links that exist",()=>{
   assert.equal(careers.cards.length,27);
   const eventStories=events.events.flatMap(e=>e.stories.map(s=>s.id));
   for(const c of careers.cards){
     assert.ok(c.skills.length>=3,c.id); assert.ok(c.day,c.id);
-    assert.ok(art.includes('case "'+c.setting+'"')||["street","park","garden","yard","bus"].includes(c.setting),c.id+" scene "+c.setting);
+    assert.ok(art.includes('case "'+c.setting+'"')||laterRooms.includes(c.setting)||["street","park","garden","yard","bus"].includes(c.setting),c.id+" scene "+c.setting);
     for(const t of c.links.track||[]) assert.ok(tracks.some(x=>x[0]===t),c.id+" track "+t);
     for(const s of c.links.story||[]) assert.ok(stories.some(x=>x.id===s)||eventStories.includes(s),c.id+" story "+s);
     for(const g of c.links.game||[]) assert.ok(["memory","find","route","sort","lemonade",...day.games.map(x=>x[0])].includes(g),c.id+" game "+g);
@@ -61,7 +61,7 @@ test("every track gives a valid workday with exactly one good choice per step",(
     for(const s of d.steps){ assert.equal(s.choices.filter(c=>c.good).length,1,t[0]+": "+s.prompt); assert.ok(s.why); }
     assert.equal(workday.summary(d,d.steps.map(s=>s.choices.findIndex(c=>c.good))).good,10);
   }
-  for(const s of ["hotelroom","kennel","carwash"]) assert.ok(placeKinds.includes(s)&&art.includes('case "'+s+'"'),s);
+  for(const s of ["hotelroom","kennel","carwash"]) assert.ok(placeKinds.includes(s)&&laterRooms.includes(s),s);
 });
 
 test("benefits: every fact has an official source and was checked in the last 12 months",()=>{

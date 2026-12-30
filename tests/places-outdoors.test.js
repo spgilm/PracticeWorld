@@ -58,7 +58,7 @@ test("every picture tile uses a scene and people that exist",()=>{
   const rows=[...block.matchAll(/\[("[^\]]+")\]/g)].map(m=>JSON.parse("["+m[1]+"]"));
   assert.ok(rows.length>40);
   for(const [setting,...people] of rows){
-    assert.ok(art.kinds.includes(setting)||hobby.kinds.includes(setting)||setting==="home"||inside.includes('case "'+setting+'"'),setting);
+    assert.ok(art.kinds.includes(setting)||hobby.kinds.includes(setting)||setting==="home"||require("../src/town-art.js").kinds.includes(setting)||inside.includes('case "'+setting+'"'),setting);
     for(const person of people.filter(p=>!p.startsWith("pet:"))){
       const [name,doing]=person.split("/");
       assert.match(cast,new RegExp("^\\s+"+name+": ?\\[","m"),name);

@@ -57,6 +57,7 @@ const practiceLoader = (() => {
     leisure: ["src/town-leisure.js", "src/ui-leisure.js"],
     personalRooms: ["src/ui-personal.js"],
     stickerBook: ["src/ui-sticker-book.js"],
+    avatarStudio: ["src/ui-avatar-studio.js"],
     comfort: ["src/ui-comfort.js"],
     // Big features. The first load holds only their doors (src/doors.js); the rest arrives when a door opens (item 194).
     search: ["src/search-index.js", "src/search-list.js", "src/ui-search.js"],

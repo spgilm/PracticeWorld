@@ -26,7 +26,7 @@ test("every photo is credited, free to use, and small",()=>{
 
 test("the app describes each photo the same way the credits do, and uses real places and routines",()=>{
   assert.deepEqual({...pack.alt},Object.fromEntries(credits.map(c=>[c.id,c.alt])));
-  const art=fs.readFileSync(path.join(root,"src/places-art.js"),"utf8");
+  const art=["src/places-art.js","src/town-art.js"].map(f=>fs.readFileSync(path.join(root,f),"utf8")).join("\n");
   for(const id of Object.keys(pack.alt)) assert.ok(art.includes('"'+id+'"')||art.includes(id+":"),id+" is not a scene");
   for(const [routine,photo] of Object.entries(pack.alias)){ assert.ok(day.find(routine)||outdoors.kinds.includes(routine),routine+" is not a routine or a place"); assert.ok(pack.alt[photo],routine+" → "+photo); }
   assert.equal(pack.find("bus"),"bus"); assert.equal(pack.find("movie"),"theater");

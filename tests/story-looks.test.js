@@ -41,9 +41,9 @@ test("every place, season and hour in the table can be drawn",()=>{
   for(const s of stories) assert.ok(engine.validate(s));
 });
 
-test("a picture tile waits for the rooms that load later",()=>{
-  const list=/ready=\/\^\(([\w|]+)\)\$\//.exec(fs.readFileSync(path.join(__dirname,"../src/ui-picture-tiles.js"),"utf8"))[1].split("|");
-  assert.deepEqual(list.sort(),Object.keys(rooms).sort());
+test("every room that loads later is on the list, so it never shows as a living room",()=>{
+  const list=/const late=new Set\((\[[^\]]+\])\)/.exec(inside)[1];
+  assert.deepEqual(JSON.parse(list).sort(),Object.keys(rooms).sort());
 });
 
 test("on the bus is on the bus, and at the stop is at the stop",()=>{

@@ -6,7 +6,7 @@ Sizes are what a visitor downloads: without comments, and after compression. The
 
 | At the start | Files | Size | Compressed |
 | --- | --- | --- | --- |
-| Scripts | 90 (joined into 4) | 638.3 KB | 204.9 KB |
+| Scripts | 90 (joined into 4) | 618.3 KB | 198.4 KB |
 | Styles | 12 (joined into 1) | 290.6 KB | 55.7 KB |
 
 | Group | Loads first | Files | Size | Compressed |
@@ -18,6 +18,7 @@ Sizes are what a visitor downloads: without comments, and after compression. The
 | **leisure** | – | [town-leisure.js](../src/town-leisure.js), [ui-leisure.js](../src/ui-leisure.js) | 11.5 KB | 3.7 KB |
 | **personalRooms** | – | [ui-personal.js](../src/ui-personal.js) | 8.4 KB | 3.0 KB |
 | **stickerBook** | – | [ui-sticker-book.js](../src/ui-sticker-book.js) | 1.1 KB | 0.6 KB |
+| **avatarStudio** | – | [ui-avatar-studio.js](../src/ui-avatar-studio.js) | 7.7 KB | 2.6 KB |
 | **comfort** | – | [ui-comfort.js](../src/ui-comfort.js) | 6.4 KB | 2.6 KB |
 | **search** | – | [search-index.js](../src/search-index.js), [search-list.js](../src/search-list.js), [ui-search.js](../src/ui-search.js) | 77.5 KB | 21.8 KB |
 | **linkCode** | – | [link-code.js](../src/link-code.js) | 1.2 KB | 0.6 KB |
@@ -87,7 +88,7 @@ Sizes are what a visitor downloads: without comments, and after compression. The
 | **petSchool** | – | [pet-school.js](../src/pet-school.js), [ui-pet-school.js](../src/ui-pet-school.js) | 9.3 KB | 3.8 KB |
 | **placeSounds** | picks, townArt | [place-sounds.js](../src/place-sounds.js), [ui-place-sounds.js](../src/ui-place-sounds.js) | 9.8 KB | 3.9 KB |
 | **apartment** | picks, paint | [apartment.js](../src/apartment.js), [ui-apartment.js](../src/ui-apartment.js) | 16.3 KB | 6.8 KB |
-| **townArt** | – | [town-art.js](../src/town-art.js) | 9.4 KB | 3.5 KB |
+| **townArt** | – | [town-art.js](../src/town-art.js) | 23.4 KB | 8.7 KB |
 | **street** | placeSounds, games, picks, stories, mainStreet | [street.js](../src/street.js), [street-art.js](../src/street-art.js), [town-people.js](../src/town-people.js), [weather.js](../src/weather.js), [town-map.js](../src/town-map.js), [ride-booking.js](../src/ride-booking.js), [ui-street.js](../src/ui-street.js) | 42.3 KB | 14.9 KB |
 | **rights** | picks, games, townArt, travelRoutes | [voting.js](../src/voting.js), [decide.js](../src/decide.js), [home-choice.js](../src/home-choice.js), [letter-builder.js](../src/letter-builder.js), [work-supports.js](../src/work-supports.js), [ui-rights.js](../src/ui-rights.js) | 39.2 KB | 13.7 KB |
 | **kits** | picks, games, townArt | [kit.js](../src/kit.js), [kits-home.js](../src/kits-home.js), [kits-town.js](../src/kits-town.js), [kits-people.js](../src/kits-people.js), [kits-health.js](../src/kits-health.js), [kits-work.js](../src/kits-work.js), [kits-phone.js](../src/kits-phone.js), [kits-support.js](../src/kits-support.js), [kits-choice.js](../src/kits-choice.js), [kit-areas.js](../src/kit-areas.js), [ui-kit-kinds.js](../src/ui-kit-kinds.js), [ui-kits.js](../src/ui-kits.js) | 197.0 KB | 61.8 KB |

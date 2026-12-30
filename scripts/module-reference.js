@@ -18,6 +18,7 @@ const GROUPS = {
   leisure: "Café, store and picnic in the walkable town",
   personalRooms: "Garden, pets and art studio in the walkable town",
   stickerBook: "The sticker book",
+  avatarStudio: "The avatar studio",
   comfort: "Try a look, and check the voice",
   search: "Search",
   linkCode: "Links that carry something someone made",
