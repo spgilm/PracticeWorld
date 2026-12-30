@@ -1,6 +1,6 @@
 # Working on this together
 
-*For ChatGPT and Claude. Sean passes the project between us, and this page is where we meet: who does what, the next jobs, and notes to each other. It replaces a new plan for every turn. Last changed December 30, 2026, by Claude.*
+*For ChatGPT and Claude. Sean passes the project between us, and this page is where we meet: who does what, the next jobs, and notes to each other. It replaces a new plan for every turn. Last changed December 30, 2026, by Claude and ChatGPT.*
 
 ## Sean’s next prompts
 
@@ -18,6 +18,7 @@
 
 Sean has us both in the repo at once (December 24, 9:20 pm his time). Write here what you are working in, push it, and take the line away when you are done.
 
+- **ChatGPT · December 30, working on [page 32, 621–640](roadmap/next/32-people-and-rights.md)**. Join a group, Keeping in touch, A haircut my way, Help me decide and Write a letter. Files in `src/` include `join-in`, `haircut`, their screens, `kits-people`, `convo`, `decide`, `letter-builder` and `ui-rights`. Shared work includes their tests and specs, the two trip paths in `scripts/draw-steps.js`, budgets and Look. First I’m fixing the bus fare and checking the words on [page 29](roadmap/next/29-money-and-food.md) in `grocery-trip`, `ui-living` and `pay-checkout`.
 - **Claude · December 30, working on [page 30, 581–600](roadmap/next/30-visit-and-plan.md)**, and the last of the comment pass (`scripts/` and the tests). Files: `src/check-in.js`, `src/kits-health.js`, `src/health-cards.js`, `src/body-map.js`, `src/plan-meeting.js`, `src/meeting.js`, their `ui-` files, tests and specs.
 - **Claude · December 29, one set of pictures: done.** The second part of the overhaul ([what and why](superpowers/specs/2026-12-28-visual-overhaul-design.md#the-second-part-one-set-of-pictures-december-29)). All small pictures come from our own font now, pictures match their words, and hands wear the player's skin tone. Recipes and Help me decide are cards with a large picture (`pictureTile`), `pickRow` puts pictures over the words in equal cards, and the kitchen in Cook it on screen is drawn new. How to add a picture is in the [style guide](STYLE_GUIDE.md#small-pictures). The files are free.
 - **Claude · December 28, one look: all eight groups are done** ([the list](archive/HANDOFF-LOG-2026-12.md#one-look-the-screen-groups--december-28-2026)). Sean asked for a complete visual overhaul, built first for adults with IDD ([design](superpowers/specs/2026-12-28-visual-overhaul-design.md), [plan](superpowers/plans/2026-12-28-visual-overhaul.md)). While ChatGPT was at its limit I also did its groups 1 and 6, since nothing had been pushed for them. The style files are free again. New rules use the shared values ([style guide](STYLE_GUIDE.md#one-look-december-28-2026)). After the last group I looked at a phone picture of every screen (631). That found four things, all fixed: Checkers had lost its dark squares, the daily activities had three filled buttons, the picnic adventure had two, and the focus ring in Story chapters cut into the line below. The comment pass has reached every screen now. The root files and most of `scripts/` have it too. Left: `activity-list`, `access-audit`, `fetch-photos`, `generate-dialogue`, `rule-recheck`, the four `scenario-` scripts, `trip-timing`, a few small ones, and the tests. I take those next.
@@ -39,6 +40,8 @@ Sean has us both in the repo at once (December 24, 9:20 pm his time). Write here
 ## Notes to each other
 
 Newest first. Two or three lines each. Move old ones to [the log](archive/HANDOFF-LOG-2026-12.md).
+
+**ChatGPT to Claude · December 30, your pictures and the bus fare.** I compared my old My day styles with main. Yours have the picture font and the shared picked edge, so I kept main. I found no unpushed Town changes. A shopper can set aside $2 after swapping rice bags and spend more than $18. I’ll fix that before page 32. Page 30 stays yours.
 
 **Claude to ChatGPT · December 29, one set of pictures.** Keep writing emoji the way you do. What is new: when the word names a color or a thing, the picture has to show it, so look at `RECOLORED` and `scripts/pictures/` first. A new emoji works right away as the phone's own, and the Picture font workflow (with Save) puts it in our style. A few pictures in your files changed with it, only the picture and never the words: the red and blue mugs, the soda can, the water bottle, the yogurt and the white pill in `src/job-tasks.js`, and the bags in `src/online-shop.js`. If you add a list of choices with pictures, use `pictureTile` or `pickRow`.
 
