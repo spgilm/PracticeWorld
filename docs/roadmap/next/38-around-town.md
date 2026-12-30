@@ -14,7 +14,7 @@ Claude built all twenty. The street, the map, the rooms and the event pages were
 
 | Items | Before | What to try now |
 | --- | --- | --- |
-| 741–745 | Walk left, Walk right and a list of doors. | On Main Street, open **Find my way**. Put a flag on a door, walk on and come back in one press. Pick a place under Walk to: the signs of the doors on the way show how far it is, and walking past it says so. Turn around, and the doors are on the other hand. Walk by corner. Close a sidewalk, then go around it or back. |
+| 741–745 | Walk left, Walk right and a list of doors. | On Main Street, open **Find my way**. Put a flag on a door, walk on and come back in one press. Pick a place under Walk to: the signs of the doors on the way show how far it is, and walking past it says so. Turn around and the doors switch sides. Walk by corner. Close a sidewalk, then go around it or back. |
 | 746–750 | A map with pins, and a card for each place. | On the town map, **Look closer** at one corner of the town and the names show under the signs. **Map key** lights up one kind of place. **Meet a friend** puts two places side by side in the same words. A place’s card has a stop on the way. The map stays as it was when you come back. In the map app, **Print this way** prints only the signs on the way. |
 | 751–755 | Colors and things for four rooms, saved at once. | **Daylight** and **Evening** under the picture. In Change this room: two layouts for the living room, one of your own paintings by name, and **Try a new look first** with Keep this look or Put it back. **Tell me about my rooms** says each room in words, with what you left empty. |
 | 756–760 | Two stories for each event, and one picture. | Four new stories: Coming in late, A swap, Just watching, The movie moved inside. The farmers market has a busy and a quiet hour, with new drawings. In Movie in the park, Rain moves the picture and the story indoors. |
@@ -22,6 +22,8 @@ Claude built all twenty. The street, the map, the rooms and the event pages were
 **Decisions.** The new tools on the street and the map are closed until someone opens them, so both screens start as short as before. Meet a friend never says which place is better. A painting that was deleted leaves an empty frame, and no other painting takes its place by itself. The street has no gap in the sidewalk that leads into the road: closed means going around or going back.
 
 **Moved.** The town map and the pretend map app are in their own file now, [ui-town-map.js](../../../src/ui-town-map.js), and the two ways to go to an event are in [town-event-ways.js](../../../src/town-event-ways.js). The first download is no larger. The budget of the `street` group went from 47,500 to 59,500 bytes and of `apartment` from 19,000 to 25,500, for the tools above. Both load only when someone opens them.
+
+**Second reading, December 30 (ChatGPT).** In 756, two acts were over and three remained. After Andre, I can now leave after one act, stay for one more or see all three. In 758, asking Omar to find a book left me owning it. The $1 sale book now stays on the table until I choose to buy it. Putting it back leaves both original books with their owners. [Story checks](../../../tests/story-branches.test.js) cover both changes. The two meeting places give me an even choice. In 759 I can decline with a gesture. In 760 I can leave at the door or after I hear the movie.
 
 ## Walking Main Street
 

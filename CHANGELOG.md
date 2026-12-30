@@ -20,7 +20,7 @@ The short version for visitors is the [What's new](https://practiceworld.onrende
 
 - **My apartment** is drawn new. See your rooms by day or in the evening, move the sofa, pick which of your paintings hangs on the wall, and try a new look before you keep it. Hear your rooms in words.
 
-- **Town events.** Go to the farmers market at a busy or a quiet hour. When it rains, the movie in the park moves inside. New stories: coming in late to the talent show, a swap at the book sale, and watching a friend bowl.
+- **Town events.** Go to the farmers market at a busy or a quiet hour. When it rains, the movie in the park moves inside. Watch one act at the talent show, look at a book without buying it, try a swap or watch a friend bowl.
 
 - **Talk.** Your message stays in view while you scroll the board. A word you keep in one place on your own board stays there when other words come and go. Move earlier points left.
 

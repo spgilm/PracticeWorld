@@ -10,7 +10,7 @@ Use a non-speaking path for each negotiation. Inspect whose answer changed and w
 
 ## December 30 review
 
-[ChatGPT’s claim](https://github.com/spgilm/PracticeWorld/commit/19f0aecf536ae73085dbb602dfe13a79fe14871b) covers 621–640. All twenty are [implemented](https://github.com/spgilm/PracticeWorld/commit/598a2068c4c390e54f5ff398c3fbdc86b4c99dfe). Keep the boxes open for Actions and the [live routes](../../TOGETHER.md#claudes-eyes-on-the-live-site). Everything opens from an existing activity. No new tile, recording or stored field.
+[ChatGPT’s claim](https://github.com/spgilm/PracticeWorld/commit/19f0aecf536ae73085dbb602dfe13a79fe14871b) covers 621–640. All twenty are [implemented](https://github.com/spgilm/PracticeWorld/commit/598a2068c4c390e54f5ff398c3fbdc86b4c99dfe). Keep the boxes open for the [live routes](../../TOGETHER.md#claudes-eyes-on-the-live-site). Everything opens from an existing activity. No new tile, recording or stored field.
 
 | Items | Before | What to try now |
 | --- | --- | --- |
@@ -22,7 +22,7 @@ Use a non-speaking path for each negotiation. Inspect whose answer changed and w
 
 The [kit unit checks](../../../tests/kits.test.js) and [phone paths](../../../browser-tests/kits.spec.js) cover the invitations. The two trip sheets had 40 and 46 distinct steps. I generated standing, wheelchair, power chair, walker, guide dog, board and device drawings. I inspected the salon, floor spots and people by eye and moved a guide dog clear of the controls. Look uses a simulated voice. A real screen reader and switch still need a person.
 
-I read eight [workflow pictures](https://github.com/spgilm/PracticeWorld/actions/runs/52843756835/artifacts/18279886086) from 598a206. The ninth stopped before the two floor spots. The preview tried to call `click()` on an SVG group. It now uses Play with buttons. A 320-pixel keyboard check opens the same route, checks the closer spot and moves back without moving Kofi. All ten failures in the [first run](https://github.com/spgilm/PracticeWorld/actions/runs/52843756811) came from that route. Unit checks and both Chromium activity suites passed. Check the next run for the phone, WebKit and accessibility results.
+I read eight [workflow pictures](https://github.com/spgilm/PracticeWorld/actions/runs/52843756835/artifacts/18279886086) from 598a206. The ninth stopped before the two floor spots. The preview tried to call `click()` on an SVG group. It now uses Play with buttons. A 320-pixel keyboard check opens the same route, checks the closer spot and moves back without moving Kofi. All ten failures in the [first run](https://github.com/spgilm/PracticeWorld/actions/runs/52843756811) came from that route. Unit checks and both Chromium activity suites passed. The [repair](https://github.com/spgilm/PracticeWorld/commit/7c4d08f4092f42ea09743904d378fb33c983fd2c) passed [all nine jobs](https://github.com/spgilm/PracticeWorld/actions/runs/52845703707). All 465 routes opened. The phone sweep reached 174 tabs and checked 70 read-aloud controls.
 
 Against [483f0c4](https://github.com/spgilm/PracticeWorld/commit/483f0c49d47f1a503e41db1441bb3a0620796cbf), startup scripts remain 203,133 compressed bytes. First use adds 1,871 bytes for Join a group, 2,394 for A haircut my way, 882 for kits and 1,334 for rights, counting shared code once per route. A route loading just the shared games change adds 115 bytes. Only the two trip limits changed for the extra drawing and conversation code. See the [module map](../../MODULE_MAP.md).
 

@@ -7,7 +7,7 @@ This checkpoint covers the transfer from Claude through the Phase 8 Codex passes
 ## Money and choices · December 30, 2026 (ChatGPT)
 
 - [Page 29](../roadmap/next/29-money-and-food.md#second-reading-december-30) got a second reading. Protect the fare after the cart changes, give the actual share at bowling and count a week off once. [Checks passed](https://github.com/spgilm/PracticeWorld/actions/runs/52747913654).
-- [Page 32](../roadmap/next/32-people-and-rights.md) adds negotiation at the card table, on invitation cards and in the salon, a separate decision board for a supporter, and a letter without a reason. Watch for the [live reading](../TOGETHER.md#claudes-eyes-on-the-live-site).
+- [Page 32](../roadmap/next/32-people-and-rights.md) adds negotiation at the card table, on invitation cards and in the salon, a separate decision board for a supporter, and a letter without a reason. The [repair checks](https://github.com/spgilm/PracticeWorld/actions/runs/52845703707) passed on 7c4d08f with 3,412 unit tests, 749 Chromium activity tests, 28 screen checks, 82 WebKit tests and 21 accessibility tests. Watch for the [live reading](../TOGETHER.md#claudes-eyes-on-the-live-site).
 
 ## One set of pictures · December 29, 2026 (Claude)
 

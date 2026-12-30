@@ -215,19 +215,22 @@ const townEventStories = (() => {
             c("Ask Walt if the chair beside him is free", "seat", "Walt moves his coat. “It is now!”"),
             c("Stand at the back", "seat", "You can see everything from here.")
           ]),
-          seat: n("Andre finishes. Walt leans over. “Did you like the first singer?”", [
+          seat: n("After Andre’s act, Walt leans over. “Did you like the first singer?”", [
             c("Say “I came in late. How was it?”", "told", "“She sang about her cat,” says Walt. He laughs."),
             c("Say “I missed that one. I liked Andre!”", "told", "“Me too! He never dropped a ball,” says Walt."),
-            c("Say “Yes, very much”", "asked", "“Which song did you like best?” asks Walt.")
+            c("Say “Yes, very much”", "asked", "“Which song did you like best?” asks Walt."),
+            c("Wave goodbye after Andre’s act", "oneAct", "Walt waves back.")
           ]),
           asked: n("You didn’t hear any song.", [
             c("Say “I wasn’t here yet. I just said yes”", "told", "Walt smiles. “I do that too. Let me tell you about it.”"),
             c("Say “I don’t know”", "told", "“They were all good,” says Walt. He looks back at the stage.")
           ]),
-          told: n("“One more act,” whispers Nia.", [
+          told: n("“Two more acts,” whispers Nia.", [
             c("Stay to the end", "stayed", "Everyone claps, and so do you."),
-            c("Leave now, between two acts", "left", "Walt moves his legs so you can get out.")
+            c("Stay for one more act, then leave", "left", "You watch the next act and leave during the applause."),
+            c("Leave now, between two acts", "oneAct", "Walt makes room for you.")
           ]),
+          oneAct: end("You watched one act. You leave after Andre, with two acts still to go."),
           stayed: end(
             "You saw the last three acts together. Nobody minds that you came late, and you enjoyed the part you were there for."
           ),
@@ -445,8 +448,12 @@ const townEventStories = (() => {
         ]),
         no: n("Ines said no. The train book is still hers, and the bird book is still yours.", [
           c("Say “That’s okay”", "kept", "“Thanks for asking me,” says Ines."),
-          c("Ask Omar for a train book", "found", "Omar finds one on the sale table for $1."),
+          c("Ask Omar for a train book", "table", "Omar finds one on the sale table for $1."),
           c("Ask her again and again", "tired", "Ines turns away. “I already said no.”")
+        ]),
+        table: n("This train book costs $1. Ines is keeping hers. What would you like to do?", [
+          c("Put it back", "kept", "You leave the sale book on the table."),
+          c("Buy it for $1", "found", "You pay Omar $1 for the book on the table.")
         ]),
         deal: end("You both said yes, so now the books change owners. The train book is yours."),
         week: end("You each lend a book. Next week they go back home.", { time: "A week later" }),

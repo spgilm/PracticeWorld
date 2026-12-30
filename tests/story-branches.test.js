@@ -87,6 +87,32 @@ test("each town event story has three or more steps and endings, a choice that c
   assert.ok(later>=28,later+" stories go on to a later time"); assert.ok(remembers>=14,remembers+" stories remember a choice");
 });
 
+test("one act can end with Andre, and asking about the sale book never buys it (756, 758)",()=>{
+  const late=eventStories.find(s=>s.id==="ev-talent-late"), books=eventStories.find(s=>s.id==="ev-books-swap");
+  /** Follow the words on a choice through the same story engine as the player. */
+  function press(s,state,label){
+    const index=s.nodes[state.node].choices.findIndex(c=>c.label===label);
+    assert.notEqual(index,-1,label);
+    return E.select(s,state,index);
+  }
+  const door=press(late,E.begin(late),"Go home, because I missed it"), seat=press(late,door,"Stay for one act");
+  const bye=press(late,seat,"Wave goodbye after Andre’s act");
+  assert.equal(late.nodes[bye.node].end,true);
+  assert.match(late.nodes[bye.node].text,/one act.*two acts still to go/);
+  const talk=press(late,seat,"Say “I missed that one. I liked Andre!”");
+  assert.match(late.nodes[talk.node].text,/Two more acts/);
+  assert.equal(press(late,talk,"Leave now, between two acts").node,bye.node);
+  assert.equal(press(late,talk,"Stay for one more act, then leave").node,"left");
+  assert.equal(press(late,talk,"Stay to the end").node,"stayed");
+
+  const no=E.select(books,E.begin(books),0,1);
+  assert.equal(no.node,"no");
+  const table=press(books,no,"Ask Omar for a train book");
+  assert.match(books.nodes[table.node].text,/costs [$]1/);
+  assert.equal(press(books,table,"Put it back").node,"kept");
+  assert.equal(press(books,table,"Buy it for $1").node,"found");
+});
+
 test("the text threads with a friend and a supervisor go on for several turns and can go another way",()=>{
   for(const id of ["text-friend","text-supervisor"]){
     const s=texts.find(t=>t.id===id), report=auditGraph(s);
