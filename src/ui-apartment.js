@@ -230,6 +230,8 @@ function openApartment(room = "living") {
       list = el("ul", undefined, "room-tour"),
       said = A.describe(id, home[id], Boolean(A.paintingOf(home, paintKit.load(localStorage))));
     h.tabIndex = -1;
+    // The room names at the top mark the room the words are about, as they do for the pictures.
+    for (const b of dialog.querySelectorAll(".page-choices [data-page]")) b.setAttribute("aria-pressed", String(b.dataset.page === id));
     // One line for each thing in the room.
     for (const line of said) list.append(el("li", line));
     page.replaceChildren(

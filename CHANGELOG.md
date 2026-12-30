@@ -18,7 +18,7 @@ The short version for visitors is the [What's new](https://practiceworld.onrende
 
 - **The town map** has signs instead of small pictures. Look closer at a part of the town, light up one kind of place, compare two places to meet a friend, stop somewhere on the way, and print only your way.
 
-- **My apartment** is drawn new. See your rooms by day or in the evening, move the sofa, pick which of your paintings hangs on the wall, and try a new look before you keep it. Hear your rooms in words.
+- **My apartment** is drawn new. See your rooms by day or in the evening, move the sofa, pick which of your paintings hangs on the wall, and try a new look before you keep it. Hear your rooms in words, one after another.
 
 - **Town events.** Go to the farmers market at a busy or a quiet hour. When it rains, the movie in the park moves inside. Watch one act at the talent show, look at a book without buying it, try a swap or watch a friend bowl.
 

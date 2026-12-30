@@ -29,41 +29,41 @@ Claude built all twenty. The street, the map, the rooms and the event pages were
 
 [street.js](../../../src/street.js) · [ui-street.js](../../../src/ui-street.js) · [town-map.js](../../../src/town-map.js)
 
-- [ ] **741. Pin a return doorway.** Mark a door for this walk. After visiting two more buildings, return to the marked entrance in one action.
-- [ ] **742. Landmarks in both directions.** Describe the next block using a visible landmark. Turn around and see the landmark on the correct side.
-- [ ] **743. Skip to the next corner.** Move by block or by door. At either end the control explains the boundary and keeps the player on the street.
-- [ ] **744. How far along the block?** Show remaining doors to the selected place as pictures or a spoken count. Passing it changes the direction cue.
-- [ ] **745. A detour on the street.** Mark one stretch unavailable in a fictional visit. The alternate route still reaches the original door or offers a return.
+- [x] **741. Pin a return doorway.** Mark a door for this walk. After visiting two more buildings, return to the marked entrance in one action.
+- [x] **742. Landmarks in both directions.** Describe the next block using a visible landmark. Turn around and see the landmark on the correct side.
+- [x] **743. Skip to the next corner.** Move by block or by door. At either end the control explains the boundary and keeps the player on the street.
+- [x] **744. How far along the block?** Show remaining doors to the selected place as pictures or a spoken count. Passing it changes the direction cue.
+- [x] **745. A detour on the street.** Mark one stretch unavailable in a fictional visit. The alternate route still reaches the original door or offers a return.
 
 ## The town map
 
 [town-map.js](../../../src/town-map.js) · [ui-town-map.js](../../../src/ui-town-map.js)
 
-- [ ] **746. A route via the library.** Select a stop on the way to another place. Arriving there retains the final destination.
-- [ ] **747. Compare two meeting spots.** Show how many map legs each friend would travel from fictional starting points. The player chooses without a suggested winner.
-- [ ] **748. Map key by example.** Select a symbol in the key and highlight matching buildings. The same names appear in a text list.
-- [ ] **749. Remember my map view.** Return from a place to the same zoom, selected destination and visible region. Reset restores the whole town.
-- [ ] **750. A paper landmark trail.** Print just the selected route as a strip of landmarks. Include the destination name and omit unrelated town history.
+- [x] **746. A route via the library.** Select a stop on the way to another place. Arriving there retains the final destination.
+- [x] **747. Compare two meeting spots.** Show how many map legs each friend would travel from fictional starting points. The player chooses without a suggested winner.
+- [x] **748. Map key by example.** Select a symbol in the key and highlight matching buildings. The same names appear in a text list.
+- [x] **749. Remember my map view.** Return from a place to the same zoom, selected destination and visible region. Reset restores the whole town.
+- [x] **750. A paper landmark trail.** Print just the selected route as a strip of landmarks. Include the destination name and omit unrelated town history.
 
 ## My apartment
 
 [apartment.js](../../../src/apartment.js) · [ui-apartment.js](../../../src/ui-apartment.js)
 
-- [ ] **751. Two living room layouts.** Move the sofa and lamp between two layouts. Room controls follow the furnishings and still open the right tool.
-- [ ] **752. Compare daylight and evening.** Preview the same room with two light levels. Wall and furniture choices stay unchanged.
-- [ ] **753. Pick a particular painting.** Choose an existing local painting for the wall. A deleted piece gets a replaceable frame instead of another person’s art.
-- [ ] **754. Try a whole room before keeping it.** Change several room details in preview. Cancel rolls back that room without affecting another one.
-- [ ] **755. An apartment tour in words.** Move between furnished rooms with a short description of what the person picked, including deliberately empty spaces.
+- [x] **751. Two living room layouts.** Move the sofa and lamp between two layouts. Room controls follow the furnishings and still open the right tool.
+- [x] **752. Compare daylight and evening.** Preview the same room with two light levels. Wall and furniture choices stay unchanged.
+- [x] **753. Pick a particular painting.** Choose an existing local painting for the wall. A deleted piece gets a replaceable frame instead of another person’s art.
+- [x] **754. Try a whole room before keeping it.** Change several room details in preview. Cancel rolls back that room without affecting another one.
+- [x] **755. An apartment tour in words.** Move between furnished rooms with a short description of what the person picked, including deliberately empty spaces.
 
 ## The weekly event
 
 [town-events.js](../../../src/town-events.js) · [town-event-stories.js](../../../src/town-event-stories.js) · [town-event-ways.js](../../../src/town-event-ways.js) · [ui-event-banner.js](../../../src/ui-event-banner.js)
 
-- [ ] **756. Arrive partway through.** Join the talent show after the opening act. People talk about the remaining acts without assuming the player watched earlier.
-- [ ] **757. A quieter market hour.** Choose between busy and quieter visits. The number of stalls and people changes along with the descriptions.
-- [ ] **758. Book sale trades.** At the book sale, offer a swap and let the seller decline. The original books remain with their owners until agreement.
-- [ ] **759. A bowling spectator.** Choose to watch the event with a friend. The event story ends without entering a turn on the lane.
-- [ ] **760. See the event another way.** After a weather change, choose an indoor alternative or leave. The event picture and story agree on the location.
+- [x] **756. Arrive partway through.** Join the talent show after the opening act. People talk about the remaining acts without assuming the player watched earlier.
+- [x] **757. A quieter market hour.** Choose between busy and quieter visits. The number of stalls and people changes along with the descriptions.
+- [x] **758. Book sale trades.** At the book sale, offer a swap and let the seller decline. The original books remain with their owners until agreement.
+- [x] **759. A bowling spectator.** Choose to watch the event with a friend. The event story ends without entering a turn on the lane.
+- [x] **760. See the event another way.** After a weather change, choose an indoor alternative or leave. The event picture and story agree on the location.
 
 ## Where to extend coverage
 

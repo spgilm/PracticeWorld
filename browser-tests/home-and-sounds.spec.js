@@ -29,7 +29,7 @@ test("try a new look and put it back, see it in the evening and hear it in words
   const wall=await page.evaluate(()=>apartment.colors[apartment.load(localStorage).living.wall][1]);
   await press(light,"Daylight"); const day=await art(); expect(day).not.toContain("#16213f"); await press(light,"Evening"); expect(await art()).toContain("#16213f"); for(const picture of [day,await art()]) expect(picture).toContain(wall);
   expect(await saved()).toEqual({...before,layout:"right"});
-  await press(d,"Tell me about my rooms"); await expect(d.locator(".room-tour")).toContainText("It’s on the right"); await press(d,"Next: Kitchen"); await expect(d.locator("h3")).toHaveText("Kitchen"); await expect(d.locator("h3")).toBeFocused();
+  await press(d,"Tell me about my rooms"); await expect(d.locator(".room-tour")).toContainText("It’s on the right"); await press(d,"Next: Kitchen"); await expect(d.locator("h3")).toHaveText("Kitchen"); await expect(d.locator('.page-choices [aria-pressed="true"]')).toHaveText("Kitchen"); await expect(d.locator("h3")).toBeFocused();
   await press(d,"Back to the picture"); await expect(d.locator(".room-picture")).toBeVisible();
 });
 test("no sound until Play is pressed, and every stop button stops it",async({page})=>{

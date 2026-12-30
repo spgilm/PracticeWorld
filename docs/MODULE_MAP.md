@@ -87,7 +87,7 @@ Sizes are what a visitor downloads: without comments, and after compression. The
 | **surprise** | – | [daily-surprise.js](../src/daily-surprise.js), [ui-surprise.js](../src/ui-surprise.js) | 10.6 KB | 4.5 KB |
 | **petSchool** | – | [pet-school.js](../src/pet-school.js), [ui-pet-school.js](../src/ui-pet-school.js) | 9.3 KB | 3.8 KB |
 | **placeSounds** | picks, townArt | [place-sounds.js](../src/place-sounds.js), [ui-place-sounds.js](../src/ui-place-sounds.js) | 9.8 KB | 3.9 KB |
-| **apartment** | picks, paint | [apartment.js](../src/apartment.js), [ui-apartment.js](../src/ui-apartment.js) | 23.8 KB | 9.3 KB |
+| **apartment** | picks, paint | [apartment.js](../src/apartment.js), [ui-apartment.js](../src/ui-apartment.js) | 24.0 KB | 9.4 KB |
 | **townArt** | – | [town-art.js](../src/town-art.js) | 25.5 KB | 9.5 KB |
 | **street** | placeSounds, games, picks, stories, mainStreet | [street.js](../src/street.js), [street-art.js](../src/street-art.js), [town-people.js](../src/town-people.js), [weather.js](../src/weather.js), [town-map.js](../src/town-map.js), [ride-booking.js](../src/ride-booking.js), [ui-street.js](../src/ui-street.js), [ui-town-map.js](../src/ui-town-map.js) | 56.5 KB | 19.4 KB |
 | **rights** | picks, games, townArt, travelRoutes | [voting.js](../src/voting.js), [decide.js](../src/decide.js), [home-choice.js](../src/home-choice.js), [letter-builder.js](../src/letter-builder.js), [work-supports.js](../src/work-supports.js), [ui-rights.js](../src/ui-rights.js) | 43.2 KB | 14.9 KB |

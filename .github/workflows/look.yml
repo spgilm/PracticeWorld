@@ -10,7 +10,8 @@ permissions:
   contents: write
   actions: read
 concurrency:
-  group: look
+  # One run at a time for each branch, so a preview from another branch never stops the one on main.
+  group: look-${{ github.ref }}
   cancel-in-progress: true
 jobs:
   look:
