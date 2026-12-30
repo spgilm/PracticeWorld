@@ -13,7 +13,7 @@ test("make a picture with only the keyboard, keep it, and find it after a reload
   await key(page,d.getByRole("button",{name:"Draw",exact:true})); await key(page,d.getByRole("button",{name:"Put it here"})); await key(page,d.getByRole("button",{name:"Right",exact:true})); await key(page,d.getByRole("button",{name:"Put it here"}));
   await expect(d.locator(".paint-page")).toHaveAccessibleName("1 tree, 1 line."); await key(page,d.getByRole("button",{name:"Undo"})); await key(page,d.getByRole("button",{name:"Redo"})); await key(page,d.getByRole("button",{name:"Keep my picture"}));
   await page.reload(); await page.evaluate(()=>openPaint()); await expect(d.locator(".paint-kept")).toHaveAccessibleName("1 tree, 1 line.");
-  await page.keyboard.press("Escape"); await page.evaluate(()=>openApartment()); const a=page.getByRole("dialog",{name:"My apartment"}); await a.locator(".room-edit summary").click(); await press(a,"My own painting"); await expect(a.locator(".room-picture svg svg")).toHaveCount(1);
+  await page.keyboard.press("Escape"); await page.evaluate(()=>openApartment()); const a=page.getByRole("dialog",{name:"My apartment"}); await a.locator(".room-edit summary").click(); await press(a,"My own painting"); await expect(a.locator(".room-picture .room-hung")).toHaveCount(1);
 });
 test("a finger or a mouse paints on the page, and the buttons for keyboards and switches stay folded",async({page})=>{
   await page.goto(url); await page.evaluate(()=>openPaint()); const d=page.getByRole("dialog",{name:"Paint studio"});

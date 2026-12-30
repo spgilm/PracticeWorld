@@ -22,7 +22,7 @@ The short version for visitors is the [What's new](https://practiceworld.onrende
 
 - **Town events.** Go to the farmers market at a busy or a quiet hour. When it rains, the movie in the park moves inside. New stories: coming in late to the talent show, a swap at the book sale, and watching a friend bowl.
 
-- **Talk.** Your message stays in view while you scroll the board, and Move earlier points left.
+- **Talk.** Your message stays in view while you scroll the board. A word you keep in one place on your own board stays there when other words come and go. Move earlier points left.
 
 - **New drawings of people.** Everyone in town wears their own clothes now: Jordan’s gold stripes, Taylor’s blue vest, Rosa’s zigzag sweater. Some stand with a hand in a pocket or on a hip. In winter they dress warmly outdoors.
 

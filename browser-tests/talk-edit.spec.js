@@ -149,6 +149,21 @@ test("all six slots full: cancel, edit a label and symbol, pin it, delete its ne
   await expect(grid.getByRole("button")).toHaveAttribute("tabindex","0");
 });
 
+test("a word kept in place stays in the same spot when a long phrase is removed",async({page})=>{
+  await page.setViewportSize({width:390,height:844});
+  const {board,press}=await start(page);
+  await page.evaluate(()=>aacBoards.save([{name:"Lunch break",cells:[{text:"Sandwich please",pic:"🥪"},{text:"Cold water",pic:"💧",slot:4}]}]));
+  await press("My words");
+  /** Where Cold water is on the screen, and how many columns the board has. */
+  const spot=()=>board.getByRole("toolbar",{name:/Lunch break|Board preview/}).evaluate(g=>({left:Math.round([...g.querySelectorAll("button")].at(-1).getBoundingClientRect().left),columns:getComputedStyle(g).gridTemplateColumns.split(" ").length}));
+  const before=await spot();
+  // An empty place is nothing to press. While editing, it has an outline.
+  await expect(board.locator(".talk-gap").first()).toBeHidden();
+  await press("Edit Lunch break"); await expect(board.locator(".talk-gap").first()).toBeVisible(); expect(await spot()).toEqual(before);
+  await press("Sandwich please","Remove word"); expect(await spot()).toEqual(before);
+  await press("Save changes"); expect(await spot()).toEqual(before);
+});
+
 test("try a board before saving, copy one, cross a gap by keyboard and print just the copy",async({page})=>{
   const {board,bar,press}=await start(page);
   await savedBoards(page,2);

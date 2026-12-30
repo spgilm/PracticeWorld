@@ -277,7 +277,7 @@ const apartment = (() => {
                 r(0, 0, 136, 100, dark, 3) +
                 (art
                   ? at(8, 8, art)
-                  : `<svg x="8" y="8" width="120" height="84" viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice">${painting}</svg>`)
+                  : `<svg class="room-hung" x="8" y="8" width="120" height="84" viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice">${painting}</svg>`)
             )) +
         // Two shelves of books on the wall.
         at(

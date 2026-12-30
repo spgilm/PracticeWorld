@@ -206,8 +206,14 @@ const townEventStories = (() => {
           ]),
           plan: n("There’s a seat at the side and one in the middle of a row.", [
             c("Sit at the side", "seat", "You sit down without anyone standing up."),
-            c("Wait for the clapping, then go to the middle", "seat", "Andre bows. People let you through."),
+            c("Wait for the clapping, then go to the middle", "seat", "Andre bows. People let you through.", {
+              or: [or("taken", "Someone else sits down just before you.")]
+            }),
             c("Stay at the back", "seat", "You can see everything, and you can leave when you want.")
+          ]),
+          taken: n("The seat in the middle is taken. The next act gets ready.", [
+            c("Ask Walt if the chair beside him is free", "seat", "Walt moves his coat. “It is now!”"),
+            c("Stand at the back", "seat", "You can see everything from here.")
           ]),
           seat: n("Andre finishes. Walt leans over. “Did you like the first singer?”", [
             c("Say “I came in late. How was it?”", "told", "“She sang about her cat,” says Walt. He laughs."),

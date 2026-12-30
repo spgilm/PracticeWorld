@@ -1,14 +1,14 @@
 [
-  {"picture":"fare-after-swap","open":"fn:openGroceryTrip","press":["[data-item=pizza]","[data-item=icecream]","[data-item=milk]","[data-item=pasta]","[data-item=rice]","Check my budget","Go shopping","Frozen pizza","Ice cream","Milk","Pasta","Rice","Take two small bags","Change my list","Check my budget","Keep $2.00 for the bus","Go shopping"],"height":1420,"live":true,"expected":"483f0c49d47f1a503e41db1441bb3a0620796cbf"},
-  {"picture":"soup-once","open":"tile:pay-checkout","press":[".trip-rounds summary","Check the price","[data-tap=ask]","[data-tap=keep]","[data-tap=paper]","[data-tap=card]","[data-tap=look]"],"listen":true,"live":true,"expected":"483f0c49d47f1a503e41db1441bb3a0620796cbf"},
-  {"picture":"one-game","open":"tile:lend-money","press":[".trip-rounds summary","Bowling for three","[data-tap=ok]","[data-tap=one]","Words I can use"],"live":true,"expected":"483f0c49d47f1a503e41db1441bb3a0620796cbf"},
-  {"picture":"two-spots","open":"deep:group-space","width":320,"larger":true,"listen":true},
-  {"picture":"observer","open":"tile:join-in","press":["[data-tap=watch]","[data-tap=stay]"],"mobility":"walker","contrast":true},
-  {"picture":"newcomer","open":"tile:join-in","press":["[data-tap=over]","[data-tap=card]","[data-tap=wait]","[data-tap=play]","[data-tap=nia]","[data-tap=point]"],"width":820,"height":1050},
-  {"picture":"mirror","open":"deep:hair-length","mobility":"power-chair","width":320},
-  {"picture":"comb-paused","open":"deep:hair-length","press":["[data-tap=ears]","[data-tap=keep]","[data-tap=card]","[data-tap=off]","[data-tap=cut]","[data-tap=comb]","[data-tap=card]"],"listen":true,"mobility":"walker"},
-  {"picture":"my-time","open":"deep:invite-time","dark":true},
-  {"picture":"second-view","open":"deep:another-view","width":320,"height":1600},
-  {"picture":"move-card","open":"in:openDecide:job","press":[".sort-item",".sort-bin:nth-child(4) button"],"width":820,"height":1340,"larger":true},
-  {"picture":"reply","open":"deep:letter-reply","press":["Please fix it this week."],"contrast":true}
+  {"picture":"home","open":"page:home"},
+  {"picture":"studio-top","open":"fn:openAvatarEditor","press":["Top style","Striped shirt"],"height":1300},
+  {"picture":"practice","open":"more:practice","height":1500,"dark":true},
+  {"picture":"story-work","open":"in:openSkillsPractice:skill-first-day"},
+  {"picture":"haircut","open":"tile:haircut"},
+  {"picture":"pharmacy","open":"in:openTownPlace:pharmacy","dark":true},
+  {"picture":"restaurant","open":"in:openTownPlace:restaurant"},
+  {"picture":"urgentcare","open":"in:openTownPlace:urgentcare","width":1280,"height":900},
+  {"picture":"chat-cafe","open":"in:openLearnerChat:cafe"},
+  {"picture":"chat-friend","open":"in:openLearnerChat:friend","contrast":true},
+  {"picture":"talk-lunch","open":"in:openConversation:cv-lunch"},
+  {"picture":"feelings","open":"fn:openFeelingsPractice"}
 ]

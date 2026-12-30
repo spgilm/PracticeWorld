@@ -117,11 +117,11 @@ function refreshSharedAAC(startPage, near = null) {
     const grid = el("div", undefined, "talk-grid");
     grid.setAttribute("role", "toolbar");
     grid.setAttribute("aria-label", label);
-    // Whole phrases need wider tiles than single words do.
-    grid.classList.toggle(
-      "is-phrases",
-      cells.some(c => c.text.length > 10)
-    );
+    // Whole phrases need wider tiles than single words do. A board with a word kept in place always has the wider tiles,
+    // so the number of columns stays the same and the word stays where the hand expects it when other words come or go.
+    const kept = cells.some(c => c.slot);
+    grid.classList.toggle("is-phrases", kept || cells.some(c => c.text.length > 10));
+    grid.classList.toggle("is-kept", kept);
     // The gaps before a pinned word take up space but are never reached by Tab, arrow keys or a switch.
     const placed = kit.layout(cells),
       firstTile = placed.findIndex(Boolean);
@@ -517,6 +517,7 @@ function showTalkBoards(body, gridOf) {
       sample.textContent = c.text;
       pick?.(c);
     });
+    grid.classList.add("is-preview");
     area.replaceChildren(grid, sample);
     return grid;
   }
