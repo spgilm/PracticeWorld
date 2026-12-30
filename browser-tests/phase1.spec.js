@@ -2,7 +2,9 @@
 const {test,expect}=require("@playwright/test");
 test.use({storageState:{cookies:[],origins:[]}});
 const url="http://127.0.0.1:8000/";
+/** Presses a button by its name. */
 const press=(root,name)=>root.getByRole("button",{name,exact:true}).click();
+/** Counts prints and never opens the print window. */
 const stubPrint=page=>page.addInitScript(()=>{window.__printed=0;window.print=()=>{window.__printed++;};});
 
 test("My day and its steps print as clean sheets",async({page})=>{

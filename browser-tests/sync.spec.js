@@ -8,7 +8,9 @@ test.beforeEach(({page})=>page.route("**/auth/v1/settings",r=>r.fulfill({json:{e
 const fake=()=>{
   window.__cloud=[];
   const user={id:"u-test",is_anonymous:true,email:""};
+  /** What to tell when someone signs in or out. */
   let listener=()=>{};
+  /** A finished answer, like the one from the account service. */
   const done=v=>Promise.resolve(v);
   /** A pretend sign-in library with a pretend cloud in window.__cloud. */
   window.supabase={createClient:()=>({

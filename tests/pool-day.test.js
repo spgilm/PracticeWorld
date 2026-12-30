@@ -69,6 +69,7 @@ test("Sofia waves at the lift before getting into the water (995)",()=>{
 });
 test("Sofia's writing has a close view only once she has handed it over herself",()=>{
   const steps=require("../scripts/draw-steps.js").walk("poolDay"), near=steps.filter(s=>s.near);
+  /** The words of this letter size in the picture. */
   const lines=(art,size)=>[...art.matchAll(new RegExp('font-size="'+size+'"[^>]*>([^<]+)<',"g"))].map(m=>m[1]);
   assert.equal(near.length,2);
   for(const s of near){

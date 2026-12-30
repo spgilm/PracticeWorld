@@ -39,6 +39,7 @@ test("the candidate search keeps only CC0 and public-domain photos with a source
   const ok={id:"1",license:"cc0",url:"https://a.example/x.jpg",foreign_landing_url:"https://a.example/x"};
   assert.equal(fetcher.usable(ok),true);
   for(const bad of [{license:"by"},{license:"by-sa"},{license:"by-nc"},{foreign_landing_url:""},{url:"http://a.example/x.jpg"},{mature:true}]) assert.equal(fetcher.usable({...ok,...bad}),false,JSON.stringify(bad));
+  /** A photo page as the photo site sends it. */
   const page=name=>({pageid:7,title:"File:Bus stop.jpg",imageinfo:[{mime:"image/jpeg",url:"https://u/x.jpg",descriptionurl:"https://c/x",width:1000,height:600,extmetadata:{LicenseShortName:{value:name},Artist:{value:'<a href="#">Ana &amp; Bo</a>'}}}]});
   assert.equal(fetcher.fromCommons(page("CC BY-SA 4.0")),null);
   assert.equal(fetcher.fromCommons(page("CC0")).license,"cc0");

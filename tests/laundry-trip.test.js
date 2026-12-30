@@ -13,6 +13,7 @@ function follow(state,ids){
   }
   return state;
 }
+/** A choice that gives a hint and stays on the same step. */
 function stays(state,id,words){
   const next=L.choose(state,id);
   assert.equal(next.state,state);
@@ -112,6 +113,7 @@ test("two loads: one today and one for later, a scarf that isn’t mine, the tok
 });
 test("the player’s striped clothes are drawn wherever they are, and nobody else’s are (887)",()=>{
   const steps=require("../scripts/draw-steps.js").walk("laundryTrip");
+  /** How many of the player's things are in the picture. */
   const mine=w=>{ const s=steps.find(x=>x.words.startsWith(w)); assert.ok(s,w); return (s.art.match(/<!--prop:mine-->/g)||[]).length; };
   for(const w of ["You need an empty washer","Your clothes are in. This washer","The wash is done","Your clothes are warm and dry","Your clothes are in washer 4"]) assert.ok(mine(w)>0,w);
   for(const w of ["All the washers are full","Ray moves the clothes to a basket"]) assert.equal(mine(w),0,w);

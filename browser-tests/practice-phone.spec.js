@@ -2,7 +2,9 @@
 const {test,expect}=require("@playwright/test");
 test.use({storageState:{cookies:[],origins:[]},viewport:{width:390,height:844}});
 const url="http://127.0.0.1:8000/";
+/** Presses a button by its name. */
 const press=(root,name)=>root.getByRole("button",{name,exact:typeof name==="string"}).click();
+/** Opens the practice phone at one app. */
 async function phone(page,app){ await page.goto(url); await page.evaluate(id=>openPracticePhone(id),app); return page.getByRole("dialog",{name:"Practice phone"}); }
 
 test("Back and Home always work, and it always says it is a practice phone",async({page})=>{

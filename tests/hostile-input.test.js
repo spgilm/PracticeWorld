@@ -8,8 +8,11 @@ const SHAPES=[undefined,null,true,0,-1,NaN,Infinity,1e308,"",[],{},[[]],[null],{
 const hostile=[...XSS,...SHAPES];
 /** The same hostile value in every field a cleaner looks at. */
 const fields=["id","title","place","text","who","say","ending","parts","choices","label","result","next","cast","boxes","items","drawing","t","c","w","p","x","y","s","r","plots","basket","jar","shared","last","k","g","months","codes","month","courses","huddle","history","code","state","created","format","about","goals","wheel","version","picks","own"];
+/** A saved thing with the same bad value everywhere. */
 const filled=v=>Object.fromEntries(fields.map(f=>[f,v]));
+/** The same, with long lists of bad things inside. */
 const nested=v=>{ const inner=filled(v), list=Array.from({length:300},()=>inner); return {...inner,parts:list,boxes:list,items:list,plots:list,months:list,history:list,cast:list,codes:list,courses:list}; };
+/** How long it is when saved. Something that can't be saved counts as endless. */
 const size=v=>{ try { return JSON.stringify(v)?.length||0; } catch { return Infinity; } };
 
 test("there are plenty of hostile examples",()=>assert.ok(hostile.length>=30&&fields.length>=40));

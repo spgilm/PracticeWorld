@@ -43,6 +43,7 @@ test("Account is in Settings and the Staff academy",async({page})=>{
 });
 
 test("the screen offers only the sign-in ways the server has switched on",async({page})=>{
+  /** What the account service says about ways to sign in. */
   const settings=external=>r=>r.fulfill({json:{external}});
   await page.route("**/auth/v1/settings",settings({anonymous_users:false,google:false,email:true}));
   await page.goto(url);

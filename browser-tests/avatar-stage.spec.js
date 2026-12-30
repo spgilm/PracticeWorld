@@ -1,6 +1,7 @@
 /** The full-size avatar speaks and stops, and town characters are drawn whole. */
 const {test,expect}=require("@playwright/test");
 const url="http://127.0.0.1:8000/";
+/** A pretend voice, so the test can say when a word begins and ends. */
 async function mockSpeech(page){
  await page.addInitScript(()=>{
   window.avatarUtterances=[];

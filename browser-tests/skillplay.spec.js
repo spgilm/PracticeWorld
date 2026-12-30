@@ -1,6 +1,8 @@
 /** Hands-on skills in a browser: kitchen carrying with washing, and laundry through a pause. */
 const {test,expect}=require("@playwright/test"),AxeBuilder=require("@axe-core/playwright").default;const url="http://127.0.0.1:8000/";
+/** Opens the app and an activity by its title. */
 async function open(page,title){await page.goto(url);await page.getByRole("button",{name:title,exact:true}).click();}
+/** Opens an activity in hands-on mode. */
 async function hands(page,title){await open(page,title);await page.getByRole("button",{name:"Use hands-on mode"}).click();}
 test("kitchen carry then place",async({page})=>{await hands(page,"Make a sandwich");await page.getByRole("button",{name:"Wash hands"}).click();await page.getByRole("button",{name:"Scene: Pick up Bread",exact:true}).click();await expect(page.locator(".hands-inventory")).toContainText("Bread");await expect(page.locator(".kitchen-plate")).toContainText("Empty");await page.getByRole("button",{name:"Place in Plate"}).click();await expect(page.locator(".kitchen-plate")).toContainText("Bread");});
 test("kitchen hands still respect washing",async({page})=>{await hands(page,"Make a sandwich");await page.getByRole("button",{name:"Scene: Pick up Bread",exact:true}).click();await expect(page.locator(".hands-inventory")).toContainText("Hands empty");});

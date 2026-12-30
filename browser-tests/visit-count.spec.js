@@ -4,7 +4,9 @@ const AxeBuilder=require("@axe-core/playwright").default;
 test.use({storageState:{cookies:[],origins:[]}});
 const url="http://127.0.0.1:8000/";
 
+/** Catches the visit counts, so none is really sent. */
 const capture=async page=>{ const sent=[]; await page.route("**/rest/v1/rpc/pw_bump",r=>{ sent.push(JSON.parse(r.request().postData()||"{}")); r.fulfill({status:204,body:""}); }); return sent; };
+/** Makes the page think that it was put away. */
 const hide=page=>page.evaluate(()=>{ Object.defineProperty(document,"visibilityState",{value:"hidden",configurable:true}); document.dispatchEvent(new Event("visibilitychange",{bubbles:true})); });
 
 test("one count per session, with only the parts opened",async({page})=>{

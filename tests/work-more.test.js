@@ -2,6 +2,7 @@
 /** A work week, pay basics, the pretend job site, following a day at work and the market stall (roadmap items 161, 163, 165, 168–170). */
 const test=require("node:test"), assert=require("node:assert/strict"), fs=require("node:fs"), path=require("node:path");
 const W=require("../src/work-week.js"), P=require("../src/pay-basics.js"), J=require("../src/job-site.js"), D=require("../src/job-shadow.js"), B=require("../src/small-business.js"), careers=require("../src/careers.js"), tasks=require("../src/job-tasks.js"), {tracks}=require("../src/job-community.js");
+/** An amount in cents, and the text of a file. */
 const cents=x=>Math.round(x*100), src=n=>fs.readFileSync(path.join(__dirname,"..","src",n),"utf8");
 /** Every combination of one day's two steps, with the first answer on the other days. */
 const weeks=()=>{ const out=[]; for(let day=0;day<5;day++) for(let a=0;a<3;a++) for(let b=0;b<3;b++){ let s=W.start("retail"); for(let i=0;i<10;i++) s=W.choose(s,i===day*2?a:i===day*2+1?b:0); out.push(s); } return out; };

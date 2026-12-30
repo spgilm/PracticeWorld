@@ -34,10 +34,12 @@ test("24 tiles block insertion but allow replacement, with no changes for an inv
 });
 
 const boards = require("../src/aac-boards.js");
+/** A small board with two words. */
 const board = name => ({name,cells:[{text:"Lunch",pic:"🥪"},{text:"Water",pic:"💧",slot:4}]});
 
 test("a familiar word keeps its own place through neighboring deletions and duplicates never lose a word",()=>{
   const saved=board("Break");
+  /** The words in their places, with null for an empty one. */
   const layout=cells=>boards.layout(cells).map(c=>c?.text||null);
   assert.deepEqual(layout(saved.cells),["Lunch",null,null,"Water"]);
   assert.deepEqual(layout(saved.cells.slice(1)),[null,null,null,"Water"]);

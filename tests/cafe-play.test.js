@@ -1,5 +1,6 @@
 /** The café: snacks in any order, choices that can be undone, optional drinks and serving. */
 const test=require("node:test"),assert=require("node:assert/strict"),C=require("../src/cafe-play.js");
+/** Does one thing in the activity and gives the new state. */
 const a=(s,type,extra={})=>C.transition(s,{type,...extra});
 test("snack layers preserve freely chosen order and duplicates",()=>{const s=C.start(),n=a(a(a(s,"add",{id:"bread"}),"add",{id:"cheese"}),"add",{id:"bread"});assert.deepEqual(n.layers,["bread","cheese","bread"]);assert.deepEqual(s.layers,[]);});
 test("ingredient choices are bounded and reversible",()=>{let s=C.start();for(let i=0;i<10;i++)s=a(s,"add",{id:"tomato"});assert.equal(s.layers.length,8);assert.equal(a(s,"undo").layers.length,7);assert.throws(()=>a(s,"add",{id:"invalid"}));});

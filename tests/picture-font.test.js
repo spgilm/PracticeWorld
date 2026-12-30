@@ -16,6 +16,7 @@ test("the page loads the font only for characters that are in it",()=>{
   assert.match(face,/src\/fonts\/practiceworld-pictures\.woff2/); assert.match(face,/font-display:swap/);
   // The range as pairs of first and last.
   const spans=[.../unicode-range:([^;}]+)/.exec(face)[1].matchAll(/U\+([0-9A-F]+)(?:-([0-9A-F]+))?/g)].map(m=>[parseInt(m[1],16),parseInt(m[2]||m[1],16)]);
+  /** Whether a character is in the range. */
   const inside=code=>spans.some(([first,last])=>code>=first&&code<=last);
   for(const name of list) for(const code of name.split("-")) assert.ok(inside(parseInt(code,16)),name+" is in the range");
   // Letters and numbers stay out, or every page would load it.

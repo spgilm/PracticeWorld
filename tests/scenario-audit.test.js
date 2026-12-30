@@ -10,7 +10,9 @@ const { auditGraph, requireCoverage, inventory } = require("../scripts/scenario-
 
 // A small versioned fork: two histories converge at one node. Only the support route can ask a follow-up.
 const choice = (id, next, more = {}) => ({ id, label: id, next, feedback: "A fictional response.", ...more });
+/** An answer that stops the activity. */
 const stop = id => choice(id, "stopped", { exit: true });
+/** A step that ends the story. */
 const end = outcomeId => ({ text: "A fictional outcome.", end: true, outcomeId });
 /** A small story used to test the audit. */
 function fork() {
@@ -223,6 +225,7 @@ test("a changed claim, elapsed time or missing second reading reopens the check"
   assert.equal(current.status,"matches reviewed wording");
   assert.match(current.source,/cdc\.gov/);
   assert.notEqual(current.author,current.reader);
+  /** The trip with one text changed, to see that the check notices. */
   const altered=(before,after)=>({...trip,view(state){
     const view=trip.view(state);
     return {...view,words:view.words.replace(before,after)};

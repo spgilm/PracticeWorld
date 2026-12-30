@@ -74,6 +74,7 @@ async function open(page,route){
       else if(kind==="fn") await (id==="openMyDay"?dayWorkspace.openMyDay:window[id])();
       else if(kind==="in") await window[id](thing||undefined);
       else if(kind==="town"){
+        /** Presses a button by its name. */
         const press=name=>[...document.querySelectorAll("button")].find(b=>(b.querySelector("strong")||b).textContent.trim().endsWith(name)).click();
         await openTownWalk(); press("Go to Town square");
       }
@@ -85,6 +86,7 @@ async function open(page,route){
         await openPracticePhone("fix");
         const dialog=document.querySelector("dialog.practice-phone[open]"), problem=fixIt.find(id);
         [...dialog.querySelectorAll(".phone-row")].find(b=>b.querySelector("strong")?.textContent.endsWith(problem.title)).click();
+        /** Presses the button with these words. */
         const press=label=>[...dialog.querySelectorAll("button")].find(b=>b.textContent.trim()===label).click();
         press(fixIt.graph(problem).nodes["step-0"].choices[2].label);
         if(thing==="ending") press("Leave this for a trusted helper");
@@ -93,6 +95,7 @@ async function open(page,route){
         home();
         practiceLanguage.set("en");
         await openDSP(scenarios.find(graph=>graph.id===id));
+        /** Presses the button with these words. */
         const press=label=>[...document.querySelectorAll("#screen button")].find(b=>b.textContent.trim()===label).click();
         press(scenario.nodes[scenario.start].choices[0].label); press("See another response");
         if(thing==="ending") press(scenario.nodes[state.node].choices[1].label);
@@ -100,6 +103,7 @@ async function open(page,route){
       else if(kind==="adventure"){
         await practiceDoors.load("adventures");
         home(); adventure=adventureKit.start(id); mode="adventure"; render(); focusTitle();
+        /** Presses the button with these words. */
         const press=label=>[...document.querySelectorAll("#screen button")].find(b=>b.textContent.trim()===label).click();
         press(id==="picnic"?"Invite a friend":"Take the bus"); press("See another response");
         if(thing==="ending"){

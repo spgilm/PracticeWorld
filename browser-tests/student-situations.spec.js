@@ -1,7 +1,9 @@
 /** Student situations: a friend, revisiting a decision, and clearing history on exit. */
 const {test,expect}=require("@playwright/test");
 test.use({storageState:{cookies:[],origins:[]}});
+/** Presses a button by its name. */
 const click=(root,name)=>root.getByRole("button",{name,exact:true}).click();
+/** Opens Practice real situations on a narrow phone. */
 async function start(page){
  await page.setViewportSize({width:320,height:800});
  await page.goto("http://127.0.0.1:8000/#go=page:people");

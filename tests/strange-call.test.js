@@ -74,6 +74,7 @@ test("no real-looking numbers, dialer links or requests for secrets on a practic
 });
 test("someone who was asked for help stays until the end of that round, and nobody comes along uninvited",()=>{
   const {start,choose}=require("../src/strange-call.js");
+  /** Goes through a round with these answers. */
   const go=(round,steps)=>steps.split(" ").reduce((state,id)=>choose(state,id).state,start(round));
   for(const [round,steps] of [[0,"answer ask"],[0,"answer ask card"],[1,"show"],[1,"show block"],[1,"delete help"],[2,"trust"],[2,"trust bank wallet"],[2,"bank trust"]])
     assert.equal(go(round,steps).together,true,steps);

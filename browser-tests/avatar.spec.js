@@ -50,6 +50,7 @@ test("skin tone swatches stay text-free and expose selection to assistive techno
 
 test("a layered outfit follows the player through a revised concert plan",async({page})=>{
  await page.setViewportSize({width:320,height:800});await page.goto(url);
+ /** Presses a button by its name. */
  const press=name=>page.getByRole("button",{name,exact:true}).click();
  await press("Customize my avatar");await press("Top style");await press("Hoodie");
  await press("Bomber jacket");await press("Undo");
@@ -70,6 +71,7 @@ test("a layered outfit follows the player through a revised concert plan",async(
 
 test("studio portrait, shoes and redo respect the draft boundary",async({page})=>{
  await page.goto(url);
+ /** Presses a button by its name. */
  const press=name=>page.getByRole("button",{name,exact:true}).click();
  await press("Customize my avatar");
  const mirror=page.locator(".avatar-editor-preview");

@@ -5,7 +5,9 @@ const AxeBuilder=require("@axe-core/playwright").default;
 const team=require("../src/team-dashboard.js");
 test.use({storageState:{cookies:[],origins:[]},viewport:{width:390,height:844}});
 const url="http://127.0.0.1:8000/";
+/** Presses a button by its name. */
 const press=(dialog,name)=>dialog.getByRole("button",{name,exact:true}).click();
+/** Opens one staff course. */
 async function academy(page,id){
   await page.goto(url);
   await page.evaluate(course=>openStaffAcademy(course),id);

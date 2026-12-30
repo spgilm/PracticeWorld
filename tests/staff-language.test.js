@@ -5,6 +5,7 @@ const assert=require("node:assert/strict");
 const fs=require("node:fs");
 const path=require("node:path");
 const root=path.join(__dirname,"..");
+/** The text of a file in the project. */
 const read=f=>fs.readFileSync(path.join(root,f),"utf8");
 for(const f of fs.readdirSync(path.join(root,"src")).filter(f=>/^staff-lang-.*\.js$/.test(f)).sort()) require("../src/"+f);
 for(const f of fs.readdirSync(path.join(root,"src/states")).filter(f=>/-lang\.js$/.test(f)).sort()) require("../src/states/"+f);
@@ -82,7 +83,9 @@ module.exports={staffStrings};
 {
   const rows=lang.rows();
   const strings=staffStrings();
+  /** The numbers in a text. A translation keeps them all. */
   const numbers=s=>(s.match(/\d+(?:[-.:,]\d+)*/g)||[]).sort();
+  /** The places where a name is filled in. */
   const holes=s=>(s.match(/\{\w+\}/g)||[]).sort();
 
   test("every staff string has Spanish, Portuguese and Haitian Creole",()=>{

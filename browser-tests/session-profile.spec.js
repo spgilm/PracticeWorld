@@ -10,6 +10,7 @@ test("repeat learner cycles and report retained heap and DOM counters", async ({
   await page.goto("http://127.0.0.1:8000/");
   const cdp = await context.newCDPSession(page);
   await cdp.send("HeapProfiler.enable");
+  /** How much memory and how many elements the page has now. */
   const measure = async () => {
     await cdp.send("HeapProfiler.collectGarbage");
     const heap = await cdp.send("Runtime.getHeapUsage");
@@ -17,6 +18,7 @@ test("repeat learner cycles and report retained heap and DOM counters", async ({
     return { heapUsedBytes: heap.usedSize, heapTotalBytes: heap.totalSize,
       documents: dom.documents, nodes: dom.nodes, listeners: dom.jsEventListeners };
   };
+  /** Presses a button by its name. */
   const click = async name => {
     const b = page.getByRole("button", { name, exact: true });
     await expect(b).toBeVisible();
@@ -43,6 +45,7 @@ test("repeat learner cycles and report retained heap and DOM counters", async ({
     const timings = [];
     for (let i = 0; i < 6; i++) timings.push(await cycle());
     const after = await measure();
+    /** The middle of six numbers, so one slow run doesn't count. */
     const median = xs => { const a = [...xs].sort((a,b) => a-b); return (a[2]+a[3])/2; };
     const perActionMedianMs = timings[0].map((_,i) => Math.round(median(timings.map(t=>t[i]))*1000)/1000);
     console.log("PW_REPEAT_PROFILE " + JSON.stringify({

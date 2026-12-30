@@ -1,6 +1,7 @@
 "use strict";
 /** Speech routing: one retry with the platform voice for authored lines, never for private speech. */
 const {test}=require("node:test"),assert=require("node:assert/strict"),A=require("../src/audio.js"),R=require("../src/recorded-voice.js");
+/** The audio files in a page of their own, with pretend voices. */
 function fixture(){
  const queue=[],notices=[],requests=[];
  const synth={getVoices:()=>[{localService:true,lang:"en-US"}],cancel(){},resume(){},speak(u){queue.push(u);}};
@@ -48,11 +49,13 @@ test("reported default local English voice is preferred, unless a named local vo
  assert.equal(A.chooseVoice([preferred],"remote"),preferred);
  assert.equal(A.chooseVoice([{localService:true,lang:"en_US"}]).lang,"en_US");
 });
+/** The same with several voices to pick from. */
 function multi(voices){
  const queue=[],requests=[],started=[],notices=[];
  const ctl=A.controller({getVoices:()=>voices,cancel(){},resume(){},speak:u=>queue.push(u)},class U{constructor(text){this.text=text;}},t=>notices.push(t),{request:(retry,hasAlternative)=>requests.push({retry,hasAlternative}),start:(_,voice)=>started.push(voice)});
  return {ctl,queue,requests,started,notices};
 }
+/** A voice that is on the device. */
 const local=id=>({localService:true,lang:"en-US",voiceURI:id});
 test("private speech retries another named local voice if the first does not start",()=>{
  const a=local("a"),b=local("b"),remote={localService:false,lang:"en-US",voiceURI:"remote"};

@@ -22,6 +22,7 @@ test("talks: the person can always be brought in, and it always helps them",()=>
   for(const t of S.talks){
     const runs=[]; (function walk(state,picks){ const n=t.nodes[state.node]; if(n.end){ runs.push({picks,brought:S.brought(t,picks),sum:picks.reduce((a,i,k)=>{ let node=t.start; for(let j=0;j<k;j++) node=t.nodes[node].choices[picks[j]].next; return a+t.nodes[node].choices[i].felt; },0),feeling:S.feeling(t,picks)}); return; } n.choices.forEach((_,i)=>walk(engine.select(t,state,i),[...picks,i])); })(engine.begin(t),[]);
     assert.ok(t.nodes[t.start].choices.some(c=>c.brings),t.id+": from the first step"); assert.ok(t.nodes.out.choices.some(c=>c.brings),t.id+": and after a poor start");
+    /** The best result of the talks that brought in what helps, or of the ones that didn't. */
     const best=k=>Math.max(...runs.filter(r=>r.brought===k).map(r=>r.sum)); assert.ok(best(true)>best(false),t.id); assert.ok(runs.filter(r=>!r.brought).every(r=>r.feeling==="sad"),t.id); assert.ok(runs.some(r=>r.feeling==="happy"),t.id);
     for(const n of Object.values(t.nodes)) if(n.end) assert.match(n.said,/^“.+”$/,t.id+": the person has the last word");
   }

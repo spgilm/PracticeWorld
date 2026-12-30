@@ -1,5 +1,6 @@
 /** The living world: people move by turns, and motion follows the settings. */
 const {test,expect}=require("@playwright/test");const AxeBuilder=require("@axe-core/playwright").default;const url="http://127.0.0.1:8000/";
+/** Opens the app and goes into town, or to the staff residence. */
 async function start(page){await page.goto(url);await page.getByRole("button",{name:"Explore the town"}).click();await expect(page.locator(".explore-where")).toBeVisible();await page.getByRole("button",{name:"Explore on foot"}).click();}
 test("turn-driven NPC changes tile",async({page})=>{await start(page);const before=await page.locator(".spatial-tile").evaluateAll(a=>a.findIndex(x=>x.classList.contains("npc")));await page.getByRole("button",{name:"See what happens next"}).click();const after=await page.locator(".spatial-tile").evaluateAll(a=>a.findIndex(x=>x.classList.contains("npc")));expect(after).not.toBe(before);await expect(page.getByText("Avatar position: column 1, row 5.")).toBeVisible();});
 test("reduced motion toggle",async({page})=>{await start(page);await page.getByLabel("Reduce motion").check();await page.getByRole("button",{name:"Move north",exact:true}).click();expect(await page.locator(".sprite-player").evaluate(n=>n.getAnimations().length)).toBe(0);await expect(page.getByRole("button",{name:"Move north",exact:true})).toBeFocused();});

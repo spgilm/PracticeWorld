@@ -1,5 +1,6 @@
 /** Recreation: the bus ride, music and the wardrobe, each bounded and optional. */
 const test=require("node:test"),assert=require("node:assert/strict"),R=require("../src/recreation.js");
+/** Does one thing in the activity and gives the new state. */
 const act=(s,type,id,extra={})=>R.transition(s,{type,id,...extra});
 test("bus requires explicit destination and boarding, stops at destination",()=>{let s=R.start();assert.equal(act(s,"board"),s);s=act(s,"destination","Lakeside");s=act(s,"board");assert.equal(s.riding,true);assert.equal(act(s,"destination","Garden"),s);s=act(s,"advance");assert.equal(s.stop,1);s=act(s,"advance");assert.equal(s.stop,2);assert.equal(s.riding,false);assert.equal(act(s,"advance"),s);});
 test("bus exit is voluntary at intermediate stop",()=>{let s=act(act(R.start(),"destination","Arts center"),"board");s=act(s,"advance");s=act(s,"leave");assert.equal(s.riding,false);assert.equal(s.destination,null);assert.equal(s.stop,1);});

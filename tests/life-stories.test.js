@@ -3,8 +3,11 @@
 const test=require("node:test");
 const assert=require("node:assert/strict");
 const {groups,sections,stories,tracks}=require("../src/job-community.js"), list=require("../src/story-list.js"), E=require("../src/engine.js");
+/** The stories of one group. */
 const of=group=>stories.filter(s=>s.group===group);
+/** Every text of a story. */
 const lines=s=>Object.values(s.nodes).flatMap(n=>[n.text,...(n.choices||[]).flatMap(c=>[c.label,c.feedback])]);
+/** Every answer of a story. */
 const labels=s=>Object.values(s.nodes).flatMap(n=>(n.choices||[]).map(c=>c.label));
 /** Every way through a story, as lists of node ids. */
 function paths(s){ const out=[]; (function go(id,path){ const n=s.nodes[id]; if(n.end){ out.push([...path,id]); return; } for(const c of n.choices) go(c.next,[...path,id]); })("start",[]); return out; }

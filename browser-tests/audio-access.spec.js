@@ -1,8 +1,12 @@
 /** Audio setup in a browser: onboarding, no voice or a late voice, and no remote voices. */
 const {test,expect}=require("@playwright/test"),AxeBuilder=require("@axe-core/playwright").default;const url="http://127.0.0.1:8000/";
+/** A pretend voice that writes down what it is asked to say. This computer has none. */
 async function setup(page,empty=false){await page.addInitScript(empty=>{window.spoken=[];window.voices=empty?[]:[{localService:true,lang:"en-US",voiceURI:"local-a",name:"Local A"},{localService:true,lang:"en-GB",voiceURI:"local-b",name:"Local B"},{localService:false,lang:"en-US",voiceURI:"remote",name:"Remote"}];const s=new EventTarget();Object.assign(s,{getVoices:()=>window.voices,cancel(){},speak:u=>{window.spoken.push({text:u.text,pitch:u.pitch,voice:u.voice?.voiceURI??null});u.onend?.();}});Object.defineProperty(window,"speechSynthesis",{value:s});window.SpeechSynthesisUtterance=class{constructor(text){this.text=text;}};},empty);await page.goto(url);}
+/** Everything the pretend voice was asked to say. */
 async function spoken(page){return page.evaluate(()=>window.spoken.map(x=>x.text).join(" "));}
+/** Opens the audio settings. */
 async function openSettings(page){await page.getByRole("button",{name:/Audio settings/}).click();}
+/** Closes them again. */
 async function closeSettings(page){await page.getByRole("button",{name:"Close",exact:true}).click();}
 test("one action audio onboarding",async({page})=>{await setup(page);await page.locator("#audio-start").click();await expect(page.getByLabel("Read dialogue and instructions automatically")).toBeChecked();await expect(page.getByLabel("Read focused controls")).toBeChecked();expect(await spoken(page)).toContain("Listening is on");});
 test("no voice and delayed voice detection",async({page})=>{await setup(page,true);await page.locator("#audio-start").click();expect(await spoken(page)).toContain("Listening is on");await openSettings(page);await page.getByRole("button",{name:/Test local voice/}).click();await expect(page.locator("#audio-status")).toContainText("No local English");await page.evaluate(()=>{window.voices=[{localService:true,lang:"en-US",voiceURI:"new",name:"New"}];speechSynthesis.dispatchEvent(new Event("voiceschanged"));});await expect(page.locator("#audio-availability")).toContainText("1 local English");await page.getByRole("button",{name:/Test local voice/}).click();expect(await spoken(page)).toContain("Audio is available");});
@@ -64,6 +68,7 @@ test("touch narration names a choice without reading its previous unselected sta
 test.describe("spoken instructions in picture trips",()=>{
   const routes=require("./routes.js");
   test.use({hasTouch:true,viewport:{width:390,height:844},contextOptions:{reducedMotion:"reduce"},storageState:{cookies:[],origins:[]}});
+  /** Opens one picture trip. */
   async function trip(page,id){
     await page.waitForFunction(()=>typeof openElevator==="function");
     expect(await routes.open(page,"tile:"+id)).toBe(true);
@@ -92,6 +97,7 @@ test.describe("spoken instructions in picture trips",()=>{
     await page.locator("#audio-start").tap();
     const box=await trip(page,"check-in");
     expect(await spoken(page)).toContain("Where do you check in?");
+    /** Taps an answer in the picture. */
     const tap=async id=>box.locator('[data-tap="'+id+'"]').tap();
     await page.evaluate(()=>window.spoken=[]);
     await tap("chair");
@@ -117,6 +123,7 @@ test.describe("spoken instructions in picture trips",()=>{
       speechSynthesis.cancel=()=>{window.reading="";};
     });
     const box=await trip(page,"elevator"), hear=box.getByRole("button",{name:"Hear step"});
+    /** What is being read now. */
     const current=()=>page.evaluate(()=>window.reading);
     const stop=box.getByRole("button",{name:"Stop voice"});
     await expect(stop).toHaveCount(0);
@@ -151,6 +158,7 @@ test.describe("spoken instructions in picture trips",()=>{
 test("a phone voice without word boundaries lowers place noise and releases it on completion or error",async({page})=>{
   await page.addInitScript(()=>{
     window.levels=[];
+    /** A pretend part of the sound system that writes down how loud it is set. */
     const node=()=>({connect:n=>n,start(){},stop(){},frequency:{},Q:{},gain:{setTargetAtTime:v=>window.levels.push(v)}});
     window.AudioContext=class{
       constructor(){this.sampleRate=100;this.currentTime=0;this.state="running";this.destination={};}
@@ -221,6 +229,7 @@ test.describe("Words I can use",()=>{
     await page.locator("#audio-start").tap();
     expect(await routes.open(page,"tile:lost-phone")).toBe(true);
     const library=page.locator("dialog.lost-phone[open]");
+    /** Taps an answer in the picture. */
     const tap=id=>library.locator('[data-tap="'+id+'"]').tap();
     await library.locator(".trip-rounds summary").tap();
     await library.getByRole("button",{name:/I’m out without it$/}).tap();

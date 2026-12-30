@@ -2,8 +2,10 @@
 const {test,expect}=require("@playwright/test");
 /** "My stories": the list, a note, two ways side by side, and forgetting it all again. */
 const url="http://127.0.0.1:8000/";
+/** Presses a button by its name. */
 const press=(root,name)=>root.getByRole("button",{name,exact:true}).click();
 const kit=require("./access-kit.js");
+/** Nothing may be wider than the window. */
 const wide=async d=>expect(await d.page().evaluate(kit.overflow)).toEqual([]);
 
 test("a list, a note and the next story, on a phone and after a reload",async({page})=>{

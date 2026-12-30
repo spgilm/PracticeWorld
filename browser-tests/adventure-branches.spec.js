@@ -4,6 +4,7 @@ const { test, expect } = require("@playwright/test");
 test("a picnic invitation can be declined; the alternate outcome remains voluntary on a phone", async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 800 });
   await page.goto("http://127.0.0.1:8000/");
+  /** Presses a button by its name. */
   const press = name => page.getByRole("button", { name, exact: true }).click();
   await press("Plan a park picnic");
   await press("Invite a friend");
@@ -34,6 +35,7 @@ test("a picnic invitation can be declined; the alternate outcome remains volunta
 
 test("changing the canceled-bus response clears it; skipping stays undecided", async ({ page }) => {
   await page.goto("http://127.0.0.1:8000/");
+  /** Presses a button by its name. */
   const press = name => page.getByRole("button", { name, exact: true }).click();
   await press("Catch a live show");
   await press("Take the bus");

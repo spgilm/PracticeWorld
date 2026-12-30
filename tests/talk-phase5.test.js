@@ -11,7 +11,9 @@ const boards=require("../src/aac-boards.js");
 const ai=require("../src/ai-partner.js");
 const {stories}=require("../src/job-community.js");
 const castSrc=require("node:fs").readFileSync(require("node:path").join(__dirname,"../src/ui-character.js"),"utf8");
+/** The steps where a story ends. */
 const ends=s=>Object.values(s.nodes).filter(n=>n.end);
+/** Every way through a story. */
 const paths=s=>{ const out=[]; const walk=(id,p)=>{ const n=s.nodes[id]; if(n.end){ out.push([...p,id]); return; } n.choices.forEach(c=>walk(c.next,[...p,id])); }; walk(s.start,[]); return out; };
 
 test("conversations: connected, 3+ endings, a cue on every node, speakers from the cast, 10+ turns possible",()=>{

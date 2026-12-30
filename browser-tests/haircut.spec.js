@@ -107,6 +107,7 @@ test("a blocked sound leaves an explanation and all three choices, and a round c
       return false;
     };
   });
+  /** Taps an answer in the picture. */
   const tap=id=>dialog.locator('[data-tap="'+id+'"]').tap();
   await tap("photo");
   await tap("hear");

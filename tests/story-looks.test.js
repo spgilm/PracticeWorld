@@ -6,6 +6,7 @@ const {stories,placeKinds}=require("../src/job-community.js"), {arcs}=require(".
 const outdoors=require("../src/places-outdoors.js"), {rooms}=require("../src/town-art.js");
 const inside=fs.readFileSync(path.join(__dirname,"../src/places-art.js"),"utf8");
 const all=[...stories,...arcs.flatMap(arc=>arc.chapters)];
+/** Where the answers of a step lead. */
 const nexts=node=>(node.choices||[]).flatMap(choice=>[choice.next,...(choice.or||[]).map(other=>other.next)]);
 
 /** Every picture a step can have: a step without a place of its own keeps the one that came before. */
@@ -24,6 +25,7 @@ const steps=all.flatMap(pictures);
 const wrong=(words,fits,skip=[])=>[...new Set(steps.filter(s=>words.test(s.text)&&!fits(s)&&!skip.includes(s.step.replace("skill-",""))).map(s=>s.step+" ["+[s.setting,s.season,s.hour]+"] "+s.text))];
 
 test("every place, season and hour in the table can be drawn",()=>{
+  /** Whether there is a picture of this place. */
   const drawn=kind=>outdoors.kinds.includes(kind)||kind==="home"||Object.hasOwn(rooms,kind)||inside.includes('case "'+kind+'"');
   for(const [id,look] of Object.entries(looks)){
     assert.ok(stories.some(s=>s.id===id),id);
@@ -81,6 +83,7 @@ test("kits load the art for their rooms before they open",()=>{
 
 test("a named speaker is in the picture on every path, except for calls and messages",()=>{
   const remote=new Set(["boss-schedule gone","ride-noshow call","dl-wrong call","salon-pay called","tg-pace call","dg-newnumber old"]);
+  /** The name of someone in a scene. */
   const person=p=>typeof p==="string"?p:p.name;
   const names=new Set(all.flatMap(story=>story.cast||[]).map(person));
   const missing=new Set();

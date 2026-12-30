@@ -4,9 +4,13 @@ const test=require("node:test");
 const assert=require("node:assert/strict");
 const css=require("../scripts/styles.js").read(require("node:path").join(__dirname,".."));
 const tokens=Object.fromEntries([...css.matchAll(/(--[a-z-]+):\s*(#[0-9a-f]{3,6})\b/gi)].map(m=>[m[1],m[2]]));
+/** The three parts of a color. */
 const rgb=hex=>{ let h=hex.slice(1); if(h.length===3) h=[...h].map(c=>c+c).join(""); return [0,2,4].map(i=>parseInt(h.slice(i,i+2),16)); };
+/** A color part as light, the way WCAG counts it. */
 const linear=v=>{ v/=255; return v<=0.04045?v/12.92:((v+0.055)/1.055)**2.4; };
+/** How bright a color is, from 0 to 1. */
 const light=hex=>{ const [r,g,b]=rgb(hex).map(linear); return 0.2126*r+0.7152*g+0.0722*b; };
+/** The contrast between two colors. */
 const ratio=(a,b)=>{ const [hi,lo]=[light(a),light(b)].sort((x,y)=>y-x); return (hi+0.05)/(lo+0.05); };
 
 test("the contrast math matches the WCAG examples",()=>{
@@ -40,7 +44,9 @@ function lab(linearRgb){
     0.0259040371*l+0.7827717662*m-0.8086757660*s
   ];
 }
+/** The color as someone with this kind of color vision sees it. */
 const seen=(hex,matrix)=>{ const c=rgb(hex).map(linear); return lab(matrix?matrix.map(row=>row.reduce((a,k,i)=>a+k*c[i],0)):c); };
+/** How different two colors look to them. */
 const apart=(a,b,matrix)=>{ const x=seen(a,matrix), y=seen(b,matrix); return 100*Math.hypot(...x.map((v,i)=>v-y[i])); };
 
 test("the scan colors stay apart from each other for people with color blindness",()=>{

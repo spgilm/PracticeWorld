@@ -14,6 +14,7 @@ function take(state,path) {
   }
   return state;
 }
+/** A choice that gives a hint and stays on the same step. */
 function hint(state,id,pattern){
   const next=choose(state,id);
   assert.equal(next.state,state);

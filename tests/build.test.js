@@ -26,6 +26,7 @@ test("static build hashes exact copied bytes, removes stale outputs and excludes
   fs.writeFileSync(path.join(root, "docs/guide.md"), "excluded");
   fs.writeFileSync(path.join(root, "src/not-runtime.txt"), "excluded");
   fs.writeFileSync(path.join(root, "dist/stale.js"), "stale");
+  /** Builds the site once. */
   const run = () => execFileSync(process.execPath, [path.join(root, "scripts/build.js")]);
   run();
   const manifestPath = path.join(root, "dist/manifest.json");

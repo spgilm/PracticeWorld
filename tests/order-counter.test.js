@@ -74,6 +74,7 @@ test("getting soup, keeping a wanted salad and actually leaving are all endings"
 test("the right soup waits at the height of the player's hand, and the lower counter is always there (882)",()=>{
   const D=require("../scripts/draw-steps.js"), characterProps=require("../src/character-props.js");
   const reach=characterProps.arm("out","#000","#000",false).match(/d="([^"]+)"/)[1];
+  /** The picture where the soup is ready. */
   const soup=mobility=>D.walk("orderCounter",mobility).find(s=>/You get the soup/.test(s.words)).art;
   for(const [mobility,height,hand] of [[undefined,158,true],["wheelchair",214,true],["power-chair",214,true],["walker",158,false]]){
     const art=soup(mobility);

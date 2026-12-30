@@ -2,10 +2,12 @@
 const { test, expect } = require("@playwright/test");
 test.use({ storageState: { cookies: [], origins: [] }, viewport: { width: 390, height: 844 } });
 const url = "http://127.0.0.1:8000/";
+/** Presses a button by its name. */
 const press = (root, name) => root.getByRole("button", { name, exact: typeof name === "string" }).click();
 
 test("a look goes back by itself unless someone keeps it", async ({ page }) => {
   await page.goto(url);
+  /** The theme that is on. */
   const theme = () => page.evaluate(() => practiceDisplay.get().theme);
   await page.evaluate(() => openLookPreview());
   const d = page.getByRole("dialog", { name: "Try a look" });

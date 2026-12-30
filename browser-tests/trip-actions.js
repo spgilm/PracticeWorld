@@ -6,6 +6,7 @@ const routes = require("./routes.js");
 // and a window that is still growing out of its tile measures too small.
 const phone = {storageState:{cookies:[], origins:[]}, viewport:{width:390,height:844}, hasTouch:true, contextOptions:{reducedMotion:"reduce"}};
 
+/** Opens a picture trip and gives back ways to tap, press keys and read what it says. */
 async function openTrip(page,id,opener) {
   await page.goto("http://127.0.0.1:8000/");
   await page.waitForFunction(name=>typeof globalThis[name]==="function",opener);

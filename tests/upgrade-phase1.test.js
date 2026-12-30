@@ -32,6 +32,7 @@ test("Gus shows new tips first and never repeats until every tip is seen",()=>{
 });
 
 test("sky phases and seasons follow the clock",()=>{
+  /** A time on the first day of a month. */
   const at=(h,m=5)=>new Date(2026,m,1,h);
   assert.deepEqual([4,5,9,10,16,17,19,20,23].map(h=>sky.phaseOf(at(h))),["night","morning","morning","day","day","evening","evening","night","night"]);
   assert.deepEqual([0,2,3,5,6,8,9,11].map(m=>sky.seasonOf(new Date(2026,m,10))),["winter","spring","spring","summer","summer","fall","fall","winter"]);

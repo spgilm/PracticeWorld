@@ -3,7 +3,9 @@ const {test,expect}=require("@playwright/test");
 const {tool,setup}=require("./academy-kit.js");
 test.use({storageState:{cookies:[],origins:[]}});
 const url="http://127.0.0.1:8000/";
+/** Presses a button by its name. */
 const press=(root,name)=>root.getByRole("button",{name,exact:true}).click();
+/** Opens the staff courses. */
 const academy=async page=>{
   await page.goto(url);
   await press(page,"For staff and supporters");

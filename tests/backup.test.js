@@ -4,6 +4,7 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const B = require("../src/backup.js");
 
+/** A pretend browser storage with things in it. */
 function store(init = {}) {
   const m = new Map(Object.entries(init));
   return { get length() { return m.size; }, key: i => [...m.keys()][i] ?? null, getItem: k => m.has(k) ? m.get(k) : null,

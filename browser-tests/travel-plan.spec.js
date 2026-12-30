@@ -30,6 +30,7 @@ test("compare two buses, recover a missed connection and plan the way back",asyn
 test("more time to change buses, and the last bus has gone",async({page})=>{
   expect(await routes.open(page,"fn:openTravelTraining")).toBe(true);
   const d=page.getByRole("dialog",{name:"Travel training"}), steps=d.locator(".travel-steps li");
+  /** A menu by the words beside it. */
   const field=name=>d.locator("label.vs-field",{hasText:new RegExp("^"+name)}).locator("select");
   await field("To").selectOption("bank");
   await field("Leave at").selectOption("420");

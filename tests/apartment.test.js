@@ -2,6 +2,7 @@
 /** My apartment (roadmap item 124). */
 const test=require("node:test"), assert=require("node:assert/strict"), fs=require("node:fs"), path=require("node:path");
 const A=require("../src/apartment.js"), doors=require("../src/doors.js");
+/** The text of a file in the project. */
 const src=name=>fs.readFileSync(path.join(__dirname,"..","src",name),"utf8");
 
 test("a saved home keeps only choices that exist",()=>{

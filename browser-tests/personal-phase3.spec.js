@@ -4,6 +4,7 @@ const {openSettings}=require("./frame-kit.js");
 const {group}=require("./skills-kit");
 test.use({storageState:{cookies:[],origins:[]}});
 const url="http://127.0.0.1:8000/";
+/** Opens Settings. */
 const prefs=async page=>{ await openSettings(page); };
 
 test("switching players swaps My day",async({page})=>{

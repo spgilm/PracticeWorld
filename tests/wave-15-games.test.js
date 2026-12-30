@@ -13,10 +13,12 @@ const T = require("../src/together.js"),
   W = require("../src/word-games.js"),
   idea = require("../src/suggest.js"),
   P = require("../src/paint.js");
+/** A dice that rolls the same numbers every time, so a failure can be repeated. */
 const dice = seed => () => {
   seed = (seed * 9301 + 49297) % 233280;
   return seed / 233280;
 };
+/** A pretend browser storage. */
 const store = () => {
   const m = new Map();
   return { getItem: k => m.get(k) ?? null, setItem: (k, v) => m.set(k, v), removeItem: k => m.delete(k) };

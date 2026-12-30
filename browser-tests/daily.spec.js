@@ -1,5 +1,6 @@
 /** Daily living in a browser: laundry, tidying and shopping with a review. */
 const {test,expect}=require("@playwright/test"),AxeBuilder=require("@axe-core/playwright").default;const url="http://127.0.0.1:8000/";
+/** Opens the app and an activity by its title. */
 async function open(page,title){await page.goto(url);await page.getByRole("button",{name:title,exact:true}).click();}
 test("laundry visual choices and finish",async({page})=>{await open(page,"Do laundry");await expect(page.locator(".daily-object svg")).toHaveCount(2);await page.getByRole("button",{name:"Choose Shirt",exact:true}).click();await page.getByRole("button",{name:"Start practice washer"}).click();await expect(page.locator(".reply")).toContainText("finished");});
 test("tidy reversible selections",async({page})=>{await open(page,"Tidy the room");await page.getByRole("button",{name:"Choose Book",exact:true}).click();await page.getByRole("button",{name:"Remove Book",exact:true}).click();await expect(page.locator(".daily-destination")).toContainText("Empty");});

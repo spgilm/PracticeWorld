@@ -3,6 +3,7 @@ const {test,expect}=require("@playwright/test");
 const {seeMore}=require("./frame-kit.js");
 test.use({storageState:{cookies:[],origins:[]}});
 const url="http://127.0.0.1:8000/";
+/** Opens the games page. */
 const play=async page=>{ await page.goto(url); await page.locator('.main-menu [data-page="play"]').click(); await page.locator('#screen [data-tile="games"]').click(); await seeMore(page); };
 
 test("finishing a story earns a sticker once and the book lists it",async({page})=>{
@@ -27,6 +28,7 @@ test("someone can say no to the sticker card right on the card, and what they ce
   await page.goto(url);
   // Both settings used the same key for a while, so choosing one wiped out the other.
   await page.evaluate(()=>localStorage.setItem("practiceworld.celebrate.v1",JSON.stringify({picks:["eid"],birthday:""}))); await page.reload();
+  /** A pretend browser storage, so nothing real is saved. */
   const keys=()=>page.evaluate(()=>["celebrate","holidays"].map(k=>localStorage.getItem("practiceworld."+k+".v1"))); expect((await keys())[0]).toBeNull(); expect((await keys())[1]).toContain("eid");
   await page.setViewportSize({width:390,height:844}); await page.evaluate(()=>practiceEvents.emit("game-tried",{id:"memory"}));
   // On a phone it is two short rows: the card must not hide what someone wants to press.

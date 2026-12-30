@@ -1,7 +1,10 @@
 /** Read-aloud in a browser: reading the screen, listen mode and automatic narration. */
 const {test,expect}=require("@playwright/test");const url="http://127.0.0.1:8000/";
+/** A pretend voice that writes down what it is asked to say and how often it is stopped. */
 async function setup(page){await page.addInitScript(()=>{window.spoken=[];window.canceled=0;Object.defineProperty(window,"speechSynthesis",{value:{getVoices:()=>[{localService:true,lang:"en-US"}],cancel:()=>window.canceled++,speak:u=>{window.spoken.push(u.text);u.onend?.();}}});window.SpeechSynthesisUtterance=class{constructor(text){this.text=text;}};});await page.goto(url);}
+/** Opens the audio settings. */
 async function openSettings(page){await page.getByRole("button",{name:/Audio settings/}).click();}
+/** Closes them again. */
 async function closeSettings(page){await page.getByRole("button",{name:"Close",exact:true}).click();}
 test("read screen includes instructions and navigation",async({page})=>{await setup(page);await openSettings(page);await page.getByRole("button",{name:/Read screen/}).click();const words=(await page.evaluate(()=>window.spoken)).join(" ");expect(words).toContain("Practice at your own pace");expect(words).toContain("Explore the town");});
 test("listen mode reads choices without activation",async({page})=>{await setup(page);await openSettings(page);await page.getByRole("button",{name:/Listen to text/}).click();await closeSettings(page);await page.getByRole("button",{name:"Explore the town"}).click();await expect(page.getByRole("heading",{name:"Everything",level:2})).toBeVisible();expect((await page.evaluate(()=>window.spoken)).join(" ")).toContain("Explore the town");await openSettings(page);await page.getByRole("button",{name:/Listen mode on/}).click();await closeSettings(page);await page.getByRole("button",{name:"Explore the town"}).click();await expect(page.getByRole("heading",{name:"Town · Explore"})).toBeVisible();});

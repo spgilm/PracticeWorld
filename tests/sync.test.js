@@ -4,6 +4,7 @@ const test=require("node:test");
 const assert=require("node:assert/strict");
 const S=require("../src/sync.js");
 const st=JSON.stringify;
+/** A saved row with this date. */
 const at=s=>({updated_at:s});
 
 test("only the agreed saves sync; private things never do",()=>{

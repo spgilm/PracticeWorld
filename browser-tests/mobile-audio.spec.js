@@ -4,6 +4,7 @@ const routes=require("./routes.js");
 const {everyTab}=require("./access-kit.js");
 const url="http://127.0.0.1:8000/";
 test.use({viewport:{width:393,height:873},isMobile:true,hasTouch:true,deviceScaleFactor:2.75});
+/** A pretend phone voice that writes down what it is asked to say. The phone lists no voices. */
 async function setup(page){
   await page.addInitScript(()=>{
     localStorage.setItem("practiceworld.story-voice.v1","device");
@@ -103,6 +104,7 @@ async function namedVoices(page,{late=false,stall=false}={}){
   },{late,stall});
   await page.goto(url);
 }
+/** The phone finds its voices late, as real phones do. */
 async function revealPhoneVoices(page){
   await page.evaluate(()=>{
     window.availablePhoneVoices=window.phoneVoices;

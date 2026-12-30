@@ -117,6 +117,7 @@ async function savedBoards(page,n) {
     name:"Board "+i,cells:[{text:"Lunch "+i,pic:"🥪"},{text:"Water "+i,pic:"💧"}]
   }))),n);
 }
+/** The boards kept on this device. */
 const saved = page => page.evaluate(()=>aacBoards.load());
 
 test("all six slots full: cancel, edit a label and symbol, pin it, delete its neighbor and reopen",async({page})=>{

@@ -1,5 +1,6 @@
 /** The market: repeated and reversible basket choices, checkout after review, and what happens when money or space runs out. */
 const test=require("node:test"),assert=require("node:assert/strict"),M=require("../src/market-play.js"),P=require("../src/personal-world.js");
+/** Does one thing in the activity and gives the new state. */
 const act=(s,type,id)=>M.transition(s,{type,id});
 test("shelf items support repeated choices and reversible basket accounting",()=>{let s=M.start();s=act(act(s,"add","bread"),"add","bread");assert.equal(M.total(s),4);assert.deepEqual(act(s,"remove","bread").basket,["bread"]);assert.throws(()=>act(s,"add","unknown"));assert.deepEqual(M.start().basket,[]);});
 test("checkout requires review and moves goods atomically into pantry",()=>{let s=act(M.start(),"add","cheese"),w=P.start();assert.equal(M.checkout(s,w,P.purchase).accepted,false);s=act(s,"review");assert.equal(act(s,"remove","cheese"),s);const p=M.checkout(s,w,P.purchase);assert.equal(p.accepted,true);assert.equal(p.world.wallet,17);assert.deepEqual(p.state.pantry,["cheese"]);assert.deepEqual(p.state.basket,[]);assert.equal(M.checkout(p.state,p.world,P.purchase).accepted,false);assert.equal(w.wallet,20);});

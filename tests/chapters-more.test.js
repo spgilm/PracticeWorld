@@ -2,6 +2,7 @@
 /** The five newer story series (roadmap items 115–118 and 144). */
 const test=require("node:test"), assert=require("node:assert/strict");
 const C=require("../src/chapters.js"), doors=require("../src/doors.js"), album=require("../src/album.js"), stickers=require("../src/stickers.js");
+/** A long story by its name, and all the answers of one chapter. */
 const arc=id=>C.arcOf(id), labels=ch=>Object.values(ch.nodes).flatMap(n=>(n.choices||[]).map(c=>c.label));
 /** Every way through a chapter, as lists of choices, with the last node id. */
 const ways=ch=>{ const out=[]; (function go(id,path){ const n=ch.nodes[id]; if(n.end) return void out.push({path,end:id}); for(const c of n.choices) go(c.next,[...path,c]); })(ch.start,[]); return out; };

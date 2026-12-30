@@ -1,9 +1,13 @@
 /** Room play: staff permission is asked for, not assumed, and withdrawal is respected. */
 const {test}=require("node:test"),assert=require("node:assert/strict"),G=require("../src/roomplay.js"),S=require("../src/spatial.js"),L=require("../src/life.js");
+/** Does one thing in the activity and gives the new state. */
 const act=(g,s,type,id)=>G.transition(g,s,{type,id});
+/** Stands next to where something is or where it goes. */
 const at=(t,which)=>S.approach(S.start(t.role,which==="source"?t.source:t.dest),which==="source"?t.from:t.to);
+/** A new game, with permission asked when it is needed. */
 const init=t=>{let g=G.start(t.role);if(t.permission)g=act(g,S.approach(S.start("staff","living"),"person"),"ask");return g;};
 for(const t of G.tasks){
+/** Four places in the game: where it is, where it goes, picked up and put down. */
 const src=()=>at(t,"source"),dst=()=>at(t,"dest"),pick=()=>act(init(t),src(),"pick",t.id),place=()=>act(pick(),dst(),"place",t.id);
 test(t.id+" role-specific availability",()=>assert.ok(G.relevant(init(t),src()).includes(t)));
 test(t.id+" source adjacency enables pick",()=>assert.equal(G.can(init(t),src(),"pick",t.id),true));

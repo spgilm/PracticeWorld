@@ -3,8 +3,11 @@ const {test,expect}=require("@playwright/test");
 const {openSettings,seeMore}=require("./frame-kit.js");
 test.use({storageState:{cookies:[],origins:[]},viewport:{width:390,height:844}});
 const url="http://127.0.0.1:8000/";
+/** Opens a page from the menu. */
 const menu=(page,key)=>page.locator('.main-menu [data-page="'+key+'"]').click();
+/** The tiles on the page, in order. */
 const shown=page=>page.locator("#screen .page-tile").evaluateAll(list=>list.map(b=>b.dataset.tile));
+/** Presses one tile. */
 const press=(page,id)=>page.locator('#screen .page-tile[data-tile="'+id+'"]').click();
 
 test("an activity someone keeps opening comes first the next time, and not before",async({page})=>{

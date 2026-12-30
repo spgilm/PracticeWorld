@@ -8,6 +8,7 @@ test("all four crossings and a fresh start, with no timed transitions",()=>{
   for(let round=0;round<4;round++){
     assert.equal(state.round,round);
     assert.equal(C.view(state).walk,round===3);
+    /** Gives one answer and goes on. */
     const tap=id=>{
       const result=C.choose(state,id);
       assert.notEqual(result.state,state,result.note);

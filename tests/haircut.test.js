@@ -96,6 +96,7 @@ test("a cancelled preview cannot start after a delayed audio resume or continue 
     createGain(){return {gain:ramp,connect(){}};}
   };
   const fx=require("../src/sound-fx.js");
+  /** Plays the sound of the clippers, which can be stopped. */
   const sample=controller=>fx.play("clippers",{asked:true,signal:controller.signal});
   let blocked=0;
   const denied=new AbortController();

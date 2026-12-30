@@ -3,6 +3,7 @@ const {test,expect}=require("@playwright/test");
 const {group}=require("./skills-kit");
 test.use({storageState:{cookies:[],origins:[]}});
 const url="http://127.0.0.1:8000/";
+/** Presses a button by its name. */
 const press=(root,name)=>root.getByRole("button",{name,exact:true}).click();
 
 test("job tracks show a routine and stories, and the routine opens in My day",async({page})=>{

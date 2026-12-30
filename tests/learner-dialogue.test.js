@@ -1,6 +1,8 @@
 /** Learner conversations connect from one line to the next, and a refusal is respected. */
 const {test}=require("node:test"),assert=require("node:assert/strict"),D=require("../src/learner-dialogue.js"),L=require("../src/life.js"),C=require("../src/contextplay.js");
+/** A talk that is just starting. */
 function seed(e){return {role:e.role,place:e.place,eventId:e.id,turn:0,reply:e.prompt,paused:false,pose:"speaking",seed:0,seen:[e.id]};}
+/** Picks an answer by its words. */
 function select(s,label){assert.ok(D.current(s).choices.some(c=>c[0]===label));return D.transition(s,{type:"choose",index:D.current(s).choices.findIndex(c=>c[0]===label)});}
 for(const [id,e] of Object.entries(D.scenes)){
  test(id+" graph reaches only valid authored nodes with stable roles",()=>{const seen=new Set(),visit=s=>{if(seen.has(s.node))return;seen.add(s.node);assert.equal(D.scene(s.id).player,e.player);assert.equal(D.scene(s.id).person,e.person);assert.ok(D.current(s).line);assert.equal(typeof D.current(s).line,"string");for(const [i,[label,target]] of D.current(s).choices.entries()){assert.ok(label);assert.ok(e.nodes[target]);const n=D.transition(s,{type:"choose",index:i});assert.equal(n.lastChoice,label);assert.equal(n.node,target);assert.equal(s.id,n.id);visit(n);}};visit(D.start(id));assert.equal(seen.size,Object.keys(e.nodes).length);assert.ok([...seen].some(n=>!e.nodes[n].choices.length));});

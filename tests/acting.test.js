@@ -29,6 +29,7 @@ test("every gesture has a drawing, and stories only show people who are there",(
 });
 
 test("a story's pictures show its own time of day, not the player's clock",()=>{
+  /** The hour of the day at each step of a small story. */
   const at=(text,more={})=>A.hour({start:"a",nodes:{a:{text,choices:[]},b:{text:"You talk.",time:more.time},c:{text:more.later||"You go home."}},...more},["a","b","c"].slice(0,more.steps||1));
   assert.equal(at("It's 11 pm. Music from next door is loud."),"night");
   assert.equal(at("You wake up with a fever. Your shift starts at 10."),"morning");

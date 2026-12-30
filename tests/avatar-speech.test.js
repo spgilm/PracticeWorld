@@ -1,6 +1,7 @@
 "use strict";
 /** The avatar's mouth moves only while it is really speaking, and stops for good when speech stops. */
 const {test}=require("node:test"),assert=require("node:assert/strict"),A=require("../src/audio.js");
+/** The talking face in a page of its own, with a pretend voice. */
 function fixture(){
  const queue=[],starts=[],stops=[];
  const synth={getVoices:()=>[{localService:true,lang:"en-US"}],cancel(){},speak(u){queue.push(u);}};

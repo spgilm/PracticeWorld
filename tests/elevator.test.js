@@ -37,6 +37,7 @@ test("the three rides, from the first button to the next round",()=>{
 });
 
 test("down to parking: a closed car, a friend who doesn’t fit, a button out of reach and the lobby on the way (536, 538–540)",()=>{
+  /** A choice that gives a hint and stays on the same step. */
   const says=(state,id,words)=>{ const next=E.choose(state,id); assert.equal(next.state,state); assert.match(next.note,words); };
   const cars=E.start(3);
   assert.equal(cars.step,"cars");
@@ -67,6 +68,7 @@ test("down to parking: a closed car, a friend who doesn’t fit, a button out of
 });
 
 test("a choice that doesn't fit gets a reason and changes nothing",()=>{
+  /** A choice that gives a hint and stays on the same step. */
   const says=(state,id,words)=>{
     const next=E.choose(state,id);
     assert.equal(next.state,state);

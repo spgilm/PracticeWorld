@@ -5,7 +5,9 @@ const E=require("../src/engine.js"), M=require("../src/story-map.js"), {auditGra
 const {placeKinds,stories}=require("../src/job-community.js"), paths=require("../src/story-paths.js"), sets=["life","places","work","jobs","care","more"].map(name=>require("../src/story-paths-"+name+".js"));
 const eventStories=Object.values(require("../src/town-event-stories.js")).flat(), texts=require("../src/phone-sims.js").texts;
 
+/** One answer of a small story. */
 const pick=(label,next,feedback,more)=>({label,next,feedback,...more});
+/** A small story to test with. */
 const story=()=>({id:"walk",title:"A walk",setting:"park",cast:["Nia"],start:"a",nodes:{
   a:{text:"Ask Nia to walk with you?",choices:[
     pick("Ask her","b","“Yes!” says Nia.",{sets:"asked",or:[{next:"no",feedback:"“Not today,” says Nia."},{next:"b",feedback:"“In an hour,” says Nia.",sets:"later",mood:{Nia:"tired"}}]}),
@@ -118,6 +120,7 @@ test("every work and community story was given more ways to go, and each change 
 });
 
 test("a change names a story and a step that exist, and leaves the first story as it was",()=>{
+  /** A story without anything to check. */
   const plain=()=>({id:"s",nodes:{a:{text:"A",choices:[pick("1","b","f"),pick("2","b","f")]},b:{text:"B",end:true}}}), first=plain(), before=JSON.stringify(first.nodes), kept=first.nodes;
   paths.apply([first],{s:{"a.0":[{next:"c",feedback:"g"}],"a.1":{sets:"x"},"a+":pick("3","b","f"),"b~":{time:"Later"},c:{text:"C",end:true}}});
   assert.equal(JSON.stringify(kept),before);

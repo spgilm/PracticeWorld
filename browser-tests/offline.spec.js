@@ -12,6 +12,7 @@ async function internet(context,on){
   await context.setOffline(!on);
 }
 test.beforeEach(async({page})=>{ await page.addInitScript(()=>localStorage.setItem("pw-offline-test","on")); });
+/** Waits until the app is saved for use without internet. */
 const ready=async page=>{
   await page.goto(url);
   await expect.poll(()=>page.evaluate(()=>practiceOffline.state()),{timeout:60000}).toBe("ready");

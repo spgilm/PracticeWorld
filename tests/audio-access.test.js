@@ -1,5 +1,6 @@
 /** Choosing a voice: the selected local voice first, remote voices ignored, and a fallback when none fits. */
 const {test}=require("node:test"),assert=require("node:assert/strict"),A=require("../src/audio.js");
+/** A pretend voice of this device. */
 const voice=(voiceURI,lang="en-US",localService=true)=>({voiceURI,lang,localService});
 for(const [name,pitch] of Object.entries({Jordan:.94,Sam:1.08,Alex:.88,Morgan:1.12,Casey:1.02,Riley:.98}))test("character "+name+" pitch profile",()=>assert.equal(A.profile(name),pitch));
 for(const n of [undefined,null,"unknown","__proto__","constructor"])test("neutral profile "+n,()=>assert.equal(A.profile(n),1));
@@ -14,6 +15,7 @@ test("availability no voice",()=>assert.match(A.voiceStatus([]),/No local/));
 for(const [label,meta,expected] of [[" Go ",{},"Go"],["Go",{disabled:true},"Go. Unavailable"],["Choice",{pressed:true},"Choice. Selected"],["Choice",{pressed:false},"Choice"],["Audio",{checked:true},"Audio. On"],["Audio",{checked:false},"Audio. Off"],["Speed",{selected:" Normal "},"Speed. Current selection: Normal"],["Choice",{disabled:true,pressed:false},"Choice. Unavailable"]])test("spoken control "+expected,()=>assert.equal(A.controlText(label,meta),expected));
 test("line collection preserves order",()=>assert.deepEqual(A.uniqueLines(["a"," b ","a"]),["a","b","a"]));
 test("line collection skips adjacent duplicate and blank",()=>assert.deepEqual(A.uniqueLines(["a"," a "," ","b"]),["a","b"]));
+/** A pretend voice service whose voices can change. */
 function mock(voices){const utterances=[],notes=[];let available=voices;class U{constructor(text){this.text=text;}}const c=A.controller({getVoices:()=>available,cancel(){},speak:u=>utterances.push(u)},U,t=>notes.push(t));return {c,utterances,notes,set:v=>available=v};}
 for(const name of ["Jordan","Sam","Alex","Morgan","Casey","Riley"])test("utterance uses "+name+" profile",()=>{const m=mock([voice("a")]);m.c.speak("hello",{character:name});assert.equal(m.utterances[0].pitch,A.profile(name));});
 test("neutral draft speech",()=>{const m=mock([voice("a")]);m.c.speak("hello",{character:"Alex"});m.c.speak("draft");assert.equal(m.utterances[1].pitch,1);});

@@ -3,12 +3,14 @@
 const {test}=require("node:test");
 const assert=require("node:assert/strict");
 const Y=require("../src/daily.js"),F=require("../src/followup.js"),H=require("../src/skillplay.js");
+/** A finished task with these things in it. */
 function done(id,ids){
  let s=Y.start(id);
  for(const item of ids)s=Y.transition(s,{type:"select",id:item});
  while(s.stage!=="done")s=Y.transition(s,{type:"continue"});
  return s;
 }
+/** Does one thing in the activity and gives the new state. */
 function act(s,type,extra={}){return F.transition(s,{type,...extra}).session;}
 for(const [id,ids] of [["laundry",["shirt","socks"]],["shopping",["apple","bread"]]]){
  test(id+" opens with only participant-selected objects",()=>{

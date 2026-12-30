@@ -20,6 +20,7 @@ test("nothing plays by itself: sounds are off, and there is no audio context unt
 });
 test("speech lowers the background, and stopping ends every part of it",()=>{
   const log=[], param=v=>({value:v,setValueAtTime(){},linearRampToValueAtTime(){},exponentialRampToValueAtTime(){},setTargetAtTime(x){ log.push(["to",x]); }});
+  /** A pretend part of the sound system that writes down when it starts and stops. */
   const node=()=>({connect(n){ return n; },start(){ log.push(["start"]); },stop(){ log.push(["stop"]); },frequency:param(0),Q:param(0),gain:param(0)});
   globalThis.document={querySelector:()=>null,dispatchEvent(){}};
   globalThis.AudioContext=class{ constructor(){ this.sampleRate=100; this.currentTime=0; this.state="running"; this.destination={}; } createBuffer(){ return {getChannelData:()=>new Float32Array(200)}; } createBufferSource(){ return node(); } createBiquadFilter(){ return node(); } createGain(){ return node(); } createOscillator(){ return node(); } };
@@ -36,7 +37,9 @@ test("each thing someone says has one right answer and two that sound close",()=
 function phone(){
   const waiting=[], started=[], timers=new Map();
   let next=0, quiet=false, fail=false;
+  /** A pretend setting, such as loudness. */
   const param=()=>({value:0,setValueAtTime(){},linearRampToValueAtTime(){},exponentialRampToValueAtTime(){},setTargetAtTime(){}});
+  /** A pretend sound that remembers when it was stopped. */
   const node=()=>({frequency:param(),Q:param(),gain:param(),connect:n=>n,start(){started.push(this);},stop(at){this.stopped=at??"now";}});
   const context={
     state:"suspended",sampleRate:24,currentTime:0,destination:{},
@@ -49,6 +52,7 @@ function phone(){
   require("node:vm").runInNewContext(require("node:fs").readFileSync(require.resolve("../src/sound-fx.js"),"utf8"),device);
   device.document={hidden:false,querySelector:()=>quiet};
   const sounds=device.module.exports;
+  /** The sound system answers a request to start: yes, or it stays blocked. */
   async function answer(i,allow=true){
     if(allow){context.state="running";waiting[i].resolve();}
     else waiting[i].reject(Error("Blocked"));

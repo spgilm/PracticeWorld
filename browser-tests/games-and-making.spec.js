@@ -2,6 +2,7 @@
 const { test, expect } = require("@playwright/test");
 test.use({ storageState: { cookies: [], origins: [] }, viewport: { width: 390, height: 844 } });
 const url = "http://127.0.0.1:8000/";
+/** Presses a button by its name. */
 const press = (root, name) => root.getByRole("button", { name, exact: typeof name === "string" }).click();
 
 test("café for two: both people say yes before another order, and one person can stop it", async ({ page }) => {

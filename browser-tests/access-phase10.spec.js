@@ -71,6 +71,7 @@ test("the dark theme covers dialogs and leaves the header alone",async({page})=>
   await page.goto(url);
   await page.evaluate(()=>practiceDisplay.setTheme("dark"));
   await page.locator("#shared-aac-toggle").click();
+  /** How dark the background is, from 0 to 255. */
   const shade=n=>n.evaluate(x=>{ const [r,g,b]=getComputedStyle(x).backgroundColor.match(/\d+/g).map(Number); return (r+g+b)/3; });
   await expect.poll(()=>shade(page.locator("#shared-aac"))).toBeLessThan(60);
   expect(await shade(page.locator("body>header"))).toBeLessThan(60);
@@ -116,6 +117,7 @@ test("one switch: the highlight moves by itself, and nothing is picked without a
   await page.goto(url);
   await page.evaluate(()=>{ practiceScanner.mode.set("auto"); practiceScanner.apply(); });
   await expect(page.locator(".scan-row,.scan-now").first()).toBeVisible();
+  /** The row the scanner is on. */
   const where=()=>page.evaluate(()=>practiceScanner.state().row);
   const first=await where();
   await page.clock.runFor(1600);

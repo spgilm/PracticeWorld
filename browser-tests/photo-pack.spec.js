@@ -3,6 +3,7 @@ const {test,expect}=require("@playwright/test");
 const AxeBuilder=require("@axe-core/playwright").default;
 test.use({storageState:{cookies:[],origins:[]}});
 const url="http://127.0.0.1:8000/";
+/** Turns real photos on before the app starts. */
 const turnOn=page=>page.addInitScript(()=>localStorage.setItem("practiceworld.real-photos.v1","true"));
 
 test("photos are off until someone turns them on",async({page})=>{

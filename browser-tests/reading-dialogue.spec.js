@@ -35,6 +35,7 @@ async function checkText(node,text){
 /** Match by the script's labels so navigation and read-aloud buttons never count as answers. */
 async function reveal(box,labels){
   expect(labels.length).toBeGreaterThan(2);
+  /** An answer that can be seen, by its words. */
   const answer=label=>box.locator("button:visible").filter({hasText:label}).first();
   for(const [i,label] of labels.entries()) expect(await answer(label).count()).toBe(i<2?1:0);
   const more=box.locator("button:visible").filter({hasText:"More choices"}).first();
@@ -98,6 +99,7 @@ test("the lunch conversation and a town adventure keep every sentence and every 
         a=adventureKit.transition(picked,{type:"next"});
       }
     }
+    /** How many lines a story has at this reading level. */
     const length=a=>readingLevel.lines(adventureKit.situation(a).prompt,readingLevel.current()).length;
     adventure=options.sort((a,b)=>length(b)-length(a))[0];
     mode="adventure"; render(); focusTitle();

@@ -23,7 +23,9 @@ function textOf(file){
   })(require(path.join(root,file)),0);
   return [...found];
 }
+/** How many words a sentence has. */
 const words=s=>s.split(/\s+/).filter(w=>/[A-Za-z0-9]/.test(w)).length;
+/** A text cut into sentences. */
 const sentences=t=>t.replace(/([.!?])["”’)]*\s+/g,"$1\n").split("\n").filter(s=>s.trim());
 const all=files.flatMap(f=>textOf(f).map(text=>({file:f,text})));
 

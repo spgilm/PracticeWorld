@@ -2,6 +2,7 @@
 const test=require("node:test"), assert=require("node:assert/strict"), fs=require("node:fs"), path=require("node:path");
 /** "What is saved here" lists every kind of saved thing (roadmap items 245, 456 and 464). */
 const S=require("../src/saved-things.js"), src=path.join(__dirname,"../src");
+/** A pretend browser storage, so nothing real is saved. */
 const store=entries=>{ const map=new Map(entries); return {get length(){ return map.size; },key:i=>[...map.keys()][i]??null,getItem:k=>map.has(k)?map.get(k):null,setItem:(k,v)=>map.set(k,String(v)),removeItem:k=>map.delete(k),keys:()=>[...map.keys()]}; };
 
 test("every key in the code is listed once, and nothing is listed that the code doesn’t use",()=>{

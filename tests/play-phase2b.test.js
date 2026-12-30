@@ -9,7 +9,9 @@ const pets=require("../src/pet-care.js");
 const album=require("../src/album.js");
 const placesArt=require("node:fs").readFileSync(require("node:path").join(__dirname,"../src/places-art.js"),"utf8");
 
+/** How many ways a story can end. */
 const endings=story=>Object.values(story.nodes).filter(n=>n.end).length;
+/** Every way through a story. */
 const paths=story=>{ const out=[]; const walk=(id,path)=>{ const node=story.nodes[id]; if(node.end){ out.push(path); return; } node.choices.forEach(ch=>walk(ch.next,[...path,ch])); }; walk(story.start,[]); return out; };
 
 test("every chapter is a valid story with at least 3 endings",()=>{

@@ -46,6 +46,7 @@ test("a press that isn’t offered changes nothing",()=>walk.strayPress(1,"buckl
 
 test("the two replies look different, and even a confirmed ride can be declined",()=>{
   const frames=require("../scripts/draw-steps.js").walk("myRide","power-chair");
+  /** The picture of the step with these words. */
   const picture=words=>frames.find(frame=>frame.words.includes(words)).art;
   assert.match(picture("says your name"),/>For Jo!</);
   assert.match(picture("doesn’t say your name"),/>For you!</);

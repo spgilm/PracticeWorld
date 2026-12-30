@@ -1,5 +1,6 @@
 /** The device's own voice is used only when someone opts in, and never for private drafts. */
 const {test}=require("node:test"),assert=require("node:assert/strict"),A=require("../src/audio.js"),S=require("../src/skillsound.js");
+/** A pretend voice service that can get stuck, as some browsers do. */
 function speech(voices=[]){const queue=[],notes=[];let resumes=0;const synth={getVoices:()=>voices,cancel(){},paused:true,resume(){resumes++;this.paused=false;},speak:u=>queue.push(u)};const c=A.controller(synth,class{constructor(text){this.text=text;}},t=>notes.push(t));return {c,queue,notes,resumes:()=>resumes};}
 test("system fallback requires explicit opt-in",()=>{const m=speech();assert.equal(m.c.speak("authored",{authored:true}),false);assert.equal(m.queue.length,0);});
 test("opt-in permits default browser voice for authored speech",()=>{const m=speech();m.c.setSystemVoice(true);assert.equal(m.c.speak("authored",{authored:true}),true);assert.equal(m.queue[0].lang,"en-US");assert.equal(m.queue[0].voice,undefined);});
@@ -8,6 +9,7 @@ test("opt-in prefers local voice even for authored speech",()=>{const m=speech([
 test("system fallback can use reported English voice",()=>{const m=speech([{lang:"en-US",localService:false,default:true}]);m.c.setSystemVoice(true);m.c.speak("authored",{authored:true});assert.equal(m.queue[0].voice.localService,false);});
 test("system fallback revocation immediate",()=>{const m=speech();m.c.setSystemVoice(true);m.c.speak("authored",{authored:true});m.c.setSystemVoice(false);assert.equal(m.c.speak("authored",{authored:true}),false);});
 test("paused speech resumes",()=>{const m=speech([{lang:"en-US",localService:true}]);m.c.speak("hello");assert.equal(m.resumes(),1);assert.equal(m.queue[0].volume,1);});
+/** A pretend sound system that may start only after a tap. */
 function context(suspended=false){let resolve;const started=[],notes=[];const ctx={state:suspended?"suspended":"running",currentTime:0,destination:{},resume:()=>new Promise(r=>resolve=()=>{ctx.state="running";r();}),createOscillator(){return {frequency:{},connect(g){return g;},start(){started.push(this.frequency.value);},stop(){},disconnect(){}};},createGain(){return {gain:{setValueAtTime(){},exponentialRampToValueAtTime(){}},connect(){},disconnect(){}};}};let enabled=true;const p=S.player(()=>ctx,()=>enabled,t=>notes.push(t));return {p,started,notes,resume:()=>resolve(),disable:()=>enabled=false};}
 test("first suspended cue plays after resume",async()=>{const m=context(true);assert.equal(m.p.play("pick"),true);assert.deepEqual(m.started,[]);m.resume();await Promise.resolve();assert.deepEqual(m.started,[330]);});
 test("stop cancels pending sound resume",async()=>{const m=context(true);m.p.play("pick");m.p.stop();m.resume();await Promise.resolve();assert.deepEqual(m.started,[]);});

@@ -34,6 +34,7 @@ test("the whole grocery trip can be finished with the keyboard",async({page})=>{
   await page.goto(url);
   await page.evaluate(()=>openGroceryTrip());
   const d=page.locator("dialog.grocery-trip");
+  /** Presses a button with the keyboard. */
   const press=async loc=>{ await loc.focus(); await page.keyboard.press("Enter"); };
   await press(d.locator('[data-item="milk"]'));
   await press(d.locator('[data-item="peas"]'));

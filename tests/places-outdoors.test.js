@@ -4,6 +4,7 @@ const test=require("node:test");
 const assert=require("node:assert/strict");
 const fs=require("node:fs"), path=require("node:path");
 const art=require("../src/places-outdoors.js");
+/** The text of a file in the project. */
 const read=f=>fs.readFileSync(path.join(__dirname,"..",f),"utf8");
 const props=require("../src/character-props.js"),hobby=require("../src/hobby-art.js");
 const seasons=["winter","spring","summer","fall","rain","none"];

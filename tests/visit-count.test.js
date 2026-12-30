@@ -4,7 +4,9 @@ const test=require("node:test");
 const assert=require("node:assert/strict");
 const fs=require("node:fs"), path=require("node:path");
 const V=require("../src/visit-count.js");
+/** A pretend browser storage, so nothing real is saved. */
 const memory=()=>{ const m=new Map(); return {getItem:k=>m.has(k)?m.get(k):null,setItem:(k,v)=>m.set(k,String(v))}; };
+/** A visit counter that writes down what it would send. */
 const make=(privacy={})=>{ const sent=[]; const c=V.create({session:memory(),send:f=>sent.push(f),privacy:()=>({dnt:null,gpc:undefined,off:false,automated:false,...privacy})}); return {c,sent}; };
 
 test("only allowlisted names are kept, and the app's allowlist matches the database's",()=>{

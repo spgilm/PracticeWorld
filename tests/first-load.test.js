@@ -7,6 +7,7 @@ const test=require("node:test"),assert=require("node:assert/strict"),fs=require(
 const root=path.join(__dirname,".."), read=f=>fs.readFileSync(path.join(root,f),"utf8");
 const {slim}=require("../scripts/bundle.js"), {groups}=require("../src/doors.js"), loader=require("../src/loader.js"), {lazy,order}=loader;
 const first=[...read("index.html").matchAll(/<script defer src="([^"]+)"><\/script>/g)].map(m=>m[1]);
+/** The names of the functions in a file. */
 const functionsOf=file=>[...read(file).matchAll(/^(?:async )?function (\w+)\(/gm)].map(m=>m[1]);
 const modes=/const townScreens = \{([\s\S]*?)\};/.exec(read("src/app.js"))[1], town=[...modes.matchAll(/=> (\w+)\(\)/g)].map(m=>m[1]);
 

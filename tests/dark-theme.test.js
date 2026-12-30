@@ -3,15 +3,21 @@
 const test=require("node:test"), assert=require("node:assert/strict"), path=require("node:path");
 const D=require("../scripts/dark-theme.js"), styles=require("../scripts/styles.js"), root=path.join(__dirname,"..");
 const light=styles.read(root), dark=D.read(root);
+/** The contrast between two colors. */
 const ratio=(a,b)=>{ const [x,y]=[a,b].map(c=>D.luminance(D.parse(c))).sort((p,q)=>q-p); return (x+.05)/(y+.05); };
+/** All rules, also those inside a media query. */
 const flat=list=>list.flatMap(r=>r.rules?flat(r.rules):[r]);
+/** The values that a rule gives to one property. */
 const get=(body,name)=>D.split(body,";").map(l=>[l.slice(0,l.indexOf(":")).trim(),l.slice(l.indexOf(":")+1).trim()]).filter(([p])=>p===name).map(([,v])=>v.replace(/\s*!important$/,"")).pop();
+/** Whether a value is a written-out color. */
 const plain=v=>/^(#[0-9a-f]{3,8}|white|black)$/i.test(v||"");
 // Most rules name a shared value, such as var(--look-ink). This finds the color behind the name, so those pairs are checked too.
 const named=Object.fromEntries([...light.matchAll(/(--[a-z-]+):\s*(#[0-9a-f]{3,8})\b/gi)].map(m=>[m[1],m[2]]));
+/** The color behind a name such as var(--ink). */
 const solid=v=>named[/^var\((--[\w-]+)\)$/.exec(v||"")?.[1]]||v;
 
 test("light surfaces turn dark, dark words turn light, and white words stay white",()=>{
+  /** How bright a color is after the dark theme has turned it. */
   const lum=(c,job)=>D.luminance(D.parse(D.turn(c,job)));
   for(const c of ["#fff","#f4f7fb","#fff3cf","#e1f0ff","#dcf5e3","#ffdee4"]) assert.ok(lum(c,"surface")<.03,c);
   for(const c of ["#142b50","#000","#0a615d","#7b302b"]) assert.ok(lum(c,"words")>.5,c);

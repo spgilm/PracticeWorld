@@ -3,6 +3,7 @@
 const test=require("node:test"), assert=require("node:assert/strict");
 const R=require("../src/hobby-rules.js");
 const [straight,corner,rock,beach,stream,mill]=R.holes;
+/** Whether a point is inside the edge of a golf hole. */
 const inside=(hole,[x,y])=>{ let odd=false; hole.edge.forEach(([ax,ay],i)=>{ const [bx,by]=hole.edge[(i+1)%hole.edge.length]; if(ay>y!==by>y&&x<((bx-ax)*(y-ay))/(by-ay)+ax) odd=!odd; }); return odd; };
 
 test("golf: a ball stops where someone taps, and the flag is a good place to tap",()=>{
@@ -59,6 +60,7 @@ test("fishing: everyone in the lake can be met, new ones first",()=>{
   for(const [id,,x,y,home] of R.spots){ assert.equal(R.spotAt(x,y)[0],id); for(const f of home) assert.ok(R.fish[f]||f==="boot",f); }
 });
 test("what is kept is checked when it is read",()=>{
+  /** A pretend browser storage, so nothing real is saved. */
   const store=text=>({getItem:()=>text});
   const empty={fish:{},holes:[],strikes:0};
   for(const text of [null,"{no","[]","7",'{"fish":[],"holes":"x","strikes":-2}']) assert.deepEqual(R.load(store(text)),empty,String(text));

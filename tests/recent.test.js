@@ -4,6 +4,7 @@ const test=require("node:test");
 const assert=require("node:assert/strict");
 const {pick}=require("../src/recent.js");
 const look={"story-ended":id=>id==="gone"?null:{label:"Story "+id},"game-tried":id=>({label:"Game "+id})};
+/** Something that was opened. */
 const e=(type,id)=>({type,id,date:"2026-12-22"});
 
 test("the last three things show, newest first and each once",()=>{

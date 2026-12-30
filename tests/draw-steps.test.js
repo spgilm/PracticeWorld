@@ -37,6 +37,7 @@ test("a small area, a cut label and two labels in one place are noticed",()=>{
 });
 
 test("an area right at the side of the picture is noticed, and one with a little room is fine",()=>{
+  /** What is wrong with a label at this place. */
   const at=x=>D.problems({targets:[{id:"a",name:"Open",tag:"Open",x,y:300,w:200,h:120}]}).join(" ");
   assert.match(at(519),/touches the edge/); assert.match(at(1),/touches the edge/); assert.equal(at(514),""); assert.equal(at(6),"");
 });
@@ -49,6 +50,7 @@ test("a missing player, ambiguous taps and a wide word squeezed into a narrow la
   assert.match(found,/touch areas.*overlap/);
 });
 test("the sheet reaches the fourth crossing, an early elevator exit and on-time and missed bus stops",()=>{
+  /** All the words of a trip. */
   const lines=name=>D.walk(name).map(s=>s.words).join(" ");
   assert.match(lines("crossStreet"),/This is practice/);
   assert.match(lines("elevator"),/You’re on floor 2\. The library is on floor 3/);
@@ -67,6 +69,7 @@ test("Words I can use follows the scene and stays separate from the actions",()=
       assert.ok(!targets.some(t=>t.name==="Words I can use"));
     }
   }
+  /** The message to show at the step with these words. */
   const messageAt=(name,words)=>D.walk(name).find(s=>s.words.includes(words)).message;
   assert.match(messageAt("rideBus","your stop. It’s OK"),/Grocery Store stop/);
   assert.match(messageAt("payCheckout","Your receipt says"),/milk.*twice/);
@@ -77,6 +80,7 @@ test("Words I can use follows the scene and stays separate from the actions",()=
 
 test("every round opens directly with the same instruction, choices and request as the full trip",()=>{
   const firstSteps={lostKeys:[1,5,11],poolDay:[1,5,10],powerOut:[1,5,9],flyKite:[1,6,10],karaoke:[1,6,11],otherHelper:[1,5,9],findGroup:[1,4,9],letMeTry:[1,5,9],brokenTalker:[1,6,10],interviewRide:[1,5,12],camping:[1,6,11],dogWalk:[1,5,9],fairDay:[1,4,10],shareScreen:[1,5,9],lostPhone:[1,6,11],shouldAnswer:[1,5,9],loudWork:[1,5,10],myRide:[1,6,10,23],planMeeting:[1,5,9,12,17],interviewDay:[1,5,10],myDoor:[1,5,8,22,25],crossStreet:[1,14,27,41],rideBus:[1,11,36],elevator:[1,8,14,27],payCheckout:[1,7,11,14,21],checkIn:[1,8,13,16,23,27,33],laundryTrip:[1,9,12,19],firstShift:[1,7,12],joinIn:[1,8,11],lendMoney:[1,4,7,12,15],strangeCall:[1,5,8],callWork:[1,5,8],orderCounter:[1,5,8,10,14],smokeAlarm:[1,3,6],haircut:[1,4,7]};
+  /** Everything that a step asks, as one text to compare. */
   const prompt=({label,words,targets,message})=>JSON.stringify({label,words,targets,message});
   for(const [name,numbers] of Object.entries(firstSteps)){
     const full=D.walk(name,"wheelchair");
@@ -100,13 +104,16 @@ test("the tail of a speech bubble stays short and is never a sliver",()=>{
 });
 test("someone who acts on a button must be there, and a bench can’t cross a seated player’s lap",()=>{
   D.walk("lostKeys");
+  /** One answer with this label. */
   const button=tag=>[{id:"v",name:"Omar tells him",tag,x:20,y:300,w:200,h:120}];
+  /** What is wrong when someone acts on a button. */
   const named=(tag,words)=>D.problems({art:'<g data-player="true"/>',words,targets:button(tag)}).join(" ");
   assert.match(named("Omar says","Andre asks to see your ID."),/names Omar/);
   assert.doesNotMatch(named("Omar says","Omar waits with you. Andre asks to see your ID."),/names Omar/);
   assert.doesNotMatch(named("Tell Omar","Andre asks to see your ID."),/names Omar/);
   const s=243/650, player=`<g data-player="true" transform="translate(${150-120*s} ${339-650*s}) scale(${s})"><rect x="0" y="0" width="9" height="9"/></g>`;
   const bench='<rect x="120" y="290" width="200" height="20" fill="#a3704a" rx="6"/>';
+  /** What is wrong with something in front of a seated player. */
   const lap=(art,mobility="wheelchair",inFront,words="You sit on the bench.")=>D.problems({art,mobility,inFront,words,targets:[]}).join(" ");
   assert.match(lap(player+bench),/across the seated player/);
   assert.match(lap(player+bench,"power-chair"),/across the seated player/);
@@ -126,6 +133,7 @@ test("only the Ferris wheel names a bar in front on purpose, and only for its ow
 });
 test("someone quoted in the words must be drawn, unless they’re on the phone, at the door or on the way out (896)",()=>{
   D.walk("lostKeys");
+  /** What is wrong with these words for this picture. */
   const said=(words,art='<g data-player="true"/>')=>D.problems({art,words,targets:[]}).join(" ");
   assert.match(said("“See you soon,” says Omar."),/Omar speaks here but isn’t in the picture/);
   assert.match(said("Omar says, “See you soon.”"),/Omar speaks here/);
@@ -136,6 +144,7 @@ test("someone quoted in the words must be drawn, unless they’re on the phone, 
 test("a box over someone’s face is noticed, and glass, outlines and a driver inside a van are fine (897)",()=>{
   const s=230/650, lena=`<g transform="translate(${540-120*s} ${339-230}) scale(${s})"><!--who:Lena--><rect x="0" y="0" width="9" height="9"/></g>`;
   const note='<rect x="330" y="70" width="220" height="110" fill="#fffdf6" rx="10"/>';
+  /** What is wrong with something in front of a face. */
   const faces=(art,words="At the desk.",coversFaces)=>D.problems({art:'<g data-player="true"/>'+art,words,coversFaces,targets:[]}).join(" ");
   assert.match(faces(lena+note),/covers the face of Lena/);
   assert.equal(faces(note+lena),"");
@@ -157,6 +166,7 @@ test("a step that promises two keys shows two, and a phone that’s been answere
   const spare=D.walk("lostKeys").find(s=>/two new keys/.test(s.words));
   assert.equal((spare.art.match(/<!--prop:key-->/g)||[]).length,2);
   assert.match(D.problems({...spare,art:spare.art.replace("<!--prop:key-->","")}).join(" "),/promise 2 × key, and the picture shows 1/);
+  /** What is wrong with a picture of a phone call. */
   const call=(art,words)=>D.problems({art:'<g data-player="true"/>'+art,words,targets:[]}).join(" ");
   assert.match(call("<text>Calling…</text>","You call. “Main Street Locks, this is Andre.”"),/still says Calling/);
   assert.doesNotMatch(call("<text>Calling…</text>","It rings and rings. No answer."),/still says Calling/);

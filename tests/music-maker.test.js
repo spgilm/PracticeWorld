@@ -3,6 +3,7 @@
 const test=require("node:test");
 const assert=require("node:assert/strict");
 const M=require("../src/music-maker.js");
+/** A pretend browser storage, so nothing real is saved. */
 const box=()=>{ const m=new Map(); return {getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,v)}; };
 
 test("a pad turns on and off, and songs save and load",()=>{

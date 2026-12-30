@@ -1,6 +1,7 @@
 "use strict";
 /** Clear speech slows authored narration only, and never bypasses the local-voice rule for private messages. */
 const {test}=require("node:test"),assert=require("node:assert/strict"),A=require("../src/audio.js");
+/** The character voices in a page of their own. */
 function fixture(voices){
  const queue=[],synth={getVoices:()=>voices,cancel(){},speak(u){queue.push(u);}};
  class U{constructor(text){this.text=text;}}

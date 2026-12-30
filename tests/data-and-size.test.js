@@ -90,6 +90,7 @@ test("every file says at its top what it is for, and the reference page says the
   assert.equal(read("docs/MODULE_REFERENCE.md"), R.text(), "Run node scripts/module-reference.js");
 });
 test("ids are unique, and links between stories, activities, steps and chapters lead somewhere", () => {
+  /** Nothing in a list may appear twice. */
   const once = (list, what) => assert.equal(new Set(list).size, list.length, what);
   once(stories.map(s => s.id), "stories");
   const kits = require("../src/kit-areas.js"),
@@ -135,6 +136,7 @@ test("the repository stays under the 50 MB that the free file service takes", ()
 });
 
 test("first-use gzip deltas include indirect bundles once, even when two parents need them", () => {
+  /** One group of files for the size table. */
   const group=(id,sent,...needs)=>({id,sent,needs});
   const before=[group("picture",100,"a"),group("a",20,"base"),group("base",5)];
   const after=[group("picture",100,"a","b"),group("a",20,"base"),group("base",5),group("b",14,"base")];

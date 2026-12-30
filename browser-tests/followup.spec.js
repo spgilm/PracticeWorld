@@ -1,6 +1,7 @@
 /** Follow-up rooms in a browser: laundry, unpacking groceries and partner guidance. */
 const {test,expect}=require("@playwright/test");
 const url="http://127.0.0.1:8000/";
+/** Does the laundry up to the folding room. */
 async function laundry(page){
  await page.goto(url);
  await page.getByRole("button",{name:"Do laundry",exact:true}).click();

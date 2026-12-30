@@ -4,7 +4,9 @@ const {openSettings,seeMore}=require("./frame-kit.js");
 const {tool,setup}=require("./academy-kit.js");
 test.use({storageState:{cookies:[],origins:[]}});
 const url="http://127.0.0.1:8000/";
+/** Presses a button by its name. */
 const press=(root,name)=>root.getByRole("button",{name,exact:true}).click();
+/** Opens Settings and gives back the play settings. */
 const prefs=async page=>{await openSettings(page);return page.locator("#play-preferences");};
 
 test("how do they feel shows faces with feelings",async({page})=>{

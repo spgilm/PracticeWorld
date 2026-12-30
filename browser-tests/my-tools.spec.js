@@ -2,7 +2,9 @@
 const {test,expect}=require("@playwright/test");
 test.use({storageState:{cookies:[],origins:[]}});
 const url="http://127.0.0.1:8000/";
+/** Presses a button by its name. */
 const press=(root,name)=>root.getByRole("button",{name,exact:true}).click();
+/** Whether the page is no wider than the screen. */
 const fits=page=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1);
 
 test("My tools opens from My day and builds large messages",async({page})=>{

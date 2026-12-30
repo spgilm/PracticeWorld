@@ -1,11 +1,18 @@
 /** Encounters in a browser: optional, interruptible and skippable without losing anything. */
 const {test,expect}=require("@playwright/test"),AxeBuilder=require("@axe-core/playwright").default;const url="http://127.0.0.1:8000/";
+/** Opens the app and goes into town, or to the staff residence. */
 async function start(page,staff=false){await page.goto(url);await page.getByRole("button",{name:staff?"Explore the staff residence":"Explore the town"}).click();await expect(page.locator(".explore-where")).toBeVisible();await page.getByRole("button",{name:"Explore on foot"}).click();await page.getByLabel("Reduce motion").check();}
+/** Goes to a place by its name. */
 async function go(page,name){await page.getByRole("button",{name:"Go to "+name,exact:true}).click();}
+/** Walks up to something or someone. */
 async function approach(page,name){await page.getByRole("button",{name:"Approach "+name,exact:true}).last().click();}
+/** Walks up to someone and listens. */
 async function listen(page,name){await page.getByRole("button",{name:"Move closer to "+name}).click();await page.getByRole("button",{name:"Listen to "+name,exact:true}).click();}
+/** Goes to the stockroom of the store. */
 async function stock(page){await start(page);await go(page,"Town square");await go(page,"Grocery store");await go(page,"Stockroom");}
+/** Takes the apples from the stockroom to the store. */
 async function carry(page){await stock(page);await approach(page,"Stock cart");await page.getByRole("button",{name:"Pick up Apples",exact:true}).click();await go(page,"Grocery store");}
+/** Asks Jordan first, then takes the book. */
 async function book(page,place=false){await start(page,true);await go(page,"Living room");await approach(page,"Jordan");await page.getByRole("button",{name:"Ask Jordan about a book"}).click();await approach(page,"Bookshelf");await page.getByRole("button",{name:"Pick up Book",exact:true}).click();if(place){await approach(page,"Sofa");await page.getByRole("button",{name:"Place Book",exact:true}).click();}}
 test("optional supervisor interaction",async({page})=>{await stock(page);await listen(page,"Alex");await expect(page.locator(".reply")).toContainText("help stock");await page.getByRole("button",{name:"I would like to observe."}).click();await expect(page.locator(".reply")).toContainText("watch");await page.getByRole("button",{name:"Return to exploration"}).click();await expect(page.getByRole("button",{name:"Listen to Alex",exact:true})).toHaveCount(0);});
 test("customer interruption preserves position and item",async({page})=>{await carry(page);await page.getByRole("button",{name:"Move closer to Casey"}).click();const pos=await page.locator("p").filter({hasText:"Avatar position:"}).textContent();await page.getByRole("button",{name:"Listen to Casey",exact:true}).click();await page.getByRole("button",{name:"At the dry goods display."}).click();await page.getByRole("button",{name:"Return to exploration"}).click();await expect(page.getByText(pos,{exact:true})).toBeVisible();await expect(page.getByText("Carrying: Apples",{exact:true})).toBeVisible();await approach(page,"Produce shelf");await page.getByRole("button",{name:"Place Apples",exact:true}).click();await expect(page.getByText("Apples is placed.",{exact:true})).toBeVisible();});

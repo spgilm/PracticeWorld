@@ -1,6 +1,7 @@
 /** Story branches: another way on another day, the map of endings, and choices that come back. */
 const {test,expect}=require("@playwright/test");
 const url="http://127.0.0.1:8000/";
+/** Presses a button by its name. */
 const press=(dialog,name)=>dialog.getByRole("button",{name,exact:true}).click();
 
 test("the same choice can go another way on another day, and the map shows both endings",async({page})=>{

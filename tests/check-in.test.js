@@ -13,6 +13,7 @@ function follow(state,ids){
   }
   return state;
 }
+/** A choice that gives a hint and stays on the same step. */
 function stays(state,id,words){
   const next=C.choose(state,id);
   assert.equal(next.state,state);

@@ -17,6 +17,7 @@ test("all 27 bags lead to an evening, and a new game starts with an empty one",(
   assert.equal(n,27); assert.deepEqual(start().bag,[]);
 });
 test("what is in the bag changes the evening, and friends share the rest",()=>{
+  /** What the trip says after these answers. */
   const words=path=>view(take(start(),path)).words;
   assert.match(words("cards jacket bear sit"),/take out your cards/); assert.match(words("light book bear sit"),/long story/);
   assert.match(words("light jacket bear path"),/Your flashlight/); assert.match(words("cards jacket bear path"),/brings her light/);

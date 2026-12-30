@@ -2,9 +2,13 @@
 const {test,expect}=require("@playwright/test");
 test.use({storageState:{cookies:[],origins:[]}});
 const url="http://127.0.0.1:8000/";
+/** Finds a button by its name. */
 const control=(root,name)=>root.getByRole("button",{name,exact:true});
+/** Presses a button by its name. */
 const press=(root,name)=>control(root,name).click();
+/** The card of one activity on My day. */
 const card=(page,id)=>page.locator('.vs-card[data-activity="'+id+'"]');
+/** Whether the page is no wider than the screen. */
 const fits=page=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1);
 
 test("Home starts with Now and Next, and the long list adds Help, Talk and Calm",async({page})=>{

@@ -2,6 +2,7 @@
 /** Focus stays on the same control after a screen redraws, or moves to its neighbor. */
 const test=require("node:test"),assert=require("node:assert/strict");
 const {match,news}=require("../src/keep-place.js");
+/** Buttons for a list. A name with ! can't be used now. */
 const list=(...names)=>names.map(n=>({name:n.replace(/^!/,""),disabled:n[0]==="!",group:0}));
 test("the same control keeps the focus, also when several share a name",()=>{
   assert.equal(match({name:"Add note C",nth:0},list("Add note C","Add note D")),0);

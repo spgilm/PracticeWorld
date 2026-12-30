@@ -2,6 +2,7 @@
 const {test}=require("node:test"),assert=require("node:assert/strict"),H=require("../src/skillplay.js"),J=require("../src/kitchen.js"),Y=require("../src/daily.js"),F=require("../src/skillsound.js");
 const defs=[...J.recipes.map(r=>["kitchen",r.id]),...Y.defs.map(d=>["daily",d.id])];
 for(const [kind,id] of defs){
+ /** The start of the activity, ready to begin, with the helper on. */
  const initial=()=>kind==="kitchen"?J.start(id):Y.start(id),ready=()=>kind==="kitchen"?J.transition(initial(),{type:"wash"}):initial(),enabled=()=>H.operate(H.initial(kind,id),ready(),{type:"toggle"}).hands,d=H.definition(kind,id),first=d.items[0].id,act=(h,s,type,id)=>H.operate(h,s,{type,id});
  test(id+" hands default and toggle",()=>{const h=H.initial(kind,id),r=act(h,ready(),"toggle");assert.equal(h.enabled,false);assert.equal(r.hands.enabled,true);assert.equal(r.hands.held,null);});
  test(id+" pick before enable blocked",()=>assert.equal(act(H.initial(kind,id),ready(),"pick",first).accepted,false));

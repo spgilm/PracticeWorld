@@ -3,6 +3,7 @@
 const test=require("node:test"), assert=require("node:assert/strict");
 const trip=require("../src/karaoke.js"), {start,view,songs,choose}=trip;
 const walk=require("./trip-paths.js")(trip), {take,reach}=walk;
+/** The answers that are offered now. */
 const ids=state=>view(state).choices.map(([id])=>id);
 
 test("no choice is wrong, and every round ends more than one way",()=>walk.noWrongAnswer());

@@ -2,6 +2,7 @@
 /** What someone uses most comes first (src/most-used.js): what counts as a habit, how it fades, and what is thrown away. */
 const test=require("node:test"), assert=require("node:assert/strict");
 const M=require("../src/most-used.js"), T=require("../src/topics.js");
+/** Uses an activity on each of these days. */
 const uses=(id,days,data={})=>days.reduce((d,day)=>M.add(d,id,day),data);
 
 test("one try changes nothing, and twice is a habit",()=>{

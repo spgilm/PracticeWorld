@@ -3,14 +3,18 @@ const {test,expect}=require("@playwright/test");
 const {openSettings,seeMore}=require("./frame-kit.js");
 test.use({storageState:{cookies:[],origins:[]}});
 const url="http://127.0.0.1:8000/";
+/** Finds a button by its name. */
 const control=(root,name)=>root.getByRole("button",{name,exact:true});
+/** Presses a button by its name. */
 const press=(root,name)=>control(root,name).click();
 
 /** Opens a page from the main menu, the way someone would. */
 const menu=(page,key)=>page.locator('.main-menu [data-page="'+key+'"]').click();
 /** Opens any page of the main menu, also the smaller ones. */
 const show=(page,key)=>page.evaluate(k=>mainPages.show(k),key);
+/** The title of the page. */
 const title=page=>page.locator("#screen-title");
+/** Whether the page is no wider than the screen. */
 const fits=page=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth);
 
 for(const width of [320,390,768,1280]) test("the menu and the tools stay in one place on every page and inside activities at "+width,async({page})=>{
@@ -18,6 +22,7 @@ for(const width of [320,390,768,1280]) test("the menu and the tools stay in one 
   await page.goto(url);
   await expect(page.locator(".main-menu button")).toHaveText(["Home","My day","Practice","Play","Talk"]);
   await expect(page.locator(".header-tools button")).toHaveText(["Find","Listen","Quiet","Settings"]);
+  /** Where each menu button is and how large. */
   const at=()=>page.evaluate(()=>[...document.querySelectorAll(".main-menu button")].map(b=>{ const r=b.getBoundingClientRect(); return [r.left,r.top,r.width,r.height].map(Math.round); }));
   const first=await at();
   for(const [,top,w,h] of first){ expect(Math.min(w,h)).toBeGreaterThanOrEqual(48); if(width<700) expect(top).toBeGreaterThan(740); else expect(top).toBeLessThan(110); }
@@ -163,6 +168,7 @@ test("the phone's own Back button moves through the pages and closes a window fi
 
 test("the menu says where you are, for the page and for what is inside it",async({page})=>{
   await page.goto(url);
+  /** Which menu button says "you are here". */
   const here=()=>page.locator(".main-menu [aria-current=page]").evaluateAll(list=>list.map(b=>b.dataset.page));
   for(const [key,expected] of [["home","home"],["practice","practice"],["money","practice"],["play","play"],["make","play"]]){ await show(page,key); expect(await here(),key).toEqual([expected]); }
   await menu(page,"day");

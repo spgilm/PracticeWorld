@@ -1,7 +1,10 @@
 /** Scene actions: picking and placing, talking to someone, and consent that can't be bypassed. */
 const {test,expect}=require("@playwright/test");const url="http://127.0.0.1:8000/";
+/** Opens the app and goes into town, or to the staff residence. */
 async function start(page,staff=false){await page.goto(url);await page.getByRole("button",{name:staff?"Explore the staff residence":"Explore the town"}).click();await expect(page.locator(".explore-where")).toBeVisible();await page.getByRole("button",{name:"Play in game view"}).click();}
+/** Goes to a place by its name. */
 async function go(page,name){await page.getByRole("button",{name:"Go to "+name,exact:true}).click();}
+/** Walks up to something or someone. */
 async function tapObject(page,name){await page.locator(".spatial-map").getByRole("button",{name:"Approach "+name,exact:true}).click();}
 test("direct visual grocery pick and place",async({page})=>{await start(page);await go(page,"Town square");await go(page,"Grocery store");await go(page,"Stockroom");await tapObject(page,"Stock cart");await page.getByRole("button",{name:"Scene: Pick up Apples",exact:true}).click();await expect(page.locator(".scene-inventory")).toContainText("Apples");await go(page,"Grocery store");await tapObject(page,"Produce shelf");await page.getByRole("button",{name:"Scene: Place Apples",exact:true}).click();await expect(page.locator(".scene-inventory")).toContainText("Nothing carried");});
 test("direct character interaction",async({page})=>{await start(page,true);await go(page,"Living room");await tapObject(page,"Jordan");await page.getByRole("button",{name:"Scene: Ask about a book"}).click();await tapObject(page,"Bookshelf");await expect(page.getByRole("button",{name:"Scene: Pick up Book",exact:true})).toBeVisible();});

@@ -3,6 +3,7 @@ const {test,expect}=require("@playwright/test");
 const {openSettings}=require("./frame-kit.js");
 /** "What is saved here": every saved thing is listed in plain words, and one kind can go without the others. */
 const url="http://127.0.0.1:8000/";
+/** Presses a button by its name. */
 const press=(root,name)=>root.getByRole("button",{name,exact:true}).click();
 test("see what is saved, keep it, then delete one kind",async({page})=>{
   await page.setViewportSize({width:360,height:780});

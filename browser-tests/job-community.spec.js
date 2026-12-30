@@ -3,6 +3,7 @@ const {test,expect}=require("@playwright/test");
 const {group}=require("./skills-kit");
 test.use({storageState:{cookies:[],origins:[]}});
 const url="http://127.0.0.1:8000/";
+/** Presses a button by its name. */
 const press=(root,name)=>root.getByRole("button",{name,exact:true}).click();
 
 test("work and community practice plays a scenario to an outcome and back",async({page})=>{
@@ -122,6 +123,7 @@ test("on a laptop a story shows its picture beside the words, and every choice w
   await page.goto(url);
   await page.evaluate(()=>openSkillsPractice("skill-first-day"));
   const dialog=page.getByRole("dialog",{name:"Work and community practice"});
+  /** Whether the words are beside the picture or under it. */
   const sides=()=>dialog.evaluate(d=>{ const at=q=>d.querySelector(q).getBoundingClientRect(), a=at(".story-scene"), b=at(".story-words"); return {beside:b.left>=a.right,under:b.top>=a.bottom-1}; });
   for(const choice of ["Find Walt and say hello","Ask where my things go"]){
     expect(await sides()).toEqual({beside:true,under:false});
@@ -136,6 +138,7 @@ test("on a laptop a story shows its picture beside the words, and every choice w
 test("on a laptop a game's picture and its buttons fit side by side; a phone stacks them",async({page})=>{
   await page.setViewportSize({width:1280,height:800});
   await page.goto(url);
+  /** Whether the two halves stand side by side, at the same height. */
   const beside=()=>page.locator(".play-spread").evaluate(s=>{ const [a,b]=[...s.children].map(c=>c.getBoundingClientRect()); return b.left>=a.right&&Math.abs(b.top-a.top)<2; });
   for(const [open,what,words] of [["openRecreation","music",["Add note C","Clear melody"]],["openMarketPlay","shop",["Add Bread · $2"]],["openCafePlay",undefined,["Add Bread"]]]){
     await page.evaluate(([f,id])=>window[f](id),[open,what]);

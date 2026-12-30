@@ -2,6 +2,7 @@
 "use strict";
 const test=require("node:test"), assert=require("node:assert/strict"), fs=require("node:fs"), path=require("node:path");
 const walk=require("../src/walk-first.js"), academy=require("../src/staff-academy.js"), loader=require("../src/loader.js");
+/** The text of a file in the project. */
 const read=f=>fs.readFileSync(path.join(__dirname,"..",f),"utf8"), doors=read("src/doors.js");
 const rules={openCheckIn:"check-in",openFirstShift:"first-shift",openPayCheckout:"pay-checkout",openRideBus:"ride-bus",openLaundryTrip:"laundry-trip",openJoinIn:"join-in",openElevator:"elevator",openStrangeCall:"strange-call",openHaircut:"haircut",openOrder:"order-counter",openSmokeAlarm:"smoke-alarm",openMyDoor:"at-my-door",openInterviewDay:"interview-day",openPlanMeeting:"plan-meeting",openLoudWork:"loud-work",openShouldAnswer:"should-answer",openLendMoney:"lend-money",openLostPhone:"lost-phone",openShareScreen:"share-screen",openFairDay:"fair-day",openLetMeTry:"let-me-try",openOtherHelper:"other-helper"};
 

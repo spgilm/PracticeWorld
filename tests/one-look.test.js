@@ -9,12 +9,16 @@ const root=path.join(__dirname,"..");
 const look=fs.readFileSync(path.join(root,"styles/12-one-look.css"),"utf8").replace(/\/\*[\s\S]*?\*\//g,"");
 // Each rule as [selector, declarations]. The file has no nested blocks besides @font-face.
 const rules=[...look.matchAll(/([^{}]+)\{([^{}]*)\}/g)].map(m=>[m[1].trim(),m[2]]);
+/** The value of a shared style name. */
 const value=name=>{ const m=new RegExp(name+"\\s*:\\s*([^;]+);").exec(look); return m&&m[1].trim(); };
 
 // The WCAG contrast ratio, the same math as tests/contrast.test.js.
 const rgb=hex=>{ let h=hex.slice(1); if(h.length===3) h=[...h].map(c=>c+c).join(""); return [0,2,4].map(i=>parseInt(h.slice(i,i+2),16)); };
+/** A color part as light, the way WCAG counts it. */
 const linear=v=>{ v/=255; return v<=0.04045?v/12.92:((v+0.055)/1.055)**2.4; };
+/** How bright a color is, from 0 to 1. */
 const light=hex=>{ const [r,g,b]=rgb(hex).map(linear); return 0.2126*r+0.7152*g+0.0722*b; };
+/** The contrast between two colors. */
 const ratio=(a,b)=>{ const [hi,lo]=[light(a),light(b)].sort((x,y)=>y-x); return (hi+0.05)/(lo+0.05); };
 
 const names=["--look-ink","--look-paper","--look-surface","--look-calm","--look-line","--look-main","--look-main-hover","--look-main-soft",
@@ -28,7 +32,9 @@ test("every shared value is defined once",()=>{
 });
 
 test("words, edges and the focus ring pass contrast on every surface",()=>{
+  /** A shared color by its short name. */
   const c=name=>value("--look-"+name);
+  /** These two colors have to be far enough apart. */
   const at=(ink,paper,min)=>assert.ok(ratio(c(ink),c(paper))>=min,ink+" on "+paper+": "+ratio(c(ink),c(paper)).toFixed(2)+", needs "+min);
   for(const paper of ["paper","surface","main-soft","warm-soft"]){ at("ink",paper,7); at("calm",paper,4.5); }
   at("ink","warm",4.5);
@@ -111,6 +117,7 @@ test("a My day card has one filled button: Done is light beside Show steps",()=>
 });
 
 test("Home and the story windows use the shared values, and their cues show without color",()=>{
+  /** What the rule with this selector says. */
   const rule=selector=>{ const r=rules.find(([s])=>s===selector); assert.ok(r,selector); return r[1]; };
   assert.match(rule("#screen .now-strip-main"),/background:var\(--look-warm-soft\)/);
   assert.match(rule("#screen .picture-tile"),/border-radius:var\(--look-radius\)/);
@@ -230,6 +237,7 @@ test("no hard colored edge under a box, and no answer colored by its place in th
 
 test("My day and My tools: the step I am on, and a picked tool, show without color",()=>{
   const day=fs.readFileSync(path.join(root,"styles/04-my-day-and-staff.css"),"utf8");
+  /** What the rule with this selector says, in any file. */
   const rule=selector=>{ const at=everyRule.find(([s])=>s===selector); assert.ok(at,selector); return at[1]; };
   assert.match(rule(".vs-checklist li.is-current"),/border-color:var\(--look-main\)/);
   assert.match(rule(".vs-checklist li"),/border:3px solid transparent/,"the row doesn't move when it becomes the current one");

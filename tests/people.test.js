@@ -5,7 +5,9 @@ const avatarKit=require("../src/avatar.js"), characterProps=require("../src/char
 class Node{ constructor(){ this.dataset={}; this.attrs={}; this.innerHTML=""; this.classList={add(){},remove(){}}; this.style={setProperty(){}}; } setAttribute(k,v){ this.attrs[k]=v; } }
 const box=vm.createContext({document:{createElementNS:()=>new Node()},avatarKit,characterProps,console});
 vm.runInContext(fs.readFileSync(path.join(__dirname,"..","src","ui-character.js"),"utf8")+"\n;globalThis.draw=characterIllustration;globalThis.crop=cropCharacter;globalThis.cast=avatarPalettes;",box);
+/** Draws the player with this look. */
 const figure=(change={},doing)=>box.draw("Player","listening",undefined,{...avatarKit.start(),...change},doing);
+/** The drawing is complete, with nothing missing. */
 const clean=(svg,note)=>{ assert.ok(svg.innerHTML.length>1500,note); assert.doesNotMatch(svg.innerHTML,/undefined|NaN|null/,note); };
 const poses=[undefined,"wave","ears","cup","box","umbrella","up|hip"];
 
@@ -32,6 +34,7 @@ test("hands over the ears are drawn in front of the head, also in a chair",()=>{
 });
 test("a gesture keeps the player's own arms, including with a power chair or cane",()=>{
   for(const mobility of ["walking","wheelchair","power-chair"]){
+    /** The hands on the ears, for this kind of arm. */
     const ears=arms=>figure({mobility,arms},"ears").innerHTML.split("hands-on-ears")[1];
     assert.match(ears("prosthetic-arm"),/fill="#8d9aa8"/,mobility);
     assert.doesNotMatch(ears("both"),/fill="#8d9aa8"/,mobility);
@@ -58,13 +61,16 @@ test("brows and beards keep their own color under a head covering",()=>{
   for(const style of ["hijab","turban"]){ const art=figure({style,hair:"purple",facial:"beard"}).innerHTML; assert.ok(art.includes("#2b2326")); assert.ok(art.includes("#7755aa")); }
 });
 test("at least a third of the people in town have a disability, an aid, a head covering or a build you can see",()=>{
+  /** Whether someone in town has something you can see, such as an aid. */
   const seen=n=>{ const [,,,,style,more={}]=box.cast[n]; return Boolean(more.mobility||more.arms||more.build||more.face||["device","board","hearing-aid","guide-dog","cane"].includes(more.accessory)||["hijab","turban"].includes(style)); };
   for(const n of townPeople.names) assert.ok(box.cast[n],n);
   const some=townPeople.names.filter(seen); assert.ok(some.length*3>=townPeople.names.length,some.length+" of "+townPeople.names.length);
 });
 test("a stop hand is a flat palm at shoulder height, with a sleeve, a prosthesis or neither (884)",()=>{
   assert.ok(characterProps.known("stop")&&characterProps.poses.includes("stop"));
+  /** Each shape of a drawing with its color. */
   const paths=art=>[...art.matchAll(/<path d="([^"]+)" fill="([^"]+)"\/>/g)].map(m=>({d:m[1],fill:m[2]}));
+  /** How high a shape goes. */
   const top=d=>Math.min(...[...d.matchAll(/[MLQ](-?\d+) (-?\d+)/g)].map(m=>+m[2]));
   for(const [hand,shirt,long] of [["#c48d68","#2c736c",false],["#c48d68","#2c736c",true],["#8d9aa8","#2c736c",false]]){
     const [sleeve,forearm,palm]=paths(characterProps.arm("stop",hand,shirt,long));
@@ -76,6 +82,7 @@ test("a stop hand is a flat palm at shoulder height, with a sleeve, a prosthesis
   }
 });
 test("looking toward someone turns the eyes and face only, never a chair, walker, dog or board (881)",()=>{
+  /** Draws the player with a face turned this way. */
   const look=(change,way)=>box.draw("Player","listening",undefined,{...avatarKit.start(),...change},undefined,way).innerHTML;
   for(const change of [{mobility:"wheelchair"},{mobility:"walker"},{accessory:"guide-dog"},{accessory:"board"},{}]){
     const ahead=look(change), left=look(change,"left"), right=look(change,"right");

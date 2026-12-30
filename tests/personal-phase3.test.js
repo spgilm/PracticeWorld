@@ -14,6 +14,7 @@ const photos=require("../src/photo-store.js");
 const backup=require("../src/backup.js");
 const jobs=require("../src/job-community.js"),day=require("../src/day.js"),events=require("../src/town-events.js"),chapters=require("../src/chapters.js"),pets=require("../src/pet-care.js");
 
+/** A pretend browser storage, so nothing real is saved. */
 function storage(init={}){ const m=new Map(Object.entries(init)); return {get length(){return m.size;},key:i=>[...m.keys()][i]??null,getItem:k=>m.has(k)?m.get(k):null,setItem:(k,v)=>m.set(k,String(v)),removeItem:k=>m.delete(k),dump:()=>Object.fromEntries(m)}; }
 
 test("players never see each other's saves, and the first run adopts today's saves losslessly",()=>{

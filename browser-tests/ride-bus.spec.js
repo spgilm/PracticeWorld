@@ -95,6 +95,7 @@ test("wait for another bus without losing my stop or my wheelchair",async({page}
   await page.evaluate(()=>{practiceAvatarProfile={...avatarKit.sanitize(globalThis.practiceAvatarProfile),mobility:"wheelchair"};});
   expect(await routes.open(page,"tile:ride-bus")).toBe(true);
   const d=page.locator("dialog.ride-bus[open]"), words=d.locator(".hobby-say");
+  /** Taps an answer in the picture. */
   const tap=id=>d.locator('[data-tap="'+id+'"]').tap();
   await tap("watch");
   await tap("wait");

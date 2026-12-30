@@ -3,6 +3,7 @@
 const test=require("node:test");
 const assert=require("node:assert/strict");
 const kit=require("../src/scanner.js");
+/** Where a button is. */
 const box=(top,left,height=50)=>({top,left,height});
 
 test("controls beside each other scan as one row, left to right",()=>{

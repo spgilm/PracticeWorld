@@ -4,6 +4,7 @@ const test=require("node:test");
 const assert=require("node:assert/strict");
 const E=require("../src/engine.js"), {stories,placeKinds}=require("../src/job-community.js"), deep=require("../src/story-deep.js");
 const levels=require("../src/story-levels.js"), say=require("../src/say-it.js"), back=require("../src/come-back.js"), suggest=require("../src/suggest.js");
+/** A story by its name. */
 const story=id=>stories.find(s=>s.id===id);
 
 test("twelve stories remember what happened, reach every ending and never leave fewer than two choices",()=>{
@@ -27,6 +28,7 @@ test("twelve stories remember what happened, reach every ending and never leave 
 
 test("a fact changes a later line and which choices are offered",()=>{
   const s=story("skill-customer");
+  /** Goes through the story with these answers. */
   const walk=labels=>labels.reduce((state,label)=>E.select(s,state,E.look(s,state).choices.find(c=>c.label===label).index),E.begin(s));
   const plain=walk(["Say “Aisle 4” and point","Walk with her to aisle 4","Tell her and offer another kind","Say “Have a nice party!” and go back to work"]);
   const extra=walk(["Say “Aisle 4” and point","Walk with her to aisle 4","Ask a coworker if there is more in the back","Say “Have a nice party!” and go back to work"]);

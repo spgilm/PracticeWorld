@@ -23,6 +23,7 @@ test("anything odd in storage is left out",()=>{
 });
 test("two ways part at the first thing that was different",()=>{
   const story=stories.find(s=>s.id==="skill-roommate"), start=E.begin(story);
+  /** Goes through the story with these answers. */
   const walk=(...picks)=>picks.reduce((path,[index,way=0])=>[...path,E.select(story,path.at(-1),index,way)],[start]);
   const turns=walk([0],[1]), busy=walk([0,1],[0],[1]), own=walk([0],[0],[0]), sorry=walk([1],[0]);
   // The same choice, met with something else.

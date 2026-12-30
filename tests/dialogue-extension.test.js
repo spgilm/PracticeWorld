@@ -9,6 +9,7 @@ test("extension retains original shards and all supplemental digests with no dup
 test("all single-item follow-up stages have exact authored recordings",()=>{
  for(const id of ["laundry","shopping"]){const d=Y.get(id),c=H.conversation("daily",id);for(const [item] of d.items){
   let session=Y.transition(Y.start(id),{type:"select",id:item});while(session.stage!=="done")session=Y.transition(session,{type:"continue"});session=F.transition(session,{type:"open"}).session;
+  /** The helper's answer has a recorded voice. */
   const check=()=>assert.ok(B.lookup(H.reply(c,session,"help","text").reply,{authored:true,character:c.person}));check();
   for(const action of [{type:"pick",id:item},{type:"place",station:1},{type:"pick",id:item},{type:"place",station:2}]){session=F.transition(session,action).session;check();}
  }}

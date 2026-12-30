@@ -93,6 +93,7 @@ test("I can show a refusal without choosing it or giving personal details",async
   await menu.locator("summary").tap();
   await menu.getByRole("button",{name:/My space/}).tap();
   await expect(say).toBeFocused();
+  /** Shows the line to say on a card, and closes it again. */
   async function show(line){
     await d.getByRole("button",{name:"Words I can use"}).tap();
     const card=page.locator("dialog.trip-card[open]");

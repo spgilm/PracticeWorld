@@ -13,6 +13,7 @@ function follow(state,ids){
   }
   return state;
 }
+/** A choice that gives a hint and stays on the same step. */
 function stays(state,id,words){
   const next=C.choose(state,id);
   assert.equal(next.state,state);
@@ -58,6 +59,7 @@ test("one extra milk costs four dollars and it is fine to go home",()=>{
 });
 test("only what was paid for goes in the bag, and the receipt is Mei’s until the player takes it (888, 889)",()=>{
   const steps=require("../scripts/draw-steps.js").walk("payCheckout");
+  /** Whether a marked thing is in the picture. */
   const has=(s,mark)=>s.art.includes("<!--"+mark+"-->");
   const bag=steps.find(s=>s.words==="Take your bag and receipt.");
   for(const id of ["bread","milk","soup"]) assert.ok(has(bag,"item:"+id),id);
@@ -74,7 +76,9 @@ test("the close view of the counter shows the same things, prices, total and wha
   const steps=require("../scripts/draw-steps.js").walk("payCheckout"), near=steps.filter(s=>s.near);
   assert.deepEqual([...new Set(near.map(s=>s.words.replace(/\$\d+/g,"$").replace(/^The \w+ is back\. /,"")))],["You have $. Your things cost $.","What do you want to take off? You have $.","“No problem,” says Mei. Now it’s $."]);
   assert.ok(steps.every(s=>!s.near||/take off|cost|No problem/.test(s.words)));
+  /** Every marked thing of one kind in the picture. */
   const marks=(art,kind)=>[...art.matchAll(new RegExp("<!--"+kind+":(\\w+)-->","g"))].map(m=>m[1]).sort();
+  /** Whether the picture has these words, on a sign or on an answer. */
   const shows=(s,art,words)=>art.includes(">"+words+"<")||s.targets.some(t=>t.tag===words);
   for(const s of near){
     assert.deepEqual(marks(s.near,"item"),marks(s.art,"item"),s.words);
@@ -106,6 +110,7 @@ test("a corrected price and a left item each give their own receipt (569)",()=>{
   assert.equal(C.view(tag).total,400+300+550);
   const asked=follow(tag,"ask");
   assert.equal(C.view(asked).total,400+300+C.shelfPrice);
+  /** How the round ends when it starts like this. */
   const end=way=>C.view(follow(tag,way+" none card look take"));
   assert.match(end("ask keep").words,/paid \$11\.50 one time.*soup \$4\.50/);
   for(const way of ["skip","ask skip"]){

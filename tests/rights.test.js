@@ -43,6 +43,7 @@ test("twenty supports each have words to say, and not telling is a fine choice",
 });
 test("nothing is celebrated by default, and dates that move are right for 2027 to 2030",()=>{
   assert.deepEqual(C.current(C.clean(null),new Date(2027,11,25)),[]);
+  /** The day a holiday starts in this year. */
   const on=(id,y)=>{ const d=C.startOf(C.find(id),y); return d&&d.getMonth()+1+"/"+d.getDate(); };
   assert.deepEqual([2027,2028,2029,2030].map(y=>on("lunar",y)),["2/6","1/26","2/13","2/3"]);
   assert.deepEqual([2027,2028,2029,2030].map(y=>on("diwali",y)),["10/29","10/17","11/5","10/26"]);

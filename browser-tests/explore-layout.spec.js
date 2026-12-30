@@ -2,7 +2,9 @@
 const {test,expect}=require("@playwright/test");
 test.use({storageState:{cookies:[],origins:[]}});
 const url="http://127.0.0.1:8000/";
+/** Presses a button by its name. */
 const press=(root,name)=>root.getByRole("button",{name,exact:true}).click();
+/** The parts of the town page, from top to bottom. */
 const order=page=>page.locator(".world-panel>.explore-section").evaluateAll(list=>list.map(s=>[...s.classList].find(c=>c!=="explore-section")));
 
 test("the town page reads top to bottom in clear sections",async({page})=>{

@@ -5,6 +5,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const vm = require("node:vm");
+/** The text of a file in the project. */
 const read = p => fs.readFileSync(path.join(__dirname, "..", p), "utf8");
 test("legacy and session definitions load before shell and have unique ownership", () => {
   const html = read("index.html"), app = read("src/app.js");
@@ -23,6 +24,7 @@ test("legacy and session definitions load before shell and have unique ownership
 });
 test("pause lifecycle preserves mode-specific transition and cancellation order", () => {
   const events = [];
+  /** Writes down what happened and pauses. */
   const transition = (s,a) => { events.push(a.type); return {...s,paused:true}; };
   const c = vm.createContext({
     mode:"market-play", marketGame:{}, marketPlay:{transition}, paused:false, response:"",

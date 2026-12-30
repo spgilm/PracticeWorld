@@ -3,6 +3,7 @@
 const test=require("node:test");
 const assert=require("node:assert/strict");
 const kit=require("../src/day.js");
+/** The names of the activities, in order. */
 const ids=rows=>rows.map(row=>row.id);
 const day1=new Date(2026,11,19,9,0), day2=new Date(2026,11,20,7,30);
 
@@ -82,6 +83,7 @@ test("reordering keeps existing completion and handles stale references",()=>{
 test("day choices support an empty day, reversible removal and person-made activities",()=>{
   let state={rows:kit.initial(),removed:[]};
   const custom=[kit.makeCustom("Art class","🎨",[{label:"Get my paints",emoji:"🎨"}])];
+  /** Puts an activity on the day or takes it off. */
   const set=(id,on)=>{state=kit.includeActivity(state.rows,state.removed,id,on,custom);};
   state.rows=kit.change(state.rows,"breakfast","toggle");
   const completed=state.rows[1];

@@ -2,13 +2,16 @@
 const {test,expect}=require("@playwright/test");
 test.use({storageState:{cookies:[],origins:[]},viewport:{width:390,height:844}});
 const url="http://127.0.0.1:8000/";
+/** Presses a button by its name. */
 const press=(root,name)=>root.getByRole("button",{name,exact:typeof name==="string"}).click();
+/** Opens one job task. */
 async function task(page,id){ await page.goto(url); await page.evaluate(id=>openJobTasks(id),id); return page.getByRole("dialog",{name:"Hands-on job tasks"}); }
 
 test("ring up a sale and give the right change",async({page})=>{
   const d=await task(page,"register");
   for(let i=0;i<3;i++) await d.locator(".sort-item:not(:disabled)").first().click();
   await expect(d.locator(".receipt li")).toHaveCount(4);
+  /** A price on the screen, in cents. */
   const cents=async s=>Math.round(parseFloat((await s.textContent()).replace(/.*\$/,""))*100);
   let change=await cents(d.locator("h4").first())-await cents(d.locator(".receipt .is-total strong"));
   if(change){ await press(d,"Hand over the change"); await expect(d.locator(".task-say")).toContainText("Add $"); }

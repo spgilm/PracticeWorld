@@ -1,5 +1,6 @@
 /** Make a mosaic: six designs of twelve tiles, what is kept, and what gets through from outside. */
 const test=require("node:test"),assert=require("node:assert/strict"),M=require("../src/mosaic.js"),art=require("../src/hobby-art.js");
+/** A pretend browser storage, so nothing real is saved. */
 const memory=()=>{ const kept={}; return {getItem:k=>kept[k]??null,setItem:(k,v)=>{ kept[k]=String(v); }}; };
 test("every design has twelve tiles, and its ideas color all of them with known colors",()=>{
   assert.equal(M.names.length,6);
@@ -45,6 +46,7 @@ test("words say what a mosaic looks like",()=>{
   assert.equal(M.say(M.now(M.idea(M.choose(M.fresh(),"circles"),0))),"Circles, with gold, red and blue.");
 });
 test("the newest four things someone made hang on the gallery wall",()=>{
+  /** The gallery with this many of the player's pictures. */
   const wall=n=>art.draw("gallery",{art:Array.from({length:n},(_,i)=>({w:400,h:300,svg:'<g id="mine-'+i+'"/>'}))},{phase:"day",season:"none"}).back;
   assert.doesNotMatch(wall(0),/mine-/); assert.match(wall(2),/mine-1/);
   assert.doesNotMatch(wall(5),/mine-0/); assert.match(wall(5),/mine-4/);

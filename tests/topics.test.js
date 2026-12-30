@@ -2,6 +2,7 @@
 /** What is on each page of the main menu (src/topics.js): few enough choices, each activity in one place, and nothing left out. */
 const test=require("node:test"), assert=require("node:assert/strict"), fs=require("node:fs"), path=require("node:path");
 const T=require("../src/topics.js"), jobs=require("../src/job-community.js"), kits=require("../src/kit-areas.js"), {places}=require("../src/town-places.js");
+/** The text of a file in the project. */
 const read=f=>fs.readFileSync(path.join(__dirname,"..",f),"utf8");
 const doors=read("src/doors.js"), pages=read("src/ui-pages.js");
 /** Every tile a feature registers: the list in doors.js, and the sticker book. */
@@ -57,6 +58,7 @@ test("activity IDs, names, pages, doors and staff starting points match the revi
 
 test("removing a tile together with its door, moving it, renaming it and changing only its argument are all visible", () => {
   const before = baseline.menu(), links = baseline.doors();
+  /** The menu made from a changed list. */
   const change = all => baseline.menu({...T, all},links);
   const pages = structuredClone(T.all);
   pages[0].tiles = pages[0].tiles.filter(item => T.idOf(item)!=="cook-along");

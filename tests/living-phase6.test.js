@@ -70,6 +70,7 @@ test("bus money stays out of what I can spend until I put it back (563)",()=>{
   assert.equal(grocery.spend(2000,false),2000);
 });
 test("the sale is only for a pair, and putting one back takes off only the discount (564)",()=>{
+  /** The price of this many full packs of yogurt. */
   const row=n=>grocery.price({id:"yogurt",pack:"full",n});
   assert.deepEqual([1,2,3].map(n=>row(n).cost),[125,200,325]);
   assert.equal(row(2).off,50);

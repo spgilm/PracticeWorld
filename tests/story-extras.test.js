@@ -12,6 +12,7 @@ const X = require("../src/story-extras.js"),
   P = require("../src/story-places.js"),
   M = require("../scripts/story-manifest.js"),
   { stories } = require("../src/job-community.js");
+/** The text of a file in the project. */
 const read = f => fs.readFileSync(path.join(__dirname, "..", f), "utf8");
 
 test("every story says how long it is in choices, never in minutes, and the numbers are true", () => {
@@ -52,6 +53,7 @@ test("what each choice takes: one line for each choice, and none says which is r
   assert.deepEqual(X.takes(stories[0], "nope"), []);
 });
 test("who helped is read from the choices, and all three kinds are just named", () => {
+  /** The stories that helped, by name. */
   const ids = (...l) => X.helped(l).map(h => h.id);
   assert.deepEqual(ids("Call the pharmacy before I take any"), ["job"]);
   assert.deepEqual(ids("Ask someone I trust to look"), ["someone"]);

@@ -9,8 +9,10 @@ const ORIGIN="https://site.test/";
 /** With `quick`, waiting for the network takes a moment instead of seconds. */
 function browser(files,quick){
   const stores=new Map(), asked=[], handlers={};
+  /** The whole address of a request. */
   const key=r=>new URL(typeof r==="string"?r:r.url,ORIGIN).href;
   const network={up:true,hold:null};
+  /** The pretend internet: it can be off, or have another version. */
   const fetchFile=async request=>{
     const name=key(request).slice(ORIGIN.length)||"index.html"; asked.push(name);
     if(!network.up) throw new TypeError("Failed to fetch");
@@ -18,6 +20,7 @@ function browser(files,quick){
     if(network.trouble) return new Response("trouble",{status:503});
     return files[name]===undefined?new Response("no",{status:404}):new Response(files[name]);
   };
+  /** A pretend cache that remembers what is put in it. */
   const open=async name=>{
     if(!stores.has(name)) stores.set(name,new Map());
     const map=stores.get(name);
@@ -29,15 +32,19 @@ function browser(files,quick){
   vm.runInNewContext(code,{self,caches,fetch:fetchFile,Response,URL,Promise,JSON,Object,Array,RegExp,Error,Set,Headers,TextDecoder,Date,setTimeout:(fn,ms,...rest)=>setTimeout(fn,quick&&ms>=1000?20:ms,...rest)});
   /** Fires an event and waits for everything it asked to wait for. */
   async function fire(type,event={}){ const jobs=[]; handlers[type]({...event,waitUntil:p=>jobs.push(p),respondWith:p=>jobs.push(p)}); const got=await Promise.all(jobs); return got[0]; }
+  /** Sends a message to the service worker and waits for what it says. */
   const tell=type=>{ const said=[]; return fire("message",{data:{type},ports:[{postMessage:m=>said.push(JSON.parse(JSON.stringify(m)))}]}).then(()=>said); };
   return {stores,asked,network,handlers,fire,tell};
 }
+/** The list of files with their fingerprints. */
 const list=entries=>JSON.stringify(Object.entries(entries).map(([p,sha256])=>({path:p,sha256})));
+/** A small site to save. */
 const site=()=>({
   "index.html":'<script defer src="src/app.js"></script>',"style.css":"css","manifest.webmanifest":"{}","src/icons/icon-192.png":"png","src/app.js":"app",
   "src/states/MA.js":"ma","src/dialogue-clips-0.js":"voice","screenshots/home.png":"shot","about.html":"about",
   "manifest.json":list({"index.html":"1","src/app.js":"1","src/states/MA.js":"1","src/dialogue-clips-0.js":"1","screenshots/home.png":"1","about.html":"1"})
 });
+/** The files that are saved on the device. */
 const saved=(b,name)=>[...(b.stores.get(name)||new Map()).keys()].map(u=>u.slice(ORIGIN.length)).sort();
 
 test("installing saves the page and its scripts, and drops older saved copies but keeps voices",async()=>{
@@ -89,6 +96,7 @@ test("a file that fails is reported and tried again next time",async()=>{
 test("offline, pages and saved files still open; an unknown file fails cleanly",async()=>{
   const b=browser(site());
   await b.fire("install"); await b.tell("extras"); b.network.up=false;
+  /** Asks for one file through the service worker. */
   const get=(p,mode="no-cors")=>b.fire("fetch",{request:{method:"GET",url:ORIGIN+p,mode}});
   assert.equal(await (await get("src/states/MA.js")).text(),"ma");
   assert.match(await (await get("somewhere","navigate")).text(),/src\/app\.js/);
@@ -134,6 +142,7 @@ test("a new version that stops downloading halfway leaves the whole older one, a
   // A new version goes live, and one of its files doesn't arrive.
   files["index.html"]+="<!-- 2 -->"; files["src/app.js"]="app 2"; const more=files["src/more.js"]; delete files["src/more.js"];
   files["manifest.json"]=list({"index.html":"2","src/app.js":"2","src/more.js":"2","src/states/MA.js":"1"});
+  /** Opens a page or a file through the service worker. */
   const visit=p=>b.fire("fetch",{request:{method:"GET",url:ORIGIN+p,mode:p?"no-cors":"navigate"}});
   assert.match(await (await visit("")).text(),/2/,"online, the new page shows"); assert.equal(await (await visit("src/app.js")).text(),"app 2");
   await b.tell("extras");

@@ -5,6 +5,7 @@ test.use({storageState:{cookies:[],origins:[]},viewport:{width:390,height:844},s
 const url="http://127.0.0.1:8000/", story=id=>J.stories.find(s=>s.id==="skill-"+id);
 /** Which groups of stories the page asked for, each once. */
 const asked=page=>{ const seen=new Set(); page.on("request",r=>{ const m=/bundles\/stories\/([\w-]+)\.js/.exec(r.url()); if(m) seen.add(m[1]); }); return seen; };
+/** The title of a story on the screen. */
 const heading=(d,id)=>d.getByRole("heading",{level:3,name:new RegExp("^"+story(id).title.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"))});
 
 test("a story brings only its own group",async({page})=>{

@@ -8,7 +8,9 @@ test.beforeEach(({page})=>page.route("**/auth/v1/settings",r=>r.fulfill({json:{e
 const fake=guest=>{
   window.__files={};
   const user={id:"u-test",is_anonymous:guest,email:guest?"":"me@example.com"};
+  /** What to tell when someone signs in or out. */
   let listener=()=>{}, clock=0;
+  /** A finished answer, like the one from the account service. */
   const done=v=>Promise.resolve(v);
   const store={
     list:folder=>done({data:Object.entries(window.__files).filter(([k])=>k.startsWith(folder+"/")).map(([k,v])=>({name:k.slice(folder.length+1),updated_at:v.at})),error:null}),
@@ -27,10 +29,12 @@ const fake=guest=>{
     })
   })};
 };
+/** Puts a small photo in one place of the album. */
 const addPhoto=(page,slot)=>page.evaluate(async slot=>{
   const c=document.createElement("canvas"); c.width=c.height=40; c.getContext("2d").fillRect(0,0,20,40);
   await photoStore.attach(slot,await new Promise(r=>c.toBlob(r)));
 },slot);
+/** The photos that the pretend online storage has. */
 const files=page=>page.evaluate(()=>Object.keys(window.__files).sort());
 
 test("photos are saved only when asked, arrive on a second device, and can be deleted",async({page})=>{

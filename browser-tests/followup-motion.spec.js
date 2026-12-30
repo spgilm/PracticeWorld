@@ -1,6 +1,7 @@
 /** Follow-up room movement with reduced motion and the shared animation. */
 const {test,expect}=require("@playwright/test");
 const url="http://127.0.0.1:8000/";
+/** Does the laundry up to the folding room. */
 async function open(page){
  await page.goto(url);
  await page.getByRole("button",{name:"Do laundry",exact:true}).click();

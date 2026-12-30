@@ -93,6 +93,7 @@ test("keyboard round selection starts a fresh receipt and returns focus to the i
 test("a close view of the counter keeps the things, prices, total and what was taken off, with the same answers (895)",async({page})=>{
   const screen=page.locator("dialog.pay-checkout[open]"), say=screen.locator(".hobby-say"), picture=screen.locator(".hobby-stage svg").first(),
     close=screen.getByRole("button",{name:"Close view"}), side=screen.locator(".hobby-side");
+  /** Taps an answer in the picture. */
   const tap=async ids=>{for(const id of ids.split(" ")) await screen.locator('[data-tap="'+id+'"]').tap();};
   await expect(close).toBeHidden();
   await tap("end belt card cover take next");

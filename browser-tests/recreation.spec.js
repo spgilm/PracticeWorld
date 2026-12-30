@@ -1,6 +1,7 @@
 /** Recreation: the bus to the garden, the photo walk and the gallery. */
 const {test,expect}=require("@playwright/test");
 const {openSettings}=require("./frame-kit.js");
+/** Opens the app and goes into town, or to the staff residence. */
 const town=async page=>{await page.goto("http://127.0.0.1:8000/");await page.getByRole("button",{name:"Explore the town",exact:true}).click();await expect(page.locator(".explore-where")).toBeVisible();await page.getByRole("button",{name:"Go to Town square",exact:true}).click();};
 test("bus journey permits deliberate arrival and connects to gardening",async({page})=>{await town(page);await page.getByRole("button",{name:/^Go to Bus stop$/}).click();await page.getByRole("button",{name:"Town bus",exact:true}).click();await page.getByRole("button",{name:"Choose Garden",exact:true}).click();await page.getByRole("button",{name:"Board bus",exact:true}).click();await page.getByRole("button",{name:"Next stop",exact:true}).click();await expect(page.locator("#screen").getByText("Current stop: Garden",{exact:true})).toBeVisible();await page.getByRole("button",{name:"Visit Garden",exact:true}).click();await expect(page.getByRole("heading",{name:"Potted plants",exact:true})).toBeVisible();});
 test("the photo walk keeps photos with simplified scenery and can reopen the album",async({page})=>{

@@ -17,6 +17,7 @@ const overflow=()=>{
   }
   // Nothing past the edge: a margin, a pseudo-element or Safari's own counting. Show one child at a time to find which one does it.
   if(!out.length){
+    /** Whether something makes the page wider than the screen. */
     const wide=()=>root.scrollWidth>root.clientWidth+1, path=[];
     for(let node=root;node;){
       const next=[...node.children].find(child=>{
@@ -37,6 +38,7 @@ const overflow=()=>{
 /** Controls under 44 by 44 pixels and text under 13 pixels. Runs in the page. */
 const sizes=()=>{
   const root=[...document.querySelectorAll("dialog[open]")].pop()||document.body, targets=new Set(), small=new Set();
+  /** Whether someone can see it, not only a screen reader. */
   const seen=node=>{ const s=getComputedStyle(node); return node.checkVisibility?.({visibilityProperty:true,opacityProperty:true})!==false&&s.clip!=="rect(0px, 0px, 0px, 0px)"; };
   for(const node of root.querySelectorAll("button,select,summary,input:not([type=hidden]),textarea,a[href]")){
     if(!seen(node)) continue;
@@ -129,6 +131,7 @@ const fixedText=()=>{
   const root=[...document.querySelectorAll("dialog[open]")].pop()||document.body, html=document.documentElement, nodes=new Set();
   const walk=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
   for(let n=walk.nextNode();n;n=walk.nextNode()) if(n.data.trim()&&n.parentElement.getClientRects().length&&!n.parentElement.closest("svg,script,style,option,.sticker-card")) nodes.add(n.parentElement);
+  /** The letter size of one element, and a switch for larger text. */
   const size=node=>parseFloat(getComputedStyle(node).fontSize), set=on=>{ html.classList.toggle("large-text",on); document.body.classList.toggle("large",on); };
   const list=[...nodes], had=html.classList.contains("large-text"); set(false); const small=list.map(size); set(true); const big=list.map(size); set(had);
   return [...new Set(list.filter((n,i)=>big[i]<small[i]*1.08&&big[i]<21).map((n)=>n.nodeName.toLowerCase()+"."+String(n.className).split(" ")[0]+" \""+n.textContent.trim().slice(0,24)+"\" "+size(n)+"px"))].slice(0,8);
@@ -171,6 +174,7 @@ const crowded=()=>{
     // A preview that ends in "…" on purpose, such as an email's first lines.
     const shortened=[...b.querySelectorAll("*")].some(e=>{ const c=getComputedStyle(e); return c.textOverflow==="ellipsis"||c.webkitLineClamp!=="none"; });
     const label=(b.getAttribute("aria-label")||b.textContent).trim().replace(/\s+/g," ").slice(0,60), words=[], pictures=[];
+    /** Writes down one problem, with the button's words and its size. */
     const say=problem=>out.push(problem+": "+label+" ["+Math.round(box.width)+"x"+Math.round(box.height)+"]");
     const walk=document.createTreeWalker(b,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT);
     for(let n=walk.nextNode();n;n=walk.nextNode()){

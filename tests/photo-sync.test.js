@@ -69,6 +69,7 @@ test("deleting an account deletes its photo copies first, and stops if that fail
   const user={id:"u1",is_anonymous:false,email:"a@example.com"};
   const store={list:async f=>{ calls.push("list "+f); return broken?{error:{message:"Failed to fetch"}}:{data:f.endsWith("/p2")?[{name:"step_bus_0.jpg"}]:[]}; },remove:async l=>{ calls.push("remove "+l.join()); return {}; }};
   const client={auth:{onAuthStateChange(){},getSession:async()=>({data:{session:{user}}}),signOut:async()=>({})},rpc:async n=>{ calls.push("rpc "+n); return {}; },storage:{from:()=>store},from:()=>({upsert:async()=>({})})};
+  /** A pretend browser storage, so nothing real is saved. */
   const make=()=>account.create({storage:{getItem:()=>"{}",setItem(){},removeItem(){}},online:()=>true,loadLibrary:async()=>({createClient:()=>client}),redirect:()=>""});
   const a=make(); await a.restore();
   await a.deleteAccount();

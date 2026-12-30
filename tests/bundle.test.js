@@ -6,6 +6,7 @@ const fs=require("node:fs"), path=require("node:path"), vm=require("node:vm");
 const root=path.join(__dirname,"..");
 const bundler=require("../scripts/bundle.js"), loader=require("../src/loader.js");
 const plan=bundler.plan(root);
+/** The text of a file in the project. */
 const read=f=>fs.readFileSync(path.join(root,f),"utf8");
 const first=[...read("index.html").matchAll(/<script defer src="([^"]+)"><\/script>/g)].map(m=>m[1]);
 
@@ -53,6 +54,7 @@ test("joined files leave out comments and indents, and nothing else",()=>{
 
 test("the live check accepts a newer commit that holds the one it was asked about",()=>{
   const { movedOn }=require("../scripts/observe-deployment.js"), asked=[];
+  /** A pretend git. */
   const git=args=>{ asked.push(args[0]); if(args.includes("old")) throw new Error("not an ancestor"); };
   assert.equal(movedOn("a","b",git),true); assert.deepEqual(asked,["fetch","merge-base"]);
   assert.equal(movedOn("a","old",git),false);

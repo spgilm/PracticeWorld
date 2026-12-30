@@ -2,6 +2,7 @@
 /** Paint, jigsaw, word games, playing together, cooking, the garden, comics, daily surprises and pet school (roadmap items 172–180). */
 const test=require("node:test"), assert=require("node:assert/strict");
 const P=require("../src/paint.js"), J=require("../src/jigsaw.js"), W=require("../src/word-games.js"), T=require("../src/together.js"), C=require("../src/cook-along.js"), R=require("../src/recipes.js"), G=require("../src/garden.js"), K=require("../src/comic.js"), D=require("../src/daily-surprise.js"), S=require("../src/pet-school.js"), pets=require("../src/pet-care.js"), maker=require("../src/story-maker.js");
+/** A pretend browser storage, so nothing real is saved. */
 const store=()=>{ const m=new Map(); return {getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,v),removeItem:k=>m.delete(k)}; };
 /** Numbers from 0 to 1 that are the same every run. */
 const dice=seed=>()=>{ seed=(seed*9301+49297)%233280; return seed/233280; };
@@ -71,6 +72,7 @@ test("cooking: every recipe can be finished, safety is never skipped, and the st
   assert.deepEqual(R.allergyWarnings(R.find("hummus"),R.allergiesFrom("no sesame please")),["sesame"]); assert.deepEqual(R.allergyWarnings(R.find("fried-rice"),R.allergiesFrom("allergic to soy")),["soy"]);
 });
 test("garden: growth follows the dates, never goes back, and nothing dies",()=>{
+  /** A day as a date. */
   const day=(m,d,y=2027)=>new Date(y,m-1,d); let s=G.visit(G.fresh(),day(7,1)).state; s=G.plant(s,0,"tomato"); s=G.plant(s,1,"kale"); assert.equal(G.stage(s.plots[0]),0);
   const wet=G.water(s,0,day(7,1)); assert.ok(wet.plots[0].g>0); assert.equal(G.water(wet,0,day(7,1)),wet,"once a day");
   const later=G.visit(s,day(7,8)); assert.equal(later.days,7); assert.ok(G.ready(later.state.plots[0]),"tomatoes like summer"); assert.ok(later.state.plots[1].g<later.state.plots[0].g);

@@ -10,6 +10,7 @@ test("every round has words to show and a way on, including when opened directly
     if(s.step!=="preview") assert.equal(choose(s,"send").state,s);
     if(s.step!=="done") assert.ok(view(s).message.length<=90);
   });
+  /** Every way a round can end. */
   const ends=round=>[...new Set(reach(round).map(s=>s.ending).filter(Boolean))].sort();
   assert.deepEqual(ends(0),["card","none","photo"]);
   assert.deepEqual(ends(1),["cue","leave","rest","together"]);

@@ -2,6 +2,7 @@
 /** Hands-on activities (roadmap items 321–410): the rules, and what every activity has to have. */
 const test=require("node:test"), assert=require("node:assert/strict");
 const K=require("../src/kit.js"), {areas,kits,areaOf}=require("../src/kit-areas.js"), {placeKinds,groups,stories}=require("../src/job-community.js"), cast=new Set(stories.flatMap(s=>s.cast));
+/** A kit by its name, and all kits of one kind. */
 const by=id=>kits.find(k=>k.id===id), of=kind=>kits.filter(k=>k.kind===kind);
 
 test("every activity is complete, and every area leads to stories",()=>{
@@ -108,6 +109,7 @@ test("skills I’ve tried come only from finished work stories, and never claim 
   const rows=S.from({"skill-mistake":["done"],"skill-tg-date":["good"],"skill-wk-box":[]},stories); assert.deepEqual(rows.map(r=>r.skill.id),["mistake"]); assert.equal(rows[0].titles.length,1); assert.match(S.NOTE,/isn’t a certificate/);
 });
 test("made-up money adds up: the payslip, the bank page and the month",()=>{
+  /** An amount in cents, also below zero, and a line of a paper. */
   const cents=t=>Math.round(Number(t.replace(/[^0-9.]/g,""))*100)*(t.startsWith("-")?-1:1), line=(k,id)=>by(k).paper.lines.find(l=>l[0]===id)[2];
   assert.equal(cents(line("payslip","gross"))-cents(line("payslip","tax")),cents(line("payslip","net"))); assert.equal(Number(line("payslip","hours"))*cents(line("payslip","rate")),cents(line("payslip","gross")));
   assert.equal(["start","pay","store","fee","stream"].reduce((n,id)=>n+cents(line("bankletter",id)),0),cents(line("bankletter","end")));
@@ -126,6 +128,7 @@ test("made-up messages use numbers and addresses that can’t belong to anyone, 
   const S=require("../src/sync.js"); assert.ok(!JSON.stringify(S.KEYS||{}).includes("kits.v1"),"cards stay on this device");
 });
 test("the phone activities teach another way to check, and say so when nobody can be sure",()=>{
+  /** Everything a kit says, as one text. */
   const text=id=>JSON.stringify(by(id)); assert.match(text("whoisit"),/number you already know/); assert.match(text("isittrue"),/Nobody can always tell/); assert.match(by("isittrue").items.find(i=>i[0]==="pill")[4],/pharmacist, nurse or doctor/); assert.deepEqual(by("isittrue").items.find(i=>i[0]==="pill")[3],["ask"]);
   for(const s of stories.filter(s=>s.group==="digital")){ const t=JSON.stringify(s); if(!/bank|code|gift card|virus/i.test(s.card)) continue; assert.match(t,/someone (you|I) trust/i,s.id); }
   const scams=["skill-dg-newnumber","skill-dg-parcel"]; for(const id of scams) for(const n of Object.values(stories.find(s=>s.id===id).nodes)) if(n.end&&!/It was Nia/.test(n.text)) assert.match(n.text,/tell someone you trust/i,id);
@@ -141,6 +144,7 @@ test("what comes up after the house agreement: tonight only stays beside it, and
   for(const [part,id] of [["quiet","nine"],["guests","late"],["food","shelf"],["dishes","chart"]]) picks=K.pick(a,picks,part,id);
   assert.equal(K.asks(a,picks).length,5);
   assert.deepEqual(K.asks(a,K.pick(a,K.start(a),"dishes","own")).map(x=>x.label),["Ask for one quiet evening","Offer to swap a chore"]);
+  /** One question of the kit, and one of its answers. */
   const ask=label=>a.asks.find(x=>x.label===label), choose=(label,choice)=>ask(label).choices.find(c=>c.label===choice);
   // 541 and 544: tonight changes nothing on the card.
   for(const [label,choice] of [["Ask for one quiet evening","Yes, from 9 tonight"],["His guest wants to stay longer","Suggest the café down the street"]]){

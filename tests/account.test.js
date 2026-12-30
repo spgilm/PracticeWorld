@@ -5,10 +5,12 @@ const assert=require("node:assert/strict");
 const fs=require("node:fs"), path=require("node:path");
 const kit=require("../src/account.js");
 
+/** A pretend browser storage, so nothing real is saved. */
 const memory=()=>{ const m=new Map(); return {getItem:k=>m.has(k)?m.get(k):null,setItem:(k,v)=>m.set(k,String(v)),removeItem:k=>m.delete(k),get length(){return m.size;},key:i=>[...m.keys()][i]??null}; };
 /** A pretend Supabase library that records what was called. */
 function fakeLib(behavior={}){
   const calls=[];
+  /** What to tell when someone signs in or out. */
   let listener=()=>{};
   const user={id:"u1",is_anonymous:true,email:""};
   /** A pretend sign-in library that records each call and answers as `behavior` says. */
@@ -26,6 +28,7 @@ function fakeLib(behavior={}){
   }; }};
   return {lib,calls};
 }
+/** An account with a pretend service and a pretend storage. */
 const make=(over={})=>{ const f=fakeLib(over.behavior); let loads=0; const storage=over.storage||memory();
   const acct=kit.create({storage,online:()=>over.online!==false,loadLibrary:async()=>{ loads++; if(over.fail) throw new Error("Failed to fetch"); return f.lib; },redirect:()=>"https://practiceworld.onrender.com/",demo:()=>!!over.demo});
   return {acct,calls:f.calls,loads:()=>loads,storage}; };

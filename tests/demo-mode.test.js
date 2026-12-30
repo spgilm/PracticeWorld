@@ -5,6 +5,7 @@ const assert=require("node:assert/strict");
 const demo=require("../src/demo-data.js");
 const day=require("../src/day.js"),tools=require("../src/my-tools.js"),interview=require("../src/interview.js"),meeting=require("../src/meeting.js"),avatar=require("../src/avatar.js"),academy=require("../src/staff-academy.js");
 
+/** A pretend browser storage with things in it. */
 function storage(init={}){
   const m=new Map(Object.entries(init));
   return {get length(){return m.size;},key:i=>[...m.keys()][i]??null,getItem:k=>m.has(k)?m.get(k):null,setItem:(k,v)=>m.set(k,String(v)),removeItem:k=>m.delete(k),dump:()=>Object.fromEntries(m)};

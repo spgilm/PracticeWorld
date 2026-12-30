@@ -1,7 +1,10 @@
 /** Carrying things between rooms, and keeping them through a break. */
 const {test,expect}=require("@playwright/test");const AxeBuilder=require("@axe-core/playwright").default;const url="http://127.0.0.1:8000/";
+/** Opens the app and goes into town, or to the staff residence. */
 async function start(page,role="learner"){await page.goto(url);await page.getByRole("button",{name:role==="staff"?"Explore the staff residence":"Explore the town"}).click();await expect(page.locator(".explore-where")).toBeVisible();await page.getByRole("button",{name:"Explore on foot"}).click();await page.getByLabel("Reduce motion").check();}
+/** Goes to the stockroom of the store. */
 async function stock(page){await start(page);await page.getByRole("button",{name:"Go to Town square"}).click();await page.getByRole("button",{name:"Go to Grocery store"}).click();await page.getByRole("button",{name:"Go to Stockroom"}).click();}
+/** Walks up to something or someone. */
 async function approach(page,name){await page.getByRole("button",{name:"Approach "+name,exact:true}).last().click();}
 test("grocery carry between rooms and place",async({page})=>{await stock(page);await expect(page.getByRole("button",{name:"Pick up Apples",exact:true})).toBeDisabled();await approach(page,"Stock cart");await page.getByRole("button",{name:"Pick up Apples",exact:true}).click();await page.getByRole("button",{name:"Go to Grocery store"}).click();await expect(page.getByText("Carrying: Apples",{exact:true})).toBeVisible();await approach(page,"Produce shelf");await page.getByRole("button",{name:"Place Apples",exact:true}).click();await expect(page.getByText("Apples is placed.",{exact:true})).toBeVisible();});
 test("stock return and second item",async({page})=>{await stock(page);await approach(page,"Stock cart");await page.getByRole("button",{name:"Pick up Cereal",exact:true}).click();await expect(page.getByRole("button",{name:"Pick up Apples",exact:true})).toBeDisabled();await page.getByRole("button",{name:"Return Cereal",exact:true}).click();await expect(page.getByRole("button",{name:"Pick up Apples",exact:true})).toBeEnabled();});

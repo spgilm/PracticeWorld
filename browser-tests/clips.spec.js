@@ -1,6 +1,7 @@
 /** The About page clips: late loading, one at a time, Pause by keyboard and less motion. */
 const {test,expect}=require("@playwright/test");
 const url="http://127.0.0.1:8000/about.html";
+/** How many clips are playing. */
 const playing=page=>page.evaluate(()=>[...document.querySelectorAll(".clip video")].filter(v=>!v.paused&&!v.ended).length);
 
 test("clips load late, play one at a time, and Pause works with the keyboard",async({page})=>{

@@ -5,6 +5,7 @@ const test = require("node:test"),
 const E = require("../src/engine.js"),
   X = require("../src/story-extras.js"),
   { auditGraph } = require("../scripts/scenario-audit.js");
+/** A dice that rolls the same numbers every time, so a failure can be repeated. */
 const dice = seed => () => {
   seed = (seed * 9301 + 49297) % 233280;
   return seed / 233280;
@@ -15,6 +16,7 @@ function graph(seed) {
     n = 3 + Math.floor(r() * 7),
     nodes = {};
   for (let i = 0; i < n; i++) {
+    /** A step that comes after this one. */
     const later = () => "n" + (i + 1 + Math.floor(r() * (n - i - 1)));
     nodes["n" + i] =
       i === n - 1 || (i > 1 && r() < 0.2)

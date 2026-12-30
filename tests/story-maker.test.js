@@ -3,6 +3,7 @@
 const test=require("node:test");
 const assert=require("node:assert/strict");
 const M=require("../src/story-maker.js"), E=require("../src/engine.js"), link=require("../src/link-code.js"), {placeKinds}=require("../src/job-community.js");
+/** A pretend browser storage, so nothing real is saved. */
 const box=()=>{ const m=new Map(); return {getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,v)}; };
 
 test("every template is a finished story that plays to its end",()=>{

@@ -4,6 +4,7 @@ test.use({storageState:{cookies:[],origins:[]},viewport:{width:390,height:844},s
 const {lazy}=require("../src/loader.js"), url="http://127.0.0.1:8000/";
 /** The joined file and the separate ones, from here or from the CDN. */
 const files=address=>["src/bundles/townWalk.js",...lazy.townWalk].some(f=>address.pathname.endsWith("/"+f));
+/** Writes down each time the town walk is downloaded. */
 const asks=page=>{ const list=[]; page.on("request",r=>{ if(/townWalk\.js/.test(r.url())) list.push(r.url()); }); return list; };
 
 test("Home doesn't bring the town, See more on the Town page gets it ready, and a tap opens it",async({page})=>{
@@ -26,6 +27,7 @@ test("someone who leaves the café before the town is here still gets back to it
 });
 test("without a connection, a melody stays where it is, and trying again goes to the town",async({page})=>{
   await page.route(files,r=>r.abort()); await page.goto(url); await page.evaluate(()=>openRecreation("music"));
+  /** How many notes have been played. */
   const melody=()=>page.evaluate(()=>rec.music.length); await page.locator(".recreation-scene, .play-board").first().waitFor();
   await page.locator(".play-board button").first().click(); await expect.poll(melody).toBeGreaterThan(0); const before=await melody();
   await page.getByRole("button",{name:/^Return to town/}).first().click();

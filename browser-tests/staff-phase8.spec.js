@@ -6,6 +6,7 @@ const url="http://127.0.0.1:8000/";
 
 test("state rules load on demand, grouped by region, with a search box",async({page})=>{
   await page.goto(url);
+  /** The states whose rules have been loaded. */
   const loaded=()=>page.evaluate(()=>typeof stateRules==="undefined"?[]:Object.keys(stateRules.loaded).sort());
   expect(await loaded()).toEqual([]);
   await page.evaluate(()=>openStaffAcademy());
@@ -85,6 +86,7 @@ test("a supervisor builds a paginated link and prints only the assigned courses"
   await page.goto(url+"?source=private");
   await page.evaluate(()=>openStaffAcademy());
   const dialog=page.locator("dialog.staff-academy");
+  /** Presses a button by its name. */
   const press=name=>dialog.getByRole("button",{name,exact:true}).click();
   await tool(dialog,"Create a practice link");
   await dialog.getByLabel("Rules for",{exact:true}).selectOption("NY");
@@ -143,6 +145,7 @@ test("practice certificates and self-paced refreshers use only completed courses
     openStaffAcademy();
   });
   const dialog=page.locator("dialog.staff-academy");
+  /** Presses a button by its name. */
   const press=name=>dialog.getByRole("button",{name,exact:true}).click();
   await tool(dialog,"My practice record");
   await expect(dialog.locator("select option")).toHaveCount(4);

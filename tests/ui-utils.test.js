@@ -30,6 +30,7 @@ for (const [name,tokens,message,undoDisabled,sendDisabled] of [
 test("visibility caches shared ancestors, rejects hidden subtrees and refreshes on next snapshot", () => {
   const root={ok:true}, branch={parent:root,ok:true}, a={parent:branch,ok:true}, b={parent:branch,ok:true};
   let checks=0;
+  /** What can be seen now, and how many things were looked at. */
   const snapshot=()=>visibilitySnapshot(n=>n.parent,n=>{checks++;return n.ok;});
   const visible=snapshot();
   assert.equal(visible(a),true);

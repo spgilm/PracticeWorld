@@ -3,6 +3,7 @@
 const test=require("node:test");
 const assert=require("node:assert/strict");
 const bot=require("../scripts/rule-recheck.js");
+/** Midnight on this day. */
 const at=day=>Date.parse(day+"T00:00:00Z");
 const sample=[
   {id:"AA",name:"Alpha staff rules",checked:"2026-01-10",links:[["Alpha law","https://a.example/law"]]},
@@ -36,6 +37,7 @@ test("each source link is checked once and names every place that uses it",()=>{
 });
 
 test("only a page that is really gone counts as broken",async()=>{
+  /** A pretend website that gives these answers, one after another. */
   const site=answers=>{ const seen=[]; return Object.assign(async(url,{method})=>{ seen.push(method); const a=answers[Math.min(seen.length,answers.length)-1]; if(a instanceof Error) throw a; return {status:a,body:null}; },{seen}); };
   const verdict=async(...answers)=>{ const get=site(answers); const r=await bot.checkLink("https://x.example/",get); return [r.verdict,r.status,get.seen.join(" ")]; };
   assert.deepEqual(await verdict(200),["ok",200,"HEAD"]);

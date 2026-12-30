@@ -5,6 +5,7 @@ const assert=require("node:assert/strict");
 const fs=require("node:fs"), path=require("node:path");
 const S=require("../src/search-index.js"), list=require("../src/search-list.js");
 const entries=list.map(([type,id,title,words,scene])=>({type,id,title,words,scene})), prepared=S.prepare(entries);
+/** The first things that search finds. */
 const top=(text,n=5)=>S.find(prepared,text).slice(0,n).map(e=>e.type+":"+e.id);
 
 test("the saved list matches the stories, places, recipes, jobs and courses",()=>{

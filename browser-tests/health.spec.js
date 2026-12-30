@@ -2,7 +2,9 @@
 const {test,expect}=require("@playwright/test");
 test.use({storageState:{cookies:[],origins:[]},viewport:{width:390,height:844}});
 const url="http://127.0.0.1:8000/";
+/** Presses a button by its name. */
 const press=(root,name)=>root.getByRole("button",{name,exact:typeof name==="string"}).click();
+/** A pretend browser storage, so nothing real is saved. */
 const stored=(page,key)=>page.evaluate(k=>localStorage.getItem(k),key);
 
 test("the picture and the list make the same pain card, and it is kept only when asked",async({page})=>{

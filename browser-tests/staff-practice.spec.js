@@ -2,6 +2,7 @@
 const {test,expect}=require("@playwright/test");
 test.use({storageState:{cookies:[],origins:[]},viewport:{width:390,height:844}});
 const url="http://127.0.0.1:8000/", press=(root,name)=>root.getByRole("button",{name,exact:typeof name==="string"}).click();
+/** Opens the staff courses. */
 const academy=async page=>{ await page.goto(url); await page.evaluate(()=>openStaffAcademy()); const d=page.locator("dialog.staff-academy"); await expect(d).toBeVisible(); return d; };
 const tool=async(page,id)=>{ const d=await academy(page); await d.locator('[data-page="tools"]').click(); await d.locator('[data-tool="'+id+'"]').click(); return d; };
 

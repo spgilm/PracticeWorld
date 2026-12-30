@@ -5,6 +5,7 @@ const assert=require("node:assert/strict");
 const fs=require("node:fs"), path=require("node:path");
 const root=path.join(__dirname,"..");
 const doors=require("../src/doors.js"), loader=require("../src/loader.js");
+/** The text of a file in the project. */
 const read=f=>fs.readFileSync(path.join(root,f),"utf8");
 const first=[...read("index.html").matchAll(/<script defer src="([^"]+)"/g)].map(m=>m[1]);
 
@@ -44,6 +45,7 @@ test("a pick is over when the page or the window on top has changed",async()=>{
   let page="play", top=null; const had=[globalThis.document,globalThis.mainPages,globalThis.mode];
   globalThis.document={querySelectorAll:()=>top?[top]:[],querySelector:()=>null}; globalThis.mainPages={now:()=>page}; globalThis.mode="home";
   try{
+    /** Lets everything that waits have its turn. */
     const later=()=>new Promise(done=>setTimeout(done)); let wanted=doors.pick(); await later(); assert.equal(wanted(),true); page="home"; assert.equal(wanted(),false);
     // The tap that picks something may close its own window. That isn't leaving.
     top={}; wanted=doors.pick(); top=null; await later(); assert.equal(wanted(),true); top={}; assert.equal(wanted(),false,"a window opened on top");

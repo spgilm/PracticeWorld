@@ -5,8 +5,10 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const root = path.resolve(__dirname, "..");
+/** The text of a file in the project. */
 const read = p => fs.readFileSync(path.join(root, p), "utf8");
 const styles = require("../scripts/styles.js");
+/** The scripts that the page loads, in order. */
 const scripts = () => [...read("index.html").matchAll(/<script defer src="([^"]+)"><\/script>/g)].map(m => m[1]);
 
 test("all runtime JavaScript is loaded exactly once, with shell startup last", () => {

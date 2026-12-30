@@ -7,11 +7,13 @@ for(const [round,trip] of R.trips.entries()){
   if(trip.changes) continue;
   for(const miss of [false,true]) test("bus "+trip.route+(miss?" after passing my stop":" to my stop"),()=>{
     let state=R.start(round);
+    /** Gives one answer and goes on. */
     const tap=id=>{
       const result=R.choose(state,id);
       assert.notEqual(result.state,state,result.note);
       state=result.state;
     };
+    /** A choice that gives a hint and stays on the same step. */
     const stays=id=>assert.equal(R.choose(state,id).state,state);
     const route=T.routes[trip.route].stops;
     assert.equal(R.view(state).here,T.stops[trip.from]);
@@ -75,8 +77,11 @@ test("on the day things change, the goal stays Grocery Store all the way (521–
   const round=R.trips.findIndex(t=>t.changes);
   for(const wheels of [false,true]){
     let state=R.start(round,wheels);
+    /** Gives one answer and goes on. */
     const tap=id=>{ const result=R.choose(state,id); assert.ok(!result.note,id+": "+result.note); state=result.state; };
+    /** A choice that gives a hint and stays on the same step. */
     const stays=(id,note)=>{ const result=R.choose(state,id); assert.equal(result.state,state,id); if(note) assert.match(result.note,note); };
+    /** The goal of the ride stays the same. */
     const goal=()=>assert.equal(R.view(state).goal,"Grocery Store");
     // 521: the old stop has no bus to board today. The sign or a driver says where to go.
     assert.equal(state.step,"moved"); goal();
