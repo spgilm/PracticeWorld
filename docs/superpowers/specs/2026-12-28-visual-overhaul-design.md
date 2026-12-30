@@ -68,7 +68,20 @@ After the screens and buttons, the small pictures stood out. The app shows about
 
 What it has to do: match the word beside it, stay readable on dark pages and in high contrast, show people with real and different skin tones, and give the player's hands the player's own skin tone. Choices with pictures became cards: a large picture with the words under it, because a large picture helps someone who doesn't read. The kitchen in Cook it on screen was the barest scene, so it was drawn new.
 
-New drawings of people and places are still for later.
+## The third part: people and places (December 30)
+
+I drew all 36 places and all 32 people on one sheet. Outdoors, the hobbies, the kitchen and the arcade look finished. Two things don't:
+
+- **People.** 26 of 32 wear the same T-shirt, nearly everyone has dark jeans and navy sneakers, and they all stand the same way. Someone who knows people by how they look can't tell them apart quickly.
+- **Rooms.** About twenty indoor places are a beige wall with one or two things in it, and signs with a blank line on them. Home is the plainest and the most used: 157 stories happen there.
+
+What changes:
+
+- **Everyone gets their own clothes,** with a color and a shape to know them by, and some stand with a hand in a pocket or on a hip. Faces, hair, skin tones and what they use to walk, hear or talk stay exactly the same.
+- **The player can wear the new clothes too.** The avatar studio gets five more tops, and shorts and skirts.
+- **Each room gets its own wall color and two or three large things that say where you are.** Signs have a picture on them, never a blank line. The middle stays calm, because people stand there.
+
+**Not chosen: a new style of people.** They are respectful adults with real proportions, and players know them. **Not chosen: pictures made by AI or bought.** Our drawings are small, sharp at every size and work without internet.
 
 ## How we split it
 
