@@ -2,7 +2,7 @@
 /** The walking street, people's days, weather, the map and rides (roadmap items 121–123, 127–129 and 138). */
 const test=require("node:test");
 const assert=require("node:assert/strict");
-const S=require("../src/street.js"), P=require("../src/town-people.js"), W=require("../src/weather.js"), M=require("../src/town-map.js"), R=require("../src/ride-booking.js"), places=require("../src/town-places.js"), G=require("../src/game-sort.js"), props=require("../src/character-props.js"), town=require("../src/town-art.js");
+const S=require("../src/street.js"), P=require("../src/town-people.js"), W=require("../src/weather.js"), M=require("../src/town-map.js"), R=require("../src/ride-booking.js"), places=require("../src/town-places.js"), G=require("../src/game-sort.js"), props=require("../src/character-props.js");
 globalThis.outdoorArt=require("../src/places-outdoors.js"); const A=require("../src/street-art.js");
 
 test("every door can be walked to, opens a real place and has its own sign",()=>{
@@ -45,10 +45,7 @@ test("the ride comes early enough, and the van is early, on time or late",()=>{
   assert.equal(R.status(530,{from:535,to:565}),"early"); assert.equal(R.status(565,{from:535,to:565}),"window"); assert.equal(R.status(566,{from:535,to:565}),"late");
   assert.equal(R.clock(0),"12:00 AM"); assert.equal(R.clock(725),"12:05 PM");
 });
-test("the added rooms draw at any hour without ids",()=>{
-  const el={repeat:(n,f)=>Array.from({length:n},(_,i)=>f(i)).join(""),rect:(...a)=>"r"+a.join(),path:(d,c)=>'<path d="'+d+'" fill="'+c+'"/>',circle:(...a)=>"c"+a.join(),oval:(...a)=>"o"+a.join(),at:(x,y,a)=>a,tileFloor:()=>"",plant:()=>"",shelf:()=>"",windowView:()=>"",base:"",window:"",counter:"",ink:"#000",wood:"#000",teal:"#000",paper:"#000",gold:"#000"};
-  for(const k of town.kinds) for(const phase of ["day","night"]) assert.doesNotMatch(town.rooms[k](el,phase,"winter"),/undefined|NaN| id=/,k);
-});
+// The rooms that load later are drawn at every hour in rooms.test.js.
 test("a left-out ramp is never confirmed, and the ride home keeps its own time (532, 533)",()=>{
   const R=require("../src/ride-booking.js");
   const first=R.confirmation(["ramp","quiet"]);

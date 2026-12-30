@@ -313,7 +313,7 @@ const placeArt=(()=>{
   const copy=cache.get(key).cloneNode(true);copy.classList.add(...cls.split(" "));return copy;
  }
  /** The color at the very front of a room's floor, for a picture that is taller than the room (trip-art.js). It is the floor with the shade from finish(). */
- const front=kind=>({store:"#cbc8bd",checkout:"#cbc8bd",warehouse:"#abb0b2",laundromat:"#d5d3ca",hallway:"#c8ced3",pharmacy:"#d2d8dc",salon:"#dcd6dc",gym:"#566170",breakroom:"#d4d0c4",centerhall:"#d4cdc0",kitchen:"#c8c0af",classroom:"#b9a68e",
+ const front=kind=>({store:"#cbc8bd",checkout:"#cbc8bd",warehouse:"#abb0b2",laundromat:"#d5d3ca",hallway:"#c8ced3",pharmacy:"#d2d8dc",salon:"#dcd6dc",gym:"#566170",breakroom:"#d4d0c6",centerhall:"#d4cdc0",kitchen:"#c8c0af",classroom:"#b9a68e",
   home:"#b9a68e",cafe:"#b9a68e",office:"#b9a68e",library:"#b9a68e",bank:"#b9a68e",clinic:"#b9a68e"})[kind];
  /** Adds rooms, {name:(tools,phase,season)=>svg}, and the pictures that only their signs use. */
  const add=(rooms,signs)=>{ Object.assign(added,rooms); Object.assign(symbols,signs?.(tools)); };
