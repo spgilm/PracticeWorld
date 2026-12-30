@@ -36,6 +36,7 @@ function parse(text) {
 }
 /** A screen's number for red, green or blue as real light, and back. Contrast is worked out with real light. */
 const toLinear = c => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
+/** The same value back to how a screen writes it. */
 const toSrgb = c => (c <= 0.0031308 ? c * 12.92 : 1.055 * c ** (1 / 2.4) - 0.055);
 /** How bright a color looks. Green counts most and blue least. */
 const luminance = ([r, g, b]) => 0.2126 * toLinear(r) + 0.7152 * toLinear(g) + 0.0722 * toLinear(b);

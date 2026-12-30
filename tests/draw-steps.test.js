@@ -150,7 +150,7 @@ test("a box over someone’s face is noticed, and glass, outlines and a driver i
 test("every symbol says what it means in a few words that fit beside it in the picture (891)",()=>{
   const meanings=new Set();
   for(const trip of Object.keys(D.TRIPS)) for(const s of D.walk(trip)) for(const m of s.art.matchAll(/data-symbol="([^"]*)"/g)) meanings.add(m[1]);
-  assert.deepEqual([...meanings].sort(),["Card: meet at the big clock","Card: meet at the blue whale","Photo: meet at the big clock","Photo: meet at the blue whale","Ring: what is too much","Star: it marks your phone"]);
+  assert.deepEqual([...meanings].sort(),["Card: meet at the big clock","Card: meet at the blue whale","Check: it is sure","Copy: read it at home","Line: the old word","Name: you signed","No: you didn’t sign","Photo: meet at the big clock","Photo: meet at the blue whale","Question: nobody has it yet","Question: not sure yet","Ring: what is too much","Seven: your number","Star: it marks your phone","Yellow: a different letter","Yellow: check this word","Yellow: what I want to say","Yellow: what is new"]);
   for(const m of meanings) assert.ok(m.length<=30&&/^[A-Z][a-z]+: /.test(m),m);
 });
 test("a step that promises two keys shows two, and a phone that’s been answered doesn’t say Calling (898, 899)",()=>{

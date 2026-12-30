@@ -33,6 +33,7 @@ const due = (all, now) =>
     .filter(t => t.left <= WARN_DAYS)
     .sort((a, b) => a.left - b.left || a.id.localeCompare(b.id));
 
+/** The title of the issue for one topic. It has the date, so each check gets its own issue. */
 const issueTitle = t => "Re-check " + t.name + " (last checked " + t.checked + ")";
 
 /** Issues to open: one per due topic, skipping titles that are already open. */
@@ -60,12 +61,15 @@ function dueIssues(all, openTitles, now) {
 /** Every source address once, with the topics that use it. */
 function links(all, extra = []) {
   const map = new Map();
+  /** Adds a link once, with every place that uses it. */
   const add = (url, title, where) => {
     const row = map.get(url) || { url, title, where: [] };
     if (!row.where.includes(where)) row.where.push(where);
     map.set(url, row);
   };
+  // The links of every rule.
   for (const t of all) for (const [title, url] of t.links) add(url, title, t.name);
+  // The links in the staff courses.
   for (const [title, url] of extra) add(url, title, "Staff academy courses");
   return [...map.values()];
 }
@@ -76,6 +80,7 @@ function verdict(status) {
   return status === 404 || status === 410 ? "broken" : "unsure";
 }
 
+/** Asks for a page and says whether it is still there. */
 async function checkLink(url, get = fetch) {
   /** One request, with 25 seconds to answer. */
   const ask = method =>
@@ -107,6 +112,7 @@ async function checkLink(url, get = fetch) {
 /** Check links a few at a time, keeping order. */
 async function checkAll(rows, size = 6, get = fetch) {
   const out = [];
+  // A few at a time, so no site gets a crowd of requests.
   for (let i = 0; i < rows.length; i += size)
     out.push(...(await Promise.all(rows.slice(i, i + size).map(async r => ({ ...r, ...(await checkLink(r.url, get)) })))));
   return out;
@@ -134,6 +140,7 @@ const plain = html =>
 function matches(html, base, pattern) {
   const want = new RegExp(pattern, "i"),
     found = new Map();
+  // Each link on the page whose address or words fit.
   for (const [, , href, label] of html.matchAll(/<a\b[^>]*?href\s*=\s*(["'])(.*?)\1[^>]*>([\s\S]*?)<\/a>/gi)) {
     const text = plain(label);
     if (!want.test(href) && !want.test(text)) continue;
@@ -145,6 +152,7 @@ function matches(html, base, pattern) {
   }
   const text = plain(html),
     lines = [];
+  // Up to six places in the text, not too close together.
   for (const m of text.matchAll(new RegExp(pattern, "gi"))) {
     if (lines.length === 6) break;
     if (!lines.length || m.index > lines.at(-1).at + 150)
@@ -164,6 +172,7 @@ function pdfText(buffer) {
 }
 /** Reads a few pages and prints what they say, for checking a rule by hand. */
 async function look(list) {
+  // One page to look at on each line.
   for (const row of list
     .split(/[\n;]+/)
     .map(r => r.trim())
@@ -185,6 +194,7 @@ async function look(list) {
             : "";
       const hit = matches(body, res.url, pattern || ".");
       if (process.env.LOOK_LINKS !== "no") for (const [href, text] of hit.links) console.log("  LINK " + text + " → " + href);
+      // The lines that were found.
       for (const line of hit.lines) console.log("  TEXT …" + line + "…");
     } catch (error) {
       console.log("LOOK failed " + url + " " + (error.cause?.code || error.name));
@@ -227,7 +237,9 @@ async function main() {
     Object.values(require("../src/staff-academy.js").sources).filter(([, url]) => !all.some(t => t.links.some(l => l[1] === url)))
   );
   const checked = await checkAll(rows);
+  // First the pages that are gone, then the ones a person should look at.
   for (const kind of ["broken", "unsure"])
+    // Each of them, with where it is used.
     for (const r of checked.filter(x => x.verdict === kind))
       console.log(kind.toUpperCase() + " " + r.status + " " + r.url + " (" + r.where.join(", ") + ")");
   const broken = checked.filter(r => r.verdict === "broken");
@@ -243,6 +255,7 @@ async function main() {
   );
   if (!write) return;
   const open = (await github("/issues?state=open&per_page=100")).filter(i => !i.pull_request);
+  // Open an issue for each topic that is due.
   for (const issue of dueIssues(
     all,
     open.map(i => i.title),

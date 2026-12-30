@@ -12,8 +12,10 @@ const routes = require("../browser-tests/routes.js"),
   look = require("../browser-tests/access-kit.js");
 const [out = "access-audit", ...parts] = process.argv.slice(2),
   base = "http://127.0.0.1:8000/";
+/** Whether to run a part: all of them, or only the ones that were asked for. */
 const want = part => !parts.length || parts.includes(part),
   report = {};
+/** Writes down one finding under its part. */
 const note = (part, text) => {
   (report[part] ||= []).push(text);
 };
@@ -21,6 +23,7 @@ const note = (part, text) => {
 (async () => {
   fs.mkdirSync(out, { recursive: true });
   const browser = await chromium.launch();
+  /** A fresh page in a window of this size, with motion turned down. `setup` runs in the page first. */
   async function open(size, setup, options = {}) {
     const page = await (await browser.newContext({ viewport: size, reducedMotion: "reduce", ...options })).newPage();
     page.on("pageerror", e => note("errors", e.message));
@@ -30,6 +33,7 @@ const note = (part, text) => {
   }
   /** Opens every screen in turn and runs `work` on it. A screen that won't open is noted and skipped. */
   async function each(page, part, work) {
+    // Every screen of the app, one after another.
     for (const name of await routes.list(page)) {
       const ok = await routes.open(page, name);
       if (ok !== true) {
@@ -55,6 +59,7 @@ const note = (part, text) => {
           rules: { "label-content-name-mismatch": { enabled: true } }
         })
         .analyze();
+      // Each broken rule, with where it is.
       for (const v of violations)
         note(
           "rules",
@@ -74,12 +79,14 @@ const note = (part, text) => {
     });
   }
   if (want("themes"))
+    // The three other themes, because each has its own colors.
     for (const theme of ["dark", "calm", "contrast"]) {
       const page = await open(phone);
       await page.evaluate(t => practiceDisplay.setTheme(t), theme);
       /** Checks color contrast on one screen in this theme. */
       await each(page, "theme " + theme, async name => {
         const { violations } = await new AxeBuilder({ page }).withRules(["color-contrast"]).analyze();
+        // Each pair of colors that is too close.
         for (const v of violations)
           note(
             "theme " + theme,
@@ -100,6 +107,7 @@ const note = (part, text) => {
       });
     }
   if (want("reflow"))
+    // The smallest phone: plain, with larger text, and with every comfort option on.
     for (const [label, setup] of [
       ["320", null],
       ["320 larger text", () => document.getElementById("large").click()],
@@ -107,6 +115,7 @@ const note = (part, text) => {
         "320 all comfort options",
         () => {
           document.getElementById("large").click();
+          // Turn each comfort option on.
           for (const o of ["letters-wider", "lines-wider", "easy-font", "big-buttons"]) practiceDisplay.setOption(o, true);
         }
       ]
@@ -128,17 +137,20 @@ const note = (part, text) => {
     });
   }
   if (want("keyboard"))
+    // Tab through every screen on a phone, and on a laptop at 200 percent zoom.
     for (const [label, size] of [
       ["phone", phone],
       ["zoomed laptop", { width: 640, height: 400 }]
     ]) {
       const page = await open(size);
       await each(page, "keyboard " + label, async name => {
+        // Each place where Tab goes wrong.
         for (const problem of await look.tabThrough(page)) note("keyboard " + label, name + ": " + problem);
       });
     }
   // The other pages of every window, which the sweeps don't open on their own.
   if (want("tabs"))
+    // A phone and a laptop.
     for (const [label, size] of [
       ["phone", { width: 360, height: 780 }],
       ["laptop", { width: 1280, height: 800 }]
@@ -149,6 +161,7 @@ const note = (part, text) => {
       fs.mkdirSync(folder, { recursive: true });
       /** Looks at one photo of a screen for text that spills, words split across lines, things wider than the screen and lines that lean. */
       const check = async (name, photo) => {
+        // Four ways a layout can go wrong.
         for (const [what, test] of [
           ["spills", look.spills],
           ["split words", look.splitWords],
@@ -173,6 +186,7 @@ const note = (part, text) => {
     }
 
   if (want("photos"))
+    // Pictures of every screen in each look.
     for (const [label, setup, options] of [
       ["dark", () => practiceDisplay.setTheme("dark")],
       ["contrast", () => practiceDisplay.setTheme("contrast")],
@@ -189,6 +203,7 @@ const note = (part, text) => {
         const whole = /^(page|town):/.test(name);
         if (whole)
           await page.evaluate(async () => {
+            // Scroll down once, so pictures that load late are there.
             for (let y = 0; y < document.body.scrollHeight; y += 500) {
               scrollTo(0, y);
               await new Promise(done => setTimeout(done, 40));

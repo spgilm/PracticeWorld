@@ -54,7 +54,7 @@ test("a corrected word stays visible, a different view isn’t a yes, and an ope
   assert.match(view(take(note,"leave nobody")).words,/stays open/);
   // The old word is on the page with a line through it, and in the close view too.
   const step=require("../scripts/draw-steps.js").walk("planMeeting").find(s=>s.words.includes("Everyone can see what changed"));
-  for(const art of [step.art,step.near]) assert.match(art,/>Sunday<[\s\S]*A line through it: the old word[\s\S]*>Saturday</);
+  for(const art of [step.art,step.near]) assert.match(art,/>Sunday<[\s\S]*Line: the old word[\s\S]*>Saturday</);
 });
 test("a press that isn’t offered changes nothing",()=>walk.strayPress(2,"change"));
 test("the page links the federal rule and says that a plan can change after signing",()=>{

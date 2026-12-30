@@ -26,8 +26,11 @@ const outageReview = {
 /** Check every route into the refrigerator ending. A changed unit, time, outcome or missing step reopens review. */
 function claimStatus(trip = outage, review = outageReview) {
   const stale = [];
+  // Both ways to begin.
   for (const approach of ["warn", "back"])
+    // And all three people to call.
     for (const call of ["nine", "power", "store"]) {
+      /** The next state after one answer. */
       const move = (state, key) => trip.choose(state, key).state;
       const state = move(move(trip.start(review.round - 1), approach), call);
       const context = trip.view(state).words;
@@ -60,8 +63,10 @@ function questionStatus(graph, question, limits) {
   const choices = Object.values(graph.nodes)
     .flatMap(node => node.choices || [])
     .map(c => c.id);
+  // Every step that the review names has to exist.
   for (const id of [...question.opens, ...question.settled])
     if (!Object.hasOwn(graph.nodes, id)) throw Error("Missing question step: " + id);
+  // And every answer.
   for (const id of question.decisions) if (!choices.includes(id)) throw Error("Missing decision: " + id);
   const { contradiction } = paths.trace(graph, limits, question);
   return { scenario: graph.id, question: question.id, contradiction: contradiction || null };

@@ -37,6 +37,7 @@ function rows() {
   const noTile = ([id]) => !["bowling", "garden"].includes(id);
   // Places and games that open from Go to town.
   for (const [id, title] of day.catalog.filter(noTile)) add("go", id, title, "town place", "@" + id);
+  // The games without a tile of their own.
   for (const [id, title] of day.games.filter(noTile)) add("go", id, title, "play game", "@" + id);
   // Four that need their own words, because the name alone wouldn't find them.
   for (const [id, title, words, scene] of [
@@ -55,7 +56,9 @@ function rows() {
   const phone = from("phone-sims");
   // Phone calls, video calls and the pretend social app.
   for (const c of phone.calls) add("call", c.id, c.title, "phone call", "@phone");
+  // Practice for video calls.
   for (const c of phone.videos) add("video", c.id, c.title, "video call", "@video");
+  // Practice for social media.
   for (const c of phone.social) add("social", c.id, c.title, "online social media internet", "@social");
   // Long stories, found by any of their chapters.
   for (const a of from("chapters").arcs)
@@ -64,10 +67,12 @@ function rows() {
   for (const a of day.library) add("steps", a.id, a.label, "steps routine my day pictures", "");
   // Hands-on practice, by area.
   for (const area of from("kit-areas").areas)
+    // Each picture practice of an area.
     for (const kit of area.kits)
       add("kit", kit.id, kit.title, area.title + " " + kit.kind + " practice", kit.setting + (kit.cast[0] ? "," + kit.cast[0] : ""));
   // Jobs, with their interests as extra words, and staff courses.
   for (const c of from("careers").cards) add("job", c.id, c.title, "job career work " + c.tags.join(" "), c.setting);
+  // The staff courses.
   for (const c of from("staff-academy").courses) add("course", c.id, c.title, "staff training course", c.setting + "," + c.cast[0]);
   return out;
 }

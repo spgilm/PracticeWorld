@@ -197,7 +197,7 @@ function openPlanMeeting(round) {
       order
         .map((id, i) => {
           const y = 48 + i * 58;
-          const mine = id === "friends" ? tripArt.symbol("Yellow: what I want to talk about", rect(12, y - 36, 190, 50, gold, 9)) : "";
+          const mine = id === "friends" ? tripArt.symbol("Yellow: what I want to say", rect(12, y - 36, 190, 50, gold, 9)) : "";
           return mine + row[id](y) + tripArt.text(82, y, { van: "Van", money: "Money", friends: "Friends" }[id], 32);
         })
         .join("")
@@ -247,7 +247,7 @@ function openPlanMeeting(round) {
     `<path d="M37 32l14 8-14 8Z" fill="${gold}"/>` +
     (fixed
       ? tripArt.text(78, 50, "Sunday", 26, "#5b6b75") +
-        tripArt.symbol("A line through it: the old word", line("M76 41h94", red, 4)) +
+        tripArt.symbol("Line: the old word", line("M76 41h94", red, 4)) +
         tripArt.text(186, 50, "Saturday", 30)
       : tripArt.symbol("Yellow: check this word", rect(72, 18, 128, 44, gold, 8)) + tripArt.text(80, 50, "Sunday", 32)) +
     line("M20 74h290", "#9fb2bd", 4) +
@@ -261,9 +261,7 @@ function openPlanMeeting(round) {
         (who
           ? line("M20 176h290", "#9fb2bd", 4) +
             tripArt.text(20, 224, "Who asks? " + ({ jamie: "Jamie", me: "Me" }[who] || ""), 32) +
-            (who === "nobody"
-              ? tripArt.symbol("Question mark: nobody has the job yet", circle(212, 214, 25, gold) + words(212, 227, "?", 36))
-              : "")
+            (who === "nobody" ? tripArt.symbol("Question: nobody has it yet", circle(212, 214, 25, gold) + words(212, 227, "?", 36)) : "")
           : "")
       : line("M20 112h270M20 152h230", "#9fb2bd", 8));
   /** Round 5: the page is what matters, so it is large, and each correction can be seen on it. */

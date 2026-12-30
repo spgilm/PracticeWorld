@@ -766,6 +766,7 @@ function crowding(step) {
   for (let p; (p = re.exec(art));) {
     const outer = nest();
     let level = 0;
+    // Is it inside another picture? Each opening tag goes in and each closing tag goes out.
     for (const m of art.slice(0, p.index).matchAll(/<(?:g|svg)\b[^>]*>|<\/(?:g|svg)>/g)) level = outer(m[0]);
     if (level > 0) continue;
     const [tx, ty, s] = p.slice(1, 4).map(Number),
@@ -801,6 +802,7 @@ function crowding(step) {
     ((b.right - b.left) * (b.bottom - b.top));
   // Each person with everyone who stands in front of them.
   for (const [i, back] of people.entries())
+    // Everyone drawn after this person stands in front of them.
     for (const front of people.slice(i + 1)) {
       if (share(front.body, back.face) > 0.3) found.add(`${front.who} stands in front of the face of ${back.who}`);
       // A cane, a talker or another aid should stay in sight too.
@@ -822,6 +824,7 @@ function coveredFaces(step) {
     // Someone inside another group has that group's position too, which this doesn't know.
     const outer = nest();
     let level = 0;
+    // Is it inside another picture? Each opening tag goes in and each closing tag goes out.
     for (const m of art.slice(0, p.index).matchAll(/<(?:g|svg)\b[^>]*>|<\/(?:g|svg)>/g)) level = outer(m[0]);
     if (level > 0) continue;
     const [tx, ty, s] = p.slice(1, 4).map(Number),

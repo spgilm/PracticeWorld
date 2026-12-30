@@ -57,6 +57,7 @@ function sources() {
   const items = [];
   /** Adds a module's stories to the catalog, with their depth and recorded lines. */
   function add(module, graphs, renderer, format = "graph", dependencies = []) {
+    // Each story of this group, with how it goes on and whether it has a recorded voice.
     for (const graph of graphs) {
       const record = depth.catalog[graph.id];
       if (!record) throw Error("Missing continuation: " + graph.id);

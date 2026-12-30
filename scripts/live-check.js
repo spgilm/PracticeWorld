@@ -74,6 +74,7 @@ const base = process.env.LIVE_URL || "https://practiceworld.onrender.com/";
     );
   });
   await browser.close();
+  // One line for each check.
   for (const [ok, name, ms, note] of results) console.log((ok ? "ok   " : "FAIL ") + name + " (" + ms + " ms) " + note);
   console.log(messages.length + " console messages" + (messages.length ? ":\n" + [...new Set(messages)].slice(0, 25).join("\n") : ""));
   if (results.some(([ok]) => !ok)) process.exitCode = 1;

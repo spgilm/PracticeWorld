@@ -51,7 +51,7 @@ test("Check in for a visit on a 390 pixel phone",async({page})=>{
   await expect(say).toContainText("it isn’t signed. You said no to form 2.");
   // Two symbols, two meanings, and neither covers the other.
   await screen.getByRole("button",{name:"What the symbols mean"}).tap();
-  await expect(screen.locator(".trip-view text")).toHaveText(["A copy to read","Not signed"]);
+  await expect(screen.locator(".trip-view text")).toHaveText(["Copy: read it at home","No: you didn’t sign"]);
   const apart=await screen.locator('.trip-view rect[rx="16"]').evaluateAll(boxes=>{ const [a,b]=boxes.map(x=>x.getBoundingClientRect()); return a.right<=b.left||b.right<=a.left||a.bottom<=b.top||b.bottom<=a.top; });
   expect(apart).toBe(true);
 });

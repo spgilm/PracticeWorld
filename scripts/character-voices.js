@@ -36,6 +36,7 @@ if (mode === "lines")
   );
 else if (mode === "save") {
   const clips = JSON.parse(fs.readFileSync(file, "utf8"));
+  // Write each file again with the new recordings.
   for (const s of shards) {
     const out = Object.fromEntries(
       s.keys.map(key => {

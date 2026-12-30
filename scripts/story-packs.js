@@ -5,6 +5,7 @@
  * src/story-packs.js opens them. Used by scripts/bundle.js.
  */
 const path = require("node:path");
+/** Loads one of the app's scripts. */
 const from = (root, name) => require(path.join(root, "src", name + ".js"));
 
 /** The files that only hold stories. Everything else in the "stories" group is code. */
@@ -21,6 +22,7 @@ function packs(root) {
   const { stories } = from(root, "job-community"),
     { pathOf } = from(root, "story-packs"),
     groups = new Map();
+  // Put the stories with their group.
   for (const story of stories) groups.set(story.group, [...(groups.get(story.group) || []), story]);
   return [...groups].map(([group, list]) => ({
     path: pathOf(group),

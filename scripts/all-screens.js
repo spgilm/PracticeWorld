@@ -29,12 +29,15 @@ async function photograph(browser, { name, width, height, larger }) {
   await page.addStyleTag({ content: "aside.sticker-card{display:none!important}" });
   const seen = new Set();
   let number = 0;
+  /** Takes one picture and writes down what spills out or stands too close. */
   const shoot = async (title, fullPage = false) => {
     const file = String(++number).padStart(3, "0") + "-" + title.replace(/[^a-z0-9-]+/gi, "_").slice(0, 70) + ".jpg";
     await page.screenshot({ fullPage, path: path.join(folder, file), type: "jpeg", quality: 70 });
+    // Each thing that looks wrong.
     for (const line of [...(await page.evaluate(spills)).map(x => "spills: " + x), ...(await page.evaluate(crowded))])
       report.push([name, title, line].join(" | "));
   };
+  // Every screen of the app.
   for (const route of await routes.list(page)) {
     const ok = await routes.open(page, route);
     if (ok !== true) {
@@ -46,6 +49,7 @@ async function photograph(browser, { name, width, height, larger }) {
     const whole = /^(page|town):|openCenter/.test(route);
     if (whole) {
       await page.evaluate(async () => {
+        // Scroll down once, so pictures that load late are there.
         for (let y = 0; y < document.body.scrollHeight; y += 500) {
           scrollTo(0, y);
           await new Promise(done => setTimeout(done, 60));

@@ -19,6 +19,7 @@
   /** Adds one shape to the drawing, with its settings, and gives it back. */
   function draw(tag, attrs, into) {
     const node = document.createElementNS(NS, tag);
+    // Each part of the shape, such as where it starts.
     for (const key in attrs) node.setAttribute(key, attrs[key]);
     into.append(node);
     return node;

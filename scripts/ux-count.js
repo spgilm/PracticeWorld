@@ -19,6 +19,7 @@ function count() {
   const dialog = [...document.querySelectorAll("dialog[open]")].pop(),
     root = dialog || document.body,
     scroller = dialog || document.scrollingElement;
+  /** Whether someone can see it. */
   const shows = n => n.checkVisibility?.({ visibilityProperty: true }) !== false && n.getClientRects().length > 0 && !n.closest("[hidden]");
   const controls = [...root.querySelectorAll("button,a[href],select,summary,input:not([type=hidden]),textarea")].filter(
     n => shows(n) && !n.disabled && !n.closest(".sticker-card,.skip-practice")
@@ -40,11 +41,13 @@ function count() {
 (async () => {
   const browser = await chromium.launch(),
     rows = {};
+  // A phone and a laptop.
   for (const look of looks) {
     const page = await (
       await browser.newContext({ viewport: { width: look.width, height: look.height }, reducedMotion: "reduce" })
     ).newPage();
     await page.goto("http://127.0.0.1:8000/");
+    // Every screen of the app.
     for (const route of await routes.list(page)) {
       if ((await routes.open(page, route)) !== true) continue;
       await page.evaluate(() => {
@@ -55,6 +58,7 @@ function count() {
     }
   }
   await browser.close();
+  /** One screen as a row of the table. */
   const line = ([route, r]) =>
     [
       route,

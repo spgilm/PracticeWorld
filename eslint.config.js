@@ -23,6 +23,7 @@ function sharedNames() {
   const names = {};
   // Every script of the app, and the list of states.
   const add = name => (names[name] = "writable");
+  // Each script of the app.
   for (const file of [...fs.readdirSync(path.join(__dirname, "src")).filter(f => f.endsWith(".js")), "states/index.js"]) {
     const code = fs.readFileSync(path.join(__dirname, "src", file), "utf8");
     // The names a script makes at its top level can be used by the other scripts.

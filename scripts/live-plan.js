@@ -21,6 +21,7 @@ function plan({ event, run, since, now }) {
 }
 /** Finds the newest commit that passed the checks and what came after it, then writes which commit to check. */
 function main() {
+  /** Runs a command and gives back what it says. */
   const out = (command, args) => execFileSync(command, args, { encoding: "utf8" }).trim(),
     asked = "repos/" + process.env.GITHUB_REPOSITORY + "/actions/workflows/test.yml/runs?branch=main&status=success&event=push&per_page=1",
     [newest] = JSON.parse(out("gh", ["api", asked])).workflow_runs,

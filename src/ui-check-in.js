@@ -134,7 +134,7 @@ function openCheckIn() {
   /** Is it sure? A check mark, or a question mark while someone still waits for an answer. */
   const sure = (x, y, yes) =>
     A.symbol(
-      yes ? "Check mark: it is sure" : "Question mark: not sure yet",
+      yes ? "Check: it is sure" : "Question: not sure yet",
       A.circle(x, y, 27, ink) +
         A.circle(x, y, 22, yes ? "#2b7a4b" : A.gold) +
         (yes ? A.line(`M${x - 10} ${y + 1}l7 8 14-17`, "#fff", 7) : A.words(x, y + 13, "?", 36))
@@ -257,7 +257,10 @@ function openCheckIn() {
     greenDoor(582, 62);
   /** A card with the number that goes with the player's turn. */
   const seven = (x, y) =>
-    A.symbol("7: your number", A.rect(x, y, 78, 92, ink, 11) + A.rect(x + 6, y + 6, 66, 80, A.gold, 7) + A.words(x + 39, y + 66, "7", 58));
+    A.symbol(
+      "Seven: your number",
+      A.rect(x, y, 78, 92, ink, 11) + A.rect(x + 6, y + 6, 66, 80, A.gold, 7) + A.words(x + 39, y + 66, "7", 58)
+    );
   /** Round 6: a closed door, another room, and how much of the visit Lena is there for. */
   function newDoor({ step, ending, how, spot, lena }) {
     if (step === "closed")
@@ -331,9 +334,7 @@ function openCheckIn() {
         const tile =
           A.rect(x + 132 + i * 50, y - 38, 44, 52, ink, 8) +
           A.rect(x + 136 + i * 50, y - 34, 36, 44, i === 1 && marked ? A.gold : "#fff", 5);
-        return (
-          (i === 1 && marked ? A.symbol("Yellow: the letter that is different", tile) : tile) + A.words(x + 154 + i * 50, y, letter, 36)
-        );
+        return (i === 1 && marked ? A.symbol("Yellow: a different letter", tile) : tile) + A.words(x + 154 + i * 50, y, letter, 36);
       })
       .join("");
   /** Dana's list above the player's card, 380 by 252. */
@@ -365,11 +366,11 @@ function openCheckIn() {
         `<path d="M88 143Q88 118 115 118T142 143Z" fill="${A.teal}"/>`) +
     A.line("M30 226h170", ink, 4) +
     (answer === "yes"
-      ? A.symbol("You signed", A.line("M48 214c10-34 18-34 20-8s14 8 18-14 14 16 18 14 12-30 20-12 14 14 40 2", "#24508a", 7))
+      ? A.symbol("Name: you signed", A.line("M48 214c10-34 18-34 20-8s14 8 18-14 14 16 18 14 12-30 20-12 14 14 40 2", "#24508a", 7))
       : answer === "no"
-        ? A.symbol("Not signed", A.words(115, 214, "No", 44, A.red))
+        ? A.symbol("No: you didn’t sign", A.words(115, 214, "No", 44, A.red))
         : answer === "copy"
-          ? A.symbol("A copy to read", A.rect(44, 172, 142, 48, A.gold, 9) + A.words(115, 207, "Copy", 34))
+          ? A.symbol("Copy: read it at home", A.rect(44, 172, 142, 48, A.gold, 9) + A.words(115, 207, "Copy", 34))
           : A.line("M36 206l13 13m0-13l-13 13", A.red, 6));
   /** Round 7: a name to compare, and two questions with their own answers. */
   function nameAndForms({ step, ending, one, two }) {

@@ -33,7 +33,9 @@ const nameOf = letters =>
 /** Every picture the app uses, once each and in a fixed order. */
 function used() {
   const names = new Set();
+  // Every script, and the page itself.
   for (const file of [path.join(root, "index.html"), ...filesIn(path.join(root, "src"))])
+    // Each picture in it.
     for (const letters of picturesIn(fs.readFileSync(file, "utf8"))) names.add(nameOf(letters));
   return [...names].sort();
 }

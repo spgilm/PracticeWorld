@@ -154,7 +154,7 @@ After adding, run `node scripts/story-list.js`, `search-list.js`, `story-manifes
 
 - [Check in for a visit](../src/check-in.js) has seven rounds. Rounds 1 to 3 put their answers on things in the picture (`targets` in [ui-check-in.js](../src/ui-check-in.js)). Rounds 4 to 7 come from `later()`, with their choices and message beside the words, like every other trip. `hobbyPlay.answerRow(options)` spaces those answers along the bottom, and `conversation` uses it too.
 - In a picture, `sure()` draws a check mark or a question mark. Use the pair whenever something still waits for an answer, and never draw a check mark before someone says yes.
-- **What the symbols mean** ([ui-hobby-play.js](../src/ui-hobby-play.js), `symbolKey`) puts each meaning under, over or beside its symbol, where it covers nothing, and explains the same symbol once. Two to four words fit best.
+- **What the symbols mean** ([ui-hobby-play.js](../src/ui-hobby-play.js), `symbolKey`) puts each meaning under, over or beside its symbol, where it covers nothing, and explains the same symbol once. Write it as “Thing: what it means”, 30 letters at most, and add it to the list in `tests/draw-steps.test.js`.
 - A body card can have two places. `bodyMap.places(card)` gives them apart and `together(list)` makes the card to save. “It comes and goes” keeps now and before in separate sentences.
 - `healthCards.signal` is the practice with Dana. Nothing in it goes on by itself, so don’t add a timer.
 - In [draw-steps](../scripts/draw-steps.js), a path that starts with "round 4: " begins at that round, counted from 1. Use it for a new round instead of walking through all the ones before it.

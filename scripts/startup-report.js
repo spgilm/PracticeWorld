@@ -137,6 +137,7 @@ async function taps(browser) {
           const watch = new MutationObserver(list => {
             // Counts every part that was added to the page.
             for (const m of list)
+              // Count everything that was added, with what is inside it.
               for (const n of m.addedNodes) if (n.nodeType === 1) for (const e of [n, ...n.querySelectorAll("*")]) made.add(e);
           });
           watch.observe(document.body, { childList: true, subtree: true });

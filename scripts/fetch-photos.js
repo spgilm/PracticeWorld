@@ -48,6 +48,7 @@ const SUBJECTS = Object.freeze({
   street: ["crosswalk street", "main street shops"]
 });
 
+/** Text from another site made short, on one line. */
 const clean = v =>
   String(v || "")
     .replace(/\s+/g, " ")
@@ -75,7 +76,9 @@ const record = (subject, n, r) => ({
   height: r.height || 0
 });
 
+/** Waits a moment, so the sites don't get too many requests. */
 const sleep = ms => new Promise(r => setTimeout(r, ms));
+/** Asks a site for data. It gets 30 seconds. */
 const getJson = async url => {
   const r = await fetch(url, { headers: { "User-Agent": AGENT, Accept: "application/json" }, signal: AbortSignal.timeout(30000) });
   if (!r.ok) throw new Error("HTTP " + r.status);
@@ -105,6 +108,7 @@ function fromCommons(p) {
     name = String(m.LicenseShortName?.value || "");
   const license = /^CC0/i.test(name) ? "cc0" : /^public domain/i.test(name) ? "pdm" : null;
   if (!license || !/^image\/jpeg$/.test(info.mime || "")) return null;
+  /** Text without tags. */
   const text = v =>
     String(v || "")
       .replace(/<[^>]*>/g, " ")
@@ -161,13 +165,16 @@ async function main(out, only) {
   const sharp = require("sharp");
   fs.mkdirSync(out, { recursive: true });
   const all = [];
+  // Each subject we need photos of.
   for (const [subject, queries] of Object.entries(SUBJECTS)) {
     if (only.length && !only.includes(subject)) continue;
     const seen = new Set(),
       thumbs = [];
+    // Search with each phrase until there are enough.
     for (const q of queries) {
       if (thumbs.length >= PER_SUBJECT) break;
       const found = [...(await searchOpenverse(q)), ...(await searchCommons(q))];
+      // Each photo with a license we can use.
       for (const r of found.filter(usable)) {
         if (thumbs.length >= PER_SUBJECT) break;
         if (seen.has(r.id) || (r.width && r.width < 640) || (r.width && r.height && r.height > r.width * 1.1)) continue;
@@ -185,6 +192,7 @@ async function main(out, only) {
           }
           const input = Buffer.from(await res.arrayBuffer());
           let webp = null;
+          // Make it smaller until it fits, a little less sharp each time.
           for (const quality of [78, 68, 58, 48]) {
             webp = await sharp(input).rotate().resize({ width: WIDTH, height: 400, fit: "cover" }).webp({ quality }).toBuffer();
             if (webp.length <= MAX_BYTES) break;

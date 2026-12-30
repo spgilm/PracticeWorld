@@ -29,12 +29,14 @@ function text() {
     "Each row: how long the story is, where it happens, who is in it, which talk board page fits, and what else belongs to it. **V** has recorded voices (the others use the device’s own voice). **D** has picture steps for My day. **F** has a written follow-up.",
     ""
   ];
+  // A part for each group of stories.
   for (const [group, title] of names) {
     const list = stories.filter(s => s.group === group);
     if (!list.length) continue;
     lines.push("## " + title, "");
     if (handsOn[group]) lines.push("Hands-on activities: " + handsOn[group] + ".", "");
     lines.push("| Story | Choices | Endings | Places | People | Talk board | Also |", "| --- | --- | --- | --- | --- | --- | --- |");
+    // Each story: where it happens, who is in it and what it leads to.
     for (const s of list) {
       const nodes = Object.values(s.nodes),
         places = [...new Set([s.setting, ...nodes.map(n => n.at)].filter(Boolean))],

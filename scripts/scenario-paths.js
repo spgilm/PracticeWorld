@@ -4,7 +4,9 @@
  * These helpers use authored choices and the same engine as the scenario ledger. They never inspect a player's history.
  */
 const engine = require("../src/engine.js");
+/** A name for one answer in a step. `way` tells apart answers that lead to more than one place. */
 const keyOf = (node, choice, index, way = 0) => JSON.stringify([node, choice.id || index, ...(way ? [way] : [])]);
+/** A name for one version of a text that changes with what happened before. */
 const variant = (name, index) => JSON.stringify([name, index]);
 
 /** A later variant can be hidden even if its own fact is true. */
@@ -30,6 +32,7 @@ function trace(graph, limits, question) {
     queue.push({ state, path, initial, pending });
   };
   const carries = graph.carries || [];
+  // Start with nothing carried along, with each thing on its own, and with all of them.
   for (const seed of [[], ...carries.map(f => [f]), ...(carries.length ? [carries] : [])])
     offer(engine.begin(graph, seed), [], seed, false);
 
@@ -44,10 +47,12 @@ function trace(graph, limits, question) {
     if (pending && (question.settled.includes(node) || question.claim.test(view.text))) {
       return { contradiction: { ...at, reason: "unanswered " + question.id, line: view.text } };
     }
+    // Texts that someone can't see here, and why.
     for (const [index] of (raw.when || []).entries()) {
       const reason = hidden(raw.when, facts, index);
       if (reason) blocked.push({ ...at, kind: "variants", id: variant(node, index), reason });
     }
+    // Each answer, and whether something keeps it closed.
     for (const [index, choice] of (raw.choices || []).entries()) {
       const refused =
         choice.needs && !facts.includes(choice.needs)
@@ -56,10 +61,12 @@ function trace(graph, limits, question) {
             ? "blocked by " + choice.unless
             : "";
       const edge = keyOf(node, choice, index);
+      // Replies to this answer that can't be seen here.
       for (const [j] of (choice.feedbackWhen || []).entries()) {
         const reason = refused || hidden(choice.feedbackWhen, facts, j);
         if (reason) blocked.push({ ...at, kind: "responses", id: variant(edge, j), reason });
       }
+      // Each place this answer can lead to.
       for (const [way, response] of engine.responses(choice).entries()) {
         const id = keyOf(node, choice, index, way),
           step = choice.id || node + "[" + index + "]" + (way ? "/" + way : "");
@@ -91,8 +98,11 @@ function trace(graph, limits, question) {
 function explain(graph, missing, limits) {
   const { blocked, reached } = trace(graph, limits);
   const parents = new Map();
+  // Write down which steps lead to which.
   for (const [name, n] of Object.entries(graph.nodes))
+    // Each answer of the step.
     for (const c of n.choices || [])
+      // Each place it can lead to.
       for (const response of engine.responses(c)) {
         if (!parents.has(response.next)) parents.set(response.next, new Set());
         parents.get(response.next).add(name);
@@ -101,11 +111,14 @@ function explain(graph, missing, limits) {
   const nearest = target => {
     let frontier = new Set([target]);
     const used = new Set(frontier);
+    // Go back one step at a time until something is found that is closed.
     while (frontier.size) {
       const stop = blocked.find(b => b.kind === "edges" && frontier.has(b.to));
       if (stop) return stop;
       const next = new Set();
+      // The steps that come before these.
       for (const name of frontier)
+        // Skip a step that was looked at or can be reached.
         for (const prior of parents.get(name) || []) {
           if (!used.has(prior) && !reached.has(prior)) {
             used.add(prior);

@@ -137,6 +137,7 @@ const shots = [
     await practiceLoader.loadGroup("demo");
     demoMode.start(localStorage);
   });
+  // Open each screen and take its picture.
   for (const [name, open] of shots) {
     await page.goto(base);
     // No demo bar, no focus ring from opening a screen by script, and no note about voices: this computer has none.

@@ -7,11 +7,13 @@
 const fs = require("node:fs");
 const path = require("node:path");
 
+/** The text of the list: every story's name, by group. */
 function text() {
   const { stories } = require("../src/job-community.js"),
     groups = {};
   // Some stories are about hard things. Home never offers those by itself.
   const quiet = [...new Set(stories.filter(s => s.quiet).map(s => s.group))];
+  // Put each story with its group.
   for (const s of stories) (groups[s.group] ||= []).push(s.id.replace(/^skill-/, "") + "|" + s.title);
   // One line for each group, "group:id|Title~id|Title". It is part of the first download, so it stays small.
   const rows = Object.entries(groups).map(([id, list]) => {

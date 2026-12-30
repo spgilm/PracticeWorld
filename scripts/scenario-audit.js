@@ -8,6 +8,7 @@ const depth = require("../src/scenario-depth.js");
 const catalog = require("./scenario-catalog.js");
 
 const defaults = Object.freeze({ nodes: 1000, states: 20000, depth: 64 });
+/** The names in a set, in order. */
 const sorted = set => [...set].sort();
 const paths = require("./scenario-paths.js");
 const { keyOf: edgeKey, variant: variantKey } = paths;
@@ -28,6 +29,7 @@ function auditGraph(graph, overrides = {}) {
   const allEdges = new Set(),
     allVariants = new Set(),
     allResponses = new Set();
+  // Count every step, answer and text there is, before looking at which can be reached.
   for (const [id, node] of Object.entries(graph.nodes)) {
     (node.when || []).forEach((_, index) => allVariants.add(variantKey(id, index)));
     (node.choices || []).forEach((choice, index) => {
@@ -60,6 +62,7 @@ function auditGraph(graph, overrides = {}) {
     if (!view.choices.some(choice => choice.exit === true)) withoutExplicitExit.add(state.node);
     let min = Infinity,
       max = 0;
+    // Each answer someone can really pick here.
     for (const choice of view.choices) {
       const edge = edgeKey(state.node, choice, choice.index),
         response = (choice.feedbackWhen || []).findIndex(variant => facts.includes(variant.has));
@@ -87,6 +90,7 @@ function auditGraph(graph, overrides = {}) {
   const range = visit(initial, 0);
   // A later chapter can start with any one thing remembered from before, or with all of it.
   const carries = graph.carries || [];
+  // Again for someone who brings something from an earlier story.
   for (const facts of [...carries.map(fact => [fact]), carries]) if (facts.length) visit(engine.begin(graph, facts), 0);
   if (range.max > limit.depth) throw Error("Scenario depth budget exceeded: " + graph.id);
   const missing = {
@@ -117,6 +121,7 @@ function auditGraph(graph, overrides = {}) {
 
 /** A structurally reachable edge or conditional text is not adequate if it can never occur in play. */
 function requireCoverage(graph, report = auditGraph(graph)) {
+  // Stop when something can never be reached, and show what is in the way.
   for (const [kind, items] of Object.entries(report.missing)) {
     if (items.length) {
       const lines = report.witnesses.filter(w => w.kind === kind).map(w => w.target + " via " + paths.describe(w));

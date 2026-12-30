@@ -33,6 +33,7 @@ function collect() {
     for (const node of Object.values(graph.nodes)) {
       if (node.end) totals.endings++;
       else totals.decisions++;
+      // Answers that can lead to more than one place.
       for (const choice of node.choices || []) totals.otherWays += E.responses(choice).length - 1;
     }
   /** One chosen situation: its branch map laid out as rows of dots. */

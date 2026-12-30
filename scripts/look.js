@@ -343,6 +343,7 @@ async function picture(context, ask, folder) {
   seen.asked = await page.evaluate(() => globalThis.asked);
   // What sticks out of its box or stands too close is written under the picture.
   for (const line of await page.evaluate(spills)) said.push("Spills out: " + line);
+  // Things that stand too close together.
   for (const line of await page.evaluate(crowded)) said.push("Looks tight: " + line);
   return { ask, seen, said, from, commit, pending: pending(ask, commit), incomplete };
 }

@@ -6,12 +6,14 @@
 const trip = require("../src/karaoke.js");
 const path = "songs funny nia drink next ready duet hey mic next cheer hands notes door".split(" ");
 const screen = "dialog.karaoke[open]";
+/** Where to press for one answer in the picture. */
 const picture = key => screen + ' .hobby-stage [data-tap="' + key + '"]';
 
 /** Stop if the route has changed. A hint, a skipped step or the wrong round isn't a redraw. */
 function itinerary(keys = path) {
   let state = trip.start();
   const stops = [];
+  // Press each answer and stop when one of them doesn't lead on.
   for (const key of [null, ...keys]) {
     if (key !== null) {
       const next = trip.choose(state, key);
@@ -27,13 +29,16 @@ function itinerary(keys = path) {
 
 /** Installed inside the page. Time from the real tap until the new target receives hits on two successive frames. */
 function watch({ selector, expected, returning }) {
+  /** Words without extra spaces, so line breaks don't matter. */
   const normalize = s => (s || "").replace(/\s+/g, " ").trim();
+  /** What is on the screen now: the words and the answers in the picture. */
   const read = () => {
     const dialog = document.querySelector("dialog.karaoke[open]");
     const words = normalize(dialog?.querySelector(".hobby-say")?.textContent);
     const ids = dialog ? [...dialog.querySelectorAll(".hobby-stage [data-tap]")].map(e => e.dataset.tap) : [];
     return { words, ids };
   };
+  /** Whether this is the step we wait for. */
   const matches = ({ words, ids }) => words === normalize(expected.words) && JSON.stringify(ids) === JSON.stringify(expected.ids);
   /** Whether a control can be used now: not disabled, busy or hidden. */
   const usable = el => {
@@ -89,6 +94,7 @@ async function timed(page, button, selector, expected, returning = false) {
   // Ask the page directly: its security policy blocks the string evaluation that waitForFunction uses.
   const until = Date.now() + 23000;
   let result = null;
+  // Look again until the page has written down a time.
   while ((result = await page.evaluate(() => globalThis.tripMeasurement)) === null) {
     if (Date.now() > until) throw Error("No measurement after " + button + " → " + selector);
     await page.waitForTimeout(50);
@@ -105,6 +111,7 @@ async function measure(page) {
   await page.locator("#find-box").fill("Karaoke night");
   const start = await timed(page, '[data-find="tile:karaoke"]', picture(route[1].key), route[0]);
   let talk, back;
+  // Time each step of the way.
   for (let i = 1; i < route.length; i++) {
     const before = route[i - 1],
       after = route[i],
@@ -133,8 +140,10 @@ function report(samples, visit, line) {
   const rows = [
     `| ${visit} | ${complete.length} of ${samples.length} complete | ${lost} lost choices, ${samples.length - complete.length - lost} incomplete |`
   ];
+  // A visit that went wrong gets a row that says why.
   for (const s of samples) if (s.error) rows.push("| " + visit + " | Not measured | " + s.error.replaceAll("|", "/") + " |");
   if (!complete.length) return rows;
+  // Three times that matter to someone who uses it.
   for (const [field, name] of [
     ["first", "Search to first picture action"],
     ["talk", "Trip to Talk"],

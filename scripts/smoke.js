@@ -7,6 +7,7 @@ const base = "https://practiceworld.onrender.com/";
   assert.equal(r.status, 200);
   const html = await r.text();
   assert.match(html, /<title>PracticeWorld/);
+  // Each script and style that the page asks for.
   for (const match of html.matchAll(/(?:src|href)="((?:src\/[^"]+\.js)|style\.css)"/g)) {
     const a = await fetch(new URL(match[1], base), { signal: AbortSignal.timeout(15000) });
     assert.equal(a.status, 200, match[1]);

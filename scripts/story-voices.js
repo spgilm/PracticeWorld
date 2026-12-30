@@ -34,6 +34,7 @@ const GROUPS = [
   "emergency",
   "friends"
 ];
+/** The stories that have a recorded voice. */
 const recorded = () => stories.filter(s => GROUPS.includes(s.group));
 const root = path.join(__dirname, "..");
 /** The keys that have a recording now, by story: {id:"key,start,length key,start,length…"}. */
@@ -55,7 +56,9 @@ function upToDate(story, index) {
 /** Every line of a story that can be read aloud: what happens, and what follows each choice. */
 function linesOf(story) {
   const seen = new Map();
+  // Each step of the story.
   for (const node of Object.values(story.nodes))
+    // Every text in it that can be read aloud.
     for (const text of [node.text, ...(node.when || []).map(w => w.text), ...(node.choices || []).flatMap(responses).map(r => r.feedback)])
       if (text) seen.set(keyFor(text), text);
   return [...seen].map(([key, text]) => ({ key, text }));
@@ -80,6 +83,7 @@ if (require.main === module) {
           .filter(([id]) => wanted.has(id))
           .map(([id, rows]) => [id, rows.split(" ").map(row => row.split(","))])
       );
+    // Put the lists of all the recording jobs together.
     for (const name of fs
       .readdirSync(a)
       .filter(n => n.endsWith(".json"))

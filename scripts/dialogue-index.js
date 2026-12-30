@@ -13,6 +13,7 @@ const files = [
 ];
 const index = {};
 files.forEach((file, shard) => {
+  // Which file has which line.
   for (const key of Object.keys(require(path.join(root, "src", file)))) index[key] = shard;
 });
 const body =
