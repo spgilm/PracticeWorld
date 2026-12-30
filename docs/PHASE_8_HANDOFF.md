@@ -150,6 +150,15 @@ After adding, run `node scripts/story-list.js`, `search-list.js`, `story-manifes
 
 ## Travel and staff walks
 
+[Page 30](roadmap/next/30-visit-and-plan.md) added four rounds to Check in for a visit and two to At my plan meeting, and made the health cards and the body card bigger tools:
+
+- [Check in for a visit](../src/check-in.js) has seven rounds. Rounds 1 to 3 put their answers on things in the picture (`targets` in [ui-check-in.js](../src/ui-check-in.js)). Rounds 4 to 7 come from `later()`, with their choices and message beside the words, like every other trip. `hobbyPlay.answerRow(options)` spaces those answers along the bottom, and `conversation` uses it too.
+- In a picture, `sure()` draws a check mark or a question mark. Use the pair whenever something still waits for an answer, and never draw a check mark before someone says yes.
+- **What the symbols mean** ([ui-hobby-play.js](../src/ui-hobby-play.js), `symbolKey`) puts each meaning under, over or beside its symbol, where it covers nothing, and explains the same symbol once. Two to four words fit best.
+- A body card can have two places. `bodyMap.places(card)` gives them apart and `together(list)` makes the card to save. “It comes and goes” keeps now and before in separate sentences.
+- `healthCards.signal` is the practice with Dana. Nothing in it goes on by itself, so don’t add a timer.
+- In [draw-steps](../scripts/draw-steps.js), a path that starts with "round 4: " begins at that round, counted from 1. Use it for a new round instead of walking through all the ones before it.
+
 [Page 29](roadmap/next/29-money-and-food.md) added two rounds at the end of At the checkout, Order at the counter and Can I borrow some money? Add a round at the end, never in the middle: `walk-first.js`, Look requests and tests use round numbers. A story link that belongs to an earlier round says so with `storyRound`.
 
 [Page 27](roadmap/next/27-changing-route.md) added routes to existing activities. The [staff starts](ACTIVITIES.md#optional-walks-in-staff-courses) stay on the original rounds. In particular, the first and third bus rides share a route and destination. The first opens at `stop`, the third at `moved`. Keep that distinction when checking the transport course.

@@ -1,4 +1,4 @@
-/** ui-plan-meeting.js — A meeting table, a plan with one line that matters, and the same plan at home. */
+/** ui-plan-meeting.js — A meeting table, a plan with one line that matters, the same plan at home, the list for the meeting and what Jamie wrote down. */
 /** @param {number} [round] Which situation to open with, from 0. */
 function openPlanMeeting(round) {
   "use strict";
@@ -174,13 +174,141 @@ function openPlanMeeting(round) {
       says(first ? "Sign here?" : { change: "What instead?", notyet: "Friday?" }[ending] || "Page four.", 580)
     );
   }
+  /**
+   * The list for the meeting, 214 by 196: the van, money and friends. The player's own item is yellow.
+   * @param {boolean} first Is it at the top?
+   */
+  const agenda = first => {
+    const row = {
+      van: y =>
+        rect(26, y - 24, 40, 26, "#385a93", 5) +
+        rect(31, y - 19, 14, 11, "#bfe3ea", 2) +
+        circle(36, y + 4, 6, ink) +
+        circle(56, y + 4, 6, ink),
+      money: y => rect(24, y - 25, 44, 28, "#2b7a4b", 4) + circle(46, y - 11, 8, "#dff0ea"),
+      friends: y =>
+        circle(37, y - 18, 9, "#a8714f") +
+        circle(57, y - 18, 9, "#edc19e") +
+        `<path d="M23 ${y + 5}q0-16 14-16t14 16ZM43 ${y + 5}q0-16 14-16t14 16Z" fill="${teal}"/>`
+    };
+    const order = first ? ["friends", "van", "money"] : ["van", "money", "friends"];
+    return (
+      sheet(0, 0, 214, 196) +
+      order
+        .map((id, i) => {
+          const y = 48 + i * 58;
+          const mine = id === "friends" ? tripArt.symbol("Yellow: what I want to talk about", rect(12, y - 36, 190, 50, gold, 9)) : "";
+          return mine + row[id](y) + tripArt.text(82, y, { van: "Van", money: "Money", friends: "Friends" }[id], 32);
+        })
+        .join("")
+    );
+  };
+  /** Two goals beside each other: friends the player picks, or a crowd. The one that isn't chosen is not on the plan. */
+  const goal = (id, tall = 1) =>
+    `<g transform="scale(${tall})">` +
+    sheet(0, 0, 216, 96) +
+    (id === "mine"
+      ? circle(38, 36, 12, "#a8714f") +
+        circle(66, 36, 12, "#edc19e") +
+        `<path d="M18 74q0-24 20-24t20 24ZM46 74q0-24 20-24t20 24Z" fill="${teal}"/>`
+      : [22, 42, 62, 82].map((x, i) => circle(x, 40, 9, ["#a8714f", "#edc19e", "#6b4630", "#c48d68"][i])).join("") +
+        `<path d="M12 74q0-22 40-22t40 22Z" fill="#385a93"/>`) +
+    tripArt.text(100, 42, id === "mine" ? "My" : "Group", 29) +
+    tripArt.text(100, 76, id === "mine" ? "friends" : "events", 29) +
+    "</g>";
+  const put = (x, y, size, art) => `<g transform="translate(${x} ${y}) scale(${size})">${art}</g>`;
+  /** Round 4: the player's item moves up, and two goals that sound alike. */
+  function myItem({ step, ending, how }) {
+    const listed = step === "agenda" || step === "topic";
+    return (
+      hall +
+      across("Jamie", 590, step === "agenda" ? "point" : step === "topic" ? "out" : "clipboard") +
+      table(476) +
+      seated(116, step === "alike" ? "think" : undefined) +
+      (listed ? put(212, 78, 1, agenda(how === "first")) : "") +
+      (step === "alike" || step === "explain" ? put(204, 76, 1, goal("mine")) + put(204, 178, 1, goal("group")) : "") +
+      (ending ? put(196, 92, 1.1, goal(ending)) : "") +
+      says(
+        { agenda: "The van first?", topic: "And your friends?", alike: "Group events?", explain: "Which one?" }[step] ||
+          (ending === "group" ? "Group events." : "Your words."),
+        590
+      )
+    );
+  }
+  /**
+   * What Jamie wrote, 330 by 262. The old word stays visible with a line through it, and Drew's note never becomes the player's.
+   * @param {boolean} fixed Saturday stands where Sunday was.
+   * @param {string} [note] What the player did about Drew's note.
+   * @param {string} [who] Who asks about the times.
+   */
+  const page = (fixed, note, who) =>
+    sheet(0, 0, 330, 262) +
+    rect(20, 24, 44, 32, ink, 5) +
+    `<path d="M37 32l14 8-14 8Z" fill="${gold}"/>` +
+    (fixed
+      ? tripArt.text(78, 50, "Sunday", 26, "#5b6b75") +
+        tripArt.symbol("A line through it: the old word", line("M76 41h94", red, 4)) +
+        tripArt.text(186, 50, "Saturday", 30)
+      : tripArt.symbol("Yellow: check this word", rect(72, 18, 128, 44, gold, 8)) + tripArt.text(80, 50, "Sunday", 32)) +
+    line("M20 74h290", "#9fb2bd", 4) +
+    (fixed
+      ? tripArt.text(20, 112, "Drew: help to cook", 30) +
+        (note === "differ"
+          ? tripArt.text(20, 152, "Me: I don’t agree", 30, teal)
+          : note === "own"
+            ? tripArt.text(20, 152, "Me: I cook alone", 30, teal)
+            : "") +
+        (who
+          ? line("M20 176h290", "#9fb2bd", 4) +
+            tripArt.text(20, 224, "Who asks? " + ({ jamie: "Jamie", me: "Me" }[who] || ""), 32) +
+            (who === "nobody"
+              ? tripArt.symbol("Question mark: nobody has the job yet", circle(212, 214, 25, gold) + words(212, 227, "?", 36))
+              : "")
+          : "")
+      : line("M20 112h270M20 152h230", "#9fb2bd", 8));
+  /** Round 5: the page is what matters, so it is large, and each correction can be seen on it. */
+  function whatISaid({ step, ending, how, note }) {
+    const first = step === "check",
+      fixed = !first && step !== "heard";
+    return (
+      hall +
+      across("Jamie", 606, first ? "clipboard" : undefined) +
+      table(516) +
+      seated(104, step === "heard" ? "point" : undefined) +
+      (first ? "" : put(172, 74, 0.86, page(fixed, note, ending))) +
+      says(
+        first
+          ? "Got it."
+          : step === "heard"
+            ? how === "read"
+              ? "Sunday."
+              : "Like this?"
+            : step === "note"
+              ? "Saturday."
+              : step === "who"
+                ? "Who?"
+                : "All right.",
+        606
+      )
+    );
+  }
+  /** The list, the two goals or the page up close. */
+  function closeUp({ round, step, ending, how, note }) {
+    const desk = rect(0, 0, 720, 436, "#cbb79c");
+    if (step === "agenda" || step === "topic") return desk + put(188, 14, 1.6, agenda(how === "first"));
+    if (step === "alike" || step === "explain") return desk + put(188, 12, 1.55, goal("mine")) + put(188, 178, 1.55, goal("group"));
+    return round === 4 && step !== "check" ? desk + put(160, 12, 1.24, page(step !== "heard", note, ending)) : "";
+  }
   hobbyPlay.conversation({
     id: "plan-meeting",
     title: "At my plan meeting",
     round,
     trip: planMeetingTrip,
-    scene: state => [talkedAbout, hardWords, toSign][state.round](state),
+    scene: state => [talkedAbout, hardWords, toSign, myItem, whatISaid][state.round](state),
+    near: closeUp,
+    // The story is about reading a plan before signing it, which is round 3.
     story: ["What’s in my plan?", "skill-st-plan"],
+    storyRound: 2,
     source: ["The U.S. rule for Medicaid support plans", "https://www.law.cornell.edu/cfr/text/42/441.301"],
     /** A reminder for the round, such as that I choose who comes. */
     reminder: ({ round, step }) =>
@@ -190,6 +318,10 @@ function openPlanMeeting(round) {
           ? "Your plan should be in words you understand."
           : step === "sign"
             ? "You can ask for time before you sign."
-            : "You can ask for a change, also after you sign."
+            : round === 2
+              ? "You can ask for a change, also after you sign."
+              : round === 3
+                ? "You can put your own things on the list."
+                : "You can ask to see or hear what someone wrote."
   });
 }

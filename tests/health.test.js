@@ -22,6 +22,38 @@ test("the pain card reads as short sentences, leaves out what was skipped and na
   assert.match(B.hurry,/911/);
   assert.doesNotMatch(JSON.stringify([B.areas,B.feels,B.amounts]),/cancer|infection|attack|disease|flu/i);
 });
+test("two places on one card keep their own words, and taking one off leaves the other (592)",()=>{
+  const knee={area:"knee",feels:["sharp"],amount:"lot"}, shoulder={area:"shoulder",feels:["sore"],amount:"little"};
+  const card=B.together([knee,shoulder]), [first,second]=B.places(card);
+  assert.deepEqual(B.places(JSON.parse(JSON.stringify(card))),[first,second]);
+  assert.match(B.sentences(first).join(" "),/knee.*sharp.*hurts a lot/); assert.match(B.sentences(second).join(" "),/shoulder.*sore.*hurts a little/);
+  assert.deepEqual(B.places(B.together([second])),[second]);
+  // The same place twice is one place, and a card from before still opens.
+  assert.equal(B.places({...knee,also:knee}).length,1); assert.equal(B.places({area:"heel",feels:[],start:"",amount:""}).length,1); assert.deepEqual(B.places(null),[]);
+});
+test("a feeling that comes and goes says what is true now, apart from before (593)",()=>{
+  const card={area:"knee",feels:["sharp"],amount:"lot",pattern:"comes",now:"no"};
+  assert.deepEqual(B.sentences(card),["It hurts here: knee.","It comes and goes.","Right now: I don’t feel it.","When it comes: sharp. It hurts a lot."]);
+  assert.deepEqual(B.sentences({...card,feels:[],now:""}),["It hurts here: knee.","It comes and goes.","When it comes: it hurts a lot."]);
+  assert.equal(B.clean({...card,pattern:"always"}).now,"");
+});
+test("after the visit, answered and open questions stand apart, with nothing added (594)",()=>{
+  const data=H.clean({visit:{ask:{picks:["Will it hurt?","When do I come back?"],own:"Can I swim?"}}}), asked=H.questions(data);
+  assert.deepEqual(asked,["Will it hurt?","When do I come back?","Can I swim?"]);
+  assert.deepEqual(H.takeaway(asked,["Can I swim?"]),[{name:"Answered",items:["Can I swim?"]},{name:"Still open",items:["Will it hurt?","When do I come back?"]}]);
+  assert.deepEqual(H.takeaway(asked,asked).map(p=>p.name),["Answered"]); assert.deepEqual(H.takeaway([],[]),[]);
+});
+test("the break signal works at every part, and only a choice goes on (595)",()=>{
+  const S=H.signal; let state=S.start();
+  for(let part=0;part<S.parts.length;part++){
+    const pause=S.choose(state,"signal"); assert.equal(pause.step,"waiting");
+    assert.match(S.view(pause).words,/stops right away/); assert.match(S.view(S.choose(pause,"longer")).words,/no hurry/);
+    assert.deepEqual(S.choose(pause,"signal"),pause); assert.deepEqual(S.choose(pause,"on"),state); assert.equal(S.choose(pause,"stop").step,"stopped");
+    state=S.choose(state,"on");
+  }
+  assert.equal(state.step,"finished"); assert.deepEqual(S.choose(state,"again"),S.start());
+  assert.deepEqual(S.view(S.start(),["I say stop","I turn away"]).choices.map(c=>c[1]),["I say stop","I turn away","I’m fine. Keep going"]);
+});
 test("health cards leave empty parts out and clean what was typed",()=>{
   const data=H.clean({visit:{why:{picks:["A check-up","Hack"],own:"<b>My  knee</b>"}},hospital:"no"});
   assert.deepEqual(H.lines("visit",data),[{name:"Why I’m here",items:["A check-up","b My knee /b"]}]);

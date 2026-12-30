@@ -4,6 +4,16 @@ The short version for visitors is the [What's new](https://practiceworld.onrende
 
 ## December 30, 2026
 
+- **Check in for a visit** has four new rounds. Find the newer of two letters and ask for another time. Ask about your interpreter and your ride. Find a new door, get a number instead of a name, and choose how long a friend stays. Fix your name on the list, and give two forms two different answers.
+
+- **At my plan meeting** has two new rounds. Put your own item first, keep your own words, check what someone wrote, write down that you don’t agree, and choose who does the next thing.
+
+- **Show where it hurts.** Put two places on one card, each with its own words. Say that it comes and goes, and whether you feel it right now.
+
+- **My health cards.** Show only one part of a card. After a visit, see which questions are still open. Practice your break signal with Dana: she stops, and only you decide when to go on.
+
+- **What the symbols mean.** The words no longer cover each other in the picture.
+
 - **Money practice.** The grocery trip keeps bus money safe even if the bags in your cart cost more than the list. You can leave with a list for another shop when nothing is in stock. See what you gave, your change and what you can still spend.
 - **Checking the amount.** Ask Mei what her screen says when the card reader stops. See how much you can spend while waiting for a refund. The bowling card shows your new share and the savings plan counts a week off once.
 

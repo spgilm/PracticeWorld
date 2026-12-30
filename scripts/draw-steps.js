@@ -234,13 +234,18 @@ const TRIPS = {
   },
   planMeeting: {
     open: "openPlanMeeting",
-    presses: "listen card like next mean draw films next read change",
+    presses: "listen card like next mean draw films next read change next first say ask mine next read again differ jamie",
     also: [
       "ask loud next easy friends next home call",
       "card unsure next draw same next now call",
       "listen after next easy films next read notyet",
       "ask like next easy films next home write",
-      "ask like next easy films next now friend"
+      "ask like next easy films next now friend",
+      // My item first (596, 597), then what Jamie wrote down (598–600).
+      "round 4: time card group",
+      "round 4: order say mine",
+      "round 5: look point own me",
+      "round 5: read point leave nobody"
     ]
   },
   interviewRide: {
@@ -353,11 +358,25 @@ const TRIPS = {
   },
   checkIn: {
     open: "openCheckIn",
-    presses: "desk card write chair wait go next wait ask quiet go next ask trust",
+    presses:
+      "desk card write chair wait go next wait ask quiet go next ask trust " +
+      "next new other friday wait interpreter hold next wait change text next picture number window start answer next show yes yes copy",
     also: [
       "desk say say plant wait go next ask day next ask no",
       "desk say write chair wait go next ask here go next ask sign",
-      "desk card say plant wait go next wait wait go"
+      "desk card say plant wait go next wait wait go",
+      // The visit has moved (581, 582, 584), and the ride home (585).
+      "round 4: new later",
+      "round 4: new fits ride",
+      "round 4: new other monday keep nobody",
+      "round 4: new other friday wait interpreter open next change keep",
+      "round 5: keep",
+      // A new door, a number and Lena (583, 586, 587), then a name and two forms (588–590).
+      "round 6: meet name door all stay",
+      "round 6: meet number door alone pass",
+      "round 6: picture name window all out",
+      "round 6: picture number window start why next say yes copy no",
+      "round 7: show yes no yes"
     ]
   },
   payCheckout: {
@@ -568,14 +587,18 @@ function walk(name, mobility, firstRound, arms) {
   }
   // Replay optional paths from the start. Shared steps appear only once in the sheet. A path that starts with "wheels: " is
   // only for a player who uses a wheelchair, and "feet: " only for one who doesn't, where a trip has steps only one of them
-  // meets, such as a bus with no room for a chair.
+  // meets, such as a bus with no room for a chair. "round 5: " starts at that round, so a path can leave out the ones before it.
   const seated = /wheelchair|power-chair/.test(mobility || "");
   // The main way through first, and then the others, each from a fresh start.
   for (const listed of [trip.presses, ...(trip.also || [])]) {
-    const [, only, path] = listed.match(/^(?:(wheels|feet): )?(.*)$/);
+    const [, only, round, path] = listed.match(/^(?:(wheels|feet): )?(?:round (\d+): )?(.*)$/);
     if (only && (only === "wheels") !== seated) continue;
     vm.runInContext(trip.open + "()", page);
     steps.at(-1).words = words;
+    if (round) {
+      chooseRound(round - 1);
+      steps.at(-1).words = words;
+    }
     // One press at a time. A press that doesn't lead on is a mistake in the list above.
     for (const press of path.split(" ")) {
       const before = steps.length;

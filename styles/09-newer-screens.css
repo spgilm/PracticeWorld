@@ -339,6 +339,7 @@ body.no-play-motion .scene-person .avatar-mouth-open{animation:none}
 .big-card p{margin:.4rem 0;font-size:1.35rem;font-weight:800;line-height:1.35}
 .big-card :is(h3,h4){margin:.8rem 0 .2rem}
 .big-card ul{margin:0;padding-left:1.3rem;font-size:1.1rem;line-height:1.5}
+.pw-workspace .big-card section:first-child{border-top:0;padding-top:0}
 .show-card .big-card{font-size:1.2rem}
 .urgent-box{margin:0 0 14px;border:2px solid #b3261e;border-radius:14px;background:#fff4f3;color:#4a1410}
 .urgent-box summary{padding:12px 14px;font-weight:800;cursor:pointer;min-height:48px;box-sizing:border-box}

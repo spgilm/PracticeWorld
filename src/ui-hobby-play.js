@@ -263,26 +263,42 @@ const hobbyPlay = (() => {
         )
         .join("")
     );
-  /** Each symbol's meaning, written next to it in the picture with a ring around the symbol (891). */
+  /**
+   * Each symbol's meaning, written next to it in the picture with a ring around the symbol (891). The words go under the symbol,
+   * or above it or beside it when they would cover another symbol or other words. The same symbol twice is explained once.
+   */
   function symbolKey(svg) {
+    const found = [...svg.querySelectorAll("[data-symbol]")].map(n => ({ words: n.dataset.symbol, box: boxOf(svg, n) })).filter(n => n.box),
+      meet = (a, b) => a.x < b.right && b.x < a.right && a.y < b.bottom && b.y < a.bottom,
+      labels = new Map();
     let art = "";
-    // Each symbol in the picture gets its meaning written beside it, below if there is room.
-    for (const node of svg.querySelectorAll("[data-symbol]")) {
-      const b = boxOf(svg, node);
-      if (!b) continue;
-      const words = node.dataset.symbol,
-        wide = [...words].reduce((sum, c) => sum + (/[MWmw]/.test(c) ? 25 : /[ijl .’:,]/.test(c) ? 9 : /[A-Z]/.test(c) ? 20 : 16), 34),
-        middle = (b.x + b.right) / 2,
-        below = b.bottom + 70 <= 436,
-        y = below ? b.bottom + 16 : Math.max(4, b.y - 70),
-        x = Math.min(714 - wide, Math.max(6, middle - wide / 2));
+    // Every symbol gets its ring, and its words once.
+    for (const { words, box: b } of found) {
       art +=
         rectOf(grow(b, 8), 'rx="12" fill="none" stroke="#122d43" stroke-width="9"') +
-        rectOf(grow(b, 8), 'rx="12" fill="none" stroke="#fff" stroke-width="4"') +
-        `<path d="M${middle} ${below ? b.bottom + 8 : b.y - 8}V${below ? y : y + 54}" stroke="#122d43" stroke-width="5"/>` +
-        `<rect x="${x}" y="${y}" width="${wide}" height="54" rx="16" fill="#fff" stroke="#122d43" stroke-width="5"/>` +
-        `<text x="${x + wide / 2}" y="${y + 37}" font-size="26" font-weight="700" fill="#122d43" text-anchor="middle">${words.replace(/&/g, "&amp;").replace(/</g, "&lt;")}</text>`;
+        rectOf(grow(b, 8), 'rx="12" fill="none" stroke="#fff" stroke-width="4"');
+      if (labels.has(words)) continue;
+      const wide = [...words].reduce((sum, c) => sum + (/[MWmw]/.test(c) ? 25 : /[ijl .’:,]/.test(c) ? 9 : /[A-Z]/.test(c) ? 20 : 16), 34),
+        middle = (b.x + b.right) / 2,
+        level = (b.y + b.bottom) / 2,
+        near = Math.min(714 - wide, Math.max(6, middle - wide / 2));
+      /** A place for the words, with the short line that joins them to the symbol. */
+      const spot = (x, y, join) => ({ x, y, right: x + wide, bottom: y + 54, join });
+      const spots = [
+        spot(near, b.bottom + 16, `M${middle} ${b.bottom + 8}v10`),
+        spot(near, b.y - 70, `M${middle} ${b.y - 8}v-10`),
+        spot(b.x - 24 - wide, level - 27, `M${b.x - 8} ${level}h-18`),
+        spot(b.right + 24, level - 27, `M${b.right + 8} ${level}h18`)
+      ].filter(l => l.x >= 6 && l.right <= 714 && l.y >= 4 && l.bottom <= 436);
+      const others = [...found.filter(n => n.box !== b).map(n => grow(n.box, 8)), ...labels.values()];
+      labels.set(words, spots.find(l => !others.some(o => meet(l, o))) || spots[0] || spot(near, Math.max(4, b.y - 70), ""));
     }
+    // The words go over the rings, so no ring runs through them.
+    for (const [words, l] of labels)
+      art +=
+        `<path d="${l.join}" stroke="#122d43" stroke-width="5"/>` +
+        rectOf(l, 'rx="16" fill="#fff" stroke="#122d43" stroke-width="5"') +
+        `<text x="${(l.x + l.right) / 2}" y="${l.y + 37}" font-size="26" font-weight="700" fill="#122d43" text-anchor="middle">${words.replace(/&/g, "&amp;").replace(/</g, "&lt;")}</text>`;
     return layer(art);
   }
   /**
@@ -341,7 +357,7 @@ const hobbyPlay = (() => {
       if (focused) svg.insertBefore(dimmed(svg, areas), svg.querySelector("[data-tap]"));
       if (showChanges && changed.length) svg.append(outlined(changed));
       if (keyOpen) svg.append(symbolKey(svg));
-      const said = keyOpen ? [...svg.querySelectorAll("[data-symbol]")].map(n => n.dataset.symbol).join(". ") : "";
+      const said = keyOpen ? [...new Set([...svg.querySelectorAll("[data-symbol]")].map(n => n.dataset.symbol))].join(". ") : "";
       meanings.textContent = said && "What the symbols mean: " + said + ".";
     }
     /** Closing the symbol key is all a tap or Escape does then. It never answers for the player. */
@@ -489,6 +505,28 @@ const hobbyPlay = (() => {
     };
   }
   /**
+   * The row of answers along the bottom of a picture. A longer word gets a wider area, so the space between two answers is
+   * always the same.
+   * @param {[string, string, string?][]} options Each answer: id, the short label in the picture, and the whole answer.
+   */
+  function answerRow(options) {
+    const wide = options.map(([, tag]) => {
+        const { left, right } = labelBox({ tag, x: 0, y: 304, w: 334, h: 124 });
+        return right - left;
+      }),
+      spare = (720 - wide.reduce((sum, w) => sum + w, 0)) / options.length;
+    let edge = 0;
+    /** One answer: as wide as its label plus an equal part of the space that is left. */
+    return options.map(([key, tag, name = tag], i) => {
+      const span = wide[i] + spare,
+        // Keep the whole target inside the SVG even after a narrow screen rounds its edge to a pixel.
+        w = Math.min(334, span - 16),
+        x = edge + (span - w) / 2;
+      edge += span;
+      return { id: key, tag, name, x, w, y: 304, h: 124, ty: 388 };
+    });
+  }
+  /**
    * A conversation in pictures. Only the response row takes a turn, so tapping a visitor can never invite them in. `inScene`
    * gives the areas for a step where someone picks a thing in the picture. `near` gives a close view of a step, such as a
    * note someone chose to show, and the screen then offers Close view (895). `storyRound` is the round the story belongs to, from 0,
@@ -537,23 +575,7 @@ const hobbyPlay = (() => {
         else more.remove();
       }
       const options = state.step === "done" ? [["next", last ? "Again" : "Next", last ? "Start again" : "Next round"]] : v.choices;
-      // A longer word gets a wider area, so the space between two answers is always the same.
-      const wide = options.map(([, tag]) => {
-          const { left, right } = labelBox({ tag, x: 0, y: 304, w: 334, h: 124 });
-          return right - left;
-        }),
-        spare = (720 - wide.reduce((sum, w) => sum + w, 0)) / options.length;
-      let edge = 0;
-      /** The answer areas in the picture, spaced so each fits inside it. */
-      const areas = options.map(([key, tag, name = tag], i) => {
-        const span = wide[i] + spare,
-          // Keep the whole target inside the SVG even after a narrow screen rounds its edge to a pixel.
-          w = Math.min(334, span - 16),
-          x = edge + (span - w) / 2;
-        edge += span;
-        return { id: key, tag, name, x, w, y: 304, h: 124, ty: 388 };
-      });
-      draw(heading.textContent + ". " + v.words, scene(state), inScene?.(state, v) || areas, v.message, near?.(state) || "");
+      draw(heading.textContent + ". " + v.words, scene(state), inScene?.(state, v) || answerRow(options), v.message, near?.(state) || "");
       tell(v.words);
     }
     /** A hint leaves the picture and the player's choices alone. */
@@ -702,6 +724,7 @@ const hobbyPlay = (() => {
     picture,
     travelPicture,
     conversation,
+    answerRow,
     pickRound,
     bubble,
     person,

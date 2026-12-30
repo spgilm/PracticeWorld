@@ -29,7 +29,7 @@ const practiceDoors = (() => {
     phone: ["openPracticePhone"],
     jobTasks: ["openJobTasks"],
     snacks: ["openCafePlay", "openMarketPlay"],
-    health: ["openBodyMap", "openHealthCards", "openFoodLabels", "openCalmPlan", "openWindDown"],
+    health: ["openBodyMap", "openHealthCards", "openBreakSignal", "openFoodLabels", "openCalmPlan", "openWindDown"],
     movement: ["openMovement"],
     apartment: ["openApartment"],
     placeSounds: ["openPlaceSounds"],

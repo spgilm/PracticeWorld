@@ -60,15 +60,16 @@ function openBodyMap() {
   dialog.classList.add("lessons", "body-map");
   dialog.append(page);
   dialog.addEventListener("close", stopSpeech, { once: true });
-  let card = B.clean(null),
+  // One or two places on the card. `card` is the one being filled in.
+  let places = [],
+    card = B.clean(null),
     side = "front";
-  /** The body map choice saved on this device, if there is one. */
+  /** The places on the card kept on this device, if there is one. */
   const kept = (() => {
     try {
-      const v = B.clean(JSON.parse(localStorage.getItem(B.KEY) || "null"));
-      return v.area ? v : null;
+      return B.places(JSON.parse(localStorage.getItem(B.KEY) || "null"));
     } catch {
-      return null;
+      return [];
     }
   })();
   /** The signs that mean "Get help now", always at the top. */
@@ -96,12 +97,13 @@ function openBodyMap() {
   }
   /** Pick a place, on the picture or from the list beside it. */
   function where() {
-    const h = el("h3", "Where does it hurt?"),
+    const h = el("h3", places.length ? "Where else does it hurt?" : "Where does it hurt?"),
       picture = el("div", undefined, "body-frame"),
       list = el("div", undefined, "body-list");
     h.tabIndex = -1;
-    /** Chooses where it hurts and goes on. */
+    /** Chooses where it hurts and goes on. A place that is on the card already opens again, so it is never on it twice. */
     const pick = id => {
+      card = places.find(p => p !== card && p.area === id) || card;
       card.area = id;
       more();
     };
@@ -148,11 +150,12 @@ function openBodyMap() {
         for (const [name, lines] of B.other) box.append(button(name, () => showCardBig("Show this card", lines)));
         return box;
       })(),
-      ...(kept
+      ...(places.length ? [button("Back to my card", show)] : []),
+      ...(kept.length && !places.length
         ? [
             /** Opens the card kept on this device. */
             button("Open the card I kept", () => {
-              card = { ...kept };
+              places = kept.map(p => ({ ...p }));
               show();
             })
           ]
@@ -169,9 +172,15 @@ function openBodyMap() {
       () => [card[key]],
       v => {
         card[key] = card[key] === v ? "" : v;
+        // Whether it hurts right now is only a question when it comes and goes.
+        if (card.pattern !== "comes") card.now = "";
+        now.hidden = card.pattern !== "comes";
         warn();
       }
     ];
+    const now = el("div");
+    now.append(el("h4", "Do you feel it right now?"), pickRow("Right now", B.nows, ...one("now")));
+    now.hidden = card.pattern !== "comes";
     const alarm = el("p", undefined, "urgent-now");
     alarm.setAttribute("role", "alert");
     /** Shows get help now when the card says it is urgent. */
@@ -194,41 +203,98 @@ function openBodyMap() {
       ),
       el("h4", "How much does it hurt?"),
       pickRow("How much it hurts", B.amounts, ...one("amount")),
+      el("h4", "Does it stay?"),
+      pickRow("Whether it stays", B.patterns, ...one("pattern")),
+      now,
       el("h4", "When did it start?"),
       pickRow("When it started", B.starts, ...one("start")),
-      button("Make my card", show, "vs-primary"),
+      /** Puts this place on the card, with the other one if there is one. */
+      button(
+        "Make my card",
+        () => {
+          if (!places.includes(card)) places = [...places, card];
+          show();
+        },
+        "vs-primary"
+      ),
       button("Pick another place", where)
     );
     warn();
     h.focus();
   }
-  /** The finished card, in the person's own words. */
+  /** The finished card, in the person's own words. Two places stay apart, each with its own answers. */
   function show() {
-    const lines = B.sentences(card),
+    const two = places.length > 1,
+      nameOf = p => B.find(p.area).name,
+      /** What the card says about a place. Under a heading with its name, "It hurts here" is left out if there is more to say. */
+      about = p => {
+        const all = B.sentences(p);
+        return two && all.length > 1 ? all.slice(1) : all;
+      },
+      lines = two ? places.map(p => ({ name: nameOf(p), items: about(p) })) : about(places[0]),
+      words = places.flatMap(p => B.sentences(p)).join(" "),
       h = el("h3", "My card"),
       box = el("div", undefined, "big-card");
     h.tabIndex = -1;
-    // Each line of the card.
-    for (const l of lines) box.append(el("p", l));
+    // Each place on the card. Two places get a heading each.
+    for (const p of places) {
+      const part = two ? el("section") : box;
+      if (two) part.append(el("h4", nameOf(p)));
+      // Each line about this place.
+      for (const l of about(p)) part.append(el("p", l));
+      if (two) box.append(part);
+    }
     const note = el("p", undefined, "vs-note");
     note.setAttribute("role", "status");
-    const tools = el("div", undefined, "day-actions");
+    const tools = el("div", undefined, "day-actions"),
+      changes = el("div", undefined, "day-actions");
     tools.append(
       button("Show it big", () => showCardBig("It hurts here", lines), "vs-primary"),
-      button("Read aloud", () => practiceAudio.readText(lines.join(" "))),
-      button("Print it", () => printSheet("It hurts here", [...box.cloneNode(true).children])),
+      button("Read aloud", () => practiceAudio.readText(words)),
+      button("Print it", () => printSheet("It hurts here", [...box.cloneNode(true).children]))
+    );
+    /** Opens one place again, to change it. */
+    const change = p => () => {
+      card = p;
+      more();
+    };
+    /** Takes one place off. The other one stays as it is, and Undo puts this one back. */
+    const takeOff = p => () => {
+      const old = places;
+      places = places.filter(x => x !== p);
+      show();
+      undoNote(nameOf(p) + " is off the card.", () => {
+        places = old;
+        show();
+      });
+    };
+    if (two)
+      // Each place has its own two buttons.
+      for (const p of places) changes.append(button("Change: " + nameOf(p), change(p)), button("Take off: " + nameOf(p), takeOff(p)));
+    else
+      changes.append(
+        button("Change it", change(places[0])),
+        /** A second place, with its own words. */
+        button("Add another place", () => {
+          card = B.clean(null);
+          where();
+          page.querySelector("h3").focus();
+        })
+      );
+    changes.append(
       /** Keeps the card on this device. */
       button("Keep this", () => {
         try {
-          localStorage.setItem(B.KEY, JSON.stringify(card));
+          localStorage.setItem(B.KEY, JSON.stringify(B.together(places)));
           note.textContent = "Kept on this device.";
         } catch {
           note.textContent = "This browser is not saving right now.";
         }
       }),
-      button("Change it", more),
       /** Starts the card again and forgets the one kept. */
       button("Start again", () => {
+        places = [];
+        kept.length = 0;
         card = B.clean(null);
         try {
           localStorage.removeItem(B.KEY);
@@ -239,9 +305,10 @@ function openBodyMap() {
     );
     page.replaceChildren(
       h,
-      ...(B.isUrgent(card) ? [el("p", B.hurry, "urgent-now")] : []),
+      ...(places.some(B.isUrgent) ? [el("p", B.hurry, "urgent-now")] : []),
       box,
       tools,
+      changes,
       note,
       el("p", "This card helps you tell someone. It can’t tell you what is wrong.", "vs-note")
     );
@@ -317,6 +384,16 @@ function openHealthCards(which = "visit") {
         });
         clear.setAttribute("aria-label", "Clear this part: " + f.name);
         clear.dataset.clear = f.id;
+        // Someone may need to see one part and not the rest. Closing it leads back here, with everything still on the card (591).
+        const only = button("Show only this part", () => {
+          const line = H.lines(id, data).find(l => l.name === f.name);
+          line ? showCardBig(f.name, line.items, "Back to my card") : announce("Pick something for this part first.");
+        });
+        only.setAttribute("aria-label", "Show only this part: " + f.name);
+        const partTools = el("div", undefined, "day-actions");
+        partTools.append(only, clear);
+        if (f.id === "break")
+          partTools.append(button("Practice my signal", () => openBreakSignal(H.lines(id, data).find(l => l.name === f.name)?.items)));
         box.append(
           pickRow(
             f.name,
@@ -330,7 +407,7 @@ function openHealthCards(which = "visit") {
             true
           ),
           label,
-          clear
+          partTools
         );
         return box;
       });
@@ -369,6 +446,7 @@ function openHealthCards(which = "visit") {
           )
         )
       ),
+      ...(id === "visit" ? [button("After the visit", afterVisit)] : []),
       /** Clears the whole card, with Undo. */
       button("Clear this card", () => {
         const old = data[id];
@@ -386,6 +464,92 @@ function openHealthCards(which = "visit") {
     );
     page.replaceChildren(el("h3", c.title), el("p", c.about), ...fields, tools);
   }
+  /** After the visit: mark which questions were answered. The list is for now and isn't kept; the card doesn't change. */
+  function afterVisit() {
+    const asked = H.questions(data);
+    if (!asked.length) {
+      announce("Pick a question for the card first.");
+      return;
+    }
+    let answered = [];
+    const h = el("h3", "What was answered?"),
+      tools = el("div", undefined, "day-actions");
+    h.tabIndex = -1;
+    tools.append(
+      button("Show my list", () => showCardBig("My questions after the visit", H.takeaway(asked, answered), "Back"), "vs-primary"),
+      button("Back to my card", () => {
+        draw("visit");
+        page.querySelector("button")?.focus();
+      })
+    );
+    page.replaceChildren(
+      h,
+      el("p", "Pick the questions that got an answer. The others stay open for another time."),
+      pickRow(
+        "Questions that were answered",
+        asked.map(q => [q, q]),
+        () => answered,
+        /** Marks a question as answered, or open again. */
+        q => {
+          answered = answered.includes(q) ? answered.filter(x => x !== q) : [...answered, q];
+        },
+        true
+      ),
+      tools,
+      el("p", "This list isn’t kept. You can print it from “Show my list.”", "vs-note")
+    );
+    h.focus();
+  }
+}
+/**
+ * Try my break signal: Dana checks an arm, and stops when the signal comes. Only a choice makes her go on.
+ * @param {string[]} [mine] The signals on the visit card.
+ */
+function openBreakSignal(mine) {
+  const S = healthCards.signal,
+    dialog = dayWorkspace.open("Practice my break signal"),
+    page = el("div"),
+    scene = el("div"),
+    say = el("p", undefined, "wind-say"),
+    choices = el("div", undefined, "lesson-choices");
+  say.setAttribute("role", "status");
+  dialog.classList.add("lessons", "break-signal");
+  dialog.append(page);
+  const spread = storySpread(page);
+  spread.scene.append(scene, say);
+  spread.words.append(choices);
+  let state = S.start();
+  /** The picture, what happens, and what I can do now. Dana's hands are down while she waits. */
+  function draw(moved) {
+    const v = S.view(state, mine),
+      waiting = state.step === "waiting";
+    scene.replaceChildren(
+      sceneWithPeople(
+        "clinic",
+        "role-scene",
+        [
+          { name: "Player", feeling: "calm", doing: waiting && !state.waited ? "stop" : undefined },
+          { name: "Dana", feeling: "calm", doing: state.step === "going" ? "clipboard" : undefined }
+        ],
+        { phase: "day", season: "none" }
+      )
+    );
+    say.textContent = v.words;
+    choices.replaceChildren(
+      ...v.choices.map(([key, text]) =>
+        button(
+          text,
+          () => {
+            state = S.choose(state, key);
+            draw(true);
+          },
+          "lesson-answer"
+        )
+      )
+    );
+    if (moved) choices.querySelector("button").focus();
+  }
+  draw();
 }
 /** Read a pretend food label: what is in it, how much, and is it safe for me? */
 function openFoodLabels() {

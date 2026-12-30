@@ -371,7 +371,7 @@ const practiceLoader = (() => {
     callWork: ["hobbyBase", "townArt"],
     joinIn: ["hobbyBase"],
     firstShift: ["hobbyBase", "townArt"],
-    checkIn: ["hobbyBase"],
+    checkIn: ["hobbyBase", "tripArt"],
     payCheckout: ["hobbyBase"],
     rideBus: ["hobbyBase", "tripArt", "townArt", "travelRoutes"],
     jigsaw: ["picks", "townArt"],

@@ -36,6 +36,24 @@ test("Check in for a visit on a 390 pixel phone",async({page})=>{
   await expect(say).toContainText("ask before you sign");
   await tap("ask no");
   await expect(say).toContainText("unsigned");
+  // The visit has moved: the older letter gives a hint, and a new time isn't sure until Dana calls.
+  await tap("next old");
+  await expect(say).toContainText("sent first");
+  const closer=screen.getByRole("button",{name:"Close view"});
+  await closer.tap(); await expect(closer).toHaveAttribute("aria-pressed","true"); await closer.tap();
+  await tap("new other friday");
+  await expect(say).toContainText("isn’t yours yet");
+  await tap("wait interpreter hold next change text next");
+  await expect(say).toContainText("green door");
+  await tap("meet number window start");
+  await expect(say).toContainText("just for you");
+  await tap("pass next show yes copy no");
+  await expect(say).toContainText("it isn’t signed. You said no to form 2.");
+  // Two symbols, two meanings, and neither covers the other.
+  await screen.getByRole("button",{name:"What the symbols mean"}).tap();
+  await expect(screen.locator(".trip-view text")).toHaveText(["A copy to read","Not signed"]);
+  const apart=await screen.locator('.trip-view rect[rx="16"]').evaluateAll(boxes=>{ const [a,b]=boxes.map(x=>x.getBoundingClientRect()); return a.right<=b.left||b.right<=a.left||a.bottom<=b.top||b.bottom<=a.top; });
+  expect(apart).toBe(true);
 });
 
 test("Check in for a visit by keyboard with reduced motion",async({page})=>{
@@ -60,6 +78,10 @@ test("Check in for a visit by keyboard with reduced motion",async({page})=>{
   await expect(say).toContainText("new date");
   await press("next ask trust");
   await expect(say).toContainText("haven’t signed");
+  await press("next");
+  await expect(say).toContainText("Which letter is newer?");
+  await press("new fits ride next wait keep next picture name door all out next say yes no yes");
+  await expect(say).toContainText("You said no to form 1. You signed form 2.");
   await press("next");
   await expect(say).toContainText("check in");
 });

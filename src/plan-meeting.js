@@ -1,13 +1,15 @@
-/** plan-meeting.js — Someone's own plan meeting: being talked about, words nobody uses at home, and a page to sign. */
+/** plan-meeting.js — Someone's own plan meeting: being talked about, hard words, a page to sign, whose item comes first, and checking what was written. */
 const planMeetingTrip = (() => {
   "use strict";
-  const rounds = ["They talk about me", "Hard words", "Sign here"];
-  const start = (round = 0) => ({ round, step: ["about", "hard", "sign"][round] });
+  const rounds = ["They talk about me", "Hard words", "Sign here", "My item first", "Is that what I said?"];
+  const start = (round = 0) => ({ round, step: ["about", "hard", "sign", "agenda", "check"][round] });
   /** What the person wants more of, in their own words. It is also what gets written on the plan. */
   const wishes = { films: "More movies", friends: "See my friends more", same: "Keep it like it is" };
 
+  /** Two people can see something in two ways. The page says so, and it isn't a yes from either of them. */
+  const differs = note => (note === "leave" ? "" : " You and Drew see the cooking in two ways. The page says that, too.");
   /** Jamie runs the meeting and Drew helps at home. Neither of them is mean. They forgot who the meeting is for. */
-  function view({ step, ending, how, signed }) {
+  function view({ step, ending, how, signed, note }) {
     switch (step) {
       case "about":
         return {
@@ -102,9 +104,102 @@ const planMeetingTrip = (() => {
           ],
           message: "I read my plan. I want to change page four."
         };
+      // ── My item first ──
+      case "agenda":
+        return {
+          words: "Jamie’s list has three things: the van, money and your friends. Yours is last. Last time, there was no time left for it.",
+          choices: [
+            ["first", "Mine first", "Ask to talk about mine first"],
+            ["time", "Save time", "Ask to save ten minutes for mine"],
+            ["order", "Keep it", "Keep the list as it is"]
+          ],
+          message: "Can we talk about mine first?"
+        };
+      case "topic":
+        return {
+          words:
+            {
+              first: "Jamie moves “Friends” to the top. “Then we start with you.",
+              time: "Jamie saves ten minutes for you, and keeps her word. “Now it’s your part.",
+              order: "You talk about the van and money. This time, there’s time left. “Now your friends."
+            }[how] + " What do you want to say?” she asks.",
+          choices: [
+            ["say", "Say it", "Say, I want more time with my friends"],
+            ["card", "My card", "Show it on my card"]
+          ],
+          message: "I want more time with my friends."
+        };
+      case "alike":
+        return {
+          words: "You want more time with your friends. Jamie writes, “More group events.” Is that the same?",
+          choices: [
+            ["mine", "My words", "Keep more time with my friends"],
+            ["group", "Group events", "Choose more group events"],
+            ["ask", "Ask", "Ask what is different"]
+          ],
+          message: "That isn’t what I said. Please write my words."
+        };
+      case "explain":
+        return {
+          words: "“At a group event, many people come,” says Jamie. “With your friends, you pick who comes.” Which one do you want?",
+          choices: [
+            ["mine", "My words", "Keep more time with my friends"],
+            ["group", "Group events", "Choose more group events"]
+          ],
+          message: "I want to pick who comes."
+        };
+      // ── Is that what I said? ──
+      case "check":
+        return {
+          words: "You say, “I want to see movies on Saturday.” Jamie writes it down. You can check what she wrote.",
+          choices: [
+            ["read", "Read it", "Ask Jamie to read it to me"],
+            ["look", "Let me see", "Look at the page"]
+          ],
+          message: "Please read it back to me."
+        };
+      case "heard":
+        return {
+          words: (how === "read" ? "“Movies on Sunday,” reads Jamie." : "The page says, “Movies on Sunday.”") + " You said Saturday.",
+          choices: [
+            ["again", "Saturday", "Say Saturday again"],
+            ["point", "Point", "Point to the day"]
+          ],
+          message: "I said Saturday, not Sunday."
+        };
+      case "note":
+        return {
+          words:
+            "Jamie crosses out Sunday and writes Saturday. Everyone can see what changed. Drew wrote, “Needs help to cook.” You cook on your own.",
+          choices: [
+            ["differ", "Disagree", "Write that I don’t agree"],
+            ["own", "My words", "Write that I cook on my own"],
+            ["leave", "Leave it", "Leave the note for now"]
+          ],
+          message: "I see that in another way. Please write down what I say, too."
+        };
+      case "who":
+        return {
+          words:
+            (note === "leave"
+              ? "Drew’s note stays for now. That doesn’t mean you agree."
+              : "Now the page has both: what Drew says and what you say.") + " Who will ask about the movie times?",
+          choices: [
+            ["jamie", "Jamie", "Ask Jamie to do it"],
+            ["me", "I will", "Do it myself"],
+            ["nobody", "Nobody yet", "Leave it open"]
+          ],
+          message: "Who will do this? Please write down the name."
+        };
       case "done":
         return {
           words: {
+            mine: "The plan says, “More time with my friends.” Group events aren’t in it.",
+            group: "The plan says, “More group events.” You can still change it later.",
+            jamie: "The page says, “Movies on Saturday. Jamie asks about the times.”" + differs(note),
+            me: "The page says, “Movies on Saturday. I ask about the times.”" + differs(note),
+            nobody:
+              "The page says, “Movies on Saturday. Who asks about the times?” That stays open until someone says yes." + differs(note),
             like: "“So Drew thinks it’s too loud, and you like it,” says Jamie. She writes down what you said.",
             loud: "“Would headphones help?” asks Drew. This time he asks you.",
             unsure: "“That’s fine,” says Jamie. She leaves that line empty.",
@@ -133,6 +228,12 @@ const planMeetingTrip = (() => {
     if (state.step === "hard" && id === "mean") return go("still");
     if (["hard", "still"].includes(state.step)) return go("plain", { how: id });
     if (state.step === "sign") return id === "read" ? go("found") : go("athome", { signed: id === "now" });
+    if (state.step === "agenda") return go("topic", { how: id });
+    if (state.step === "topic") return go("alike");
+    if (state.step === "alike" && id === "ask") return go("explain");
+    if (state.step === "check") return go("heard", { how: id });
+    if (state.step === "heard") return go("note");
+    if (state.step === "note") return go("who", { note: id });
     return go("done", { ending: id });
   }
   return { rounds, wishes, start, view, choose };

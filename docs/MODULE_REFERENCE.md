@@ -280,7 +280,7 @@ A file named `ui-….js` draws screens. The others hold rules, words or pictures
 | File | What it is |
 | --- | --- |
 | [body-map.js](../src/body-map.js) | Show where it hurts (roadmap item 141): body areas, words for a feeling, and a card to show. It doesn't name an illness or say what to do about one. |
-| [health-cards.js](../src/health-cards.js) | A card for a visit and a card for the hospital (roadmap item 142). The person picks what goes on them. Empty parts are left out. |
+| [health-cards.js](../src/health-cards.js) | A card for a visit and a card for the hospital (roadmap item 142), what was answered at the visit, and practice for a break signal. The person picks what goes on the cards. Empty parts are left out. |
 | [food-labels.js](../src/food-labels.js) | Reading a food label (roadmap item 145): is my allergy in it, is it still good, how do I store it and how long do I cook it? Made-up foods. No calories and no weights. |
 | [calm-plan.js](../src/calm-plan.js) | My calm plan (roadmap item 148). The person writes it and owns it. It stays on this device unless they print or show it. |
 | [ui-health.js](../src/ui-health.js) | Health tools: where it hurts, cards for a visit and the hospital, food labels, my calm plan and winding down (roadmap items 141, 142, 145, 147 and 148). |
@@ -399,8 +399,8 @@ A file named `ui-….js` draws screens. The others hold rules, words or pictures
 
 | File | What it is |
 | --- | --- |
-| [plan-meeting.js](../src/plan-meeting.js) | Someone's own plan meeting: being talked about, words nobody uses at home, and a page to sign. |
-| [ui-plan-meeting.js](../src/ui-plan-meeting.js) | A meeting table, a plan with one line that matters, and the same plan at home. |
+| [plan-meeting.js](../src/plan-meeting.js) | Someone's own plan meeting: being talked about, hard words, a page to sign, whose item comes first, and checking what was written. |
+| [ui-plan-meeting.js](../src/ui-plan-meeting.js) | A meeting table, a plan with one line that matters, the same plan at home, the list for the meeting and what Jamie wrote down. |
 
 ### `myRide`
 
@@ -596,7 +596,7 @@ A file named `ui-….js` draws screens. The others hold rules, words or pictures
 | File | What it is |
 | --- | --- |
 | [check-in.js](../src/check-in.js) | Practice a fictional clinic visit. Only the choice of how to reply is used, never personal details. |
-| [ui-check-in.js](../src/ui-check-in.js) | A clinic desk and waiting room with private, non-speaking ways to take a turn. |
+| [ui-check-in.js](../src/ui-check-in.js) | A clinic desk, a waiting room, letters at home and forms, with private, non-speaking ways to take a turn. |
 
 ### `payCheckout`
 

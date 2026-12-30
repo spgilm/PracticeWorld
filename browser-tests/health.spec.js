@@ -53,6 +53,37 @@ test("where it hurts can be said without pointing, and one part of a card can go
   const d=page.getByRole("dialog",{name:"My health cards"}); await d.locator(".pick-chip",{hasText:"A check-up"}).click(); await d.locator(".pick-chip",{hasText:"Will it hurt?"}).click();
   await press(d,"Clear this part: Why I’m here"); await expect(d.locator('.pick-chip[aria-pressed="true"]')).toHaveCount(1); await expect(d.getByRole("button",{name:"Clear this part: Why I’m here"})).toBeFocused();
 });
+test("two places keep their own words, and one can come off and back (592, 593)",async({page})=>{
+  await page.goto(url); await page.evaluate(()=>openBodyMap());
+  const d=page.getByRole("dialog",{name:"Show where it hurts"}), list=d.locator(".body-list"), chip=v=>d.locator('.pick-chip[data-value="'+v+'"]');
+  await list.getByRole("button",{name:"Knee",exact:true}).click();
+  await expect(d.getByRole("group",{name:"Right now"})).toBeHidden();
+  await chip("sharp").click(); await chip("comes").click(); await chip("no").click(); await press(d,"Make my card");
+  await expect(d.locator(".big-card")).toContainText("Right now: I don’t feel it.");
+  await press(d,"Add another place"); await expect(d.getByRole("heading",{name:"Where else does it hurt?"})).toBeFocused();
+  await list.getByRole("button",{name:"Shoulder",exact:true}).click(); await chip("sore").click(); await press(d,"Make my card");
+  await expect(d.locator(".big-card section")).toHaveCount(2); await expect(d.locator(".big-card section").nth(1)).not.toContainText("sharp");
+  await press(d,"Take off: Knee"); await expect(d.locator(".big-card")).toContainText("sore"); await expect(d.locator(".big-card")).not.toContainText("sharp");
+  await d.getByRole("button",{name:"Undo",exact:true}).click(); await expect(d.locator(".big-card section")).toHaveCount(2);
+  await press(d,"Keep this"); await page.reload(); await page.evaluate(()=>openBodyMap());
+  await press(d,"Open the card I kept"); await expect(d.locator(".big-card section")).toHaveCount(2);
+});
+test("one part of a card, the questions still open, and a signal that always works (591, 594, 595)",async({page})=>{
+  await page.goto(url); await page.evaluate(()=>openHealthCards());
+  const d=page.getByRole("dialog",{name:"My health cards"});
+  for(const pick of ["A check-up","Will it hurt?","Can I say no?","I show a card"]) await d.locator(".pick-chip",{hasText:pick}).click();
+  await press(d,"Show only this part: How I ask for a break");
+  const part=page.getByRole("dialog",{name:"How I ask for a break"});
+  await expect(part).toContainText("I show a card"); await expect(part).not.toContainText("A check-up"); await press(part,"Back to my card");
+  await expect(d.locator('.pick-chip[aria-pressed="true"]')).toHaveCount(4);
+  await press(d,"After the visit"); await d.locator(".pick-chip",{hasText:"Will it hurt?"}).click(); await press(d,"Show my list");
+  const after=page.getByRole("dialog",{name:"My questions after the visit"});
+  await expect(after.locator("section").nth(1)).toContainText("Still open"); await expect(after.locator("section").nth(1)).toContainText("Can I say no?"); await press(after,"Back");
+  await press(d,"Back to my card"); await press(d,"Practice my signal");
+  const room=page.getByRole("dialog",{name:"Practice my break signal"}), say=room.locator(".wind-say");
+  await press(room,"I show a card"); await expect(say).toContainText("stops right away"); await press(room,"I need more time"); await expect(say).toContainText("no hurry");
+  await press(room,"Stop for today"); await expect(say).toContainText("another day");
+});
 test("the calm plan shows one idea at a time, and passing on all of them is fine",async({page})=>{
   await page.goto(url); await page.evaluate(()=>{ localStorage.setItem("practiceworld.calm-plan.v1",JSON.stringify({helps:{picks:["A walk","My music"],own:""}})); return openCalmPlan(); });
   const d=page.getByRole("dialog",{name:"My calm plan"});

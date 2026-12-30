@@ -60,6 +60,15 @@ const bodyMap = (() => {
     ["lot", "It hurts a lot", "😣"],
     ["worst", "It’s the worst", "😭"]
   ]);
+  /** Whether it stays the same. When it comes and goes, the card says what is true now and what it was like before (593). */
+  const patterns = Object.freeze([
+    ["always", "It’s there all the time"],
+    ["comes", "It comes and goes"]
+  ]);
+  const nows = Object.freeze([
+    ["yes", "I feel it"],
+    ["no", "I don’t feel it"]
+  ]);
   /** Things to say right away, before anything else. */
   const urgent = Object.freeze([
     ["chest", "My chest hurts or feels tight"],
@@ -79,18 +88,44 @@ const bodyMap = (() => {
     if (!a) return [];
     const feel = (card.feels || []).map(f => label(feels, f)).filter(Boolean),
       out = ["It hurts here: " + a.name.toLowerCase() + (a.side === "back" && !/back/i.test(a.name) ? " (from the back)" : "") + "."];
-    if (feel.length) out.push("How it feels: " + feel.join(", ").toLowerCase().replace(/\bi\b/g, "I") + ".");
+    const how = feel.join(", ").toLowerCase().replace(/\bi\b/g, "I"),
+      much = label(amounts, card.amount);
+    if (card.pattern === "comes") {
+      // Now and before never share a sentence, so nobody thinks it hurts this much all the time.
+      out.push("It comes and goes.");
+      if (label(nows, card.now)) out.push("Right now: " + label(nows, card.now) + ".");
+      if (how || much) out.push("When it comes: " + (how ? how + (much ? ". " + much : "") : much.replace(/^It/, "it")) + ".");
+    } else {
+      if (feel.length) out.push("How it feels: " + how + ".");
+      if (label(patterns, card.pattern)) out.push(label(patterns, card.pattern) + ".");
+    }
     if (label(starts, card.start)) out.push(label(starts, card.start) + ".");
-    if (label(amounts, card.amount)) out.push(label(amounts, card.amount) + ".");
+    if (much && card.pattern !== "comes") out.push(much + ".");
     return out;
   }
-  /** A saved body map made safe: a known area, up to three known feelings, and a known start and amount. */
-  const clean = raw => ({
+  /** One place on the card made safe: a known area, up to three known feelings, and only known answers to the rest. */
+  const one = raw => ({
     area: find(raw?.area)?.id || "",
     feels: (Array.isArray(raw?.feels) ? raw.feels : []).filter(f => label(feels, f)).slice(0, 3),
     start: label(starts, raw?.start) ? raw.start : "",
-    amount: label(amounts, raw?.amount) ? raw.amount : ""
+    amount: label(amounts, raw?.amount) ? raw.amount : "",
+    pattern: label(patterns, raw?.pattern) ? raw.pattern : "",
+    // Whether it hurts now only means something when it comes and goes.
+    now: raw?.pattern === "comes" && label(nows, raw?.now) ? raw.now : ""
   });
-  return { other, KEY, areas, feels, starts, amounts, urgent, hurry, find, isUrgent, sentences, clean };
+  /** A saved card made safe. It can have a second place, with its own words, in `also` (592). */
+  const clean = raw => {
+    const card = one(raw),
+      also = one(raw?.also);
+    return card.area && also.area && also.area !== card.area ? { ...card, also } : card;
+  };
+  /** The places on a card, each on its own: one or two. */
+  const places = card => {
+    const { also, ...first } = clean(card);
+    return [first, ...(also ? [also] : [])].filter(p => p.area);
+  };
+  /** The card made of these places again, to keep on this device. */
+  const together = list => clean({ ...list[0], also: list[1] });
+  return { other, KEY, areas, feels, starts, amounts, patterns, nows, urgent, hurry, find, isUrgent, sentences, clean, places, together };
 })();
 if (typeof module === "object" && module.exports) module.exports = bodyMap;
