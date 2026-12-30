@@ -30,7 +30,8 @@ const INSIDE=[
 /** Screens with no door of their own: what to call, then which buttons to press, in order. A press is a label or a selector. */
 const DEEP={
   "hair-length":[["openHaircut",3]],
-  "group-space":[["openJoinIn",2],"[data-tap=no]","[data-tap=space]","[data-tap=near]"],
+  // Use the trip’s buttons. An SVG group handles a real tap but has no HTML click() method.
+  "group-space":[["openJoinIn",2],".hobby-keys summary","[data-action=no]","[data-action=space]","[data-action=near]"],
   "another-view":[["openDecide","job"],"Invite a second view"],
   "letter-reply":[["openLetterBuilder","landlord"],"Please fix it this week.","Try a reply"],
   "invite-time":[["openKits","invite"],"Skip this part","Tea or coffee","Next","[data-value=two]","Next","See my card","Stay until three?"],

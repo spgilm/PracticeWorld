@@ -139,3 +139,13 @@ test("watch, take a solo break, then move only my own marker",async({page})=>{
   await tap("near next private next over card wait play nia point");
   await expect(say).toContainText("I’ll watch");
 });
+
+test("the small phone route opens on the closer spot and can switch back by keyboard",async({page})=>{
+  await page.setViewportSize({width:320,height:844});
+  expect(await routes.open(page,"deep:group-space")).toBe(true);
+  const d=page.locator("dialog.join-in[open]"), keys=d.locator(".hobby-keys");
+  await expect(d.locator(".hobby-say")).toContainText("You’re closer. Kofi stays on his spot.");
+  if(!await keys.evaluate(k=>k.open)) await keys.locator("summary").press("Enter");
+  await keys.locator('[data-action="far"]').press("Enter");
+  await expect(d.locator(".hobby-say")).toContainText("You’re farther away. Kofi stays on his spot.");
+});
