@@ -29,6 +29,16 @@ const INSIDE=[
 ];
 /** Screens with no door of their own: what to call, then which buttons to press, in order. A press is a label or a selector. */
 const DEEP={
+  "shadow-pair":[["openJobShadow","stocker"],"Next","Next","Compare busy times","Sam · Dishwasher"],
+  "shadow-example":[["openJobShadow","stocker"],"Next",".setting-fold summary"],
+  "shadow-step":[["openJobShadow","stocker"],"Next","Next","Next","Try one step with help","Show me a clue"],
+  "shadow-task":[["openJobShadow","stocker"],"Next","I liked this task"],
+  "career-condition":[["openCareers","stocker"],".setting-fold summary","Picture steps"],
+  "job-invitation":[["openJobSite","stocker"],"Check an invitation","Ask which hours are right"],
+  "job-preview":[["openJobSite"],".job-filters summary","2 miles","Seasonal","Any distance"],
+  "resume-parts":[["openJobApplication"],"Try a sample resume","[data-value=name]","[data-value=ref1]"],
+  "application-review":[["openJobSite","stocker"],"Apply for this job","Try a sample resume","[data-value=name]","[data-value=ref1]","Copy my choices","Review my answers"],
+  "job-silence":[["openJobSite","stocker"],"Apply for this job","Try a sample resume","[data-value=name]","[data-value=contact]","Copy my choices","[aria-label^='Can you work'] [data-value=ask]","[aria-label^='Can you lift'] [data-value=yes]","[data-value=skip]","Send my application","What if nobody replies?"],
   "interview-panel":[["openInterviewDay",3]],
   "interview-return":[["openInterviewDay",1],".hobby-keys summary","[data-action=again]","[data-action=later]","[data-action=hours]"],
   "interview-invites":[["openInterviewRide",3]],

@@ -20,7 +20,7 @@ Everything is in this browser. **Backup** means it goes into a backup file when 
 | My day and routines | `myday`, `myday.v2.*`, `mytools.v1`, `chores.v1`, `suggest.v1`, `daily-idea.v1` | yes | `myday.v2.Sun`, `myday.v2.Moon`, `myday.v2.Star` | yes |
 | Hands-on activities | `kits.v1` | yes | never | yes |
 | Talk board | `aac-boards.v1`, `talk-board.v1` | yes | never | yes |
-| Work and money | `resume.v1`, `application.v1`, `interview.v1`, `take-shelf.v1`, `job-likes.v1`, `job-tasks.v1`, `work-week.v1`, `small-business.v1`, `savings.v1` | yes | `resume.v1` | yes |
+| Work and money | `resume.v1`, `application.v1`, `interview.v1`, `take-shelf.v1`, `job-likes.v1`, `saved-jobs.v1`, `job-tasks.v1`, `work-week.v1`, `small-business.v1`, `savings.v1` | yes | `resume.v1` | yes |
 | Things you made | `paint.v1`, `mosaic.v1`, `comics.v1`, `scenes.v1`, `songs.v1`, `memory-pages.v1`, `apartment.v1`, `garden.v1`, `pet.v1`, `pet-school.v1`, `avatar.v1` | yes | never | yes |
 
 ## Progress: what was played or finished

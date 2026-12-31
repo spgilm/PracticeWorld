@@ -4,9 +4,10 @@ The short version for visitors is the [What's new](https://practiceworld.onrende
 
 ## December 31, 2026
 
+- **Follow a day at work.** Compare two busy moments, ask about a task or try one step with a clue. A job can interest you only if you get the help you need.
+- **Practice applications.** Check different hours and preview jobs without changing your search. Choose what to copy from a sample resume. Review one answer at a time. If nobody replies, you can follow up once, save the job or move on.
 - **Interview day.** Meet two people, use an example without speaking and come back to a question or skip it. Interview studio has picture notes and room to compare two takes.
 - **My interview time changed.** Choose between two invitations, check a change of building and arrange a way home. If the meeting ends early, you can keep your ride.
-
 - **My day.** Skip one activity, add open time or write a step in your own words. A break waiting in a choice stays there. A change for today leaves your plan for tomorrow alone.
 - **Paint and comics.** Paint anywhere removes the outline and keeps the paint. A silent box tells you what happens to its words when you save.
 

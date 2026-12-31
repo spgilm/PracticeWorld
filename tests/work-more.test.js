@@ -68,3 +68,61 @@ test("market money in minus money out is always right, and nobody ever gets stuc
   }
   assert.equal(B.clean({good:"gold",cash:1}),null);
 });
+
+test("each busy card goes back to its worker and both chosen tasks include that career (641–645)",()=>{
+  assert.equal(D.days.length,13);
+  for(const d of D.days){
+    assert.equal(d.cards[D.busy(d)].kind,"busy");
+    const [,,,prompt,a,b,hint]=D.examples[d.id]; assert.ok(prompt&&a&&b&&hint&&a!==b,d.id);
+    for(const [key,title,answer] of [D.examples[d.id],D.busyTasks[d.id]]){
+      assert.ok(title&&answer.startsWith("I "),d.id);
+      const group=D.matching(careers.cards,key);assert.ok(group.length>1&&group.length<careers.cards.length,d.id);
+      assert.ok(group.includes(careers.find(d.id)),d.id);
+    }
+  }
+  for(const [,ids] of Object.values(D.tasks))for(const id of ids.split(" "))assert.ok(careers.find(id),id);
+  assert.deepEqual(D.matching(careers.cards,"constructor"),careers.cards);
+});
+test("one condition at a time survives reload and can be replaced or removed (644)",()=>{
+  let raw;const store={setItem:(k,v)=>{raw=v;},getItem:()=>raw};
+  for(const [key,label] of D.supports){
+    assert.ok(D.save(store,D.say({stocker:"no",barista:"yes"},"stocker",key)));
+    const saved=D.load(store);
+    assert.deepEqual(saved,{stocker:key,barista:"yes"});
+    assert.ok(D.describe(saved.stocker).includes(label));assert.match(D.describe(key),/need to ask/);
+    assert.deepEqual(D.say(saved,"stocker",""),{barista:"yes"});
+  }
+  assert.equal(D.save({setItem:()=>{throw Error();}},{stocker:"quiet"}),false);
+});
+test("every invitation conflicts and changing one filter never changes the search (646–647)",()=>{
+  for(const x of J.jobs){
+    assert.ok(J.whens.includes(J.invitation(x)),x.id);
+    assert.ok(!x.when.includes(J.invitation(x)),x.id);
+  }
+  const look=Object.freeze({words:"garden",miles:2,when:"Mornings",type:"Seasonal"});
+  assert.deepEqual(J.search(look),[]);
+  assert.deepEqual(J.relax(look,"miles").map(j=>j.id),["garden"]);
+  for(const key of Object.keys(look))assert.deepEqual(J.relax(look,key),J.search({...look,[key]:undefined}));
+  assert.deepEqual(J.relax(look,"constructor"),[]);assert.deepEqual(J.search(look),[]);
+});
+test("copy only selected resume fields, across all eight combinations of three references (648–649)",()=>{
+  const A=require("../src/job-application.js"),r={...A.sample,references:["First","Second","Third"]};
+  assert.deepEqual(A.picked(A.pieces(r,true),[]),{});
+  assert.deepEqual(A.picked(A.pieces(r,false),["contact","__proto__"]),{});
+  for(let mask=0;mask<8;mask++){
+    const names=r.references.filter((_,i)=>mask&(1<<i)), picks=["name",...names.map(n=>"ref"+r.references.indexOf(n))];
+    const patch=A.picked(A.pieces(r,true),picks);
+    assert.deepEqual({history:"My work",contact:"",...patch},{history:"My work",contact:"",name:r.name,...(names.length?{references:names.join("\n")}:{})});
+  }
+  assert.deepEqual(A.picked(A.pieces(r,true),["history","contact"]),{history:"Library helper, Town Library, Last summer",contact:"avery@example.com"});
+});
+test("saved jobs keep valid fictional ids once, without answers, and a failed write leaves the first list (650)",()=>{
+  let raw="bad";
+  const store={getItem:()=>raw,setItem:(k,v)=>{raw=v;}};
+  assert.deepEqual(J.saved(store),[]);
+  assert.ok(J.save(store,["stocker","stocker","unknown",{contact:"avery@example.com"}]));
+  assert.equal(raw,'["stocker"]');
+  assert.equal(J.save({setItem:()=>{throw Error();}},[]),false);
+  assert.deepEqual(J.saved(store),["stocker"]);
+  assert.ok(J.save(store,[]));assert.deepEqual(J.saved(store),[]);
+});

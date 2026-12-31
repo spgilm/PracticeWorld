@@ -373,7 +373,40 @@ function openJobSite(id) {
   dialog.classList.add("lessons", "job-site");
   dialog.append(el("p", "A pretend job site. The businesses are made up and nothing is sent.", "vs-note"), page);
   const look = { words: "", miles: 0, when: "", type: "" };
-  const fits = () => J.search(look);
+  const fits = () => J.search(look),
+    shifts = new Map(),
+    contacted = new Set();
+  /** Keep only the fictional role, for this player. Leave the button ready to retry after a failed save. */
+  function bookmark(x) {
+    const box = el("div"),
+      note = el("p", undefined, "vs-note"),
+      saved = () => J.saved(localStorage).includes(x.id),
+      label = () => (saved() ? "Take off my saved list" : "Save for later"),
+      b = button(label(), () => {
+        const was = saved(),
+          list = J.saved(localStorage);
+        if (!J.save(localStorage, was ? list.filter(id => id !== x.id) : [...list, x.id])) {
+          note.textContent = "Your list couldn’t be changed. Try again.";
+          return;
+        }
+        b.textContent = label();
+        note.textContent = was ? "Taken off your saved list." : "Saved on this device. Only the job is saved.";
+      });
+    note.setAttribute("role", "status");
+    box.append(b, note);
+    return box;
+  }
+  /** A card in either the real search or the one-filter preview. */
+  function listing(x) {
+    const b = button("", () => job(x), "job-card");
+    b.append(
+      el("strong", x.title),
+      el("span", x.place + " · " + x.miles + (x.miles === 1 ? " mile" : " miles")),
+      el("span", x.type + " · $" + x.pay + " an hour"),
+      el("span", x.when.join(", "))
+    );
+    return b;
+  }
   /** The search box, the filters and the jobs that fit. `focus` puts the keyboard back where it was. */
   function list(focus) {
     const box = el("input"),
@@ -425,21 +458,42 @@ function openJobSite(id) {
       count.textContent = found.length
         ? found.length + (found.length === 1 ? " job" : " jobs") + ", the nearest first."
         : "No jobs match. Try fewer words, or look farther away.";
-      out.replaceChildren(
-        /** A job card from the search: title and details, opening the job when pressed. */
-        ...found.map(x => {
-          const b = button("", () => job(x), "job-card");
-          b.append(
-            el("strong", x.title),
-            el("span", x.place + " · " + x.miles + (x.miles === 1 ? " mile" : " miles")),
-            el("span", x.type + " · $" + x.pay + " an hour")
+      out.replaceChildren(...found.map(listing));
+      if (found.length) return;
+      const row = el("div", undefined, "day-actions"),
+        preview = el("div", undefined, "job-list");
+      out.append(el("h4", "Try one change"), row, preview);
+      // Previews never write back to the search, even if someone opens a job.
+      for (const [key, words] of [
+        ["words", "Any words"],
+        ["miles", "Any distance"],
+        ["when", "Any shift"],
+        ["type", "Any job type"]
+      ]) {
+        if (!look[key]) continue;
+        const b = button(words, () => {
+          const matches = J.relax(look, key),
+            title = el("h4", words + " · " + matches.length + (matches.length === 1 ? " job" : " jobs"));
+          title.tabIndex = -1;
+          preview.replaceChildren(
+            title,
+            el("p", "Your search is still the same."),
+            button("Close preview", () => {
+              preview.replaceChildren();
+              b.focus();
+            }),
+            ...matches.map(listing)
           );
-          return b;
-        })
-      );
+          title.focus();
+        });
+        row.append(b);
+      }
     }
     draw();
-    page.replaceChildren(h, label, filters, count, out);
+    const saved = el("details", undefined, "job-filters"),
+      ids = J.saved(localStorage);
+    saved.append(el("summary", "Saved for later"), ...ids.map(id => listing(J.find(id))));
+    page.replaceChildren(h, ...(ids.length ? [saved] : []), label, filters, count, out);
     if (focus) h.focus();
   }
   /** One posting: the pay, the hours and what it asks for. */
@@ -466,15 +520,60 @@ function openJobSite(id) {
       el("h4", "What the job asks for"),
       needs,
       el("p", "You don’t have to do every part alone. You can ask for a change that helps you do the job.", "vs-note"),
+      ...(shifts.has(x.id) ? [el("p", "My availability: " + shifts.get(x.id))] : []),
+      button("Check an invitation", () => hours(x)),
       button("Apply for this job", () => apply(x), "vs-primary"),
+      bookmark(x),
       authoredLineButton("Read aloud", () => x.about + " " + x.needs.join(". ")),
       button("Back to the list", () => list(true))
     );
     h.focus();
   }
-  /** The application form, started from the resume. It says what is missing beside each part. */
+  /** See the mismatch before offering a time. Asking never commits the applicant to a shift. */
+  function hours(x) {
+    const h = S.title("Which hours are right?"),
+      difference = J.invitation(x),
+      listed = x.when.join(", "),
+      answer = el("div"),
+      ask = button("Ask which hours are right", () => {
+        const reply = el("h4", "The office says, “We made a mistake. The hours are " + listed.toLowerCase() + ". Which work for you?”");
+        reply.tabIndex = -1;
+        ask.hidden = true;
+        answer.replaceChildren(
+          reply,
+          pickRow(
+            "When could I work?",
+            [...x.when, "None of these", "Decide later"].map(w => [w, w]),
+            () => [shifts.get(x.id)],
+            v => {
+              shifts.set(x.id, v);
+              note.textContent = "My availability: " + v + ". Nothing sent.";
+            }
+          )
+        );
+        reply.focus();
+      }),
+      note = el("p", shifts.has(x.id) ? "My availability: " + shifts.get(x.id) : "No time chosen.");
+    note.setAttribute("role", "status");
+    page.replaceChildren(
+      h,
+      el("p", x.title + " at " + x.place),
+      S.table("The hours are different", [
+        ["Job listing", listed],
+        ["Invitation", difference]
+      ]),
+      authoredLineButton("Read aloud", () => "Job listing. " + listed + ". Invitation. " + difference + ". Which hours are right?"),
+      ask,
+      answer,
+      note,
+      button("Back to the job", () => job(x))
+    );
+    h.focus();
+  }
+  /** The application starts blank. It says what is missing beside each part. */
   function apply(x) {
-    const form = { ...J.prefill(resumeKit.load()) },
+    const form = J.prefill(null),
+      rows = [],
       h = S.title("Apply: " + x.title),
       fields = el("div"),
       errors = {},
@@ -488,13 +587,18 @@ function openJobSite(id) {
       errors[key] = [err, node];
       f.append(...(name ? [el("h4", name)] : []), node, err);
       fields.append(f);
+      rows.push([
+        name || node.firstChild.textContent,
+        f,
+        () => node.querySelector("input,textarea")?.value ?? node.querySelector('[aria-pressed="true"]')?.textContent
+      ]);
     };
-    /** A one-line answer. */
-    const text = (key, name, auto) => {
-      const i = el("input"),
+    /** Short answers and optional longer boxes for copied history and references. */
+    const text = (key, name, auto, long = false) => {
+      const i = el(long ? "textarea" : "input"),
         l = el("label", name, "vs-field");
       i.value = form[key] || "";
-      i.maxLength = 60;
+      i.maxLength = long ? 800 : 60;
       i.autocomplete = auto;
       /** Keeps the answer as it is typed, and clears its note once there is one. */
       i.oninput = () => {
@@ -506,8 +610,11 @@ function openJobSite(id) {
     };
     /** Clears the note on this box. */
     const fix = key => {
-      errors[key][0].textContent = "";
-      errors[key][1].querySelector("input")?.removeAttribute("aria-invalid");
+      const [err, node] = errors[key],
+        control = node.querySelector("input,textarea") || node;
+      err.textContent = "";
+      control.removeAttribute("aria-invalid");
+      control.removeAttribute("aria-describedby");
     };
     /** An answer picked from a few. */
     const pickOne = (key, name, options) =>
@@ -526,12 +633,35 @@ function openJobSite(id) {
       );
     text("name", "Your name", "off");
     text("contact", "Phone or email", "off");
+    text("history", "Work history (optional)", "off", true);
+    text("references", "References (optional)", "off", true);
+    const copy = resumeChoices(true, parts => {
+      // Only explicitly chosen boxes change. Each goes through the normal input handler.
+      for (const [key, v] of Object.entries(parts)) {
+        const input = errors[key][1].querySelector("input,textarea");
+        input.value = v;
+        input.dispatchEvent(new Event("input"));
+      }
+      errors.resume[1].querySelector('[data-value="mine"]').click();
+      errors[Object.keys(parts)[0]][1].querySelector("input,textarea").focus();
+      announce("Copied your choices.");
+      return true;
+    });
     pickOne("resume", "Your resume", [
       ["mine", "Use my resume"],
       ["short", "Write a short note"],
       ["none", "I don’t have one yet"]
     ]);
-    if (!form.resume) fields.lastChild.append(button("Make my resume", () => openResume()));
+    fields.lastChild.append(button("Make my resume", () => openResume()));
+    if (shifts.has(x.id)) {
+      const options = [...x.when, "None of these", "Decide later"];
+      form.hours = shifts.get(x.id);
+      pickOne(
+        "hours",
+        "My availability",
+        options.map(w => [w, w])
+      );
+    }
     /** Each question the job asks, with Yes, No, or I'd like to talk about it. */
     x.asks.forEach((q, i) =>
       pickOne("ask" + i, q, [
@@ -561,7 +691,7 @@ function openJobSite(id) {
         // Each box: its note, and whether it is marked as missing.
         for (const [key, [err, node]] of Object.entries(errors)) {
           err.textContent = m[key] || "";
-          const target = node.querySelector("input") || node;
+          const target = node.querySelector("input,textarea") || node;
           if (m[key]) {
             target.setAttribute("aria-describedby", err.id);
             if (target.tagName === "INPUT") target.setAttribute("aria-invalid", "true");
@@ -575,15 +705,19 @@ function openJobSite(id) {
           (node.querySelector("input,button") || node).focus();
           return;
         }
+        if (form.hours) shifts.set(x.id, form.hours);
         sent(x);
       },
       "vs-primary"
     );
+    const review = button("Review my answers", () => reviewApplication(page, rows, send, review));
     page.replaceChildren(
       h,
-      el("p", "A resume you made here fills in what it can."),
+      el("p", "Use made-up answers. You can choose parts of a resume or type here."),
+      copy,
       fields,
       sum,
+      review,
       send,
       button("Back to the job", () => job(x))
     );
@@ -596,33 +730,56 @@ function openJobSite(id) {
       h,
       el("p", "Write down where you applied and the date. Many places take a week or more to answer."),
       S.table("My list", [[x.place, x.title + ", today"]]),
-      button("See what happens after a week", () => reply(x), "vs-primary")
+      button("See what happens after a week", () => reply(x), "vs-primary"),
+      ...(x.reply === "silence" ? [] : [button("What if nobody replies?", () => reply(x, "silence"))])
     );
     h.focus();
     globalThis.practiceEvents?.emit("game-tried", { id: "job-site" });
   }
   /** The answer that comes back: an interview, a no, or nothing at all. */
-  function reply(x) {
-    const r = J.replies[x.reply],
+  function reply(x, kind = x.reply) {
+    const r = J.replies[kind],
       h = S.title(r.title),
       say = el("p", undefined, "lesson-feedback");
     say.setAttribute("role", "status");
+    const silent = kind === "silence",
+      choices = el("div", undefined, "lesson-choices");
+    /** Writing or calling uses one follow-up for this role during this visit. A reply is never promised. */
+    function refresh() {
+      if (!silent) return;
+      for (const b of choices.querySelectorAll("[data-follow]")) b.disabled = contacted.has(x.id);
+    }
+    r.choices.forEach(([words, then], i) => {
+      const follow = silent && i !== 1,
+        b = button(
+          words,
+          () => {
+            if (follow) {
+              if (contacted.has(x.id)) return;
+              contacted.add(x.id);
+              refresh();
+              say.textContent =
+                i === 0 ? "One pretend message sent. " + then + " Still no reply." : then + " You wait. No call comes back.";
+              say.focus();
+            } else say.textContent = then;
+          },
+          "lesson-entry"
+        );
+      if (follow) b.dataset.follow = "one";
+      choices.append(b);
+    });
+    refresh();
+    say.tabIndex = -1;
+    if (silent && contacted.has(x.id)) say.textContent = "You already followed up on this job. Still no reply.";
     page.replaceChildren(
       h,
       sceneWithPeople("home", "role-scene", [{ name: "Player", doing: "phone" }]),
       el("p", r.text, "lesson-prompt"),
       el("h4", "What do you do?"),
-      S.choices(
-        /** Each thing to do, and what happens then. */
-        r.choices.map(([words, then]) => [
-          words,
-          () => {
-            say.textContent = then;
-          }
-        ])
-      ),
+      choices,
       say,
-      ...(x.reply === "interview" ? [button("Practice the interview", () => openInterviewStudio())] : []),
+      ...(silent ? [bookmark(x), button("Move on", () => dialog.close())] : []),
+      ...(kind === "interview" ? [button("Practice the interview", () => openInterviewStudio())] : []),
       button("Find another job", () => list(true), "vs-primary")
     );
     h.focus();
@@ -656,6 +813,92 @@ function openJobShadow(id) {
     }
     page.replaceChildren(el("p", "See a whole day before you try a job. Every job has a good part and a hard part."), grid);
   }
+  /** Pick a second person. Both return buttons open the busy card, even when the times differ. */
+  function compare(d, other) {
+    const h = S.title(other ? "Two busy moments" : "Whose busy time do you want to see?"),
+      box = el("div", undefined, other ? "travel-compare" : "lesson-choices");
+    if (other) {
+      // One example from each person at the same point in their working day.
+      for (const worker of [d, other]) {
+        const k = worker.cards[D.busy(worker)],
+          panel = el("section");
+        panel.append(
+          el("h4", worker.person + " · " + k.time),
+          sceneWithPeople(card(worker).setting, "role-scene", [{ name: worker.person, doing: worker.doing }]),
+          el("p", k.text),
+          button("Follow " + worker.person, () => show(worker, D.busy(worker)))
+        );
+        box.append(panel);
+      }
+      page.replaceChildren(
+        h,
+        box,
+        authoredLineButton("Read aloud", () => [d, other].map(w => w.person + ". " + w.cards[D.busy(w)].text).join(" ")),
+        button("Choose someone else", () => compare(d))
+      );
+    } else {
+      // Every other worker can be compared, even a job previously marked Not for me.
+      for (const worker of D.days)
+        if (worker !== d) box.append(button(worker.person + " · " + card(worker).title, () => compare(d, worker), "lesson-entry"));
+      page.replaceChildren(
+        h,
+        box,
+        button("Back to " + d.person, () => show(d, D.busy(d)))
+      );
+    }
+    h.focus();
+  }
+  /** A single piece of this worker's task. Support is always available, and trying never changes a like. */
+  function preview(d, i) {
+    const [, title, , question, match, other, hint] = D.examples[d.id],
+      h = S.title(title),
+      say = el("p", undefined, "lesson-feedback");
+    say.setAttribute("role", "status");
+    const choices = D.days.indexOf(d) % 2 ? [other, match] : [match, other];
+    const { scene, words } = storySpread(page, h);
+    scene.append(sceneWithPeople(card(d).setting, "role-scene", [{ name: d.person, doing: d.doing }]), el("p", question, "lesson-prompt"));
+    words.append(
+      button("Show me a clue", () => {
+        say.textContent = hint;
+      }),
+      say,
+      S.choices(
+        choices.map(choice => [
+          choice,
+          () => {
+            say.textContent = choice === match ? "That matches. " + hint : hint + " Try again if you like.";
+          }
+        ])
+      ),
+      button("Back to the hard part", () => show(d, i)),
+      el("p", "Just a try. Your job choice stays the same.", "vs-note")
+    );
+    h.focus();
+  }
+  /** Turn a task on a work card into a worker's own example or a temporary career filter. */
+  function more(d, k, i) {
+    const box = el("div", undefined, "day-actions");
+    if (k.kind === "busy") box.append(button("Compare busy times", () => compare(d)));
+    if (k.kind === "hard") box.append(button("Try one step with help", () => preview(d, i)));
+    if (k.kind === "work" || k.kind === "busy") {
+      const [task, title, answer] = k.kind === "work" ? D.examples[d.id] : D.busyTasks[d.id],
+        ask = "How do you do it?",
+        reply = d.person + " says, “" + answer + "”",
+        details = el("details", undefined, "setting-fold");
+      details.append(
+        el("summary", "Ask " + d.person + " about " + title.toLowerCase()),
+        el("p", ask),
+        el("p", reply),
+        el("p", "This is one person’s example. Other workplaces can be different.", "vs-note"),
+        authoredLineButton("Hear the example", () => title + ". " + ask + " " + reply)
+      );
+      box.append(
+        details,
+        button("I liked this task", () => openCareers(undefined, task))
+      );
+    }
+    return box;
+  }
   /** Card `i` of the day: the time, the picture and what happens. */
   function show(d, i) {
     const c = card(d),
@@ -681,6 +924,7 @@ function openJobShadow(id) {
       ...(names[k.kind] ? [el("p", names[k.kind], "shadow-kind is-" + k.kind)] : []),
       el("p", k.text, "lesson-prompt"),
       nav,
+      more(d, k, i),
       authoredLineButton("Read aloud", () => k.text)
     );
     h.focus();
@@ -690,31 +934,12 @@ function openJobShadow(id) {
     const c = card(d),
       h = S.title("Would I like this job?"),
       hard = d.cards.find(k => k.kind === "hard"),
-      good = d.cards.find(k => k.kind === "good"),
-      say = el("p", undefined, "vs-note");
-    say.setAttribute("role", "status");
-    let likes = D.load(localStorage);
+      good = d.cards.find(k => k.kind === "good");
     page.replaceChildren(
       h,
       el("p", "The good part: " + good.text),
       el("p", "The hard part: " + hard.text),
-      pickRow(
-        "What do you think?",
-        D.answers,
-        () => (likes[d.id] ? [likes[d.id]] : []),
-        /** Saves what I think of this job, or takes it back, and says what that changes. */
-        v => {
-          likes = D.say(likes, d.id, likes[d.id] === v ? "" : v);
-          D.save(localStorage, likes);
-          say.textContent =
-            likes[d.id] === "no"
-              ? "Good to know. This job goes to the end of your list. You can change your mind."
-              : likes[d.id]
-                ? "Saved. This job moves up in your list."
-                : "Taken back.";
-        }
-      ),
-      say,
+      jobPreference(d.id),
       button(
         "See this job in the Career explorer",
         /** Closes this and opens the job in the Career explorer. */

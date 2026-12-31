@@ -813,7 +813,7 @@ A file named `ui-….js` draws screens. The others hold rules, words or pictures
 | File | What it is |
 | --- | --- |
 | [resume.js](../src/resume.js) | A simple picture resume. Nothing is required. toPrintable() builds one page and trims long text so it fits. Saved only in this browser. |
-| [job-application.js](../src/job-application.js) | A pretend online job application. Checks explain instead of block, and "Fill from my resume" copies what it can. Nothing is sent anywhere. |
+| [job-application.js](../src/job-application.js) | A pretend online job application. Checks explain instead of block, and "Fill from my resume" copies only the pieces the applicant picks. Nothing is sent anywhere. |
 
 ### Stories (`stories`)
 

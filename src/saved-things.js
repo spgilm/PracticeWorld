@@ -66,6 +66,7 @@ const savedThings = (() => {
           "interview.v1",
           "take-shelf.v1",
           "job-likes.v1",
+          "saved-jobs.v1",
           "job-tasks.v1",
           "work-week.v1",
           "small-business.v1",

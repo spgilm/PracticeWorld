@@ -164,11 +164,172 @@ const jobShadow = (() => {
     ["maybe", "Maybe", "🤔"],
     ["no", "Not for me", "👎"]
   ]);
+  /** A task the worker tried, their own example, and one short practice with support. No preview writes to the work log. */
+  const examples = {
+    stocker: [
+      "sort",
+      "Stocking cans",
+      "I use the picture on the shelf to find the right spot.",
+      "A cart brings two cans. Where does the older one go?",
+      "In front",
+      "Behind",
+      "The shelf card shows the older can in front."
+    ],
+    dishwasher: [
+      "clean",
+      "Washing plates",
+      "I put plates in one rack and cups in another.",
+      "A plate is ready for the rack. Which one?",
+      "Plates",
+      "Cups",
+      "Sam points to the picture of a plate."
+    ],
+    "library-page": [
+      "sort",
+      "Shelving books",
+      "I check the first letter on each book.",
+      "The books go in ABC order. Which goes first?",
+      "Brown",
+      "Smith",
+      "Jordan shows the alphabet. B comes before S."
+    ],
+    laundry: [
+      "sort",
+      "Sorting clothes",
+      "I put dark shirts in a basket with a dark sign.",
+      "A dark shirt needs a basket. Which sign matches?",
+      "Dark",
+      "Light",
+      "Rosa holds up a sign the same color as the shirt."
+    ],
+    "animal-care": [
+      "cards",
+      "Reading feeding cards",
+      "I match the photo of the dog to the photo on the card.",
+      "The card has a brown dog on it. Which bowl has the same picture?",
+      "Brown dog",
+      "White dog",
+      "Gus shows you the two photos side by side."
+    ],
+    "office-assistant": [
+      "help",
+      "Helping a caller",
+      "I keep a list of names by my phone.",
+      "A caller asks for Pat. Which name do you look for?",
+      "Pat",
+      "Lee",
+      "A helper spells it with you. P, A, T."
+    ],
+    barista: [
+      "orders",
+      "Making drinks",
+      "I write each order on a cup before I start.",
+      "Riley points to an order for tea. Which cup?",
+      "Tea",
+      "Coffee",
+      "Read the order and the cup together. Both say tea."
+    ],
+    landscaper: [
+      "plants",
+      "Caring for a yard",
+      "I mark the next row with a flag.",
+      "The first row is done. Which row is next?",
+      "By the flag",
+      "The finished row",
+      "Drew marks the next row with a flag."
+    ],
+    recycling: [
+      "sort",
+      "Sorting the line",
+      "I match each thing with a picture on a bin.",
+      "Where does this sheet of paper go?",
+      "Paper",
+      "Metal",
+      "Kwame points to a sheet on the paper bin."
+    ],
+    "hospital-food": [
+      "cards",
+      "Reading tray cards",
+      "I check each room number with a partner.",
+      "The card says room 12. Which tray matches?",
+      "Room 12",
+      "Room 21",
+      "Mei points to 1 first, then 2."
+    ],
+    "bakery-helper": [
+      "orders",
+      "Filling trays",
+      "I use a picture of a full tray to check mine.",
+      "The picture shows two rolls. You have one. What is left?",
+      "One more",
+      "Two more",
+      "Lena points to the one empty spot."
+    ],
+    "childcare-helper": [
+      "help",
+      "Building together",
+      "I wait for a child to choose the next block.",
+      "A child points to a blue block. Which do you offer?",
+      "Blue",
+      "Green",
+      "Amina shows you which block the child chose."
+    ],
+    "data-clerk": [
+      "sort",
+      "Sorting scans",
+      "I keep a sample bill by the scanner.",
+      "This page says Power bill. Which folder?",
+      "Bills",
+      "Letters",
+      "Lee shows you the word bill at the top."
+    ]
+  };
+  /** Another task from each person's busy card. Either task can lead into the explorer. */
+  const busyTasks = {
+    stocker: ["help", "Finding the rice", "I walk with the shopper to the sign for rice."],
+    dishwasher: ["sort", "Sorting a rush of plates", "I stack the small plates together first."],
+    "library-page": ["help", "Helping after school", "I ask which book someone is looking for."],
+    laundry: ["clean", "Folding laundry", "I fold one dryer load at a time."],
+    "animal-care": ["clean", "Cleaning rooms", "I put a check by each room when I finish."],
+    "office-assistant": ["sort", "Keeping track of requests", "I write one line for each thing I need to do."],
+    barista: ["help", "Calling out a name", "I ask how to say the name on the cup."],
+    landscaper: ["help", "Working with the team", "I ask who wants to work together on the next yard."],
+    recycling: ["cards", "Checking what goes where", "I look at the picture card by each bin."],
+    "hospital-food": ["orders", "Getting trays ready", "I line up small groups of trays so I can count them."],
+    "bakery-helper": ["help", "Helping with the line", "I tell people which cake we have left."],
+    "childcare-helper": ["cards", "Handing out cups", "I check each name against the card on the table."],
+    "data-clerk": ["help", "Handling requests", "I ask each person which paper they need first."]
+  };
+  /** More jobs that use this task. The filter is separate from saved job preferences. */
+  const tasks = {
+    sort: ["Putting things in order", "stocker library-page laundry recycling mailroom data-clerk dishwasher office-assistant"],
+    clean: ["Cleaning and laundry", "dishwasher custodian housekeeper car-wash animal-care laundry"],
+    cards: ["Checking a card", "animal-care hospital-food theater-usher recycling childcare-helper"],
+    help: [
+      "Helping people",
+      "office-assistant greeter cashier childcare-helper stocker library-page barista landscaper bakery-helper data-clerk"
+    ],
+    orders: ["Filling orders", "barista bakery-helper packager hospital-food"],
+    plants: ["Looking after plants", "landscaper garden-worker garden-center"]
+  };
+  const matching = (cards, key) => (Object.hasOwn(tasks, key) ? cards.filter(c => tasks[key][1].split(" ").includes(c.id)) : cards);
+  const busy = d => d.cards.findIndex(k => k.kind === "busy");
+  /** A condition is a question to ask, never an offer from a workplace. */
+  const supports = [
+    ["pictures", "Picture steps"],
+    ["partner", "A person to show me"],
+    ["quiet", "A quiet place for breaks"]
+  ];
+  const condition = value => supports.find(([key]) => key === value)?.[1];
+  const describe = value =>
+    condition(value)
+      ? "I’d like to try it with help. " + condition(value) + ". I need to ask."
+      : answers.find(([id]) => id === value)?.[1] || "";
   /** Saved likes made safe: known job ids with a known answer. */
   const clean = raw =>
     Object.fromEntries(
       Object.entries(raw && typeof raw === "object" ? raw : {}).filter(
-        ([id, v]) => /^[a-z-]{2,30}$/.test(id) && answers.some(a => a[0] === v)
+        ([id, v]) => /^[a-z-]{2,30}$/.test(id) && (answers.some(a => a[0] === v) || !!condition(v))
       )
     );
   /** The jobs I liked from this device, cleaned, or none. */
@@ -198,13 +359,32 @@ const jobShadow = (() => {
   /** Jobs you want to try come first, and the ones that are not for you go last. Nothing disappears. */
   const sort = (cards, likes) => {
     const place = { yes: 0, maybe: 1, no: 3 },
-      at = c => place[likes[c.id]] ?? 2;
+      at = c => (condition(likes[c.id]) ? 1 : (place[likes[c.id]] ?? 2));
     return cards
       .map((c, i) => [c, i])
       .sort((a, b) => at(a[0]) - at(b[0]) || a[1] - b[1])
       .map(x => x[0]);
   };
-  return { KEY, kinds, days, find, answers, clean, load, save, say, sort };
+  return {
+    examples,
+    busyTasks,
+    tasks,
+    matching,
+    busy,
+    supports,
+    condition,
+    describe,
+    KEY,
+    kinds,
+    days,
+    find,
+    answers,
+    clean,
+    load,
+    save,
+    say,
+    sort
+  };
 })();
 if (typeof module === "object" && module.exports) module.exports = jobShadow;
 else globalThis.jobShadow = jobShadow;

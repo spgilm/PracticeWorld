@@ -10,7 +10,7 @@ For whoever works on this next. It says how things are **now**. What each sessio
 2. Fetch main. Someone else may have worked on it an hour ago.
 3. Go on from **Pick up here**, just below. The longer list is **Next**, at the end of this page.
 
-**Where things stand, December 30, 2026.** Items 1–500 are built, except the ones that need a person ([list](roadmap/after-500.md)). The whole app was then looked over: every screen in pictures, every button pressed, the code and the documents. [The review](REVIEW-2026-12-23.md) says what was found, what was fixed and what is still weak. On December 23 the layout was rebuilt from [an evaluation for people with IDD](UX-EVALUATION-2026-12-23.md): one menu that never moves, and four pictures on every page with the rest under See more. What someone uses most comes first the next time they open the app. Fishing, mini golf, bowling, the photography walk, My pet, Make a mosaic and Potted plants are played by touching the picture.
+**Where things stand, December 31, 2026.** Items 1–500 are built, except the ones that need a person ([list](roadmap/after-500.md)). The whole app was then looked over: every screen in pictures, every button pressed, the code and the documents. [The review](REVIEW-2026-12-23.md) says what was found, what was fixed and what is still weak. On December 23 the layout was rebuilt from [an evaluation for people with IDD](UX-EVALUATION-2026-12-23.md): one menu that never moves, and four pictures on every page with the rest under See more. What someone uses most comes first the next time they open the app. Fishing, mini golf, bowling, the photography walk, My pet, Make a mosaic and Potted plants are played by touching the picture.
 
 | In the app | | |
 | --- | --- | --- |
@@ -20,6 +20,8 @@ For whoever works on this next. It says how things are **now**. What each sessio
 ## Pick up here
 
 **[Page 33](roadmap/next/33-finding-work.md#december-31-work).** The fourth round of each interview trip opens at index 3. Keep the story on index 2. Picture notes live beside the camera. The two unsaved takes stay in the window. Saved recordings stay in IndexedDB. A random label in the player’s local settings keeps new recordings out of other players’ lists. Older unassigned recordings have their own clearly marked section.
+
+**Work on page 33.** Both application forms use `resumeChoices` and `reviewApplication` in `ui-work.js`. Keep references separate and leave all boxes unpicked. The online form lives only in its window. The other form retains its usual local draft. Only the fictional job ID goes into the saved list. The task filter is temporary. A condition in job likes means the player would still need to ask. Keep the name of a `pickRow` button the same when the check mark appears.
 
 **December 31, second readings.** See [My day](roadmap/next/36-my-day.md#second-reading-december-31) and [Paint and comics](roadmap/next/39-making-things.md#second-reading-december-31). Leave a pending break in its choice and keep an existing plan for tomorrow. A silent comic box loses its words when saved. The outline comes off with Paint anywhere.
 

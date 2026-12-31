@@ -4,47 +4,64 @@
 /** The job tracks, such as grocery or office: each has a name and a routine of steps. */
 const workTracks = () => jobCommunity.tracks;
 /** Career explorer: what a job is like, the skills it uses and what to try next. */
-function openCareers(id) {
+function openCareers(id, task) {
   const dialog = dayWorkspace.open("Career explorer");
   dialog.classList.add("lessons", "careers");
   const page = el("div");
   dialog.append(page);
+  const D = jobShadow;
   let chosen = [],
-    likes = jobShadow.load(localStorage);
-  const feels = Object.fromEntries(jobShadow.answers.map(([v, words, pic]) => [v, pic + " " + words]));
-  /** All jobs, or the ones that match an interest. */
-  function list() {
-    const chips = el("div", undefined, "career-filter");
-    chips.setAttribute("role", "group");
-    chips.setAttribute("aria-label", "Filter by interest");
-    // Only interests that at least one job has. A chip that would leave the list empty isn't offered.
-    for (const i of interestTags.list.filter(x => careerCards.cards.some(c => c.tags.includes(x.id)))) {
-      const on = chosen.includes(i.id);
-      const b = button(
-        i.pic + " " + i.label,
-        () => {
-          chosen = on ? chosen.filter(x => x !== i.id) : [...chosen, i.id];
-          list();
+    filter = Object.hasOwn(D.tasks, task) ? task : "";
+  /** Interests narrow the list. The optional task from a shadow can be removed in one press. */
+  function list(focus) {
+    const interests = interestTags.list.filter(x => careerCards.cards.some(c => c.tags.includes(x.id))),
+      chips = pickRow(
+        "Filter by interest",
+        interests.map(i => [i.id, i.label, i.pic]),
+        () => chosen,
+        v => {
+          chosen = chosen.includes(v) ? chosen.filter(x => x !== v) : [...chosen, v];
+          list(v);
         },
-        "career-chip"
+        true
+      ),
+      grid = el("div", undefined, "main-street-grid"),
+      likes = D.load(localStorage),
+      matches = D.sort(D.matching(careerCards.filter(chosen), filter), likes),
+      note = el(
+        "p",
+        matches.length
+          ? matches.length + (matches.length === 1 ? " job." : " jobs.") + " Pick interests to narrow the list."
+          : "No jobs match both. Change an interest or remove the task.",
+        "vs-note"
       );
-      b.setAttribute("aria-pressed", String(on));
-      chips.append(b);
-    }
-    const grid = el("div", undefined, "main-street-grid");
-    // A picture button for each job that fits, the liked ones first.
-    for (const c of jobShadow.sort(careerCards.filter(chosen), likes)) {
+    note.tabIndex = -1;
+    // Every matching job keeps its own saved preference, including a condition.
+    for (const c of matches) {
       const b = button("", () => card(c), "main-street-place");
       b.dataset.career = c.id;
       b.append(sceneWithPeople(c.setting, "practice-thumbnail", []), el("span", c.title));
-      if (likes[c.id]) b.append(el("span", feels[likes[c.id]], "career-feel"));
+      if (likes[c.id]) b.append(el("span", D.describe(likes[c.id]), "career-feel"));
       grid.append(b);
     }
-    page.replaceChildren(
-      el("p", careerCards.cards.length + " jobs to explore. Pick interests to narrow the list.", "vs-note"),
-      chips,
-      grid
-    );
+    page.replaceChildren(note);
+    if (filter) {
+      const line = el("p", undefined, "helper-line");
+      line.append(
+        el("span", "Task: " + D.tasks[filter][0]),
+        button("Show all jobs", () => {
+          filter = "";
+          chosen = [];
+          list(true);
+        })
+      );
+      page.append(line);
+    }
+    page.append(chips, grid);
+    if (focus) {
+      (chips.querySelector('[data-value="' + focus + '"]') || note).focus();
+      announce(note.textContent);
+    }
   }
   /** One job. The buttons at the end lead to practice for it. */
   function card(c) {
@@ -138,27 +155,48 @@ function openCareers(id) {
       el("h4", "Try it"),
       tries,
       el("h4", "What do you think?"),
-      feel(c),
-      button("Back to all jobs", list)
+      jobPreference(c.id),
+      button(filter ? "Back to matching jobs" : "Back to all jobs", () => list(true))
     );
     h.focus();
-  }
-  /** Say what you think of a job. Tapping the same answer again takes it back. */
-  function feel(c) {
-    return pickRow(
-      "What do you think?",
-      jobShadow.answers,
-      () => (likes[c.id] ? [likes[c.id]] : []),
-      v => {
-        likes = jobShadow.say(likes, c.id, likes[c.id] === v ? "" : v);
-        jobShadow.save(localStorage, likes);
-        announce(likes[c.id] ? "Saved. This changes where the job is in your list." : "Taken back.");
-      }
-    );
   }
   const wanted = careerCards.find(id);
   if (wanted) card(wanted);
   else list();
+}
+
+/** One answer per job across the shadow and explorer. A failed save leaves the last answer selected. */
+function jobPreference(id) {
+  const D = jobShadow,
+    box = el("div"),
+    note = el("p", undefined, "vs-note"),
+    fold = el("details", undefined, "setting-fold");
+  let likes = D.load(localStorage);
+  note.setAttribute("role", "status");
+  const selected = () => [likes[id]];
+  /** Either group replaces the other. Choosing the same answer takes it back. */
+  function choose(value) {
+    const before = D.load(localStorage),
+      next = D.say(before, id, before[id] === value ? "" : value);
+    if (!D.save(localStorage, next)) {
+      likes = before;
+      note.textContent = "This browser couldn’t save that. Try again.";
+    } else {
+      likes = next;
+      note.textContent = D.describe(next[id]) || "Taken back.";
+    }
+    // Refresh both rows even when a saved condition was replaced by an ordinary like.
+    for (const b of box.querySelectorAll("[data-value]")) b.setAttribute("aria-pressed", String(b.dataset.value === likes[id]));
+  }
+  fold.append(
+    el("summary", "Only if I have help"),
+    el("p", "You could ask about this. Nobody has agreed yet."),
+    pickRow("Help I would need", D.supports, selected, choose)
+  );
+  fold.open = !!D.condition(likes[id]);
+  note.textContent = D.describe(likes[id]);
+  box.append(pickRow("What do you think?", D.answers, selected, choose), fold, note);
+  return box;
 }
 
 /** Make a resume step by step. It stays on this device. The person can print it. */
@@ -357,6 +395,128 @@ function openResume() {
   draw();
 }
 
+/** The two application forms share this picker. Read a saved resume only on request. */
+function resumeChoices(online, copy) {
+  const J = jobApplication,
+    box = el("div"),
+    choices = el("div"),
+    note = el("p", "", "vs-note"),
+    own = button("Fill from my resume", () => show(resumeKit.load(), own)),
+    sample = button("Try a sample resume", () => show(J.sample, sample));
+  note.setAttribute("role", "status");
+  box.append(own, sample, choices, note);
+  /** Each time starts empty. The sample stays separate from the player's resume. */
+  function show(raw, opener) {
+    const rows = J.pieces(raw, online),
+      selected = new Set(),
+      h = el("h4", opener === sample ? "Avery’s made-up resume" : "My resume");
+    h.tabIndex = -1;
+    choices.replaceChildren();
+    note.textContent = "";
+    if (!rows.length) {
+      note.textContent = "Your resume is empty. Make it first, or type here.";
+      return;
+    }
+    const next = button(
+      "Copy my choices",
+      () => {
+        if (!copy(J.picked(rows, [...selected]))) {
+          note.textContent = "Couldn’t save. Your answers are unchanged. Try again.";
+          return;
+        }
+        choices.replaceChildren();
+      },
+      "vs-primary"
+    );
+    next.disabled = true;
+    const picks = pickRow(
+      "What do you want to copy?",
+      rows.map(([id, name, v]) => [id, name + " — " + v]),
+      () => [...selected],
+      v => {
+        if (selected.has(v)) selected.delete(v);
+        else selected.add(v);
+        next.disabled = !selected.size;
+      },
+      true
+    );
+    choices.append(
+      h,
+      el("p", "Pick what to copy. This replaces what you wrote in those boxes. You can pick each reference separately."),
+      picks,
+      next,
+      button("Copy nothing", () => {
+        choices.replaceChildren();
+        opener.focus();
+        note.textContent = "Nothing copied.";
+      })
+    );
+    h.focus();
+  }
+  return box;
+}
+
+/** A final review shared by both forms. Move one original control into view, then return to its own row. */
+function reviewApplication(page, rows, send, opener) {
+  const original = [...page.childNodes],
+    h = el("h3", "Review my answers"),
+    list = el("div", undefined, "job-list");
+  h.tabIndex = -1;
+  /** Bring back the form with the same controls and the same validation behavior. */
+  function back() {
+    page.replaceChildren(...original);
+    opener.focus();
+  }
+  // Keep even unanswered questions in place. Nobody has to read a private answer aloud.
+  for (const [label, control, read] of rows) {
+    const line = el("section", undefined, "form-part"),
+      answer = el("p", read() || "Left blank"),
+      edit = button("Change", () => {
+        const marker = document.createComment("question"),
+          title = el("h3", "Change one answer");
+        control.before(marker);
+        page.replaceChildren(
+          title,
+          control,
+          button(
+            "Back to my review",
+            () => {
+              marker.replaceWith(control);
+              answer.textContent = read() || "Left blank";
+              review();
+              edit.focus();
+            },
+            "vs-primary"
+          )
+        );
+        const target = control.querySelector('input,textarea,[aria-pressed="true"]') || control.querySelector("button");
+        if (target?.getClientRects().length) target.focus();
+        else control.querySelector("[data-slot]")?.focus();
+      });
+    edit.setAttribute("aria-label", "Change " + label[0].toLowerCase() + label.slice(1));
+    line.append(el("h4", label), answer, edit);
+    list.append(line);
+  }
+  /** Use the regular Send button so a blank can never bypass the form's checks. */
+  function review() {
+    page.replaceChildren(
+      h,
+      list,
+      button("Back to the form", back),
+      button(
+        send.textContent.trim(),
+        () => {
+          back();
+          send.click();
+        },
+        "vs-primary"
+      )
+    );
+  }
+  review();
+  h.focus();
+}
+
 /** A pretend application form. Nothing is sent. */
 function openJobApplication() {
   const J = jobApplication;
@@ -377,28 +537,31 @@ function openJobApplication() {
   const save = () => {
     try {
       localStorage.setItem(KEY, JSON.stringify(form));
-    } catch {}
+      return true;
+    } catch {
+      announce("This browser couldn’t save your application.");
+      return false;
+    }
   };
   const body = el("div");
   dialog.append(el("p", "Practice only: nothing is sent. Greenway Market (pretend) · Stocker.", "vs-note"), body);
   /** The whole form, filled in with what is saved. */
   function draw() {
     const wrap = el("div"),
-      note = el("p", "", "vs-note");
-    note.setAttribute("role", "status");
-    wrap.append(
-      button("Fill from my resume", () => {
-        const known = J.fromResume(resumeKit.load());
-        if (!Object.values(known).some(Boolean)) {
-          note.textContent = "Your resume is empty. Make it first, or type here.";
-          return;
-        }
-        Object.assign(form, known);
-        save();
-        draw();
-      }),
-      note
-    );
+      rows = [];
+    const copy = resumeChoices(false, parts => {
+      const before = form;
+      form = { ...form, ...parts };
+      if (!save()) {
+        form = before;
+        return false;
+      }
+      draw();
+      body.querySelector("input").focus();
+      announce("Copied your choices.");
+      return true;
+    });
+    wrap.append(copy);
     // One box for each question. A longer box for work history and references.
     for (const f of J.fields) {
       const input = f.id === "history" || f.id === "references" ? el("textarea") : el("input");
@@ -413,6 +576,7 @@ function openJobApplication() {
       const tip = el("details", undefined, "app-tip");
       tip.append(el("summary", "What if I don't know?"), el("p", f.tip));
       wrap.append(l, tip);
+      rows.push([f.label, l, () => input.value]);
     }
     const grid = el("table", undefined, "chore-table");
     grid.append(el("caption", "When can you work?"));
@@ -425,15 +589,17 @@ function openJobApplication() {
       tr.append(el("th", p));
       // In each row, a box for each day of the week.
       for (const d of J.days) {
-        const on = (form.availability[d] || []).includes(p);
+        let on = (form.availability[d] || []).includes(p);
         const b = button(
           on ? "✓" : "",
           () => {
             const list = form.availability[d] || [];
             form.availability[d] = on ? list.filter(x => x !== p) : [...list, p];
             save();
-            draw();
-            body.querySelector('[data-slot="' + d + p + '"]')?.focus();
+            on = !on;
+            b.textContent = on ? "✓" : "";
+            b.classList.toggle("is-on", on);
+            b.setAttribute("aria-pressed", String(on));
           },
           "chore-cell" + (on ? " is-on" : "")
         );
@@ -467,12 +633,23 @@ function openJobApplication() {
       },
       "vs-primary"
     );
-    wrap.append(
+    const times = el("div"),
+      review = button("Review my answers", () => reviewApplication(body, rows, submit, review));
+    times.append(
       weekDays(tableScopes(grid), J.days, shownDay, day => {
         shownDay = day;
       }),
-      grid,
+      grid
+    );
+    rows.push([
+      "When can you work?",
+      times,
+      () => J.days.flatMap(day => (form.availability[day] || []).map(part => day + " " + part)).join(", ")
+    ]);
+    wrap.append(
+      times,
       notes,
+      review,
       submit,
       button("Print a paper version", () => {
         const sheet = el("div");

@@ -251,6 +251,31 @@ const jobSite = (() => {
       )
       .sort((a, b) => a.miles - b.miles || a.title.localeCompare(b.title));
   }
+  /** Preview one change. Keep the search and every other filter just as they were. */
+  const relax = (look, key) =>
+    ["words", "miles", "when", "type"].includes(key) ? search({ ...look, [key]: key === "miles" ? 0 : "" }) : [];
+  /** A fictional invitation with a different shift. Only the posting has the corrected hours. */
+  const invitation = x => [M, A, E, W].find(w => !x.when.includes(w));
+  const KEY = "practiceworld.saved-jobs.v1";
+  /** Only fictional job ids are kept. Answers and follow-ups stay out of this list. */
+  const known = ids => jobs.filter(x => Array.isArray(ids) && ids.includes(x.id)).map(x => x.id);
+  /** A missing or unreadable list still leaves every posting available. */
+  function saved(storage) {
+    try {
+      return known(JSON.parse(storage.getItem(KEY)));
+    } catch {
+      return [];
+    }
+  }
+  /** A failed write leaves the earlier list in place. */
+  function save(storage, ids) {
+    try {
+      storage.setItem(KEY, JSON.stringify(known(ids)));
+      return true;
+    } catch {
+      return false;
+    }
+  }
   /** What is missing from a form, by box: {name:"…"}. The words say how to fix it. */
   function missing(form, job) {
     const out = {};
@@ -301,6 +326,11 @@ const jobSite = (() => {
   });
   return {
     jobs,
+    KEY,
+    relax,
+    invitation,
+    saved,
+    save,
     find,
     search,
     missing,
