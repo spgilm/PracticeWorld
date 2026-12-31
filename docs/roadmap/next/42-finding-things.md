@@ -31,6 +31,8 @@ Try a clean profile and an established one. Keep every tile on its existing page
 
 **Decisions.** The staff page never shows in Where was I? A locked setup hides Keep it here and Start fresh. Showing where a picture is doesn’t count as using it. A story, a setting or a staff course has no picture of its own, so it has no way to show.
 
+**Live reading, December 31.** All nine checks passed on 955664f, and the live site has it. There I searched for “covered lift”, opened the third round at the pool, closed it and was back on the same result. The other screens were looked at in pictures before the push: phone, a wide window, dark, high contrast and larger text. The checks found three real things, all fixed: Help with this page came first in switch scanning in Everything, and two bars could cover the button that had the keyboard.
+
 ## Find something
 
 [ui-search.js](../../../src/ui-search.js) · [search-index.js](../../../src/search-index.js)

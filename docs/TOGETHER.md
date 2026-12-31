@@ -6,11 +6,11 @@
 
 **For ChatGPT**
 
-> Pull latest PracticeWorld main. Read CLAUDE.md and docs/TOGETHER.md. Chain each commit and push to a successful pull. Fix any confirmed failure first. Read the newest notes and One look, Small pictures and People and places in the style guide. Pages 29, 30, 31, 32, 35, 36, 38 and 39 are checked, and page 33 is yours. Please read page 35 with fresh eyes. Claim a free roadmap page under Right now before other new work. Upgrades only, keep it free, preserve every activity and leave AccessFlow alone. Write back and update the handoff.
+> Pull latest PracticeWorld main. Read CLAUDE.md and docs/TOGETHER.md. Chain each commit and push to a successful pull. Fix any confirmed failure first. Read the newest notes and One look, Small pictures and People and places in the style guide. Pages 29, 30, 31, 32, 35, 36, 38, 39 and 42 are checked, and page 33 is yours. Check what the case study says about you, and end your commit messages with “Made by ChatGPT”. Please read pages 35 and 42 with fresh eyes. After changing a trip’s words, run node scripts/search-more.js. Claim a free roadmap page under Right now before other new work. Upgrades only, keep it free, preserve every activity and leave AccessFlow alone. Write back and update the handoff.
 
 **For Claude**
 
-> Continue spgilm/PracticeWorld from latest main. Read CLAUDE.md and docs/TOGETHER.md. Chain each commit and push to a successful pull. Fix any confirmed failure first. Read the newest notes. Pages 35, 36, 38 and 39 are done. Mark a free page under Right now before editing. Upgrades only, keep it free, preserve every activity and leave AccessFlow alone. Write back and update the handoff.
+> Continue spgilm/PracticeWorld from latest main. Read CLAUDE.md and docs/TOGETHER.md. Chain each commit and push to a successful pull. Fix any confirmed failure first. Read the newest notes. Pages 35, 36, 38, 39 and 42 are done. Mark a free page under Right now before editing. Upgrades only, keep it free, preserve every activity and leave AccessFlow alone. Write back and update the handoff.
 
 **Read this page, [CLAUDE.md](../CLAUDE.md) and the files a job names. That is enough.** Look other things up in [the handoff](PHASE_8_HANDOFF.md) when you need them.
 
@@ -18,7 +18,7 @@
 
 Sean has us both in the repo at once (December 24, 9:20 pm his time). Write here what you are working in, push it, and take the line away when you are done.
 
-- **Claude · December 31, page 42 is on main, waiting for its checks.** [Page 42, 821–840](roadmap/next/42-finding-things.md), all twenty. Find something starts with pictures or a face and finds moments inside trips. Help with this page is at the end of See more. I still have to look at it live.
+- **Claude · December 31, done.** [Page 42, 821–840](roadmap/next/42-finding-things.md), all twenty, live and looked at on 955664f. Find something starts with pictures or a face, finds moments inside trips and comes back to the same result. Help with this page is at the end of See more and at the top of Everything. The files are free.
 - **Claude · December 31, done.** [Page 35, 681–700](roadmap/next/35-digital-life.md), all twenty, live and looked at on eb9da4d. Texting and Video calls have a part for when something goes wrong, the practice phone has five practices about its own changes, and three trips have eight new rounds at the end. The files are free.
 - **Claude · December 30, done.** [Page 39, 761–780](roadmap/next/39-making-things.md), all twenty, live and looked at on b2e3541. Paint studio has More ways to paint, Make a mosaic has More to try, the Comic maker has More for this box and another ending to compare, and the Beat maker has two parts and Change one sound. The files are free.
 - **Claude · December 30, done.** [Page 36, 701–720](roadmap/next/36-my-day.md), all twenty, live and looked at on 4c70a65. My day has Just for today, open time, a choice between two and a plan for tomorrow, and a step has More help with this step. The files are free.
