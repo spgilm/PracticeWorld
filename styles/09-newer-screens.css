@@ -730,8 +730,13 @@ body.large .chapter-words{grid-column:1/3}
 .hours-chart>div{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:min(.9rem,3.9vw);overflow-wrap:normal}
 .hours-bar{display:block;width:70%;border-radius:6px 6px 0 0;background:var(--look-main)}
 .job-list{display:grid;gap:10px;margin:10px 0}
-.pw-workspace .job-card{display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:100%;margin:0;padding:12px 14px;text-align:left}
-.job-card strong{font-size:1.1rem}
+.pw-workspace .lesson-entry.job-card{margin:0;text-align:left}
+.job-card .entry-words{flex:1;gap:4px}
+@media(max-width:379px){
+ body:is(.large,.letters-wider,.big-buttons) .lessons .lesson-entry.job-card{flex-direction:column;padding:0 0 10px;gap:4px}
+ body:is(.large,.letters-wider,.big-buttons) .lessons .job-card>.kit-pic{width:100%}
+ body:is(.large,.letters-wider,.big-buttons) .job-card .entry-words{padding-inline:8px;text-align:center}
+}
 .job-filters summary{min-height:48px;padding:12px 0;font-weight:800;cursor:pointer;box-sizing:border-box}
 .form-part{margin:14px 0}
 .form-error:empty,.form-summary:empty{display:none}

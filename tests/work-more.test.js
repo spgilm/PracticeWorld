@@ -94,6 +94,11 @@ test("one condition at a time survives reload and can be replaced or removed (64
   }
   assert.equal(D.save({setItem:()=>{throw Error();}},{stocker:"quiet"}),false);
 });
+test("all fictional listings have a distinct job picture",()=>{
+  assert.deepEqual(Object.keys(J.pictures).sort(),J.jobs.map(x=>x.id).sort());
+  assert.equal(new Set(Object.values(J.pictures)).size,J.jobs.length);
+  for(const x of J.jobs)assert.ok(J.pictures[x.id],x.id);
+});
 test("every invitation conflicts and changing one filter never changes the search (646–647)",()=>{
   for(const x of J.jobs){
     assert.ok(J.whens.includes(J.invitation(x)),x.id);

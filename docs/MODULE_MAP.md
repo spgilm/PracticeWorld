@@ -7,7 +7,7 @@ Sizes are what a visitor downloads: without comments, and after compression. The
 | At the start | Files | Size | Compressed |
 | --- | --- | --- | --- |
 | Scripts | 88 (joined into 4) | 610.8 KB | 197.8 KB |
-| Styles | 13 (joined into 1) | 329.2 KB | 62.5 KB |
+| Styles | 13 (joined into 1) | 329.5 KB | 62.5 KB |
 
 | Group | Loads first | Files | Size | Compressed |
 | --- | --- | --- | --- | --- |
@@ -116,7 +116,7 @@ Sizes are what a visitor downloads: without comments, and after compression. The
 | **supporter** | stories, chapters | [goals.js](../src/goals.js), [ui-supporter.js](../src/ui-supporter.js) | 13.2 KB | 4.6 KB |
 | **supporterCorner** | supporter, stories | [supporter-tips.js](../src/supporter-tips.js), [ui-supporter-corner.js](../src/ui-supporter-corner.js) | 10.7 KB | 4.4 KB |
 | **work** | picks, stories, resume, supporter | [careers.js](../src/careers.js), [job-shadow.js](../src/job-shadow.js), [benefits.js](../src/benefits.js), [workday-sim.js](../src/workday-sim.js), [job-coach.js](../src/job-coach.js), [ui-work.js](../src/ui-work.js) | 45.8 KB | 15.8 KB |
-| **workMore** | work, practice | [work-week.js](../src/work-week.js), [pay-basics.js](../src/pay-basics.js), [job-site.js](../src/job-site.js), [ui-work-more.js](../src/ui-work-more.js) | 44.7 KB | 15.6 KB |
+| **workMore** | work, practice | [work-week.js](../src/work-week.js), [pay-basics.js](../src/pay-basics.js), [job-site.js](../src/job-site.js), [ui-work-more.js](../src/ui-work-more.js) | 45.1 KB | 15.8 KB |
 | **business** | picks | [small-business.js](../src/small-business.js), [ui-small-business.js](../src/ui-small-business.js) | 11.7 KB | 4.8 KB |
 | **interview** | picks | [interview-studio.js](../src/interview-studio.js), [interview.js](../src/interview.js), [ui-interview.js](../src/ui-interview.js) | 25.4 KB | 8.6 KB |
 | **travelRoutes** | – | [travel.js](../src/travel.js) | 4.8 KB | 1.9 KB |

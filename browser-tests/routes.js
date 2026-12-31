@@ -29,6 +29,7 @@ const INSIDE=[
 ];
 /** Screens with no door of their own: what to call, then which buttons to press, in order. A press is a label or a selector. */
 const DEEP={
+  "shadow-workers":[["openJobShadow","stocker"],"Next","Next","Compare busy times"],
   "shadow-pair":[["openJobShadow","stocker"],"Next","Next","Compare busy times","Sam · Dishwasher"],
   "shadow-example":[["openJobShadow","stocker"],"Next",".setting-fold summary"],
   "shadow-step":[["openJobShadow","stocker"],"Next","Next","Next","Try one step with help","Show me a clue"],

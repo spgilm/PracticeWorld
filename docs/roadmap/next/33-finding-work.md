@@ -28,6 +28,8 @@ ChatGPT has the [page 33 claim](https://github.com/spgilm/PracticeWorld/commit/7
 
 **First phone reading.** At 390 by 844 the interest pictures took the whole screen before and after the poster update on 5155575. Four now come before the jobs. The rest are under See more interests. Choosing one there keeps the list open and focus on that button. The [phone check](../../../browser-tests/work-phase7.spec.js) looks for the first job in the viewport before scrolling.
 
+The comparison list pairs each name with the worker’s face. Each listing keeps its picture in search, the preview and the saved list.
+
 ## Career explorer and job shadow
 
 [careers.js](../../../src/careers.js) · [job-shadow.js](../../../src/job-shadow.js) · [ui-work-more.js](../../../src/ui-work-more.js)

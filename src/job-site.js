@@ -231,6 +231,25 @@ const jobSite = (() => {
       "no"
     )
   ]);
+  /** Each listing is recognizable even before reading the title. */
+  const pictures = Object.freeze({
+    stocker: "📦",
+    dish: "🍽️",
+    page: "📚",
+    laundry: "👕",
+    vet: "🐕",
+    mail: "✉️",
+    garden: "🌱",
+    barista: "☕",
+    theater: "🎟️",
+    tray: "🥣",
+    recycle: "♻️",
+    office: "☎️",
+    bakery: "🍞",
+    childcare: "🧩",
+    delivery: "🚚",
+    scan: "📄"
+  });
   const find = id => jobs.find(x => x.id === id) || null;
   /** Text in lower case without spaces at the ends, for matching. */
   const text = v =>
@@ -326,6 +345,7 @@ const jobSite = (() => {
   });
   return {
     jobs,
+    pictures,
     KEY,
     relax,
     invitation,

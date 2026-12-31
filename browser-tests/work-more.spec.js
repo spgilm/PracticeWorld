@@ -50,7 +50,9 @@ test("compare busy moments, return to either person and try a supported step wit
   const d=page.locator("dialog.job-shadow");
   await press(d,"Next");await d.getByText("Ask Casey about stocking cans",{exact:true}).click();
   await expect(d).toContainText("one person’s example");await expect(d).toContainText("picture on the shelf");
-  await press(d,"Next");await press(d,"Compare busy times");await press(d,"Sam · Dishwasher");
+  await press(d,"Next");await press(d,"Compare busy times");
+  await expect(d.locator(".lesson-entry .kit-pic.is-face")).toHaveCount(12);
+  await press(d,"Sam · Dishwasher");
   await expect(d.locator(".travel-compare section")).toHaveCount(2);
   await expect(d.locator(".travel-compare")).toContainText("Where is the rice?");
   await press(d,"Follow Sam"); await expect(d.locator("h3")).toHaveText("Sam’s day · 12:30");
@@ -85,6 +87,8 @@ test("preview just one change, close with the same search, then check conflictin
   await page.goto(url);await page.evaluate(()=>openJobSite());const d=page.locator("dialog.job-site"),search=d.getByRole("searchbox");
   await search.fill("garden");await d.locator(".job-filters summary").click();await press(d,"2 miles");await press(d,"Seasonal");
   await expect(d).toContainText("No jobs match");await press(d,"Any distance");await expect(d.locator(".job-card")).toContainText("Green Thumb");
+  await expect(d.locator(".job-card .kit-pic")).toHaveAttribute("aria-hidden","true");
+  await expect(d.locator(".job-card")).toHaveAccessibleName(/^Garden center helper/);
   await press(d,"Close preview");await expect(d.getByRole("button",{name:"Any distance"})).toBeFocused();await expect(d.locator(".job-card")).toHaveCount(0);
   await expect(search).toHaveValue("garden");for(const name of ["2 miles","Seasonal"])await expect(d.getByRole("button",{name,exact:true})).toHaveAttribute("aria-pressed","true");
   await press(d,"Any distance");await d.locator(".job-card").click();await press(d,"Check an invitation");

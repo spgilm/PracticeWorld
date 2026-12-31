@@ -397,14 +397,15 @@ function openJobSite(id) {
     box.append(b, note);
     return box;
   }
-  /** A card in either the real search or the one-filter preview. */
+  /** Keep the same picture for a role in search, the preview and the saved list. */
   function listing(x) {
-    const b = button("", () => job(x), "job-card");
-    b.append(
+    const b = pictureEntry(J.pictures[x.id], x.title, () => job(x));
+    b.classList.add("job-card");
+    b.querySelector(".entry-words").replaceChildren(
       el("strong", x.title),
-      el("span", x.place + " · " + x.miles + (x.miles === 1 ? " mile" : " miles")),
-      el("span", x.type + " · $" + x.pay + " an hour"),
-      el("span", x.when.join(", "))
+      el("small", x.place + " · " + x.miles + (x.miles === 1 ? " mile" : " miles")),
+      el("small", x.type + " · $" + x.pay + " an hour"),
+      el("small", x.when.join(", "))
     );
     return b;
   }
@@ -843,7 +844,8 @@ function openJobShadow(id) {
     } else {
       // Every other worker can be compared, even a job previously marked Not for me.
       for (const worker of D.days)
-        if (worker !== d) box.append(button(worker.person + " · " + card(worker).title, () => compare(d, worker), "lesson-entry"));
+        if (worker !== d)
+          box.append(pictureEntry("@" + worker.person, worker.person + " · " + card(worker).title, () => compare(d, worker)));
       page.replaceChildren(
         h,
         box,
