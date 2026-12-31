@@ -26,45 +26,47 @@ Claude built all twenty. Before the push they were drawn step by step (standing 
 
 **What is saved.** Nothing. Each practice starts from its first step every time.
 
+**Live, December 31.** The public site at [eb9da4d](https://github.com/spgilm/PracticeWorld/commit/eb9da4dec25e11e116f5fdfe6dbaf519c76c3b22), by touch on a phone at 390 wide: the message to the right Sam, one delivered message after Try again, back in the group with an empty box, a call without sharing after it dropped, Text size in its new place, an old question that changes nothing, and all eight new rounds a step or two in. Read aloud wasn’t listened to there. The rest is walked by the browser tests.
+
 ## Texting
 
 [phone-sims.js](../../../src/phone-sims.js) · [ui-talk.js](../../../src/ui-talk.js)
 
-- [ ] **681. Two contacts called Sam.** Compare a picture and a previous message to pick the thread. Changing recipients clears the outgoing preview.
-- [ ] **682. A message stays in the outbox.** Show a failed send and allow retry or removal. Reconnecting after a retry produces one delivered copy.
-- [ ] **683. Wrong person replied.** A mistaken recipient answers. Ask them to disregard the message without suggesting the original disappeared.
-- [ ] **684. Reply to the sender alone.** Switch from the group to a direct reply. The visible audience and simulated delivery match even after Back.
-- [ ] **685. The picture never arrived.** A reply mentions a missing attachment. Resend a fictional picture or use an authored description and see the recipient’s response.
+- [x] **681. Two contacts called Sam.** Compare a picture and a previous message to pick the thread. Changing recipients clears the outgoing preview.
+- [x] **682. A message stays in the outbox.** Show a failed send and allow retry or removal. Reconnecting after a retry produces one delivered copy.
+- [x] **683. Wrong person replied.** A mistaken recipient answers. Ask them to disregard the message without suggesting the original disappeared.
+- [x] **684. Reply to the sender alone.** Switch from the group to a direct reply. The visible audience and simulated delivery match even after Back.
+- [x] **685. The picture never arrived.** A reply mentions a missing attachment. Resend a fictional picture or use an authored description and see the recipient’s response.
 
 ## Video calls and screen sharing
 
 [share-screen.js](../../../src/share-screen.js) · [ui-share-screen.js](../../../src/ui-share-screen.js) · [phone-sims.js](../../../src/phone-sims.js) · [ui-talk.js](../../../src/ui-talk.js)
 
-- [ ] **686. What Nia can see.** Compare a local movie window and Nia’s view side by side. Switching windows leaves a private tab out of her view.
-- [ ] **687. Another person joins.** Pause the fictional share when the audience changes. Resume for the new audience or continue the call without sharing.
-- [ ] **688. Help without taking over.** Nia shares her screen. Ask before pointing out a control and leave the final press to her.
-- [ ] **689. A caption gets the time wrong.** Compare a caption with a typed correction. Confirm the intended time without needing to hear the call.
-- [ ] **690. Reconnect with the camera off.** Drop and rejoin a practice call. Mute, camera and sharing states are shown before reentry and sharing needs new permission.
+- [x] **686. What Nia can see.** Compare a local movie window and Nia’s view side by side. Switching windows leaves a private tab out of her view.
+- [x] **687. Another person joins.** Pause the fictional share when the audience changes. Resume for the new audience or continue the call without sharing.
+- [x] **688. Help without taking over.** Nia shares her screen. Ask before pointing out a control and leave the final press to her.
+- [x] **689. A caption gets the time wrong.** Compare a caption with a typed correction. Confirm the intended time without needing to hear the call.
+- [x] **690. Reconnect with the camera off.** Drop and rejoin a practice call. Mute, camera and sharing states are shown before reentry and sharing needs new permission.
 
 ## Practice phone settings
 
 [practice-phone.js](../../../src/practice-phone.js) · [ui-practice-phone.js](../../../src/ui-practice-phone.js) · [ui-phone-apps.js](../../../src/ui-phone-apps.js) · [fix-it.js](../../../src/fix-it.js)
 
-- [ ] **691. An update moves a setting.** Compare old and new menu pictures and find the same setting by name. Only the simulated screen changes.
-- [ ] **692. A permission for one use.** Grant access to one pretend picture. A second selection needs its own decision and no real picker opens.
-- [ ] **693. A recovery option is gone.** An old phone is unavailable. Choose another fictional recovery method or leave the practice account locked without typing a code.
-- [ ] **694. A confirmation took too long.** Let a simulated change expire by choosing Later. A stale confirmation cannot overwrite a newer setting.
-- [ ] **695. Back out of an update.** Preview changes to text size and contrast before an update. Cancel restores both previous settings.
+- [x] **691. An update moves a setting.** Compare old and new menu pictures and find the same setting by name. Only the simulated screen changes.
+- [x] **692. A permission for one use.** Grant access to one pretend picture. A second selection needs its own decision and no real picker opens.
+- [x] **693. A recovery option is gone.** An old phone is unavailable. Choose another fictional recovery method or leave the practice account locked without typing a code.
+- [x] **694. A confirmation took too long.** Let a simulated change expire by choosing Later. A stale confirmation cannot overwrite a newer setting.
+- [x] **695. Back out of an update.** Preview changes to text size and contrast before an update. Cancel restores both previous settings.
 
 ## Photo sharing and lost phones
 
 [should-answer.js](../../../src/should-answer.js) · [sharing-circles.js](../../../src/sharing-circles.js) · [lost-phone.js](../../../src/lost-phone.js) · [ui-lost-phone.js](../../../src/ui-lost-phone.js)
 
-- [ ] **696. Ask everyone in the photo.** Two people answer differently. Leave out the person who declined or keep the photo private.
-- [ ] **697. A smaller audience later.** Change a pretend post from a group to a few friends. The explanation distinguishes earlier viewers from future access.
-- [ ] **698. A missing phone is my voice.** When the lost phone also holds communication tools, use a backup picture strip to describe it without speaking.
-- [ ] **699. Two identical phone cases.** Compare a second fictional identifying detail with lost property. A mismatch leaves the claim open without asking for a passcode.
-- [ ] **700. Found after I reported it.** Return to the earlier fictional report and mark the phone found. Separate unfinished follow-ups remain visible.
+- [x] **696. Ask everyone in the photo.** Two people answer differently. Leave out the person who declined or keep the photo private.
+- [x] **697. A smaller audience later.** Change a pretend post from a group to a few friends. The explanation distinguishes earlier viewers from future access.
+- [x] **698. A missing phone is my voice.** When the lost phone also holds communication tools, use a backup picture strip to describe it without speaking.
+- [x] **699. Two identical phone cases.** Compare a second fictional identifying detail with lost property. A mismatch leaves the claim open without asking for a passcode.
+- [x] **700. Found after I reported it.** Return to the earlier fictional report and mark the phone found. Separate unfinished follow-ups remain visible.
 
 ## Where to extend coverage
 

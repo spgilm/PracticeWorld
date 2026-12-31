@@ -553,15 +553,18 @@ function openJobSite(id) {
         );
         reply.focus();
       }),
-      note = el("p", shifts.has(x.id) ? "My availability: " + shifts.get(x.id) : "No time chosen.");
+      note = el("p", shifts.has(x.id) ? "My availability: " + shifts.get(x.id) : "No time chosen."),
+      both = S.table("The hours are different", [
+        ["Job listing", listed],
+        ["Invitation", difference]
+      ]);
+    // These cells hold words and not amounts, so they may go on to a second line.
+    both.classList.add("has-words");
     note.setAttribute("role", "status");
     page.replaceChildren(
       h,
       el("p", x.title + " at " + x.place),
-      S.table("The hours are different", [
-        ["Job listing", listed],
-        ["Invitation", difference]
-      ]),
+      both,
       authoredLineButton("Read aloud", () => "Job listing. " + listed + ". Invitation. " + difference + ". Which hours are right?"),
       ask,
       answer,

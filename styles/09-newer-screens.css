@@ -663,6 +663,8 @@ body.large .chapter-words{grid-column:1/3}
 .pay-table caption{padding:6px 0;font-weight:800;text-align:left}
 .pay-table :is(th,td){padding:10px;border-top:1px solid var(--look-line);text-align:left;font-weight:600}
 .pay-table td{text-align:right;white-space:nowrap}
+/* A table of words wraps between them, and a word is never cut in two on a small phone. */
+.pay-table.has-words :is(th,td){white-space:normal;overflow-wrap:break-word}
 .pay-table .is-less td{color:#8a2b1e}
 .pay-table .pay-total :is(th,td){border-top:3px solid var(--look-ink);font-size:1.12rem;font-weight:800}
 .paper-boxes{display:grid;gap:10px;margin:12px 0}
