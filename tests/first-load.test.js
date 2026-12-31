@@ -14,7 +14,7 @@ const modes=/const townScreens = \{([\s\S]*?)\};/.exec(read("src/app.js"))[1], t
 /** Calls that are right: each one runs only after its group has loaded. */
 const AFTER_LOADING={
   "src/app.js":[...town,"renderCommunicationLab","renderAdventure","renderLeisure","renderPersonal","renderCafePlay","renderMarketPlay","renderMyTools","renderAvatarEditor"],
-  "src/ui-cartoon.js":["decorateTown"], "src/ui-recreation.js":["fillQuietSpace"], "src/ui-day.js":["videoPicker","showStepVideo"], "src/deep-link.js":["showStaffAcademy"]
+  "src/ui-cartoon.js":["decorateTown"], "src/ui-recreation.js":["fillQuietSpace"], "src/ui-day.js":["videoPicker","showStepVideo"], "src/deep-link.js":["showStaffAcademy"], "src/ui-pages.js":["showFours"]
 };
 
 test("the first files call nothing that comes later, except through a door or after loading it",()=>{

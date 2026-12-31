@@ -235,9 +235,12 @@ function everythingPage(p) {
       wide: true
     })
   );
+  const help = button("Help with this page", () => openPageHelp(), "page-link page-help-door");
+  // Switch scanning starts with what is happening now.
+  help.dataset.secondaryScan = "true";
   p.append(
     ...[
-      button("Help with this page", () => openPageHelp(), "page-link page-help-door"),
+      help,
       townHero(),
       dayWorkspace.nowCard(),
       recentRow(),

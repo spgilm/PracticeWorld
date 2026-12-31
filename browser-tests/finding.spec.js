@@ -166,7 +166,7 @@ test("keep a picture still, look at the next order, and start a page fresh witho
   expect((await shown(page)).slice(0,2)).toEqual(["stories-out","elevator"]);
   // The usual pictures, for this visit only.
   box=await pageHelp(page); await named(box,"Change these pictures").click(); await named(box,"Usual pictures for this visit").click();
-  await expect(page.getByText("Usual pictures for this visit.")).toBeVisible();
+  await expect(page.locator("#screen .helper-line")).toContainText("Usual pictures for this visit.");
   expect((await shown(page)).slice(0,4)).toEqual(usual.slice(0,4));
   await named(page.locator("#screen"),"Use my order").click();
   expect((await shown(page)).slice(0,2)).toEqual(["stories-out","elevator"]);

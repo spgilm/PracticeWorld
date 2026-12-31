@@ -88,6 +88,8 @@ html .high-contrast-play .way-here.way-here.way-here{outline-color:#000!importan
 /* A menu button touches the edge of the screen, so its ring goes inside. */
 html .main-menu .way-here.way-here.way-here{outline-offset:-4px!important}
 body>.way-card{max-width:34rem;margin-inline:auto}
+/* Room under the page, so the card never hides the last buttons. */
+body:has(>.visit-card){padding-bottom:20rem}
 /* Help with this page. */
 :is(.page-tile,.fours-row button,[data-page=all]>*)[hidden]{display:none!important}
 .fours-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px;margin:0 0 14px}
