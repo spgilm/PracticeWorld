@@ -239,7 +239,7 @@ function openJobTasks(taskId) {
                 const id = bag.pop();
                 held = null;
                 draw();
-                tell(of(id)[1] + " is back on the counter.");
+                tell("Back on the counter. " + of(id)[1] + ".");
                 items.querySelector("button").focus();
               })
             );
@@ -272,7 +272,7 @@ function openJobTasks(taskId) {
         two.querySelectorAll("button").forEach(b => (b.disabled = true));
         done("Nothing is squashed. The customer says thank you!");
       } else {
-        tell(name + " is in " + (replacement === i ? "the customer’s bag" : bagName(i).toLowerCase()) + ".");
+        tell((replacement === i ? "In the customer’s bag" : "In " + bagName(i).toLowerCase()) + ". " + name + ".");
         items.querySelector("button").focus();
       }
     }

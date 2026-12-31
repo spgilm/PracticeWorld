@@ -225,7 +225,7 @@ function openWorkWeek() {
 
 /** Follow one pay line back to just the shifts it includes. The table stays available above it. */
 function payBreakdown(lines) {
-  const group = el("div"),
+  const group = el("div", undefined, "pay-breakdown"),
     names = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
   for (const [name, minutes, amount] of lines) {
     if (!minutes.some(Boolean)) continue;

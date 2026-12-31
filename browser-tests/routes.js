@@ -37,7 +37,7 @@ const DEEP={
   "pay-clock-out":[["openPayBasics","week"],".time-card summary","Ask payroll to check"],
   "pay-change":[["openPayBasics","week"],".time-card summary","Look at the backup clock","Edit Wednesday’s clock-out","Use 1 PM"],
   "pay-extra":[["openPayBasics","week"],"Compare a Saturday shift"],
-  "pay-trace":[["openPayBasics","week"],"A week with overtime","details:nth-of-type(2) summary"],
+  "pay-trace":[["openPayBasics","week"],"[data-value=over]",".pay-breakdown details:nth-of-type(2) summary"],
   "shift-priority":[["openFirstShift",3]],
   "shift-section":[["openFirstShift",3],".hobby-keys summary","[data-action=check]","[data-action=accept]","[data-action=swept]","[data-action=fill]"],
   "shift-label":[["openFirstShift",4]],
