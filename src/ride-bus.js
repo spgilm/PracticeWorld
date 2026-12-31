@@ -20,6 +20,13 @@ const rideBus = (() => {
     if (trip.changes) return { round, step: "moved", bus: "7", toward: "bank", index, missed: false, wheels, roomy: !wheels };
     return { round, step: "stop", bus: trip.first, index, missed: false, wheels };
   }
+  /** One part of the first ride, for the picture steps of My day (716): getting on at the stop, or getting off at the goal. */
+  function startAt(part, wheels = false) {
+    const from = start(0, wheels),
+      { route, to } = trips[0];
+    if (part !== "off") return from;
+    return { ...from, bus: route, step: "ride", position: wheels ? "usual" : "seat", index: network.routes[route].stops.indexOf(to) - 1 };
+  }
   /** All stop names and route numbers use the same data as the trip planner. */
   function view(state) {
     const { round, index, bus, step, missed, wheels } = state,
@@ -128,6 +135,6 @@ const rideBus = (() => {
     if (step === "done" && id === "next") return { state: start((round + 1) % trips.length, state.wheels) };
     return stay(words);
   }
-  return { start, view, choose, trips };
+  return { start, startAt, view, choose, trips };
 })();
 if (typeof module === "object" && module.exports) module.exports = rideBus;

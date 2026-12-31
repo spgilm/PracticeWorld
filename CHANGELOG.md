@@ -4,6 +4,12 @@ The short version for visitors is the [What's new](https://practiceworld.onrende
 
 ## December 30, 2026
 
+- **My day when plans change.** Press Just for today to do something else, leave something out, pick one of two or leave open time. Tomorrow is as usual. Try another order before you use it, keep a break where it is, or plan tomorrow.
+
+- **More help with a step.** Look at what comes next, do a part again, keep your place, use your own short words or ask about the step. Practice only getting on or off the bus, and come back to the same step.
+
+- **Later is for today.** It used to change the order of every day after.
+
 - **Join a group.** Watch the whole game, deal once, invite someone for a quiet chat or welcome a newcomer. Try moving closer and farther away while Kofi stays in place.
 
 - **Keeping in touch.** Pick a leaving time, work out two visits with travel in between or leave a reply until later. Friends can remember someone in different ways.

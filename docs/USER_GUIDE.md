@@ -71,10 +71,13 @@ A plan for your day in pictures.
 
 - **Schedule** shows everything. **First, then** shows two things. **One at a time** shows just the one for now.
 - **Show steps** goes through an activity one picture at a time. You can use your own photo or a short video for a step.
-- **Done** ticks it off. **Later** moves it down. **Practice this** opens practice for it.
-- **Change my day** is where you add, move or take off activities.
+- **Done** ticks it off. **Later** moves it to the end of today. Tomorrow it is back in its place. **Practice this** opens practice for it.
+- **Change my day** is where you add, move or take off activities for every day.
+- **Just for today** changes one day: do something else, leave something out, pick one of two, or leave open time. Under See more: a break that stays, another order, and a plan for tomorrow. My day shows what is different, with a way back.
 
 Under **See more**, an activity for later has **Later** and **Practice this**.
+
+In the steps, **More help with this step** can show what comes next, ask someone for help, do a part again, keep your place, practice, or use your own short words.
 
 **My tools** has quick helpers: yes and no, what hurts, how I feel, I'm stuck, a break timer and things about me.
 

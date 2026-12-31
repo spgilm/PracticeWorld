@@ -108,6 +108,8 @@ const practiceDoors = (() => {
       "openAIPartner"
     ],
     tools: ["openMyTools"],
+    dayPlan: ["openDayChanges"],
+    staffNotes: ["openStaffNotes"],
     living: ["openRecipes", "openChores", "openGroceryTrip", "openMedRoutine", "openTimeSkills", "openMoney2"],
     supporter: ["openGoals", "openSupporterView"],
     supporterCorner: ["openSupporterCorner"],

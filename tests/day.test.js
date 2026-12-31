@@ -2,7 +2,7 @@
 /** My day: the starter routine, the activity library, Later, Done and Undo, and First/Then. */
 const test=require("node:test");
 const assert=require("node:assert/strict");
-const kit=require("../src/day.js");
+const kit=require("../src/day.js"), notes=require("../src/staff-notes.js");
 /** The names of the activities, in order. */
 const ids=rows=>rows.map(row=>row.id);
 const day1=new Date(2026,11,19,9,0), day2=new Date(2026,11,20,7,30);
@@ -53,19 +53,19 @@ test("First/Then and next unfinished preview retain both AccessFlow policies",()
   }
 });
 test("training validates every answer and supports retry",()=>{
-  assert.throws(()=>kit.grade([1,2]));
-  assert.throws(()=>kit.grade([1,2,3]));
-  assert.deepEqual(kit.grade([1,2,1]),{correct:2,total:3,passed:false});
-  assert.deepEqual(kit.grade([1,2,0]),{correct:3,total:3,passed:true});
+  assert.throws(()=>notes.grade([1,2]));
+  assert.throws(()=>notes.grade([1,2,3]));
+  assert.deepEqual(notes.grade([1,2,1]),{correct:2,total:3,passed:false});
+  assert.deepEqual(notes.grade([1,2,0]),{correct:3,total:3,passed:true});
 });
 test("practice records are immutable and source-specific",()=>{
   const time=new Date(0);
-  const note=kit.record(0,1,time);
+  const note=notes.record(0,1,time);
   assert.ok(Object.isFrozen(note));
   assert.equal(note.recordedAt,time.toISOString());
   assert.equal(note.source,"Member report");
-  assert.notEqual(note.text,kit.record(1,1,time).text);
-  assert.throws(()=>kit.record(0,"private text",time));
+  assert.notEqual(note.text,notes.record(1,1,time).text);
+  assert.throws(()=>notes.record(0,"private text",time));
 });
 test("reordering keeps existing completion and handles stale references",()=>{
   const rows=Object.freeze(kit.change(kit.initial(),"breakfast","toggle").map(Object.freeze));
@@ -160,10 +160,10 @@ test("unreadable or edited saved days never crash and drop only the bad entries"
 
 test("sensory examples retain source and reject out-of-range or coerced event IDs",()=>{
   const time=new Date();
-  assert.equal(kit.record(0,3,time).text,"Alex asked for headphones.");
-  assert.equal(kit.record(1,2,time).text,"Alex put on headphones.");
-  for(const id of [-1,4,"2",null,1.5]) assert.throws(()=>kit.record(0,id,time));
-  assert.throws(()=>kit.record(2,0,time));
+  assert.equal(notes.record(0,3,time).text,"Alex asked for headphones.");
+  assert.equal(notes.record(1,2,time).text,"Alex put on headphones.");
+  for(const id of [-1,4,"2",null,1.5]) assert.throws(()=>notes.record(0,id,time));
+  assert.throws(()=>notes.record(2,0,time));
 });
 
 test("lessons have two distinct choices, explanatory feedback and verified source keys",()=>{

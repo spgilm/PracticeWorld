@@ -57,7 +57,14 @@ const DEEP={
   "street-way":[["openStreet","park"],".street-help summary","Turn around","Practice a closed sidewalk"],
   "map-closer":[["openTownMap"],'.map-looks [data-value="top-left"]'], "map-key":[["openTownMap"],'.map-looks [data-value="health"]'], "map-friend":[["openTownMap"],"Meet a friend"],
   "room-try":[["openApartment","living"],"Evening",".room-edit summary","Try a new look first"], "room-tour":[["openApartment","kitchen"],"Tell me about my rooms"],
-  "event-quiet":[["openTownEvent","market"],"Quiet hour"], "event-rain":[["openTownEvent","movie"],"Rain"]
+  "event-quiet":[["openTownEvent","market"],"Quiet hour"], "event-rain":[["openTownEvent","movie"],"Rain"],
+  "day-today":[["openMyDay"],"Just for today"], "day-instead":[["openMyDay"],"Just for today","Do something else","Do laundry"],
+  "day-order":[["openMyDay"],"Just for today",".vs-group summary","Change the order",'[aria-label="Lunch earlier"]','[aria-label="Lunch earlier"]','[aria-label="Do laundry later"]',"See what changes"],
+  "day-one-change":[["openMyDay"],"Just for today",".vs-group summary","Change the order",'[aria-label="Lunch earlier"]','[aria-label="Lunch earlier"]','[aria-label="Do laundry later"]',"See what changes","Look at one at a time"],
+  "day-tomorrow":[["openMyDay"],"Just for today",".vs-group summary","Plan tomorrow",'[aria-label="Leave out Lunch"]'],
+  "step-help":[["openSteps","bus"],".step-help summary","What comes next?"], "step-ask":[["openSteps","laundry"],".step-help summary","Ask about this step"],
+  "step-again":[["openSteps","bus"],".step-help summary","Do a part again","2. Walk to the bus stop"], "step-bus":[["openSteps","bus"],".step-help summary","Practice this"],
+  "day-changed":[["openMyDay"],"Just for today","Leave open time","Get dressed","Change something else","Pick one of two","Free time","Read or listen to a book","Change something else","Not today","Do laundry","Change something else","Do something else","Take the bus","Go for a walk","Done"]
 };
 /** The Account window asks which ways to sign in are on. Answering here keeps it the same every time, with no wait. */
 const sameAccount=page=>page.route("**/auth/v1/settings",r=>r.fulfill({json:{external:{anonymous_users:true,google:false,email:true}}}));
@@ -122,8 +129,10 @@ async function open(page,route){
         }
       }
       else if(kind==="deep"){
-        const [[fn,...args],...presses]=deep[id], top=()=>[...document.querySelectorAll("dialog[open]")].pop();
-        await (fn==="showStaff"?dayWorkspace.showStaff:window[fn])(...args);
+        const [[fn,...args],...presses]=deep[id], top=()=>[...document.querySelectorAll("dialog[open]")].pop()||document.getElementById("screen");
+        // My day and its steps are pages, and what they can do when plans change comes a moment later.
+        if(/^open(MyDay|Steps)$/.test(fn)) await practiceDoors.load("dayPlan");
+        await (dayWorkspace[fn]||window[fn])(...args);
         for(const press of presses){
           await new Promise(done=>setTimeout(done,150));
           (/^[.[]/.test(press)?top().querySelector(press):[...top().querySelectorAll("button")].find(b=>b.textContent.trim().endsWith(press))).click();

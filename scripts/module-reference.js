@@ -80,6 +80,8 @@ const GROUPS = {
   travel: "Travel training",
   practice: "Money, my meeting and feelings",
   stepVideo: "Videos on a step",
+  dayPlan: "My day when plans change",
+  staffNotes: "The Staff practice page",
   setup: "Setting up, backups and what is saved",
   tour: "The tour of the app",
   visit: "The guided visit for employers",

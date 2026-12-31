@@ -9,7 +9,7 @@ This is a portfolio project with made-up examples. Don't put real names, health 
 | What | When | What goes |
 | --- | --- | --- |
 | **Nothing** | By default | The site's own files are downloaded. Voices, translations and photos come from jsDelivr |
-| **Sync** | Someone signs in and turns on "Keep my stuff on my other devices" | My day, display settings, stickers, goals, academy progress and the resume of the player in use. At most 100 KB |
+| **Sync** | Someone signs in and turns on "Keep my stuff on my other devices" | My day (with the activities and short words someone wrote for it), display settings, stickers, goals, academy progress and the resume of the player in use. At most 100 KB |
 | **Photo copies** | They also turn on "Also save my photos". Not for guests | The photos on My day steps, made smaller, in a folder only that account can open. At most 20 MB |
 | **Visit counts** | Once a visit, unless Do Not Track or "Don't count my visits" is on | The names of the parts that were opened, from a fixed list. No name, cookie or address |
 | **A link someone makes** | They share a story, comic, course list or setup | What is in the link. It sits after the `#`, which browsers don't send to the server |

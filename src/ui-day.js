@@ -1,25 +1,25 @@
 /** My day: AccessFlow's visual schedule — Now/Next, First/Then and one-step-at-a-time picture steps.
- * Owns the per-profile day, its browser storage and all schedule rendering. The shared `open` dialog
- * helper and Staff practice are also used by lessons, shared AAC and Quiet space. */
+ * Owns the per-profile day, its browser storage and the schedule on the page. The shared `open` dialog helper is used by
+ * almost every window. This file is part of the first download. What only My day needs comes with the page itself, in the
+ * group "dayPlan": the editing tools (ui-day-edit.js), Just for today (ui-day-changes.js) and the help with a step
+ * (ui-day-steps.js). They draw into the places this file leaves for them, and reach the day through `desk`. */
 const dayWorkspace = (() => {
   "use strict";
   const kit = globalThis.dayKit;
   const symbols = globalThis.symbolKit;
   const profiles = ["Sun", "Moon", "Star"];
   const days = new Map();
-  const openGroups = new Set();
   let active = profiles[0],
     editing = false,
     stepping = null,
     storageNote = "";
   const NO_STORAGE = "Browser storage is unavailable here. Changes last until you close this page.";
   const storageKey = () => "practiceworld.myday.v2." + active;
-  const starter = () => ({ rows: kit.initial(), removed: [], view: "full", custom: [] });
 
   /** Load the active profile once per page visit; unreadable data falls back to the starter day. */
   function currentDay() {
     if (!days.has(active)) {
-      let day = starter();
+      let day = kit.newDay();
       try {
         const raw = localStorage.getItem(storageKey());
         if (raw !== null) day = kit.restorePlan(raw, new Date());
@@ -30,7 +30,7 @@ const dayWorkspace = (() => {
     }
     return days.get(active);
   }
-  /** Save after every change. Only ids, done marks, the view and person-made activities are stored. */
+  /** Save after every change. savePlan says what is stored. */
   function persist() {
     try {
       localStorage.setItem(storageKey(), kit.savePlan(currentDay(), new Date()));
@@ -39,10 +39,31 @@ const dayWorkspace = (() => {
       storageNote = NO_STORAGE;
     }
   }
-  /** Changes today's activities and saves them. */
-  function update(rows) {
-    currentDay().rows = rows;
+  /** Changes parts of the day, such as its rows, and saves it. */
+  function update(parts) {
+    Object.assign(currentDay(), parts);
     persist();
+  }
+  /** Adds an activity to every day or takes it off: from today, and from the usual day when today is different. */
+  function include(id, on) {
+    const day = currentDay();
+    update({
+      ...kit.includeActivity(day.rows, day.removed, id, on, day.custom),
+      ...(day.usual ? { usual: kit.includeActivity(day.usual, [], id, on, day.custom).rows } : {}),
+      aside: day.aside.filter(a => a.row.id !== id)
+    });
+  }
+  /**
+   * Runs `draw` with the rest of My day (window.dayPlan), now or as soon as its files are here. `spot` is where it draws.
+   * When the page was drawn again in the meantime, the old spot is gone and nothing happens. Without the files, the day,
+   * its steps, Done and Later still work.
+   */
+  function withPlan(spot, draw) {
+    if (globalThis.dayPlan) return draw(dayPlan);
+    practiceLoader
+      .loadGroup("dayPlan")
+      .then(() => spot.isConnected && draw(dayPlan))
+      .catch(() => {});
   }
   const nextUp = () => kit.getFirstThenActivities(currentDay().rows, { nextIncomplete: true }).first;
   const say = text => globalThis.practiceAudio?.readText(text);
@@ -107,11 +128,12 @@ const dayWorkspace = (() => {
     card.setAttribute("aria-label", "Now and next");
     card.append(el("p", "Now", "vs-badge"));
     if (first) {
-      const main = button("Show steps for " + first.label, () => openSteps(first.id), "vs-now-main");
+      const main = button("Show steps for " + first.label, () => openSteps(first.id), "vs-now-main"),
+        hint = first.kind ? "Pick one" : "Show steps";
       const text = el("span", undefined, "vs-now-text");
-      text.append(el("strong", first.label), el("span", "Show steps", "vs-hint"));
+      text.append(el("strong", first.label), el("span", hint, "vs-hint"));
       main.replaceChildren(activityPicture(first, "vs-pic-xl"), text);
-      main.setAttribute("aria-label", first.label + ": Show steps");
+      main.setAttribute("aria-label", first.label + ": " + hint);
       card.append(main);
     } else {
       card.append(el("p", allDone ? "All done for today." : "Nothing planned yet.", "vs-empty"));
@@ -138,23 +160,30 @@ const dayWorkspace = (() => {
   /** Now and Next in one button, for the top of Home. It opens the picture steps. My day has the rest. */
   function nowStrip() {
     const { first, then, allDone } = kit.getFirstThenActivities(currentDay().rows, { nextIncomplete: true }),
-      card = el("section", undefined, "now-strip"),
-      words = el("span", undefined, "now-strip-text");
+      card = el("section", undefined, "now-strip");
     card.setAttribute("aria-label", "Now and next");
     if (!first) {
       const plan = button(allDone ? "All done for today" : "Plan my day", openMyDay, "now-strip-main");
       card.append(plan);
       return card;
     }
-    const main = button(first.label, () => openSteps(first.id), "now-strip-main");
+    // In open time, Home doesn't tell anyone what to do. What comes after it is there to see.
+    const open = kit.openNow(currentDay().rows);
+    if (open) return nowStripOf(card, open, first, "", openMyDay, "Open My day.");
     // Until someone makes the day their own, it says so. Nobody should wonder why the app tells them to get dressed.
     const example = kit.isExample(currentDay());
-    words.append(el("span", "Now", "vs-badge vs-badge-small"), el("strong", first.label));
-    if (then) words.append(el("span", (example ? "Example. " : "") + "Next: " + then.label, "now-strip-next"));
-    main.replaceChildren(activityPicture(first, "now-strip-pic"), words);
+    return nowStripOf(card, first, then, example ? "Example" : "", () => openSteps(first.id), first.kind ? "Pick one." : "Show steps.");
+  }
+  /** Fills the strip: what is now, what comes next, and what a press does. */
+  function nowStripOf(card, now, then, example, run, does) {
+    const main = button(now.label, run, "now-strip-main"),
+      words = el("span", undefined, "now-strip-text");
+    words.append(el("span", "Now", "vs-badge vs-badge-small"), el("strong", now.label));
+    if (then) words.append(el("span", (example && example + ". ") + "Next: " + then.label, "now-strip-next"));
+    main.replaceChildren(activityPicture(now, "now-strip-pic"), words);
     main.setAttribute(
       "aria-label",
-      (example ? "Example day. " : "") + "Now: " + first.label + ". Show steps." + (then ? " Next: " + then.label + "." : "")
+      (example && example + " day. ") + "Now: " + now.label + ". " + does + (then ? " Next: " + then.label + "." : "")
     );
     card.append(main);
     return card;
@@ -168,8 +197,14 @@ const dayWorkspace = (() => {
     render();
     focusTitle();
   }
-  /** Opens the steps of one activity, from the first step. */
+  /** Opens the steps of one activity, from the first step. A choice between two has no steps: that one waits on My day. */
   function openSteps(id) {
+    const { rows } = currentDay(),
+      at = rows.findIndex(row => row.id === id);
+    if (rows[at]?.kind) return openMyDay();
+    // Open time before this activity is over once it begins.
+    if (rows.slice(0, at).some(row => row.kind === "gap" && !row.over))
+      update({ rows: rows.map((row, i) => (i < at && row.kind === "gap" ? { ...row, over: true } : row)) });
     stepping = { id, index: 0, finished: false, all: false };
     mode = "my-day";
     render();
@@ -185,6 +220,8 @@ const dayWorkspace = (() => {
     const note = day.warning || storageNote;
     if (note) p.append(el("p", note, "vs-warning"));
     if (kit.isExample(day)) p.append(el("p", "This is an example. “Change my day” makes it yours.", "vs-note day-example"));
+    const top = el("div", undefined, "day-top"),
+      edit = el("div", undefined, "day-edit");
     const list = el("div", undefined, "vs-list");
     const views = pageChoices(
       "Schedule view",
@@ -204,31 +241,43 @@ const dayWorkspace = (() => {
       }
     );
     views.classList.add("vs-views");
-    const edit = button(
+    const change = button(
       "Change my day",
       /** Starts or stops changing the day. */
       () => {
         editing = !editing;
         renderMyDay();
         document.querySelector(".vs-edit-toggle").focus();
-        announce(editing ? "Changing my day. Add, remove or move activities." : "Finished changing my day.");
+        announce(editing ? "Changing my day, for every day. Add, remove or move activities." : "Finished changing my day.");
       },
       "vs-edit-toggle"
     );
-    edit.setAttribute("aria-pressed", String(editing));
-    edit.dataset.setup = "true";
+    change.setAttribute("aria-pressed", String(editing));
+    change.dataset.setup = "true";
     p.append(
+      top,
       views,
       list,
-      edit,
+      button("Just for today", () => openDayChanges(), "vs-open day-today"),
+      change,
       button("My tools", () => openMyTools(), "vs-open vs-tools-link"),
       button("Print my day", printDay, "vs-open vs-print")
     );
-    if (editing) p.append(editTools());
+    if (editing) p.append(edit);
+    withPlan(top, plan => {
+      plan.page(top, editing && edit);
+      plan.list(list, editing);
+    });
   }
 
   /** Draws today's activities in order, or a note that nothing is planned yet. */
   function drawList(list) {
+    fillList(list);
+    // The first time, the page isn't complete yet. renderMyDay adds the rest when it is.
+    if (list.isConnected) withPlan(list, plan => plan.list(list, editing));
+  }
+  /** The cards of the view that is chosen. */
+  function fillList(list) {
     const { rows, view } = currentDay();
     list.replaceChildren();
     if (!rows.length) {
@@ -242,8 +291,11 @@ const dayWorkspace = (() => {
         list.append(el("p", "All done for today. Choose Schedule to undo anything.", "vs-empty"));
         return;
       }
-      list.append(activityCard(first, focus ? "Now" : "First"));
-      if (then) list.append(activityCard(then, focus ? "Next" : "Then"));
+      // In open time, that is what is now, and the next activity can wait.
+      const open = kit.openNow(rows),
+        [one, two] = open ? [open, first] : [first, then];
+      list.append(activityCard(one, focus ? "Now" : "First"));
+      if (two) list.append(activityCard(two, focus ? "Next" : "Then"));
       return;
     }
     // A card for each activity.
@@ -265,9 +317,17 @@ const dayWorkspace = (() => {
     if (prefix) heading.append(el("span", prefix, "vs-badge vs-badge-small"), document.createTextNode(" "));
     heading.append(document.createTextNode(row.label));
     const text = el("div", undefined, "vs-card-text");
-    text.append(heading, el("p", row.completed ? "Done" : row.steps.length + " steps", "vs-meta"));
+    const about = { gap: "Nothing is planned here.", choice: "Pick one. The other one can wait." }[row.kind];
+    text.append(heading, el("p", about || (row.completed ? "Done" : row.steps.length + " steps"), "vs-meta"));
     const head = el("div", undefined, "vs-card-head");
     head.append(activityPicture(row, "vs-pic-lg"), text);
+    // Open time and a choice have no steps and no Done. dayPlan.list adds their own buttons.
+    if (row.kind) {
+      card.dataset.kind = row.kind;
+      card.classList.remove("is-done");
+      card.append(head);
+      return card;
+    }
     const actions = el("div", undefined, "vs-actions");
     /** Ties a button to the activity's name, so a screen reader says which activity it is for. */
     const describe = b => {
@@ -279,7 +339,8 @@ const dayWorkspace = (() => {
       describe(button(row.completed ? "Undo" : "Done", () => act(row, "toggle"), "vs-done"))
     );
     const extra = [];
-    if (!row.completed && row !== day.rows.at(-1)) extra.push(describe(button("Later", () => act(row, "later"))));
+    if (!row.completed && row !== day.rows.at(-1) && !day.keep.includes(row.id))
+      extra.push(describe(button("Later", () => act(row, "later"))));
     if (row.practice) extra.push(describe(button("Practice this", () => launchPractice(row.practice))));
     card.append(head, actions);
     // The activity for now shows everything it can do. The others keep two buttons, and the rest waits under See more.
@@ -318,26 +379,30 @@ const dayWorkspace = (() => {
   /** Done/Undo and Later. Completion only ever changes here or at the end of the steps. */
   function act(row, command) {
     const day = currentDay();
-    update(kit.change(day.rows, row.id, command));
+    // Later is for today. Tomorrow the activity is back in its usual place.
+    update({ rows: kit.change(day.rows, row.id, command), ...(command === "later" ? { usual: day.usual || day.rows } : {}) });
     const updated = day.rows.find(item => item.id === row.id);
     renderMyDay();
     const card = cardFor(row.id);
     const target = (command === "toggle" && card?.querySelector(".vs-done")) || document.querySelector(".vs-list button");
     (target || document.getElementById("screen-title")).focus();
-    const next = nextUp();
     announce(
-      row.label +
-        (command === "later"
-          ? " moved to later."
-          : updated.completed
-            ? " done." + (next ? " Now: " + next.label + "." : " All done for today.")
-            : " is not done yet.")
+      row.label + (command === "later" ? " moved to later today." : updated.completed ? " done." + nowWords() : " is not done yet.")
     );
+  }
+  /** What is now, to say after something is done: the next activity, open time before it, or nothing more. */
+  function nowWords() {
+    const next = nextUp(),
+      open = kit.openNow(currentDay().rows);
+    if (!next) return " All done for today.";
+    return open ? " Now there’s open time. After that: " + next.label + "." : " Now: " + next.label + ".";
   }
   /** Moves an activity up or down the day and keeps focus on it. */
   function move(row, step) {
-    const day = currentDay();
-    update(kit.moveActivity(day.rows, row.id, step));
+    const day = currentDay(),
+      rows = kit.moveActivity(day.rows, row.id, step);
+    // For every day: the usual day follows when today has another order.
+    update({ rows, ...(day.usual ? { usual: kit.placeLike(day.usual, rows, row.id) } : {}) });
     renderMyDay();
     const card = cardFor(row.id);
     (card?.querySelector('[data-step="' + step + '"]:enabled') || card?.querySelector(".vs-edit-actions button:enabled"))?.focus();
@@ -345,207 +410,11 @@ const dayWorkspace = (() => {
   }
   /** Takes an activity off today. It stays in the library to add back. */
   function removeActivity(row) {
-    const day = currentDay();
-    Object.assign(day, kit.includeActivity(day.rows, day.removed, row.id, false, day.custom));
-    persist();
+    include(row.id, false);
     renderMyDay();
     document.querySelector(".vs-edit-toggle").focus();
     announce(row.label + " removed from My day. You can add it again below.");
   }
-  /** Puts a library activity back on today and keeps its group open in the list. */
-  function addActivity(id, group) {
-    const day = currentDay();
-    Object.assign(day, kit.includeActivity(day.rows, day.removed, id, true, day.custom));
-    persist();
-    openGroups.add(group);
-    renderMyDay();
-    document.querySelector('.vs-group[data-group="' + group + '"] summary')?.focus();
-    announce(kit.find(id, day.custom).label + " added to the end of My day.");
-  }
-  /** Deletes a custom activity from today, with a way to undo it. */
-  function deleteCustom(item) {
-    const day = currentDay(),
-      old = { rows: day.rows, removed: day.removed, custom: day.custom };
-    day.rows = day.rows.filter(row => row.id !== item.id);
-    day.removed = day.removed.filter(row => row.id !== item.id);
-    day.custom = day.custom.filter(other => other.id !== item.id);
-    persist();
-    renderMyDay();
-    document.querySelector(".vs-edit-toggle").focus();
-    /** Puts the activity back. */
-    undoNote(item.label + " was deleted.", () => {
-      Object.assign(currentDay(), old);
-      persist();
-      renderMyDay();
-    });
-  }
-
-  /** A picture menu for a custom activity or step. */
-  function pictureSelect(text) {
-    const label = el("label", text, "vs-field");
-    const select = el("select");
-    // Each picture, as a choice in the menu.
-    for (const [emoji, name] of kit.pictures) {
-      const option = el("option", emoji + " " + name);
-      option.value = emoji;
-      select.append(option);
-    }
-    label.append(select);
-    return { label, select };
-  }
-
-  /** Editing tools: schedule profile, activity library by group, make my own and start fresh. */
-  function editTools() {
-    const day = currentDay();
-    const box = el("section", undefined, "vs-edit");
-    box.dataset.setup = "true";
-    box.setAttribute("aria-label", "Change my day tools");
-    const profile = el("label", "Schedule for", "vs-field");
-    const select = el("select");
-    // Each person's schedule on this device, as a choice in the menu.
-    for (const name of profiles) select.append(el("option", name));
-    select.value = active;
-    /** Shows another person's schedule. */
-    select.onchange = () => {
-      switchPracticeBoard(active, select.value);
-      active = select.value;
-      renderMyDay();
-      document.querySelector(".vs-edit select")?.focus();
-      announce(active + " schedule selected.");
-    };
-    profile.append(select);
-    box.append(
-      el("h3", "Change my day"),
-      profile,
-      el(
-        "p",
-        "Each schedule has its own activities and communication board. It is saved in this browser, and anyone using this browser can open it.",
-        "vs-note"
-      ),
-      el("h3", "Add an activity")
-    );
-    // A part for each group of activities, my own last.
-    for (const [group, title] of [...kit.groups, ["mine", "My own activities"]]) {
-      const items = group === "mine" ? day.custom : kit.library.filter(item => item.group === group);
-      if (!items.length) continue;
-      const details = el("details", undefined, "vs-group");
-      details.dataset.group = group;
-      details.open = openGroups.has(group);
-      details.addEventListener("toggle", () => (details.open ? openGroups.add(group) : openGroups.delete(group)));
-      details.append(el("summary", title + " · " + items.length));
-      const grid = el("div", undefined, "vs-library");
-      // Each activity in the group, with Add, or Added if it is already on the day.
-      for (const item of items) {
-        const line = el("div", undefined, "vs-library-item");
-        const added = day.rows.some(row => row.id === item.id);
-        const add = button(added ? "Added" : "Add", () => addActivity(item.id, group));
-        add.setAttribute("aria-label", (added ? "Added " : "Add ") + item.label);
-        add.disabled = added;
-        line.append(activityPicture(item), el("span", item.label, "vs-library-label"), add);
-        if (group === "mine") {
-          const remove = button("Delete", () => deleteCustom(item));
-          remove.setAttribute("aria-label", "Delete " + item.label);
-          line.append(remove);
-        }
-        grid.append(line);
-      }
-      details.append(grid);
-      box.append(details);
-    }
-    box.append(makeForm());
-    /** Asks first before starting fresh. */
-    const reset = button("Start fresh", () => {
-      reset.hidden = true;
-      confirm.hidden = false;
-      confirm.querySelector("button").focus();
-    });
-    const confirm = el("div", undefined, "vs-confirm");
-    confirm.hidden = true;
-    confirm.setAttribute("role", "group");
-    confirm.setAttribute("aria-label", "Start fresh");
-    confirm.append(
-      el("p", "This deletes your own activities and goes back to the starter day.", "vs-note"),
-      button(
-        "Yes, start fresh",
-        /** Goes back to the starter day. */
-        () => {
-          days.set(active, starter());
-          persist();
-          editing = false;
-          renderMyDay();
-          focusTitle();
-          announce("Starter day restored.");
-        },
-        "vs-primary"
-      ),
-      /** Keeps the day as it is. */
-      button("Cancel", () => {
-        confirm.hidden = true;
-        reset.hidden = false;
-        reset.focus();
-      })
-    );
-    box.append(reset, confirm);
-    return box;
-  }
-
-  /** Make my own: a short name, a picture and up to eight picture steps. */
-  function makeForm() {
-    const form = el("form", undefined, "vs-make");
-    form.setAttribute("aria-label", "Make my own activity");
-    const name = el("input");
-    name.maxLength = 40;
-    name.autocomplete = "off";
-    const nameLabel = el("label", "Activity name", "vs-field");
-    nameLabel.append(name);
-    const art = pictureSelect("Activity picture");
-    const steps = el("ol", undefined, "vs-make-steps");
-    const more = button("Add another step", () => addStep()?.focus());
-    /** Adds a box for one more step. Returns null when there are already eight. */
-    function addStep() {
-      if (steps.children.length >= 8) return null;
-      const n = steps.children.length + 1;
-      const item = el("li");
-      const input = el("input");
-      input.maxLength = 40;
-      input.autocomplete = "off";
-      const label = el("label", "Step " + n, "vs-field");
-      label.append(input);
-      item.append(label, pictureSelect("Step " + n + " picture").label);
-      steps.append(item);
-      more.disabled = steps.children.length >= 8;
-      return input;
-    }
-    // Three empty steps to begin with.
-    for (let i = 0; i < 3; i++) addStep();
-    const save = el("button", "Save my activity", "vs-primary");
-    save.type = "submit";
-    const feedback = el("p", undefined, "vs-note");
-    feedback.setAttribute("role", "status");
-    form.append(el("h3", "Make my own activity"), nameLabel, art.label, steps, more, save, feedback);
-    /** Makes my own activity from the name, picture and steps filled in, and adds it to the end of the day. */
-    form.addEventListener("submit", event => {
-      event.preventDefault();
-      const day = currentDay();
-      const chosen = [...steps.children]
-        .map(item => ({ label: item.querySelector("input").value, emoji: item.querySelector("select").value }))
-        .filter(step => step.label.trim());
-      try {
-        const item = kit.makeCustom(name.value, art.select.value, chosen, day.custom);
-        day.custom = [...day.custom, item];
-        Object.assign(day, kit.includeActivity(day.rows, day.removed, item.id, true, day.custom));
-        persist();
-        openGroups.add("mine");
-        renderMyDay();
-        cardFor(item.id)?.querySelector("button")?.focus();
-        announce(item.label + " added to the end of My day.");
-      } catch (error) {
-        feedback.textContent = error.message;
-      }
-    });
-    return form;
-  }
-
   /** One step at a time with a large picture. Finishing the steps offers, but never forces, Done. */
   /** Paper copies: the day as a checklist with pictures, and one card per step. */
   function printDay() {
@@ -553,7 +422,9 @@ const dayWorkspace = (() => {
     // Each activity, with its picture and a box to tick on paper.
     for (const row of currentDay().rows) {
       const li = el("li");
-      li.append(activityPicture(row), el("span", row.label), el("span", undefined, "print-box"));
+      li.append(activityPicture(row), el("span", row.label));
+      // Open time has nothing to tick.
+      if (row.kind !== "gap") li.append(el("span", undefined, "print-box"));
       list.append(li);
     }
     printSheet("My day", [list]);
@@ -573,38 +444,42 @@ const dayWorkspace = (() => {
   /** Steps one at a time for an activity: the picture, the step, next and back, and done at the end. */
   function renderSteps() {
     const day = currentDay();
-    const row = day.rows.find(item => item.id === stepping.id);
+    const row = day.rows.find(item => item.id === stepping.id && !item.kind);
     if (!row) {
       stepping = null;
       return renderMyDay();
     }
     const at = kit.stepAt(row, stepping.index);
     stepping.index = at.index;
+    // Two steps can go in either order (712): `order` says which step is shown where. Photos and words stay with their step.
+    const real = stepping.order?.[at.index] ?? at.index,
+      step = row.steps[real],
+      slot = "step:" + row.id + ":" + real,
+      words = (!stepping.full && day.cues[row.id + ":" + real]) || step.label,
+      again = stepping.repeat;
     const p = panel(row.label);
     p.classList.add("vs-page", "vs-steps");
     const dots = el("div", undefined, "vs-dots");
     dots.setAttribute("aria-hidden", "true");
     row.steps.forEach((_, i) => dots.append(el("span", undefined, i < at.index ? "is-past" : i === at.index ? "is-current" : "")));
     const stage = el("div", undefined, "vs-step-card");
-    stage.append(stepPicture(at.step, "vs-pic-xxl"), el("p", at.step.label, "vs-step-label"));
-    // A real photo of the place on a routine's first step, when that setting is on (item 85).
-    if (at.index === 0 && globalThis.photoPack) stage.append(photoPack.figure(row.id));
+    stage.append(stepPicture(step, "vs-pic-xxl"), el("p", words, "vs-step-label"));
+    // A real photo of the place on a routine's first step, when that setting is on (item 85). `plain` hides all photos (718).
+    if (real === 0 && !stepping.plain && globalThis.photoPack) stage.append(photoPack.figure(row.id));
     // My own photos (item 30): a real photo of this step, kept on this device.
-    if (globalThis.photoStore) {
-      const slot = "step:" + row.id + ":" + at.index;
-      showOwnPhoto(slot, stage, "My photo: " + at.step.label);
+    if (!stepping.plain && globalThis.photoStore) {
+      showOwnPhoto(slot, stage, "My photo: " + step.label);
       if (!document.body.classList.contains("setup-locked")) stage.append(photoPicker(slot, () => renderSteps()));
     }
     // Video modeling (item 70): a short how-to video for this step, with captions.
-    {
-      const slot = "step:" + row.id + ":" + at.index;
+    if (!stepping.plain) {
       const spot = el("div", undefined, "step-video-spot");
       stage.append(spot);
       practiceLoader
         .loadGroup("stepVideo")
         .then(() => {
           // The step's video, and, unless setup is locked, a way to add one.
-          showStepVideo(slot, spot, at.step.label);
+          showStepVideo(slot, spot, step.label);
           if (!document.body.classList.contains("setup-locked")) spot.append(videoPicker(slot, () => renderSteps()));
         })
         .catch(() => {
@@ -613,9 +488,9 @@ const dayWorkspace = (() => {
     }
     const nav = el("div", undefined, "vs-actions vs-step-nav");
     const back = button("Back", () => go(-1));
-    back.disabled = at.first;
+    back.disabled = at.first || at.index === again?.from;
     nav.append(back);
-    if (!at.last) nav.append(button("Next step", () => go(1), "vs-primary"));
+    if (!at.last || again) nav.append(button("Next step", () => go(1), "vs-primary"));
     else if (!stepping.finished)
       nav.append(
         button(
@@ -631,7 +506,7 @@ const dayWorkspace = (() => {
         )
       );
     p.append(el("p", "Step " + (at.index + 1) + " of " + at.total, "vs-progress"), dots, stage, nav);
-    if (at.last && stepping.finished) {
+    if (at.last && !again && stepping.finished) {
       const finish = el("div", undefined, "vs-finish");
       finish.setAttribute("role", "group");
       finish.setAttribute("aria-label", "Finish " + row.label);
@@ -653,12 +528,12 @@ const dayWorkspace = (() => {
     });
     all.setAttribute("aria-pressed", String(stepping.all));
     const tools = el("div", undefined, "vs-actions vs-step-tools");
-    const authored = kit.find(row.id)?.steps[at.index]?.label === at.step.label;
+    const authored = kit.find(row.id)?.steps[real]?.label === words;
     /** Reads the step aloud, lighting each word. */
     const read = button("Read aloud", () =>
       /** A ready-made step uses its recorded voice when there is one; my own step is read by the device. */
-      readWithHighlight(stage.querySelector(".vs-step-label"), at.step.label, () =>
-        authored ? practiceAudio.readAuthored(at.step.label) : practiceAudio.readText(at.step.label)
+      readWithHighlight(stage.querySelector(".vs-step-label"), words, () =>
+        authored ? practiceAudio.readAuthored(words) : practiceAudio.readText(words)
       )
     );
     read.dataset.explicitAudio = "true";
@@ -669,12 +544,13 @@ const dayWorkspace = (() => {
       button("Print these steps", () => printSteps(row)),
       button("Stop for now", openMyDay)
     );
-    p.append(tools, supportButtons());
+    const help = el("div", undefined, "step-help");
+    p.append(tools, help, supportButtons());
     if (stepping.all) {
       const list = el("ol", undefined, "vs-checklist");
       list.setAttribute("aria-label", "All steps");
       /** Each step, the current one marked. */
-      row.steps.forEach((step, i) => {
+      (stepping.order ? stepping.order.map(i => row.steps[i]) : row.steps).forEach((step, i) => {
         const item = el("li", undefined, i === at.index ? "is-current" : "");
         item.append(stepPicture(step), el("span", step.label));
         if (i === at.index) item.setAttribute("aria-current", "step");
@@ -682,10 +558,13 @@ const dayWorkspace = (() => {
       });
       p.append(list);
     }
+    withPlan(help, plan => plan.steps({ row, at, real, stage, nav, help, page: p, now: stepping }));
   }
-  /** Moves `delta` steps forward or back. */
+  /** Moves `delta` steps forward or back. When a part is done again (711), its last step leads back to its first. */
   function go(delta) {
+    const part = stepping.repeat;
     stepping.index += delta;
+    if (part && stepping.index > part.to) stepping.index = part.from;
     stepping.finished = false;
     renderSteps();
     (document.querySelector(".vs-step-nav .vs-primary") || document.querySelector(".vs-step-nav button:enabled"))?.focus();
@@ -700,12 +579,11 @@ const dayWorkspace = (() => {
   function markDone(row) {
     const day = currentDay();
     routineDone(row.id);
-    if (!row.completed) update(kit.change(day.rows, row.id, "toggle"));
+    if (!row.completed) update({ rows: kit.change(day.rows, row.id, "toggle") });
     stepping = null;
     renderMyDay();
     focusTitle();
-    const next = nextUp();
-    announce(row.label + " done." + (next ? " Now: " + next.label + "." : " All done for today."));
+    announce(row.label + " done." + nowWords());
   }
 
   /** A large, shareable help request. Nothing is saved or sent. */
@@ -791,124 +669,6 @@ const dayWorkspace = (() => {
     return dialog;
   }
 
-  let attemptCount = 0,
-    lastResult = null;
-  /** Fictional documentation and training practice. Schedules are changed on the My day page. */
-  function showStaff() {
-    const dialog = open("Staff practice", { tools: false });
-    dialog.append(
-      el(
-        "p",
-        "Fictional examples only. Anyone using this tab can open this practice area. Quiz results clear on reload. Notes clear when you close it. To change a person's schedule, open My day and choose Change my day."
-      )
-    );
-    const module = kit.sampleModule;
-    const result = el("p");
-    result.setAttribute("role", "status");
-    const quiz = el("form");
-    quiz.append(el("h3", module.title), el("p", module.instructions));
-    /** One quiz question as a set of answer choices. */
-    module.questions.forEach((q, i) => {
-      const field = el("fieldset");
-      field.append(el("legend", q.prompt));
-      /** A round button for each answer. */
-      q.options.forEach((option, j) => {
-        const label = el("label"),
-          input = el("input");
-        input.type = "radio";
-        input.name = "q" + i;
-        input.value = String(j);
-        input.required = true;
-        label.append(input, document.createTextNode(option));
-        field.append(label);
-      });
-      quiz.append(field);
-    });
-    const submit = el("button", "Check answers", "primary");
-    submit.type = "submit";
-    quiz.append(submit, result);
-    /** Shows the last attempt's score. Passing is practice only, with no certification. */
-    function report() {
-      const last = lastResult;
-      if (last)
-        result.textContent =
-          "Attempt " +
-          attemptCount +
-          " · " +
-          last.correct +
-          " of " +
-          last.total +
-          " correct. " +
-          (last.passed ? "Practice passed. No certification." : "Review the lesson and try again.");
-    }
-    report();
-    /** Grades the answers and shows the result. */
-    quiz.onsubmit = event => {
-      event.preventDefault();
-      const values = new FormData(quiz);
-      lastResult = kit.grade(module.questions.map((_, i) => Number(values.get("q" + i))));
-      attemptCount++;
-      report();
-    };
-    const notes = el("section"),
-      history = el("ol");
-    history.setAttribute("aria-live", "polite");
-    history.setAttribute("aria-label", "Practice notes");
-    notes.append(el("h3", "Practice documentation"), el("p", "Choose the source and the fictional event you want to record."));
-    const source = el("select"),
-      events = el("fieldset", undefined, "practice-events");
-    /** A form field with its name. */
-    function field(name, control) {
-      const label = el("label", name, "note-field");
-      label.append(control);
-      return label;
-    }
-    // Each information source, as a choice in the menu.
-    for (const name of kit.sources) source.append(el("option", name));
-    /** Fills the practice event choices with the examples for the chosen source. */
-    function loadExamples() {
-      events.replaceChildren(el("legend", "Practice event"));
-      /** A round button for each example from this source, the first one chosen. */
-      kit.examples[source.selectedIndex].forEach((name, index) => {
-        const row = el("label"),
-          radio = el("input");
-        radio.type = "radio";
-        radio.name = "practice-event";
-        radio.value = String(index);
-        radio.checked = index === 0;
-        row.append(radio, el("span", name));
-        events.append(row);
-      });
-    }
-    source.onchange = loadExamples;
-    loadExamples();
-    notes.append(
-      field("Information source", source),
-      events,
-      /** Records a practice note from the choices, newest first. */
-      button("Record practice note", () => {
-        const note = kit.record(source.selectedIndex, Number(events.querySelector(":checked").value), new Date());
-        history.prepend(el("li", note.source + " · " + note.text + " Recorded " + new Date(note.recordedAt).toLocaleTimeString()));
-      }),
-      history,
-      button("Clear practice notes", () => history.replaceChildren())
-    );
-    const pages = { notes, quiz };
-    const bar = pageChoices(
-      "Staff tools",
-      [
-        ["notes", "Documentation"],
-        ["quiz", "Training"]
-      ],
-      "notes",
-      /** Shows Documentation or Training. */
-      key => {
-        // Only the page chosen shows.
-        for (const [id, node] of Object.entries(pages)) node.hidden = id !== key;
-      }
-    );
-    dialog.append(bar, notes, quiz);
-  }
   /** Add a library activity to the end of today (once) and optionally open its steps. Used by job tracks. */
   /** Adds a person-made activity (for example a recipe) to the end of My day. Pictures must come from the My day set. */
   function addCustom(label, emoji, steps) {
@@ -921,31 +681,51 @@ const dayWorkspace = (() => {
       day.custom
     );
     day.custom = [...day.custom, item];
-    Object.assign(day, kit.includeActivity(day.rows, day.removed, item.id, true, day.custom));
-    persist();
+    include(item.id, true);
     return item;
   }
   /** Puts an activity on today if it isn't there yet, and opens its steps when asked. */
   function addToDay(id, open = false) {
     const day = currentDay();
-    if (!day.rows.some(row => row.id === id)) {
-      Object.assign(day, kit.includeActivity(day.rows, day.removed, id, true, day.custom));
-      persist();
-    }
+    if (!day.rows.some(row => row.id === id)) include(id, true);
     if (open) openSteps(id);
     return kit.find(id, day.custom);
   }
   /** Takes library activities off today, for undo. */
   function removeFromDay(ids) {
-    const day = currentDay();
     // Each activity taken off today.
-    for (const id of ids) Object.assign(day, kit.includeActivity(day.rows, day.removed, id, false, day.custom));
-    persist();
+    for (const id of ids) include(id, false);
   }
   const hasToday = id => currentDay().rows.some(row => row.id === id);
+  /** What the files of the group "dayPlan" need from here. */
+  const desk = {
+    day: currentDay,
+    update,
+    include,
+    draw: renderMyDay,
+    drawSteps: renderSteps,
+    openSteps,
+    cardFor,
+    activityPicture,
+    stepPicture,
+    /** The profile whose day this is, and a way to change to another one. */
+    profiles,
+    pickProfile(name) {
+      switchPracticeBoard(active, name);
+      active = name;
+    },
+    /** Starts over with the day the app comes with. */
+    startFresh() {
+      days.set(active, kit.newDay());
+      editing = false;
+      persist();
+    },
+    stepping: () => stepping
+  };
   return {
     open,
-    showStaff,
+    desk,
+    showStaff: () => openStaffNotes(),
     showHelp,
     nowCard,
     nowStrip,

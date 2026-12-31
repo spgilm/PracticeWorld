@@ -54,7 +54,7 @@ A file named `ui-….js` draws screens. The others hold rules, words or pictures
 | [i18n.js](../src/i18n.js) | Staff language: Spanish, Portuguese (Brazil) and Haitian Creole for the Staff academy. The player (IDD) side is always English. English is the source text. Translations sit in src/staff-lang-*.js as rows of "English/es/pt/ht" and need native-speaker review. |
 | [read-highlight.js](../src/read-highlight.js) | Read text aloud and highlight each word on screen as it is spoken, when the device's voice reports word positions. The element's words are wrapped once; its text does not change. @param {HTMLElement/null} element Text on screen to highlight. |
 | [pwa.js](../src/pwa.js) | Offline support and "Install as an app". The service worker is skipped under automated testing so tests always load fresh files, unless a test asks for it (browser-tests/offline.spec.js). |
-| [day.js](../src/day.js) | My day schedule domain: the AccessFlow visual schedule (Now/Next, First/Then and picture steps) plus fictional staff reporting exercises. Pure data and rules; ui-day.js owns rendering and storage access. |
+| [day.js](../src/day.js) | My day schedule domain: the AccessFlow visual schedule (Now/Next, First/Then and picture steps) Pure data and rules; ui-day.js owns rendering and storage access. What someone changes just for today is in day-changes.js. |
 | [story-list.js](../src/story-list.js) | Made by scripts/story-list.js. Story ids and titles by group, for Home, links and search. |
 | [deep-link.js](../src/deep-link.js) | Links that open the app straight to one screen, so a visitor can be pointed at the best parts: #go=story:bus-late, #go=place:cafe, #go=game:garden, #go=course:seizure, #go=page:staff, #go=page:at-home, #go=open:paint, #go=demo, #go=tour, #go=visit. |
 | [build-notes.js](../src/build-notes.js) | "How it's built" notes: short callouts that explain the engineering behind a screen, each pointing at its source file and tests. {name} placeholders are filled from build-stats.json when it is available. |
@@ -88,7 +88,7 @@ A file named `ui-….js` draws screens. The others hold rules, words or pictures
 | [ui-aac.js](../src/ui-aac.js) | The Talk board: one place to build and say a message, from any screen. It is in the first load, so it opens at once and works without internet. The message and words added "for now" stay in memory and clear with the session. |
 | [ui-print.js](../src/ui-print.js) | Print a clean paper sheet (a schedule, step cards, About me, a summary). Only the sheet prints; the app itself is hidden on paper. Pictures are given a moment to load first. @param {string} title Sheet heading. @param {Node[]} parts Content nodes. |
 | [ui-arrive.js](../src/ui-arrive.js) | A window opens from the picture that was tapped, so it's clear where it came from (roadmap item 105). Only the position and size move, for a quarter of a second. Nothing moves with reduced motion or in Quiet space. |
-| [ui-day.js](../src/ui-day.js) | My day: AccessFlow's visual schedule — Now/Next, First/Then and one-step-at-a-time picture steps. Owns the per-profile day, its browser storage and all schedule rendering. |
+| [ui-day.js](../src/ui-day.js) | My day: AccessFlow's visual schedule — Now/Next, First/Then and one-step-at-a-time picture steps. Owns the per-profile day, its browser storage and the schedule on the page. The shared `open` dialog helper is used by almost every window. |
 | [ui-build-notes.js](../src/ui-build-notes.js) | The "How it's built" switch: adds small labeled notes beside screens, each linking to its source and tests on GitHub. Off by default; remembered in this browser. |
 | [ui-demo.js](../src/ui-demo.js) | Starts and leaves demo mode, and shows the "Demo data" banner while it is on. |
 | [ui-front-door.js](../src/ui-front-door.js) | The welcome screen for first-time visitors, and the "Welcome screen" link in the footer. |
@@ -373,7 +373,7 @@ A file named `ui-….js` draws screens. The others hold rules, words or pictures
 | File | What it is |
 | --- | --- |
 | [ride-bus.js](../src/ride-bus.js) | Player-paced bus rides on the Travel training network. No clock or score. |
-| [ui-ride-bus.js](../src/ui-ride-bus.js) | A bus stop and interior with matching picture, keyboard and switch choices. |
+| [ui-ride-bus.js](../src/ui-ride-bus.js) | A bus stop and interior with matching picture, keyboard and switch choices. @param {"on"/"off"} [part] Starts at getting on or getting off, when someone comes from that step of My day. |
 
 ### `myDoor`
 
@@ -1003,6 +1003,22 @@ A file named `ui-….js` draws screens. The others hold rules, words or pictures
 | --- | --- |
 | [video-store.js](../src/video-store.js) | Video modeling: short videos (up to 30 seconds, 15 MB) of real tasks, attached to a My day step, with captions a supporter types. Kept on this device in IndexedDB; 200 MB in all. Record only people who agree to be filmed. |
 | [ui-step-video.js](../src/ui-step-video.js) | A how-to video on a My day step: add, watch, caption and delete (item 70). |
+
+### My day when plans change (`dayPlan`)
+
+| File | What it is |
+| --- | --- |
+| [day-changes.js](../src/day-changes.js) | What someone changes in My day just for today, and the order they plan for tomorrow (roadmap items 701–707, 710 and 720). Pure rules: each function takes a day (src/day.js) and gives back the parts of it that are new. |
+| [ui-day-edit.js](../src/ui-day-edit.js) | Change my day: whose schedule it is, activities to add, a form for my own activity, and Start fresh. What is changed here is for every day. It comes with My day (group "dayPlan") and draws under the button Change my day. |
+| [ui-day-steps.js](../src/ui-day-steps.js) | More help with this step, on the picture steps of My day (roadmap items 711–719): look at the next step, ask for help, do a part again, keep my place, practice, my own words, hide my photos, and two steps in either order. |
+| [ui-day-changes.js](../src/ui-day-changes.js) | My day when plans change (roadmap items 701–710 and 720): the window "Just for today", what it leaves on My day (what is different today, open time, a choice of two, a break that stays), a look at what came before, and the next two activities on paper. |
+
+### The Staff practice page (`staffNotes`)
+
+| File | What it is |
+| --- | --- |
+| [staff-notes.js](../src/staff-notes.js) | The Staff practice page: a short lesson with a quiz about who said what, and made-up notes to record. Rules and words only. ui-staff-notes.js draws the page. It loads when a staff member opens it. |
+| [ui-staff-notes.js](../src/ui-staff-notes.js) | The Staff practice page: made-up notes to record and a short quiz. Opened from Staff. |
 
 ### Setting up, backups and what is saved (`setup`)
 

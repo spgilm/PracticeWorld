@@ -1,11 +1,14 @@
-/** ui-ride-bus.js — A bus stop and interior with matching picture, keyboard and switch choices. */
-function openRideBus() {
+/**
+ * ui-ride-bus.js — A bus stop and interior with matching picture, keyboard and switch choices.
+ * @param {"on"|"off"} [part] Starts at getting on or getting off, when someone comes from that step of My day.
+ */
+function openRideBus(part) {
   "use strict";
   const R = rideBus,
     { stage, side, keys, tell, dialog } = hobbyPlay.open("Ride the bus", "ride-bus");
   const draw = hobbyPlay.travelPicture(stage, keys, act);
   const wheels = hobbyPlay.playerWheels();
-  let state = R.start(0, wheels);
+  let state = R.startAt(part, wheels);
   const heading = el("h3"),
     location = el("p"),
     /** Opens the story about missing a bus stop, once the stories are loaded. */

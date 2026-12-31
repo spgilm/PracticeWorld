@@ -1,5 +1,9 @@
 /** My day schedule domain: the AccessFlow visual schedule (Now/Next, First/Then and picture steps)
- * plus fictional staff reporting exercises. Pure data and rules; ui-day.js owns rendering and storage access. */
+ * Pure data and rules; ui-day.js owns rendering and storage access. What someone changes just for today is in day-changes.js.
+ *
+ * A day has `rows` (today's activities, in order). When today differs from other days, `usual` has the rows of a usual day.
+ * On the next date the usual day is back. `aside` are activities that don't happen today, `keep` the breaks that stay where
+ * they are, `next` an order planned for one date, and `cues` someone's own short words for a step. */
 (() => {
   "use strict";
   // Practice game entries used by the Places and Play home tiles. Launch ids are stable.
@@ -902,7 +906,8 @@
   const pictureSet = new Set(pictures.map(([emoji]) => emoji));
   const MAX_TEXT = 40,
     MAX_STEPS = 8,
-    MAX_CUSTOM = 20;
+    MAX_CUSTOM = 20,
+    MAX_CUE = 24;
 
   /** Look up a library or person-made activity by id. */
   function find(id, custom = []) {
@@ -917,11 +922,32 @@
     completed,
     ...(item.practice ? { practice: item.practice } : {})
   });
+  /**
+   * A row that isn't an activity. Open time ("gap-1") has nothing planned and never needs Done: `completed` lets the day go
+   * on past it, and `over` says that it has. A choice ("choice-1") waits for someone to pick one of its two `options`.
+   */
+  function special(id, more, custom) {
+    if (/^gap-\d$/.test(id)) return { id, kind: "gap", label: "Open time", emoji: "🌤️", steps: [], completed: true, over: more === true };
+    const two = /^choice-\d$/.test(id) && Array.isArray(more) ? more.map(other => find(other, custom)) : [];
+    if (two.length !== 2 || !two[0] || !two[1] || two[0] === two[1]) return null;
+    return {
+      id,
+      kind: "choice",
+      label: two[0].label + " or " + two[1].label,
+      emoji: "🔀",
+      options: more.slice(),
+      steps: [],
+      completed: false
+    };
+  }
   const initial = () => starterIds.map(id => rowFor(find(id)));
 
   /** Whether this is still the day the app comes with: nobody has added, removed, moved or finished anything. */
   const isExample = day =>
-    !day.custom?.length && day.rows.length === starterIds.length && day.rows.every((row, i) => row.id === starterIds[i] && !row.completed);
+    !day.usual &&
+    !day.custom?.length &&
+    day.rows.length === starterIds.length &&
+    day.rows.every((row, i) => row.id === starterIds[i] && !row.completed);
 
   /** Removed items retain completion for this day. Re-adding appends the same row. */
   function includeActivity(rows, removed, id, include, custom = []) {
@@ -960,8 +986,8 @@
 
     let nextIndex = firstIndex + 1;
     if (nextIncomplete) {
-      // Skip activities that are already done, to find the one after Now.
-      while (nextIndex < activities.length && activities[nextIndex].completed) {
+      // Skip activities that are already done, to find the one after Now. Open time is worth knowing about, so it counts.
+      while (nextIndex < activities.length && activities[nextIndex].completed && !activities[nextIndex].kind) {
         nextIndex += 1;
       }
     }
@@ -973,6 +999,12 @@
     };
   }
 
+  /** The open time someone is in: right before the first activity that isn't done, until that one begins. */
+  function openNow(rows) {
+    const gap = rows[rows.findIndex(row => !row.completed) - 1];
+    return gap?.kind === "gap" && !gap.over ? gap : null;
+  }
+
   /** Reorder by stable identity without rewriting activity records. */
   function moveActivity(rows, id, step) {
     const index = rows.findIndex(row => row.id === id);
@@ -982,6 +1014,19 @@
     const next = rows.slice();
     [next[target], next[index]] = [next[index], next[target]];
     return next;
+  }
+
+  /** Puts one row where it stands in another order: after the nearest earlier row that both have, or first. */
+  function placeLike(rows, order, id) {
+    const row = rows.find(r => r.id === id),
+      rest = rows.filter(r => r !== row),
+      ids = order.map(r => r.id),
+      before = ids
+        .slice(0, ids.indexOf(id))
+        .reverse()
+        .find(other => rest.some(r => r.id === other)),
+      at = before ? rest.findIndex(r => r.id === before) + 1 : 0;
+    return row ? [...rest.slice(0, at), row, ...rest.slice(at)] : rows;
   }
 
   /** Clamp a step position; returning the step keeps the renderer free of index arithmetic. */
@@ -1019,25 +1064,44 @@
     return date.getFullYear() + "-" + pad(date.getMonth() + 1) + "-" + pad(date.getDate());
   }
   const views = ["full", "pair", "focus"];
-  /** Only ids, done marks, the view and person-made activities cross the storage boundary. */
+  const idsOf = rows => rows.map(row => row.id);
+  /**
+   * Only ids, done marks, the view, person-made activities and someone's own short words cross the storage boundary. What is
+   * different today is written only when there is something to write, so a plain day looks as it always did.
+   */
   function savePlan(day, date) {
+    const today = {
+      ...(day.usual ? { usual: idsOf(day.usual) } : {}),
+      ...(day.planned ? { planned: true } : {}),
+      ...(day.aside?.length ? { aside: day.aside.map(a => [a.row.id, a.prev, a.next]) } : {}),
+      ...(day.keep?.length ? { keep: day.keep } : {}),
+      ...(day.next ? { next: day.next } : {}),
+      ...(Object.keys(day.cues || {}).length ? { cues: day.cues } : {})
+    };
     return JSON.stringify({
       version: 2,
       date: dateKey(date),
       view: day.view,
-      rows: day.rows.map(row => [row.id, !!row.completed]),
+      /** [id, done], and for some rows a third part: what it stands in for today, or the two activities to pick from. */
+      rows: day.rows.map(row => [
+        row.id,
+        row.kind === "gap" ? !!row.over : !!row.completed,
+        ...(row.options || row.instead ? [row.options || row.instead] : [])
+      ]),
+      ...today,
       /** Each activity someone made, with its steps as [words, picture] pairs. */
       custom: (day.custom || []).map(item => ({
         id: item.id,
         label: item.label,
         emoji: item.emoji,
-        steps: item.steps.map(step => [step.label, step.emoji])
+        steps: item.steps.map(step => [step.label, step.emoji]),
+        ...(Number.isInteger(item.either) ? { either: item.either } : {})
       }))
     });
   }
   /** Never throws: unreadable data falls back to the starter day with a warning; bad entries are dropped. */
   function restorePlan(raw, date) {
-    const fresh = warning => ({ rows: initial(), removed: [], view: "full", custom: [], ...(warning ? { warning } : {}) });
+    const fresh = warning => ({ ...newDay(), ...(warning ? { warning } : {}) });
     let data;
     try {
       data = JSON.parse(raw);
@@ -1055,79 +1119,70 @@
           item.emoji,
           item.steps.map(step => (Array.isArray(step) ? { label: step[0], emoji: step[1] } : null))
         );
-        custom.push(Object.freeze({ id: item.id, group: "mine", summary: "My own activity.", ...checked }));
+        // Two of its steps can go in either order (712), if both are there.
+        const either =
+          Number.isInteger(item.either) && item.either >= 0 && item.either < checked.steps.length - 1 ? { either: item.either } : {};
+        custom.push(Object.freeze({ id: item.id, group: "mine", summary: "My own activity.", ...checked, ...either }));
       } catch {
         /* drop invalid person-made activities */
       }
     }
-    const sameDay = data.date === dateKey(date);
-    const rows = [];
-    // Rebuild the day in its saved order. Unknown and repeated activities are left out, and done marks count only on the same day.
-    for (const entry of data.rows) {
-      if (!Array.isArray(entry)) continue;
-      const item = find(entry[0], custom);
-      if (!item || rows.some(row => row.id === item.id)) continue;
-      rows.push(rowFor(item, sameDay && entry[1] === true));
-    }
-    return { rows, removed: [], view: views.includes(data.view) ? data.view : "full", custom };
-  }
-
-  // AccessFlow reporting-basics v1. Fixed authored content only.
-  const sampleModule = {
-    id: "reporting-basics",
-    version: 1,
-    title: "Member reporting basics",
-    instructions:
-      "A member's account retains its original source when staff review it. Unknown information is not the same as zero. Review these principles and complete the knowledge check.",
-    videoUrl: "",
-    passPercent: 80,
-    questions: [
-      {
-        prompt: "A member tells you what they drank earlier. Which source is appropriate?",
-        options: ["Direct staff observation", "Staff recorded member report", "Unknown source"],
-        correct: 1
-      },
-      {
-        prompt: "A member is not sure about a quantity. What should you record?",
-        options: ["A guessed quantity", "Zero", "Unknown or leave the optional amount blank"],
-        correct: 2
-      },
-      {
-        prompt: "Does a staff review change a member report into direct observation?",
-        options: ["No", "Yes", "Only after a quiz"],
-        correct: 0
+    const now = dateKey(date),
+      sameDay = data.date === now;
+    /** Rows in their saved order. Unknown and repeated activities are left out, and done marks count only on the same day. */
+    const build = list => {
+      const rows = [];
+      // An entry is an id, or [id, done, more].
+      for (const entry of Array.isArray(list) ? list : []) {
+        const [id, done, more] = Array.isArray(entry) ? entry : [entry],
+          item = find(id, custom);
+        if (rows.some(row => row.id === id)) continue;
+        if (item) rows.push({ ...rowFor(item, sameDay && done === true), ...(sameDay && find(more, custom) ? { instead: more } : {}) });
+        else if (sameDay) rows.push(...[special(String(id), more ?? done, custom)].filter(Boolean));
       }
-    ]
-  };
-  /** Scores the sample quiz: how many are right and whether it passes. Practice only. */
-  function grade(answers) {
-    const { questions, passPercent } = sampleModule;
-    if (
-      answers.length !== questions.length ||
-      questions.some((q, i) => !Object.hasOwn(q.options, answers[i]) || !Number.isInteger(answers[i]))
-    ) {
-      throw Error("Answer every question.");
-    }
-    const correct = questions.filter((q, i) => answers[i] === q.correct).length;
-    return { correct, total: questions.length, passed: correct * 100 >= passPercent * questions.length };
+      return rows;
+    };
+    // On another date the usual day is back, or the order someone planned for that date (720).
+    const usual = Array.isArray(data.usual) ? build(data.usual) : null,
+      tomorrow = !sameDay && data.next?.date === now ? build(data.next.ids) : [],
+      planned = tomorrow.length ? tomorrow : null,
+      saved = build(data.rows),
+      rows = sameDay ? saved : planned || usual || saved,
+      later = data.next?.date > now && build(data.next.ids).length ? { date: data.next.date, ids: idsOf(build(data.next.ids)) } : null,
+      /** An activity that doesn't happen today, and what was around it. */
+      aside = (sameDay && Array.isArray(data.aside) ? data.aside : [])
+        .filter(a => Array.isArray(a) && find(a[0], custom) && !rows.some(row => row.id === a[0]))
+        .map(([id, prev, next]) => ({ row: rowFor(find(id, custom)), prev: prev || null, next: next || null })),
+      /** Short words of my own for a step: "laundry:0" is the first step of Do laundry. */
+      cues = Object.entries(data.cues || {}).filter(
+        ([k, words]) => /^[\w-]+:\d$/.test(k) && find(k.slice(0, -2), custom) && cleanText(words) && words.length <= MAX_CUE
+      );
+    return {
+      ...newDay(),
+      rows,
+      view: views.includes(data.view) ? data.view : "full",
+      custom,
+      usual: sameDay ? usual : planned && (usual || saved),
+      planned: !!planned || (sameDay && !!usual && data.planned === true),
+      aside,
+      keep: (Array.isArray(data.keep) ? data.keep : []).filter(id => [...rows, ...(usual || saved)].some(row => row.id === id)),
+      next: later,
+      cues: Object.fromEntries(cues)
+    };
   }
-
-  // Closed vocabulary prevents free-text personal details from entering the demo.
-  const sources = ["Member report", "Direct staff observation"];
-  const examples = [
-    [
-      "Alex said they wanted a break.",
-      "Alex said they wanted to continue.",
-      "Alex said the room was too loud.",
-      "Alex asked for headphones."
-    ],
-    ["Alex pointed to the break card.", "Alex selected a different activity.", "Alex put on headphones.", "Alex moved to the quiet area."]
-  ];
-  /** One practice record entry: the source, the example text and when it was recorded. Unknown choices throw. */
-  function record(source, example, time) {
-    if (!Number.isInteger(source) || !Number.isInteger(example) || !examples[source]?.[example]) throw Error("Choose a practice example.");
-    return Object.freeze({ source: sources[source], text: examples[source][example], recordedAt: time.toISOString() });
-  }
+  /** The day the app comes with, with nothing changed. */
+  const newDay = () => ({
+    rows: initial(),
+    removed: [],
+    view: "full",
+    custom: [],
+    usual: null,
+    planned: false,
+    aside: [],
+    keep: [],
+    next: null,
+    cues: {}
+  });
 
   const api = {
     catalog,
@@ -1150,11 +1205,14 @@
     dateKey,
     savePlan,
     restorePlan,
-    sampleModule,
-    grade,
-    sources,
-    examples,
-    record
+    placeLike,
+    rowFor,
+    special,
+    openNow,
+    newDay,
+    idsOf,
+    cleanText,
+    MAX_CUE
   };
   if (typeof module !== "undefined") module.exports = api;
   else globalThis.dayKit = api;

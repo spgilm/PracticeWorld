@@ -6,8 +6,8 @@ Sizes are what a visitor downloads: without comments, and after compression. The
 
 | At the start | Files | Size | Compressed |
 | --- | --- | --- | --- |
-| Scripts | 90 (joined into 4) | 618.6 KB | 198.5 KB |
-| Styles | 12 (joined into 1) | 294.4 KB | 56.4 KB |
+| Scripts | 90 (joined into 4) | 613.9 KB | 197.5 KB |
+| Styles | 12 (joined into 1) | 298.0 KB | 56.9 KB |
 
 | Group | Loads first | Files | Size | Compressed |
 | --- | --- | --- | --- | --- |
@@ -41,7 +41,7 @@ Sizes are what a visitor downloads: without comments, and after compression. The
 | **mosaicTable** | hobbyBase, mosaic | [ui-mosaic.js](../src/ui-mosaic.js) | 3.9 KB | 1.7 KB |
 | **pottedPlants** | hobbyBase | [potted-plants.js](../src/potted-plants.js), [ui-potted-plants.js](../src/ui-potted-plants.js) | 11.2 KB | 4.6 KB |
 | **crossStreet** | hobbyBase | [cross-street.js](../src/cross-street.js), [ui-cross-street.js](../src/ui-cross-street.js) | 5.6 KB | 2.3 KB |
-| **rideBus** | hobbyBase, tripArt, townArt, travelRoutes | [ride-bus.js](../src/ride-bus.js), [ui-ride-bus.js](../src/ui-ride-bus.js) | 15.2 KB | 5.3 KB |
+| **rideBus** | hobbyBase, tripArt, townArt, travelRoutes | [ride-bus.js](../src/ride-bus.js), [ui-ride-bus.js](../src/ui-ride-bus.js) | 15.5 KB | 5.4 KB |
 | **myDoor** | hobbyBase | [at-my-door.js](../src/at-my-door.js), [ui-at-my-door.js](../src/ui-at-my-door.js) | 14.8 KB | 5.1 KB |
 | **tripArt** | – | [trip-art.js](../src/trip-art.js) | 3.0 KB | 1.4 KB |
 | **interviewRide** | hobbyBase, tripArt | [interview-ride.js](../src/interview-ride.js), [ui-interview-ride.js](../src/ui-interview-ride.js) | 10.4 KB | 3.5 KB |
@@ -120,6 +120,8 @@ Sizes are what a visitor downloads: without comments, and after compression. The
 | **travel** | stories, travelRoutes | [ui-travel.js](../src/ui-travel.js) | 9.7 KB | 3.7 KB |
 | **practice** | – | [money.js](../src/money.js), [ui-money.js](../src/ui-money.js), [meeting.js](../src/meeting.js), [ui-meeting.js](../src/ui-meeting.js), [feelings.js](../src/feelings.js), [ui-feelings.js](../src/ui-feelings.js) | 22.2 KB | 7.7 KB |
 | **stepVideo** | – | [video-store.js](../src/video-store.js), [ui-step-video.js](../src/ui-step-video.js) | 4.7 KB | 2.0 KB |
+| **dayPlan** | – | [day-changes.js](../src/day-changes.js), [ui-day-edit.js](../src/ui-day-edit.js), [ui-day-steps.js](../src/ui-day-steps.js), [ui-day-changes.js](../src/ui-day-changes.js) | 39.4 KB | 11.8 KB |
+| **staffNotes** | – | [staff-notes.js](../src/staff-notes.js), [ui-staff-notes.js](../src/ui-staff-notes.js) | 5.2 KB | 2.2 KB |
 | **setup** | – | [backup.js](../src/backup.js), [ui-backup.js](../src/ui-backup.js), [saved-things.js](../src/saved-things.js), [ui-saved-things.js](../src/ui-saved-things.js), [share-setup.js](../src/share-setup.js), [ui-share-setup.js](../src/ui-share-setup.js), [setup-wizard.js](../src/setup-wizard.js), [ui-setup-wizard.js](../src/ui-setup-wizard.js) | 23.1 KB | 7.9 KB |
 | **tour** | – | [tour.js](../src/tour.js), [ui-tour.js](../src/ui-tour.js) | 2.8 KB | 1.4 KB |
 | **visit** | – | [visit.js](../src/visit.js), [ui-visit.js](../src/ui-visit.js) | 5.3 KB | 2.4 KB |

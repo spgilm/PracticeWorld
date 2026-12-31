@@ -268,6 +268,9 @@ const practiceLoader = (() => {
     travel: ["src/ui-travel.js"],
     practice: ["src/money.js", "src/ui-money.js", "src/meeting.js", "src/ui-meeting.js", "src/feelings.js", "src/ui-feelings.js"],
     stepVideo: ["src/video-store.js", "src/ui-step-video.js"],
+    // What My day needs once it is open: changes for today, the editing tools and help with a step. dayPlan is made last.
+    dayPlan: ["src/day-changes.js", "src/ui-day-edit.js", "src/ui-day-steps.js", "src/ui-day-changes.js"],
+    staffNotes: ["src/staff-notes.js", "src/ui-staff-notes.js"],
     setup: [
       "src/backup.js",
       "src/ui-backup.js",

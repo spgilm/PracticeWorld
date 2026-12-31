@@ -8,9 +8,28 @@ Keep a day recognizable when a person revises one part of it or only wants to se
 
 Try Schedule, First then and One at a time with two local profiles. Exercise an old saved day and a change of date before changing storage.
 
+## What was built, December 30
+
+Claude built all twenty. They were looked at in the app before the push: on a phone at 390 and 320 wide, on a laptop, in dark, in high contrast and with Larger text.
+
+| Items | Before | What to try now |
+| --- | --- | --- |
+| 701–704 | Take an activity off, or add one, for every day. | On My day, press **Just for today**. *Do something else* puts another activity in the same place. *Not today* takes one off without a done mark. *Pick one of two* leaves the choice on My day until someone is ready. The box **Different today** has a way back for each. |
+| 705, 710 | A break moved like everything else, and there was no empty time. | *Add a break that stays* (under See more) has no Later. *Leave open time* is never marked done. While it is open time, Home says so and doesn’t tell anyone what to do. |
+| 706, 707, 720 | Each press on Move up changed the day. | *Change the order* tries an order first, shows Now and New side by side, and can go through the moves one by one. Use it today or every day. *Plan tomorrow* is for one date. |
+| 708, 709 | One at a time had Now and Next. | **What came before this?** looks back. **Print these two** puts two large pictures on paper. |
+| 711–715 | The step, Back and Next. | **More help with this step** is closed until someone opens it. It has the next step, a part again, a place to come back to and my own words. A step of my own can go in either order with the next one. |
+| 716–719 | Practice this, from the card. | From a step, too. The bus asks: getting on, getting off or the whole trip. Closing it goes back to the step. **Ask about this step** makes a large message. For my own activity it leaves my words out until I add them. |
+
+**Decisions.** *Change my day* is for every day and *Just for today* is for one day, and both say so. **Later** used to change the order for all days after. It is for today now. Open time ends by itself when the next activity begins. A place that is kept is there until the app closes, and nothing about it is saved. My own words are saved with My day, so they go where My day goes ([what is saved](../../PRIVACY_ACCESSIBILITY.md)).
+
+**A saved day.** Old saved days read and write as before. The new parts are only there when someone uses them: `usual` (the usual day, while today differs), `aside`, `keep`, `next`, `cues`, and `either` on an own activity. An older version of the app leaves them out and still shows the activities.
+
+**Moved.** The editing tools and the Staff practice page came out of the first download, which is about 5,000 bytes smaller now. My day loads its group `dayPlan` when it opens. Until that is here, or without a connection, the day, its steps, Done and Later work.
+
 ## A change for today
 
-[day.js](../../../src/day.js) · [ui-day.js](../../../src/ui-day.js)
+[day-changes.js](../../../src/day-changes.js) · [ui-day-changes.js](../../../src/ui-day-changes.js) · [day.js](../../../src/day.js) · [ui-day.js](../../../src/ui-day.js)
 
 - [ ] **701. Just this once.** Substitute a different routine for one occurrence. Tomorrow’s regular routine remains unchanged.
 - [ ] **702. Not happening today.** Set one activity aside for the rest of today. It leaves the next-up pair without a completion mark.
@@ -30,7 +49,7 @@ Try Schedule, First then and One at a time with two local profiles. Exercise an 
 
 ## Picture steps
 
-[day.js](../../../src/day.js) · [ui-day.js](../../../src/ui-day.js) · [ui-step-video.js](../../../src/ui-step-video.js)
+[day.js](../../../src/day.js) · [ui-day.js](../../../src/ui-day.js) · [ui-day-steps.js](../../../src/ui-day-steps.js)
 
 - [ ] **711. Repeat this part.** Select a short run of steps to rehearse again. Exit the repeat at the original point without completing the routine.
 - [ ] **712. Two steps in either order.** Allow two independent steps in a personal routine to swap. Both appear before the next dependent step.
@@ -40,7 +59,7 @@ Try Schedule, First then and One at a time with two local profiles. Exercise an 
 
 ## From a plan to practice
 
-[day.js](../../../src/day.js) · [ui-day.js](../../../src/ui-day.js) · [my-tools.js](../../../src/my-tools.js)
+[day.js](../../../src/day.js) · [ui-day.js](../../../src/ui-day.js) · [ui-day-steps.js](../../../src/ui-day-steps.js) · [ride-bus.js](../../../src/ride-bus.js)
 
 - [ ] **716. Pick which part to practise.** For the bus routine, choose boarding or getting off. Arrive at the corresponding situation with the destination explained.
 - [ ] **717. Return to the step I left.** Close a linked practice attempt and restore its originating instruction. The real routine still needs its own Done.
@@ -50,9 +69,9 @@ Try Schedule, First then and One at a time with two local profiles. Exercise an 
 
 ## Where to extend coverage
 
-[day.test.js](../../../tests/day.test.js) · [daily.test.js](../../../tests/daily.test.js) · [my-tools.test.js](../../../tests/my-tools.test.js)
+[day-changes.test.js](../../../tests/day-changes.test.js) · [day.test.js](../../../tests/day.test.js) · [daily.test.js](../../../tests/daily.test.js) · [my-tools.test.js](../../../tests/my-tools.test.js)
 
-[day.spec.js](../../../browser-tests/day.spec.js) · [daily.spec.js](../../../browser-tests/daily.spec.js) · [my-tools.spec.js](../../../browser-tests/my-tools.spec.js)
+[day-plan.spec.js](../../../browser-tests/day-plan.spec.js) · [day.spec.js](../../../browser-tests/day.spec.js) · [daily.spec.js](../../../browser-tests/daily.spec.js) · [my-tools.spec.js](../../../browser-tests/my-tools.spec.js)
 
 [Review and completion rules](../../ROADMAP-501-1000.md#how-an-upgrade-earns-a-check) · [Shared handoff](../../TOGETHER.md)
 
