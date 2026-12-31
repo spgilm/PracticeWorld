@@ -90,56 +90,56 @@ const cookAlong = (() => {
     t = (x, y, s, size) => `<text x="${x}" y="${y}" font-size="${size}" text-anchor="middle">${s}</text>`,
     /** The same drawing several times, in one string. */
     each = (list, draw) => list.map(draw).join("");
-  const TEAL = "#2c8079",
-    PANEL = "#37918a",
-    GOLD = "#edb26e",
+  const TEAL = "#04827a",
+    PANEL = "#10948c",
+    GOLD = "#fdab41",
     WOOD = "#b77954",
-    METAL = "#8fa0aa",
-    IRON = "#3d4a55";
+    METAL = "#74a5c0",
+    IRON = "#3b4378";
   /** What never moves: the wall with tiles, the window, the cupboards and the counter. */
   function room(level) {
     const cupboard = x => r(x, -8, 78, 104, TEAL, 5) + r(x + 7, 4, 64, 84, PANEL, 3) + dot(x + 64, 78, 4, GOLD),
       drawer = x => r(x, 256, 92, 84, PANEL, 4) + r(x + 32, 266, 28, 5, GOLD, 2);
     const tiles =
-      r(0, 118, 720, 108, "#dfe9e4") +
-      r(0, 153, 720, 2, "#c9d8d1") +
-      r(0, 189, 720, 2, "#c9d8d1") +
+      r(0, 118, 720, 108, "#d5ede1") +
+      r(0, 153, 720, 2, "#bdddce") +
+      r(0, 189, 720, 2, "#bdddce") +
       // Three rows of tiles. The middle row is moved over by half a tile.
-      each([0, 1, 2], row => each([...Array(15).keys()], n => r(n * 50 + (row % 2) * 25, 118 + row * 36, 2, 36, "#c9d8d1")));
+      each([0, 1, 2], row => each([...Array(15).keys()], n => r(n * 50 + (row % 2) * 25, 118 + row * 36, 2, 36, "#bdddce")));
     const view =
       `<g transform="translate(-12)">` +
-      r(280, 10, 142, 102, "#213951", 5) +
-      r(288, 18, 126, 86, "#bfe3f2") +
-      f("M288 84Q320 62 352 78T414 72V104H288Z", "#8dbb84") +
-      f("M288 94Q340 78 414 92V104H288Z", "#6fa35a") +
-      r(348, 18, 6, 86, "#213951") +
+      r(280, 10, 142, 102, "#1b2150", 5) +
+      r(288, 18, 126, 86, "#ace7fe") +
+      f("M288 84Q320 62 352 78T414 72V104H288Z", "#77c269") +
+      f("M288 94Q340 78 414 92V104H288Z", "#56aa29") +
+      r(348, 18, 6, 86, "#1b2150") +
       r(272, 110, 158, 9, WOOD, 3) +
       // A small plant on the window sill.
-      f("M398 92Q382 82 386 68Q400 74 401 90Q402 66 414 62Q420 80 405 92Z", "#196c69") +
-      f("M390 90H414L410 110H394Z", "#cd734b") +
+      f("M398 92Q382 82 386 68Q400 74 401 90Q402 66 414 62Q420 80 405 92Z", "#036d6a") +
+      f("M390 90H414L410 110H394Z", "#e75e06") +
       "</g>";
     // Over the stove there is a hood. In the other kitchens there is a shelf with jars and bowls.
     const right =
       level === "stove"
-        ? f("M480 -4H548L598 58H430Z", METAL) + r(426, 56, 176, 13, "#76868f", 4) + cupboard(628)
+        ? f("M480 -4H548L598 58H430Z", METAL) + r(426, 56, 176, 13, "#5b8aa3", 4) + cupboard(628)
         : r(446, 92, 252, 9, WOOD, 3) +
           each(
             [0, 1, 2],
-            n => r(462 + n * 40, 50, 30, 42, ["#f6d9a4", "#c9503f", "#dfe9e4"][n], 5) + r(460 + n * 40, 43, 34, 10, WOOD, 3)
+            n => r(462 + n * 40, 50, 30, 42, ["#ffd78c", "#da3927", "#d5ede1"][n], 5) + r(460 + n * 40, 43, 34, 10, WOOD, 3)
           ) +
           each([0, 1, 2], n =>
-            f(`M${598 + n * 4} ${80 - n * 11}H${684 - n * 4}L${674 - n * 4} ${92 - n * 11}H${608 + n * 4}Z`, n % 2 ? "#7fb3c2" : "#fffdf8")
+            f(`M${598 + n * 4} ${80 - n * 11}H${684 - n * 4}L${674 - n * 4} ${92 - n * 11}H${608 + n * 4}Z`, n % 2 ? "#03bde0" : "#fffdf8")
           );
     return (
-      r(0, 0, 720, 226, "#f1e7d3") +
+      r(0, 0, 720, 226, "#f9e6c0") +
       tiles +
       each([14, 96, 178], cupboard) +
-      r(12, 96, 246, 5, "#1f5f5a", 2) +
+      r(12, 96, 246, 5, "#04615b", 2) +
       view +
       right +
       r(0, 244, 720, 116, TEAL) +
       each(level === "stove" ? [10, 110, 210, 310, 620] : [10, 112, 214, 316, 418, 520, 622], drawer) +
-      r(0, 348, 720, 12, "#1f4f4c") +
+      r(0, 348, 720, 12, "#04514e") +
       r(0, 226, 720, 20, "#8a5a3c") +
       r(0, 226, 720, 14, WOOD) +
       r(0, 226, 720, 4, "#cf9468")
@@ -152,21 +152,21 @@ const cookAlong = (() => {
     // The rack that the pan stands on.
     r(448, 204, 124, 4, IRON, 2) +
     each([454, 508, 562], x => r(x, 206, 4, 10, IRON)) +
-    each([0, 1, 2, 3], n => dot(454 + n * 40, 241, 9, IRON) + r(452.5 + n * 40, 234, 3, 8, on && n === 1 ? "#ff8a7a" : "#c5d0d6", 1)) +
-    (on ? dot(494, 241, 9, "#c9302c") + r(488, 239.5, 9, 3, "#fff", 1) : "") +
+    each([0, 1, 2, 3], n => dot(454 + n * 40, 241, 9, IRON) + r(452.5 + n * 40, 234, 3, 8, on && n === 1 ? "#ff8a7a" : "#afd4e8", 1)) +
+    (on ? dot(494, 241, 9, "#cd2827") + r(488, 239.5, 9, 3, "#fff", 1) : "") +
     r(436, 257, 156, 7, METAL, 3) +
-    r(434, 272, 160, 68, "#2f3b45", 6) +
-    r(442, 280, 144, 52, "#4b5a66", 4) +
+    r(434, 272, 160, 68, "#2d3367", 6) +
+    r(442, 280, 144, 52, "#315c7c", 4) +
     f("M456 280H492L462 332H442V304Z", "#ffffff22") +
     (on
-      ? `<g class="cook-flame">${each([480, 510, 540], x => f(`M${x - 11} 215Q${x - 9} 204 ${x} 196Q${x + 9} 204 ${x + 11} 215Z`, "#e8743b") + f(`M${x - 5} 215Q${x - 4} 208 ${x} 204Q${x + 4} 208 ${x + 5} 215Z`, "#ffd27a"))}</g>`
+      ? `<g class="cook-flame">${each([480, 510, 540], x => f(`M${x - 11} 215Q${x - 9} 204 ${x} 196Q${x + 9} 204 ${x + 11} 215Z`, "#f56810") + f(`M${x - 5} 215Q${x - 4} 208 ${x} 204Q${x + 4} 208 ${x + 5} 215Z`, "#ffd27b"))}</g>`
       : "");
   /** The pan, with what is in it. Its handle sticks out over the edge until it is turned in. */
   const pan = (turnedIn, hot, food) =>
-    (turnedIn ? l("M546 152L560 128", IRON, 13) : l("M574 158H654", IRON, 13) + l("M618 158H654", "#5c6b77", 5)) +
+    (turnedIn ? l("M546 152L560 128", IRON, 13) : l("M574 158H654", IRON, 13) + l("M618 158H654", "#436e8e", 5)) +
     food +
-    f("M450 154H570L561 192Q558 204 546 204H474Q462 204 459 192Z", "#5c6b77") +
-    f("M534 154H570L561 192Q558 204 546 204H522Q532 184 534 154Z", "#4b5a66") +
+    f("M450 154H570L561 192Q558 204 546 204H474Q462 204 459 192Z", "#436e8e") +
+    f("M534 154H570L561 192Q558 204 546 204H522Q532 184 534 154Z", "#315c7c") +
     r(444, 149, 132, 10, IRON, 5) +
     (hot ? `<g opacity=".8">${l("M478 126Q470 110 480 96M510 120Q502 104 512 90M542 126Q534 110 544 96", "#ffffff", 6)}</g>` : "");
   /** The microwave. While it runs there is light inside, and the food. */
@@ -175,30 +175,30 @@ const cookAlong = (() => {
     r(452, 221, 16, 6, IRON, 2) +
     r(608, 221, 16, 6, IRON, 2) +
     r(448, 138, 130, 72, IRON, 7) +
-    r(454, 144, 118, 60, runs ? "#ffe6a0" : "#2f3b45", 4) +
+    r(454, 144, 118, 60, runs ? "#fee6a3" : "#2d3367", 4) +
     (runs ? oval(513, 196, 40, 6, "#ffffff") + t(513, 194, food, 40) : f("M470 144H506L480 204H454V178Z", "#ffffff1f")) +
-    r(588, 138, 40, 72, "#c5d0d6", 5) +
-    r(593, 144, 30, 15, "#213951", 2) +
+    r(588, 138, 40, 72, "#afd4e8", 5) +
+    r(593, 144, 30, 15, "#1b2150", 2) +
     each([0, 1, 2, 3, 4, 5], n => r(594 + (n % 2) * 16, 166 + Math.floor(n / 2) * 14, 12, 9, METAL, 2));
   /** The bowl, with what is in it showing over the edge. */
   const bowl = food =>
     food +
     f("M232 176H376Q371 222 336 227H272Q237 222 232 176Z", "#fffdf8") +
     f("M338 176H376Q371 222 336 227H312Q336 210 338 176Z", "#e6ebe9") +
-    f("M235 192H373L369 203H239Z", "#7fb3c2") +
+    f("M235 192H373L369 203H239Z", "#03bde0") +
     r(227, 170, 154, 10, "#dfe5ea", 5);
   /** The sink with running water, and what is held under it. */
   const sink = under =>
-    r(236, 222, 168, 12, "#b9c7cf", 5) +
-    r(246, 224, 148, 6, "#76868f", 3) +
+    r(236, 222, 168, 12, "#a1cce3", 5) +
+    r(246, 224, 148, 6, "#5b8aa3", 3) +
     l("M276 222V166Q276 140 302 140T328 166V170", METAL, 13) +
-    r(262, 214, 28, 10, "#76868f", 4) +
-    r(322, 172, 12, 52, "#a9d8ec", 5) +
+    r(262, 214, 28, 10, "#5b8aa3", 4) +
+    r(322, 172, 12, 52, "#8bddfd", 5) +
     r(326, 172, 3, 52, "#ffffff", 1) +
     t(328, 226, under, 62);
   /** The cutting board, with the food and a knife. */
   const board = food =>
-    r(224, 214, 160, 13, "#e6c79c", 5) + r(224, 222, 160, 5, "#cfa873", 2) + t(284, 214, food, 58) + t(350, 212, "🔪", 54);
+    r(224, 214, 160, 13, "#e6c79c", 5) + r(224, 222, 160, 5, "#e1a242", 2) + t(284, 214, food, 58) + t(350, 212, "🔪", 54);
   /** The kitchen picture for the current step: what is out, what is cooking and the action. */
   function art(s) {
     const step = now(s),
@@ -218,7 +218,7 @@ const cookAlong = (() => {
     };
     // In front of the wall there is one thing at a time: what is out, the sink, the board, the bowl or the finished plate.
     const middlePart = done(s)
-      ? oval(304, 222, 104, 9, "#c3ced6") + oval(304, 218, 104, 10, "#fffdf8") + t(304, 216, s.plan.pic, 84)
+      ? oval(304, 222, 104, 9, "#aed2eb") + oval(304, 218, 104, 10, "#fffdf8") + t(304, 216, s.plan.pic, 84)
       : a === "get"
         ? each(s.out, (p, n) => t(62 + n * 92, 228, p, 68))
         : a === "wash"

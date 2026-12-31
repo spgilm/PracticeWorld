@@ -7,7 +7,7 @@ function openFairDay(round) {
     onWheels = playerWheels();
   const path = (d, fill, edge = 6) => `<path d="${d}" fill="${fill}" stroke="${ink}" stroke-width="${edge}" stroke-linejoin="round"/>`;
   const place = (x, y, s, art) => `<g transform="translate(${x} ${y}) scale(${s})">${art}</g>`;
-  const colors = [red, gold, "#3f6fa8", "#8ec3c0", "#85476d", "#e08a4a", teal, "#f2d9a0"];
+  const colors = [red, gold, "#1d6dc2", "#69cac6", "#933773", "#f08016", teal, "#fed779"];
   /** Little flags on a string, from side to side. */
   const flags = y =>
     line(`M0 ${y}Q360 ${y + 40} 720 ${y}`, ink, 4) +
@@ -19,15 +19,15 @@ function openFairDay(round) {
       })
       .join("");
   const day =
-    rect(0, 0, 720, 300, "#bfe3ea") +
-    `<ellipse cx="200" cy="300" rx="380" ry="86" fill="#8fbf7f"/><ellipse cx="600" cy="300" rx="300" ry="64" fill="#7fae73"/>` +
-    rect(0, 268, 720, 168, "#d9c08c");
+    rect(0, 0, 720, 300, "#8dedfe") +
+    `<ellipse cx="200" cy="300" rx="380" ry="86" fill="#79c75d"/><ellipse cx="600" cy="300" rx="300" ry="64" fill="#68b554"/>` +
+    rect(0, 268, 720, 168, "#e6bd62");
   const stars = [40, 130, 236, 318, 410, 520, 604, 690].map((x, i) => circle(x, 20 + ((i * 37) % 90), 3, "#fff")).join("");
   const night =
-    rect(0, 0, 720, 300, "#1c2947") +
+    rect(0, 0, 720, 300, "#1f2356") +
     stars +
-    `<ellipse cx="200" cy="300" rx="380" ry="70" fill="#2c4a4a"/><ellipse cx="600" cy="300" rx="300" ry="54" fill="#264141"/>` +
-    rect(0, 268, 720, 168, "#8d7b62");
+    `<ellipse cx="200" cy="300" rx="380" ry="70" fill="#1c4c4d"/><ellipse cx="600" cy="300" rx="300" ry="54" fill="#174344"/>` +
+    rect(0, 268, 720, 168, "#947954");
 
   /** The big wheel around 0,0, 100 wide on each side, with its legs down to 150. */
   const wheel =
@@ -48,20 +48,20 @@ function openFairDay(round) {
   const horse =
     pole +
     path("M-62 -6Q-92 4 -88 44Q-74 40 -58 14Z", "#7b5237") +
-    path("M-58 20L-66 78H-48L-34 34ZM34 32L48 78H66L56 18Z", "#e9ddc8") +
-    path("M-64 4Q-64 -18 -40 -18H36L62 -70L58 -88L78 -78Q98 -66 108 -40L92 -30L76 -42L66 10Q58 40 24 40H-36Q-64 38 -64 4Z", "#f4ead8") +
+    path("M-58 20L-66 78H-48L-34 34ZM34 32L48 78H66L56 18Z", "#f2dcb4") +
+    path("M-64 4Q-64 -18 -40 -18H36L62 -70L58 -88L78 -78Q98 -66 108 -40L92 -30L76 -42L66 10Q58 40 24 40H-36Q-64 38 -64 4Z", "#fce9c6") +
     path("M36 -18L60 -72Q46 -78 34 -58Q22 -36 22 -18Z", "#7b5237") +
     circle(82, -58, 5, ink) +
     path("M-24 -20H22V4Q0 16 -24 4Z", red);
   const dragon =
     pole +
-    path("M-58 10Q-100 10 -98 -34L-112 -30L-96 -58L-80 -34L-88 -34Q-86 -8 -54 -10Z", "#5fa777") +
-    path("M-52 24L-60 78H-38L-28 34ZM30 34L40 78H62L52 20Z", "#5fa777") +
-    path("M-64 6Q-64 -18 -40 -18H34L52 -72Q60 -92 84 -86L112 -66Q116 -52 104 -46L80 -46L68 8Q58 40 24 40H-36Q-64 38 -64 6Z", "#74c08d") +
+    path("M-58 10Q-100 10 -98 -34L-112 -30L-96 -58L-80 -34L-88 -34Q-86 -8 -54 -10Z", "#22b064") +
+    path("M-52 24L-60 78H-38L-28 34ZM30 34L40 78H62L52 20Z", "#22b064") +
+    path("M-64 6Q-64 -18 -40 -18H34L52 -72Q60 -92 84 -86L112 -66Q116 -52 104 -46L80 -46L68 8Q58 40 24 40H-36Q-64 38 -64 6Z", "#3eca79") +
     path("M58 -86L62 -106 74 -88ZM40 -62L24 -70 34 -46ZM32 -36L16 -42 26 -22Z", gold, 4) +
-    path("M-20 -18Q-60 -36 -70 -84Q-32 -76 -4 -20Z", "#e08a4a") +
+    path("M-20 -18Q-60 -36 -70 -84Q-32 -76 -4 -20Z", "#f08016") +
     circle(84, -68, 5, ink) +
-    path("M-24 -20H22V4Q0 16 -24 4Z", "#85476d");
+    path("M-24 -20H22V4Q0 16 -24 4Z", "#933773");
   const animals = { horse, dragon };
   /** A striped roof, w wide, with its lower edge at y. */
   const roof = (x, y, w, h, a = red) =>
@@ -110,8 +110,8 @@ function openFairDay(round) {
     const mine = animal || "horse",
       his = mine === "horse" ? "dragon" : "horse",
       inside =
-        rect(0, 0, 720, 300, "#f2dfb4") +
-        [60, 180, 300, 420, 540, 660].map(x => rect(x - 26, 40, 52, 110, "#d5ebe5", 26)).join("") +
+        rect(0, 0, 720, 300, "#fddd93") +
+        [60, 180, 300, 420, 540, 660].map(x => rect(x - 26, 40, 52, 110, "#c5f0e5", 26)).join("") +
         rect(0, 262, 720, 40, "#b07c50") +
         rect(0, 296, 720, 140, "#8a5a3c") +
         roof(-60, 34, 840, 60);
@@ -143,11 +143,11 @@ function openFairDay(round) {
     .join("");
   /** The view from the top of the Ferris wheel: sky, town and the person's ending there. */
   const high = ending =>
-    rect(0, 0, 720, 436, "#bfe3ea") +
-    circle(630, 64, 34, "#fff1c4") +
+    rect(0, 0, 720, 436, "#8dedfe") +
+    circle(630, 64, 34, "#fff1c5") +
     `<ellipse cx="80" cy="96" rx="70" ry="18" fill="#fff"/><ellipse cx="610" cy="150" rx="80" ry="18" fill="#fff"/>` +
-    rect(0, 286, 720, 150, "#8fbf7f") +
-    `<ellipse cx="600" cy="340" rx="110" ry="20" fill="#7bb7d0"/>` +
+    rect(0, 286, 720, 150, "#79c75d") +
+    `<ellipse cx="600" cy="340" rx="110" ry="20" fill="#4cbce5"/>` +
     town +
     line("M180 22Q360 -26 540 22", ink, 14) +
     line("M360 0V44M236 210V58L360 34L484 58V210", ink, 10) +
@@ -173,7 +173,7 @@ function openFairDay(round) {
   const tickets = n => [...Array(n)].map((_, i) => ticket(8 + i * 74, 10)).join("");
   /** A can to knock down at x, y, tilted `tilt` degrees. */
   const can = (x, y, tilt = 0) =>
-    `<g transform="rotate(${tilt} ${x + 19} ${y + 24})">${rect(x, y, 38, 48, ink, 6)}${rect(x + 4, y + 4, 30, 40, "#c9d3da", 4)}${rect(x + 4, y + 16, 30, 15, red)}</g>`;
+    `<g transform="rotate(${tilt} ${x + 19} ${y + 24})">${rect(x, y, 38, 48, ink, 6)}${rect(x + 4, y + 4, 30, 40, "#b5d7ee", 4)}${rect(x + 4, y + 16, 30, 15, red)}</g>`;
   /** A teddy bear prize. */
   const bear = (x, y, s) =>
     place(
@@ -212,7 +212,7 @@ function openFairDay(round) {
       s,
       line("M10 -70L22 -20", red, 9) +
         path("M-32 -40H32L24 56H-24Z", "#fff8d0") +
-        `<path d="M-27 -18H27L22 50H-22Z" fill="#ffdf6b"/>` +
+        `<path d="M-27 -18H27L22 50H-22Z" fill="#ffdf6c"/>` +
         circle(-6, 4, 13, paper) +
         circle(-6, 4, 9, gold)
     );
@@ -222,7 +222,7 @@ function openFairDay(round) {
       x,
       y,
       s,
-      [-24, -8, 10, 26, -16, 2, 18].map((a, i) => circle(a, -42 - (i > 3 ? 14 : 0), 14, i % 2 ? "#fff3c4" : "#ffe08a")).join("") +
+      [-24, -8, 10, 26, -16, 2, 18].map((a, i) => circle(a, -42 - (i > 3 ? 14 : 0), 14, i % 2 ? "#fff3c6" : "#ffe08b")).join("") +
         path("M-36 -38H36L26 56H-26Z", paper) +
         `<path d="M-22 -34h14l4 86h-14ZM8 -34h14l-6 86h-14Z" fill="${red}"/>`
     );
@@ -230,7 +230,7 @@ function openFairDay(round) {
   const booth = art =>
     day +
     rect(330, 70, 370, 256, ink, 8) +
-    rect(340, 78, 350, 240, "#355f7d", 5) +
+    rect(340, 78, 350, 240, "#18608c", 5) +
     art +
     rect(318, 262, 394, 80, ink, 8) +
     rect(326, 270, 378, 64, "#b07c50", 5) +
@@ -294,19 +294,19 @@ function openFairDay(round) {
       .join("");
   /** Three fireworks over the fair, size s, moved down by y. */
   const sky = (s = 1, y = 0) =>
-    burst(150, 96 + y, 78 * s, "#ff8f7a") + burst(600, 92 + y, 82 * s, "#8fe0b0") + burst(380, 74 + y, 66 * s, gold);
+    burst(150, 96 + y, 78 * s, "#fe8f7b") + burst(600, 92 + y, 82 * s, "#5aeaa0") + burst(380, 74 + y, 66 * s, gold);
   /** Round 3: the same place after dark. Whoever goes home leaves a friend who is having a good time. */
   function evening({ step, ending }) {
     const lit = place(580, 150, 1, wheel);
     if (step === "tent" || ending === "quiet")
       return (
-        rect(0, 0, 720, 300, "#e6dcc6") +
-        [0, 160, 320, 480, 640].map(x => path(`M${x} 0H${x + 80}L${x + 60} 300H${x + 20}Z`, "#cfdfd8", 0)).join("") +
-        rect(0, 290, 720, 146, "#a98f6d") +
+        rect(0, 0, 720, 300, "#eedbb2") +
+        [0, 160, 320, 480, 640].map(x => path(`M${x} 0H${x + 80}L${x + 60} 300H${x + 20}Z`, "#c2e4d5", 0)).join("") +
+        rect(0, 290, 720, 146, "#b68b4e") +
         rect(470, 170, 14, 140, ink) +
         path("M440 172L456 116H498L514 172Z", gold) +
-        `<ellipse cx="300" cy="318" rx="130" ry="26" fill="#8ec3c0"/>` +
-        (onWheels ? "" : rect(236, 210, 128, 88, "#4f8f8b", 26) + rect(224, 262, 152, 50, "#176968", 20)) +
+        `<ellipse cx="300" cy="318" rx="130" ry="26" fill="#69cac6"/>` +
+        (onWheels ? "" : rect(236, 210, 128, 88, "#059590", 26) + rect(224, 262, 152, 50, "#016a69", 20)) +
         person("Player", 300, onWheels ? 339 : 322, 246, true)
       );
     if (step === "boom" || ending === "ears")
@@ -338,9 +338,9 @@ function openFairDay(round) {
         rect(612, 132, 72, 162, ink, 6) +
         rect(620, 140, 56, 146, "#d2f5ff", 4) +
         circle(390, 304, 28, ink) +
-        circle(390, 304, 12, "#c9d3da") +
+        circle(390, 304, 12, "#b5d7ee") +
         circle(572, 304, 28, ink) +
-        circle(572, 304, 12, "#c9d3da") +
+        circle(572, 304, 12, "#b5d7ee") +
         person("Player", 210, 339, 243, false, "phone")
       );
     if (ending === "nia") return night + sky(0.4, 40) + person("Player", 300, 339, 243) + person("Nia", 420, 339, 236);

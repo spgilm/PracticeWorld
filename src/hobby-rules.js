@@ -290,49 +290,49 @@ const hobbyRules = (() => {
       "Bluegill",
       "It would fit on your hand.",
       "A small, round sunfish. It likes to stay near docks.",
-      { shape: "round", back: "#3f6f7a", belly: "#f0a24a" }
+      { shape: "round", back: "#027386", belly: "#fc9c0c" }
     ],
     perch: [
       "Yellow perch",
       "It is about as long as your foot.",
       "Look for the dark stripes down its sides.",
-      { shape: "usual", back: "#7d8a2e", belly: "#f3cf5b", bars: "#3d4a20" }
+      { shape: "usual", back: "#7d8b0c", belly: "#facd24", bars: "#3a4c00" }
     ],
     shiner: [
       "Golden shiner",
       "It is as long as your finger, or a bit longer.",
       "It shines like gold. Bigger fish like to eat it.",
-      { shape: "round", back: "#a88a2c", belly: "#f6dd7d" }
+      { shape: "round", back: "#ab890d", belly: "#fedc50" }
     ],
     bass: [
       "Largemouth bass",
       "It is as long as your arm from the elbow down.",
       "Its mouth is so big that it reaches past its eye.",
-      { shape: "usual", back: "#3e6b45", belly: "#dfe8c9", line: "#26402c" }
+      { shape: "usual", back: "#277037", belly: "#dcebb5", line: "#1a4326" }
     ],
     pickerel: [
       "Chain pickerel",
       "It is long and thin.",
       "The marks on its side look like a chain. It hides in plants.",
-      { shape: "long", back: "#4c7a3f", belly: "#e9e6b8", chain: "#2e4d29" }
+      { shape: "long", back: "#387f20", belly: "#ede799", chain: "#205018" }
     ],
     brook: [
       "Brook trout",
       "It is about as long as your foot.",
       "It needs cold, clean water.",
-      { shape: "usual", back: "#44604f", belly: "#e8854d", dots: "#f3d98a" }
+      { shape: "usual", back: "#38634b", belly: "#fe7502", dots: "#fed759" }
     ],
     rainbow: [
       "Rainbow trout",
       "It is as long as your arm from the elbow down.",
       "A pink stripe runs along its side.",
-      { shape: "usual", back: "#587b86", belly: "#e8eef0", line: "#e07a96", dots: "#33505a" }
+      { shape: "usual", back: "#00829d", belly: "#e8eef0", line: "#fd5c91", dots: "#245261" }
     ],
     bullhead: [
       "Brown bullhead",
       "It is about as long as your foot.",
       "A small catfish. It finds food with its whiskers, mostly at night.",
-      { shape: "usual", back: "#5b4634", belly: "#d9c39a", whiskers: "#3b2c20" }
+      { shape: "usual", back: "#5b4634", belly: "#e5c079", whiskers: "#402a18" }
     ]
   });
   /** Where to cast: [id, words for the button, x, y in the lake picture, who lives there]. */

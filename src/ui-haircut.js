@@ -26,10 +26,10 @@ function openHaircut(round) {
     began = false;
   const tap = (id, name, tag, x, w, y = 128) => ({ id, name, tag, x, w, y, h: 428 - y, ty: 388 });
   const person = hobbyPlay.person,
-    ink = "#16344c",
+    ink = "#1b2150",
     white = "#fffef7",
-    gold = "#ffd060",
-    teal = "#13685f";
+    gold = "#ffd061",
+    teal = "#08695f";
   const rect = (x, y, w, h, c, r = 6) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}"/>`;
   /** Bold centered words at x, y. */
   const text = (x, y, t, s = 32, c = ink) =>
@@ -121,34 +121,34 @@ function openHaircut(round) {
     sceneWithPeople("salon", "my-hair", [], { phase: "day", season: "none" }).innerHTML + rect(0, 358, 720, 78, placeArt.front("salon"), 0);
   const bubble = hobbyPlay.bubble;
   const scissors =
-    '<g stroke-linecap="round" fill="none"><path d="M-36 34L55 -65M36 34L-55 -65" stroke="#243c52" stroke-width="19"/><path d="M-36 34L55 -65M36 34L-55 -65" stroke="#b6ced5" stroke-width="9"/><g stroke="#137063" stroke-width="14"><circle cx="-48" cy="47" r="22"/><circle cx="48" cy="47" r="22"/></g><circle cy="-7" r="8" fill="#263e53"/></g>';
+    '<g stroke-linecap="round" fill="none"><path d="M-36 34L55 -65M36 34L-55 -65" stroke="#2d3468" stroke-width="19"/><path d="M-36 34L55 -65M36 34L-55 -65" stroke="#92d5e8" stroke-width="9"/><g stroke="#057163" stroke-width="14"><circle cx="-48" cy="47" r="22"/><circle cx="48" cy="47" r="22"/></g><circle cy="-7" r="8" fill="#2f366a"/></g>';
   const clippers =
     rect(-44, -58, 88, 130, ink, 26) +
     rect(-31, -44, 62, 77, teal, 15) +
     rect(-19, -24, 38, 23, gold, 9) +
     rect(-57, -63, 114, 20, ink, 6) +
     Array.from({ length: 8 }, (_, i) => rect(i * 14 - 54, -80, 10, 22, ink, 3)).join("") +
-    '<path d="M-66 -18q-22 20 0 39M66 -18q22 20 0 39M-86 -34q-34 36 0 70M86 -34q34 36 0 70" fill="none" stroke="#864b22" stroke-width="8" stroke-linecap="round"/>';
+    '<path d="M-66 -18q-22 20 0 39M66 -18q22 20 0 39M-86 -34q-34 36 0 70M86 -34q34 36 0 70" fill="none" stroke="#8e4504" stroke-width="8" stroke-linecap="round"/>';
   const cardBuzz = rect(390, 91, 143, 61, teal, 20) + text(462, 134, "Bzz", 38, white);
   const phones =
-    '<path d="M-66 18V-3A66 66 0 0 1 66 -3V18" stroke="#214965" stroke-width="18" fill="none"/>' +
+    '<path d="M-66 18V-3A66 66 0 0 1 66 -3V18" stroke="#373f77" stroke-width="18" fill="none"/>' +
     [-54, 54]
-      .map(x => rect(x - 28, -17, 56, 90, ink, 23) + rect(x - 21, -10, 42, 76, "#247579", 14) + rect(x - 8, 7, 16, 42, gold, 7))
+      .map(x => rect(x - 28, -17, 56, 90, ink, 23) + rect(x - 21, -10, 42, 76, "#08777b", 14) + rect(x - 8, 7, 16, 42, gold, 7))
       .join("");
   const pause = rect(-63, -63, 126, 126, teal, 28) + rect(-35, -39, 24, 78, white) + rect(12, -39, 24, 78, white);
   const hand =
-    '<path d="M-28 71Q-40 43 -75 5Q-82 -14 -67 -14L-37 5V-51Q-27 -78 -14 -51V-8V-72Q-1 -94 9 -72V-8V-59Q23 -78 32 -58V-6V-38Q46 -56 54 -38V16Q54 53 34 70Z" stroke="#16344c" fill="#ffcf79" stroke-width="7" stroke-linejoin="round"/>';
+    '<path d="M-28 71Q-40 43 -75 5Q-82 -14 -67 -14L-37 5V-51Q-27 -78 -14 -51V-8V-72Q-1 -94 9 -72V-8V-59Q23 -78 32 -58V-6V-38Q46 -56 54 -38V16Q54 53 34 70Z" stroke="#1b2150" fill="#ffcf7a" stroke-width="7" stroke-linejoin="round"/>';
   const samplePicture =
     rect(-78, -96, 156, 192, ink, 14) +
     rect(-72, -90, 144, 180, white, 11) +
-    rect(-61, -79, 122, 140, "#d8eeee") +
-    '<path d="M-46 61Q-43 23 0 23Q43 23 46 61" fill="#426879"/><ellipse cy="-10" rx="38" ry="43" fill="#b98157"/><path d="M-42 -9Q-56 -61 -5 -64Q48 -68 42 -3Q16 -8 2 -42Q-4 -16 -42 -9" fill="#493126"/><path d="M-15 -5v6M15 -5v6M-7 13q7 5 14 0" stroke="#2e2124" stroke-width="5" stroke-linecap="round" fill="none"/>';
+    rect(-61, -79, 122, 140, "#c6f3f3") +
+    '<path d="M-46 61Q-43 23 0 23Q43 23 46 61" fill="#066c8c"/><ellipse cy="-10" rx="38" ry="43" fill="#b98157"/><path d="M-42 -9Q-56 -61 -5 -64Q48 -68 42 -3Q16 -8 2 -42Q-4 -16 -42 -9" fill="#502d1d"/><path d="M-15 -5v6M15 -5v6M-7 13q7 5 14 0" stroke="#321f24" stroke-width="5" stroke-linecap="round" fill="none"/>';
   /** A framed example picture to show the stylist, at x, y. */
   const example = (art, x = 484, y = 253, s = 0.82) =>
     at(x, y, rect(-106, -103, 212, 206, ink, 24) + rect(-99, -96, 198, 192, white, 20) + art, s);
   /** What the feet rest on in a salon chair. */
   const footrest = x =>
-    rect(x - 7, 292, 14, 42, "#9aa3ad", 2) + rect(x - 38, 287, 76, 11, "#5b6572", 5) + rect(x - 40, 329, 80, 12, "#3d4450", 6);
+    rect(x - 7, 292, 14, 42, "#89a5c3", 2) + rect(x - 38, 287, 76, 11, "#4a6689", 5) + rect(x - 40, 329, 80, 12, "#363e73", 6);
   const spoken = (line, w) => (state.step === "tools" ? bubble(line, 535 - w, 7, w, 614, 97) : bubble(line, 489 - w, 8, w, 510, 94));
   /** A sample in the mirror, seen from behind. The sides, top and optional extra trim change independently. */
   function mirror(length, top, adjust = false) {
@@ -156,17 +156,17 @@ function openHaircut(round) {
       crown = top === "trim" ? -65 : -86;
     return (
       rect(-94, -119, 188, 238, ink, 40) +
-      rect(-87, -112, 174, 224, "#d8eeee", 35) +
-      '<path d="M-70 94Q0 38 70 94" fill="#426879"/>' +
+      rect(-87, -112, 174, 224, "#c6f3f3", 35) +
+      '<path d="M-70 94Q0 38 70 94" fill="#066c8c"/>' +
       rect(-22, 29, 44, 48, "#b98157", 9) +
       rect(-43, -42, 86, 94, "#b98157", 39) +
       rect(-54, -11, 108, 26, "#b98157", 11) +
-      `<path d="M-57 ${side}V-29Q-57 ${crown} 0 ${crown}Q57 ${crown} 57 -29V${side}Q0 ${side + 10} -57 ${side}" fill="#493126"/>
-      <path d="M-29 -39L-31 ${side - 12}M3 -46V${side - 7}M31 -36L32 ${side - 11}" stroke="#97705b" stroke-width="5" fill="none" stroke-linecap="round"/>
-      <path d="M-78 ${side}h18m120 0h18" stroke="#13685f" stroke-width="9"/>`
+      `<path d="M-57 ${side}V-29Q-57 ${crown} 0 ${crown}Q57 ${crown} 57 -29V${side}Q0 ${side + 10} -57 ${side}" fill="#502d1d"/>
+      <path d="M-29 -39L-31 ${side - 12}M3 -46V${side - 7}M31 -36L32 ${side - 11}" stroke="#a36b4b" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <path d="M-78 ${side}h18m120 0h18" stroke="#08695f" stroke-width="9"/>`
     );
   }
-  const cape = '<path d="M-39 -77Q0 -24 39 -77L86 60Q0 94 -86 60Z" stroke="#16344c" stroke-width="8" fill="#42639c"/>';
+  const cape = '<path d="M-39 -77Q0 -24 39 -77L86 60Q0 94 -86 60Z" stroke="#1b2150" stroke-width="8" fill="#3060b4"/>';
   const comb = rect(-72, -32, 144, 22, teal) + Array.from({ length: 10 }, (_, i) => rect(i * 15 - 72, -18, 9, 60, teal, 4)).join("");
   /** The cape and tools are separate props so the player’s body and aids always stay visible. */
   function planScene(base) {

@@ -18,11 +18,11 @@ const outdoorArt = (() => {
   const oval = (cx, cy, rx, ry, color, more = "") => `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${color}"${more}/>`;
   const at = (x, y, art, scale = 1) => `<g transform="translate(${x} ${y}) scale(${scale})">${art}</g>`;
   const see = v => ` opacity="${v}"`;
-  const ink = "#213951",
-    wood = "#b77954",
-    teal = "#196c69",
+  const ink = "#1b2150",
+    wood = "#ce6b25",
+    teal = "#036d6a",
     paper = "#fff6df",
-    gold = "#edb26e",
+    gold = "#fdab41",
     snow = "#f3f8fb",
     lit = "#ffd98a";
 
@@ -46,15 +46,15 @@ const outdoorArt = (() => {
   /** For each time of day: sky colors from top to bottom, hills, far buildings, and the tint for what is in front. */
   const hours = {
     morning: {
-      sky: ["#8fb9dc", "#c4d6e8", "#fbdcc0"],
-      hill: "#a9b9cc",
-      far: ["#8ba0b6", "#768fa8"],
-      pane: "#dfe9ee",
-      tint: ["#ffd2a0", 0.1]
+      sky: ["#73bbf5", "#b1d8ff", "#ffdbba"],
+      hill: "#92bbeb",
+      far: ["#6ea2d7", "#5391cc"],
+      pane: "#cbedfe",
+      tint: ["#fed2a1", 0.1]
     },
-    day: { sky: ["#86c5e4", "#b1dcee", "#e2f3f3"], hill: "#93bac6", far: ["#7199ab", "#5b8599"], pane: "#cfe7ec", tint: null },
-    evening: { sky: ["#3d3a78", "#a9577f", "#ffb27a"], hill: "#7a5284", far: ["#584677", "#48396a"], pane: lit, tint: ["#6a2f5c", 0.26] },
-    night: { sky: ["#0c1636", "#172a55", "#2d4a80"], hill: "#22355f", far: ["#1c2c52", "#15233f"], pane: lit, tint: ["#0f1c45", 0.56] }
+    day: { sky: ["#57cafc", "#96e1ff", "#d3f7f8"], hill: "#58c3e0", far: ["#28a0ca", "#098ab5"], pane: "#abeffd", tint: null },
+    evening: { sky: ["#3d318f", "#bc4283", "#ffb27b"], hill: "#834792", far: ["#5c3f87", "#4b317b"], pane: lit, tint: ["#771b64", 0.26] },
+    night: { sky: ["#0f0f42", "#1f2166", "#383f96"], hill: "#282d70", far: ["#212561", "#191d4e"], pane: lit, tint: ["#141255", 0.56] }
   };
   const hour = phase => hours[phase] || hours.day,
     dark = phase => phase === "evening" || phase === "night";
@@ -79,19 +79,19 @@ const outdoorArt = (() => {
       }) + rect(0, bands * high, 720, 360 - bands * high, low);
     if (phase === "night")
       art +=
-        repeat(44, i => circle((i * 149 + 31) % 720, ((i * 47) % 150) + 6, i % 5 ? 1.1 : 1.9, "#fff8d8", see(i % 3 ? 0.75 : 1))) +
-        circle(548, 66, 62, "#dfe6ff", see(0.08)) +
-        circle(548, 66, 46, "#dfe6ff", see(0.1)) +
-        circle(548, 66, 32, "#f4efd9") +
-        circle(538, 58, 6, "#ddd6bb") +
-        circle(557, 76, 4.5, "#ddd6bb") +
-        circle(560, 56, 3, "#ddd6bb");
+        repeat(44, i => circle((i * 149 + 31) % 720, ((i * 47) % 150) + 6, i % 5 ? 1.1 : 1.9, "#fff8d9", see(i % 3 ? 0.75 : 1))) +
+        circle(548, 66, 62, "#dfe6fe", see(0.08)) +
+        circle(548, 66, 46, "#dfe6fe", see(0.1)) +
+        circle(548, 66, 32, "#f9efc6") +
+        circle(538, 58, 6, "#e3d6a5") +
+        circle(557, 76, 4.5, "#e3d6a5") +
+        circle(560, 56, 3, "#e3d6a5");
     else {
-      const [x, y, r, color] = { morning: [548, 120, 40, "#fff1c4"], evening: [548, 132, 46, "#ffe0a0"] }[phase] || [
+      const [x, y, r, color] = { morning: [548, 120, 40, "#fff1c5"], evening: [548, 132, 46, "#fee0a2"] }[phase] || [
         548,
         74,
         40,
-        "#fff3c9"
+        "#fff3ca"
       ];
       art += circle(x, y, r * 2.3, color, see(0.14)) + circle(x, y, r * 1.55, color, see(0.22)) + circle(x, y, r, color);
     }
@@ -138,20 +138,20 @@ const outdoorArt = (() => {
 
   // ---- Things ----
   const leaves = {
-    spring: ["#4f9b73", "#79bd8c", "#a5d6a4"],
-    summer: ["#2f7a63", "#4f9a78", "#7cb98d"],
-    fall: ["#bf5a2c", "#df8537", "#f3b750"],
-    none: ["#347972", "#579480", "#7fb397"]
+    spring: ["#11a268", "#4dc678", "#8dde8d"],
+    summer: ["#097d61", "#0fa170", "#57c27c"],
+    fall: ["#ca5008", "#e78014", "#feb301"],
+    none: ["#0c7c74", "#1c9c7c", "#5fbb8e"]
   };
   /** A tree 218 high at size 1. y moves it down, so a small street tree still stands on the sidewalk. */
   function tree(x, season, size = 1, seed = 0, y = 0) {
-    const trunk = path("M31 218L35 96H45L49 218Z", "#6a5044") + path("M41 96H45L49 218H42Z", "#574036");
+    const trunk = path("M31 218L35 96H45L49 218Z", "#724c3b") + path("M41 96H45L49 218H42Z", "#5e3d2e");
     if (season === "winter")
       return at(
         x,
         y,
         trunk +
-          line("M40 130L12 84M40 122L66 74M40 112L38 48M22 101L4 92M55 95L74 96M38 70L24 48M39 80L54 54", "#6a5044", 6) +
+          line("M40 130L12 84M40 122L66 74M40 112L38 48M22 101L4 92M55 95L74 96M38 70L24 48M39 80L54 54", "#724c3b", 6) +
           line("M12 80L18 90M66 70L58 84M38 44L38 56M3 89L16 95M75 92L62 94", "#f3f8fb", 7) +
           oval(40, 217, 34, 7, snow),
         size
@@ -168,9 +168,9 @@ const outdoorArt = (() => {
         oval(60, 78, 22, 28, mid, see(0.75)) +
         oval(22, 42, 18, 22, light, see(0.85)) +
         (season === "spring"
-          ? repeat(13, i => circle(2 + ((i * 37 + seed * 11) % 78), 32 + ((i * 29) % 80), 4.5, i % 3 ? "#f9c3d6" : "#ffffff"))
+          ? repeat(13, i => circle(2 + ((i * 37 + seed * 11) % 78), 32 + ((i * 29) % 80), 4.5, i % 3 ? "#ffc0d6" : "#ffffff"))
           : "") +
-        (season === "fall" ? repeat(7, i => circle(6 + ((i * 41 + seed * 7) % 70), 48 + ((i * 31) % 66), 4, "#8f3d20", see(0.6))) : ""),
+        (season === "fall" ? repeat(7, i => circle(6 + ((i * 41 + seed * 7) % 70), 48 + ((i * 31) % 66), 4, "#993202", see(0.6))) : ""),
       size
     );
   }
@@ -179,72 +179,72 @@ const outdoorArt = (() => {
     at(
       x,
       150,
-      rect(-2, 14, 5, 100, "#33465c", 2) +
-        rect(-8, 112, 17, 6, "#33465c", 2) +
-        line("M0 16Q0 4 14 4", "#33465c", 4) +
-        rect(7, 3, 16, 9, "#33465c", 4)
+      rect(-2, 14, 5, 100, "#373f74", 2) +
+        rect(-8, 112, 17, 6, "#373f74", 2) +
+        line("M0 16Q0 4 14 4", "#373f74", 4) +
+        rect(7, 3, 16, 9, "#373f74", 4)
     );
   /** The glow around a street lamp after dark. */
   const lampLight = x =>
-    circle(x + 15, 163, 34, "#ffe7a8", see(0.13)) +
-    circle(x + 15, 163, 18, "#ffe7a8", see(0.22)) +
+    circle(x + 15, 163, 34, "#fee7aa", see(0.13)) +
+    circle(x + 15, 163, 18, "#fee7aa", see(0.22)) +
     oval(x + 15, 163, 8, 5, "#fff3cf") +
-    oval(x + 15, 270, 50, 9, "#ffe7a8", see(0.16));
+    oval(x + 15, 270, 50, 9, "#fee7aa", see(0.16));
   const signs = [
     // Café cup, open book, apple, scissors, paw. Pictures instead of words, so every shop reads without reading.
     line("M66 21H76Q80 21 80 26Q80 31 74 31", ink, 3) +
       path("M50 17H69V28Q69 35 59 35Q50 35 50 28Z", ink) +
       line("M55 13Q53 10 55 7M62 13Q60 10 62 7", ink, 2),
-    path("M46 12Q56 9 65 14V35Q56 30 46 33Z", "#bf674c") + path("M84 12Q74 9 66 14V35Q74 30 84 33Z", "#8f4632"),
-    circle(60, 24, 10, "#c9503f") + circle(69, 24, 10, "#c9503f") + line("M65 15Q65 9 70 7", ink, 2.5) + oval(73, 11, 5, 3, "#4f8a49"),
-    line("M56 12L76 32M76 12L56 32", "#556685", 3.5) +
-      `<circle cx="53" cy="34" r="4.5" fill="none" stroke="#556685" stroke-width="3"/><circle cx="79" cy="34" r="4.5" fill="none" stroke="#556685" stroke-width="3"/>`,
-    oval(65, 28, 10, 8, "#7a5a3c") +
-      circle(52, 20, 4, "#7a5a3c") +
-      circle(60, 13, 4.4, "#7a5a3c") +
-      circle(70, 13, 4.4, "#7a5a3c") +
-      circle(78, 20, 4, "#7a5a3c"),
+    path("M46 12Q56 9 65 14V35Q56 30 46 33Z", "#da4e1c") + path("M84 12Q74 9 66 14V35Q74 30 84 33Z", "#a13412"),
+    circle(60, 24, 10, "#da3927") + circle(69, 24, 10, "#da3927") + line("M65 15Q65 9 70 7", ink, 2.5) + oval(73, 11, 5, 3, "#319029"),
+    line("M56 12L76 32M76 12L56 32", "#4d6593", 3.5) +
+      `<circle cx="53" cy="34" r="4.5" fill="none" stroke="#4d6593" stroke-width="3"/><circle cx="79" cy="34" r="4.5" fill="none" stroke="#4d6593" stroke-width="3"/>`,
+    oval(65, 28, 10, 8, "#845626") +
+      circle(52, 20, 4, "#845626") +
+      circle(60, 13, 4.4, "#845626") +
+      circle(70, 13, 4.4, "#845626") +
+      circle(78, 20, 4, "#845626"),
     // A house, a bus and a basketball, for the buildings of Walkable downtown.
-    path("M45 24L66 9L87 24Z", "#a4513c") +
-      rect(51, 22, 30, 15, "#c98a5a") +
-      rect(62, 26, 8, 11, "#6d4232") +
+    path("M45 24L66 9L87 24Z", "#b93c1b") +
+      rect(51, 22, 30, 15, "#e07d1b") +
+      rect(62, 26, 8, 11, "#793a22") +
       rect(54, 26, 6, 6, lit) +
       rect(73, 26, 6, 6, lit),
-    rect(44, 11, 44, 21, "#196c69", 5) +
+    rect(44, 11, 44, 21, "#036d6a", 5) +
       repeat(3, i => rect(48 + i * 11, 15, 8, 8, "#ffffff", 1)) +
       rect(81, 15, 5, 12, "#ffffff", 1) +
       circle(54, 33, 4, ink) +
       circle(77, 33, 4, ink),
-    circle(66, 23, 13.5, "#d9793c") + line("M66 9.5V36.5M52.5 23H79.5M57 13Q64 23 57 33M75 13Q68 23 75 33", "#7a3a1c", 1.8)
+    circle(66, 23, 13.5, "#e57015") + line("M66 9.5V36.5M52.5 23H79.5M57 13Q64 23 57 33M75 13Q68 23 75 33", "#833203", 1.8)
   ];
   const goods = [
     repeat(3, i => at(17 + i * 17, 103, rect(0, 0, 11, 12, i % 2 ? "#ffffff" : gold, 2) + line("M11 3Q16 6 11 9", ink, 1.5))),
-    repeat(7, i => rect(16 + i * 7.5, 96 - (i % 3) * 3, 6, 20 + (i % 3) * 3, ["#c9503f", "#e9b949", "#3d6cb3", "#4f8a49"][i % 4], 1)),
-    repeat(8, i => circle(20 + (i % 4) * 14, 110 - Math.floor(i / 4) * 9, 6, ["#c9503f", "#e8963a", "#6fa35a"][i % 3])) +
+    repeat(7, i => rect(16 + i * 7.5, 96 - (i % 3) * 3, 6, 20 + (i % 3) * 3, ["#da3927", "#f0b712", "#1c67d1", "#319029"][i % 4], 1)),
+    repeat(8, i => circle(20 + (i % 4) * 14, 110 - Math.floor(i / 4) * 9, 6, ["#da3927", "#f09211", "#56aa29"][i % 3])) +
       rect(13, 114, 56, 5, wood),
-    repeat(3, i => at(18 + i * 17, 92, rect(2, 8, 9, 16, ["#a5d6e4", "#f2b3c9", "#cbb6ec"][i], 3) + rect(4, 2, 5, 6, ink, 1))),
+    repeat(3, i => at(18 + i * 17, 92, rect(2, 8, 9, 16, ["#62dfff", "#feacc9", "#cfb0fd"][i], 3) + rect(4, 2, 5, 6, ink, 1))),
     at(
       20,
       92,
-      path("M4 24Q0 8 14 8Q22 0 30 8Q40 10 38 24Z", "#c78c54") +
+      path("M4 24Q0 8 14 8Q22 0 30 8Q40 10 38 24Z", "#db820c") +
         circle(10, 14, 1.8, ink) +
         circle(20, 14, 1.8, ink) +
         oval(15, 18, 3, 2, ink)
     ),
-    path("M10 69H38Q36 92 18 104L10 106ZM74 69H46Q48 92 66 104L74 106Z", "#e9927a") +
-      at(31, 96, rect(4, 12, 14, 12, "#cd734b", 2) + oval(11, 7, 9, 9, "#4f8a49")),
+    path("M10 69H38Q36 92 18 104L10 106ZM74 69H46Q48 92 66 104L74 106Z", "#fd8564") +
+      at(31, 96, rect(4, 12, 14, 12, "#e75e06", 2) + oval(11, 7, 9, 9, "#319029")),
     rect(16, 78, 52, 24, paper, 2) +
-      line("M20 96H32V86H48V92H64", "#c9503f", 2.5) +
+      line("M20 96H32V86H48V92H64", "#da3927", 2.5) +
       circle(32, 86, 2.4, ink) +
       circle(48, 92, 2.4, ink) +
       rect(14, 108, 56, 5, wood),
-    circle(24, 110, 9, "#d9793c") +
-      circle(43, 110, 9, "#3d6cb3") +
-      circle(62, 110, 9, "#4f8a49") +
+    circle(24, 110, 9, "#e57015") +
+      circle(43, 110, 9, "#1c67d1") +
+      circle(62, 110, 9, "#319029") +
       path("M34 78H52L49 92H37Z", gold) +
       rect(40, 92, 6, 6, gold)
   ];
-  const walls = ["#1f7a73", "#c86a4c", "#e6a95c", "#5d7196", "#7fa28f"];
+  const walls = ["#087b74", "#e54e11", "#f6a219", "#5470a6", "#69a888"];
   /** One shop front with its awning and what it sells. Winter adds snow along the top and the sill. */
   function shop(i, winter, sells) {
     const wall = walls[i % 5],
@@ -263,14 +263,14 @@ const outdoorArt = (() => {
           j % 2 ? stripe : mix(wall, "#000000", 0.12)
         )
       ) +
-      rect(9, 68, 66, 52, "#dcebee", 2) +
+      rect(9, 68, 66, 52, "#c1f2fb", 2) +
       (sells.goods || goods[sells]) +
       rect(9, 68, 66, 52, "#ffffff", 2, see(0.1)) +
       line("M9 68H75V120H9ZM42 68V120", mix(wall, "#000000", 0.35), 3) +
       rect(84, 68, 38, low - 68, mix(wall, "#000000", 0.4), 2) +
-      rect(90, 75, 26, 34, "#dcebee", 2) +
+      rect(90, 75, 26, 34, "#c1f2fb", 2) +
       circle(116, 118, 2.4, gold) +
-      rect(80, low - 5, 46, 6, "#b9b0a2") +
+      rect(80, low - 5, 46, 6, "#c1af92") +
       (winter
         ? path("M-5 -5Q0 -15 20 -13Q44 -19 66 -13Q96 -19 116 -13Q138 -14 137 -4Z", snow) +
           path("M-5 46Q30 39 66 43Q104 39 138 46L138 50H-5Z", snow)
@@ -280,15 +280,15 @@ const outdoorArt = (() => {
   const shopAt = i => [6 + i * 144, 101 + (i % 2) * 16];
   /** The sidewalk with the five shops on the far side of the road. */
   const shopRow = (winter, shops) =>
-    rect(0, 224, 720, 70, winter ? "#e6edf2" : "#d9cfc0") +
-    repeat(12, i => line(`M${i * 66 - 20} 230L${i * 66 - 44} 290`, winter ? "#d3dde4" : "#c5b9a6", 2)) +
+    rect(0, 224, 720, 70, winter ? "#e6edf2" : "#e1ceb0") +
+    repeat(12, i => line(`M${i * 66 - 20} 230L${i * 66 - 44} 290`, winter ? "#bfe1f8" : "#ceb793", 2)) +
     repeat(5, i => at(...shopAt(i), shop(i, winter, shops[i])));
   /** A planter and two lamps on the shops' sidewalk. */
   const furniture = (season, y) =>
     at(
       196,
       y,
-      rect(0, 0, 30, 22, "#8a5a3c", 4) +
+      rect(0, 0, 30, 22, "#985221", 4) +
         (season === "winter"
           ? oval(15, -1, 16, 6, snow)
           : repeat(6, i =>
@@ -296,7 +296,7 @@ const outdoorArt = (() => {
                 3 + i * 5,
                 -3 - (i % 2) * 4,
                 5,
-                season === "fall" ? ["#e08a3c", "#c9503f"][i % 2] : ["#f2a6c2", "#ffd65a", "#c39bff"][i % 3]
+                season === "fall" ? ["#ea8413", "#da3927"][i % 2] : ["#ff9dc3", "#fed65d", "#c39bff"][i % 3]
               )
             ))
     ) +
@@ -307,9 +307,9 @@ const outdoorArt = (() => {
     const winter = season === "winter";
     return (
       shopRow(winter, shops) +
-      rect(0, 288, 720, 9, winter ? "#cfd9e0" : "#b7ad9f") +
-      rect(0, 297, 720, 63, "#4f6073") +
-      repeat(8, i => rect(i * 96 + 10, 326, 56, 6, "#f5e6b8", 3)) +
+      rect(0, 288, 720, 9, winter ? "#bbddf4" : "#bfab8f") +
+      rect(0, 297, 720, 63, "#356190") +
+      repeat(8, i => rect(i * 96 + 10, 326, 56, 6, "#ffe596", 3)) +
       (winter
         ? path("M0 297Q60 306 130 299T270 300T420 299T560 301T720 298V290H0Z", snow) +
           path("M0 360V350Q70 340 150 351T330 349T520 351T720 346V360Z", snow)
@@ -324,11 +324,11 @@ const outdoorArt = (() => {
    * @param {boolean} dashes The line down the middle.
    */
   function roadside(winter, from, dashes = true) {
-    const edge = winter ? "#cfd9e0" : "#b7ad9f";
+    const edge = winter ? "#bbddf4" : "#bfab8f";
     return (
       rect(0, from - 6, 720, 6, edge) +
-      rect(0, from, 720, 310 - from, "#4f6073") +
-      (dashes ? repeat(8, i => rect(i * 96 + 10, Math.round((from + 310) / 2) - 2, 56, 4, "#f5e6b8", 2)) : "") +
+      rect(0, from, 720, 310 - from, "#356190") +
+      (dashes ? repeat(8, i => rect(i * 96 + 10, Math.round((from + 310) / 2) - 2, 56, 4, "#ffe596", 2)) : "") +
       (winter
         ? path(
             `M0 ${from}Q60 ${from + 7} 130 ${from + 2}T270 ${from + 3}T420 ${from + 2}T560 ${from + 4}T720 ${from + 1}V${from - 6}H0Z`,
@@ -336,22 +336,22 @@ const outdoorArt = (() => {
           )
         : "") +
       rect(0, 310, 720, 8, edge) +
-      rect(0, 318, 720, 42, winter ? "#e6edf2" : "#d9cfc0") +
-      repeat(9, i => line(`M${i * 90 - 4} 318L${i * 90 - 42} 360`, winter ? "#d3dde4" : "#c5b9a6", 2))
+      rect(0, 318, 720, 42, winter ? "#e6edf2" : "#e1ceb0") +
+      repeat(9, i => line(`M${i * 90 - 4} 318L${i * 90 - 42} 360`, winter ? "#bfe1f8" : "#ceb793", 2))
     );
   }
   /** A car from the side, 118 long and 42 high. */
   const car = color =>
     path("M5 31Q2 20 15 18L29 16Q40 2 56 2H76Q90 2 100 15L111 19Q118 21 116 32H5Z", color) +
-    path("M35 16Q44 6 56 6H63V16ZM67 6H76Q86 7 93 16H67Z", "#d5ebf0") +
+    path("M35 16Q44 6 56 6H63V16ZM67 6H76Q86 7 93 16H67Z", "#b8f2ff") +
     rect(5, 27, 111, 3, "#000000", 0, see(0.16)) +
     line("M65 6V30", mix(color, "#000000", 0.25), 1.4) +
     circle(29, 33, 9, ink) +
-    circle(29, 33, 3.6, "#c9d6dc") +
+    circle(29, 33, 3.6, "#b1dbee") +
     circle(93, 33, 9, ink) +
-    circle(93, 33, 3.6, "#c9d6dc") +
-    rect(111, 21, 6, 5, "#ffe9b0", 2) +
-    rect(3, 21, 5, 5, "#c9503f", 2);
+    circle(93, 33, 3.6, "#b1dbee") +
+    rect(111, 21, 6, 5, "#ffe9b1", 2) +
+    rect(3, 21, 5, 5, "#da3927", 2);
   const mainStreet = (season, shops) => shopRow(season === "winter", shops) + roadside(season === "winter", 266) + furniture(season, 238);
   /** Long tables on the closed road, leaving an aisle between them. */
   function blockParty(season, shops) {
@@ -361,8 +361,8 @@ const outdoorArt = (() => {
       rect(260, 0, 10, 38, wood, 2) +
       rect(0, -6, 284, 26, cloth, 4) +
       rect(0, -10, 284, 10, paper, 4) +
-      repeat(5, i => at(18 + i * 54, -10, oval(0, 0, 15, 4, "#d4e4ef") + rect(18, -16, 11, 17, gold, 3)));
-    return mainStreet(season, shops) + at(16, 270, table(teal)) + at(420, 270, table("#b04b3e"));
+      repeat(5, i => at(18 + i * 54, -10, oval(0, 0, 15, 4, "#c4e7ff") + rect(18, -16, 11, 17, gold, 3)));
+    return mainStreet(season, shops) + at(16, 270, table(teal)) + at(420, 270, table("#c82a1d"));
   }
   /** Lights hang in a shallow curve above the guests, lit even after dark. */
   const partyLights =
@@ -389,11 +389,11 @@ const outdoorArt = (() => {
   );
   /** Keep the signal above the night tint. In practice it is large enough to read on a phone. */
   function signal(state) {
-    const person = state?.walk ? "#fffef2" : "#4a5d70";
+    const person = state?.walk ? "#fffef2" : "#2b5e8d";
     const face =
       rect(526, 62, 60, 92, ink, 9) +
-      rect(532, 68, 48, 38, "#0f1f30", 5) +
-      rect(532, 110, 48, 38, "#0f1f30", 5) +
+      rect(532, 68, 48, 38, "#141647", 5) +
+      rect(532, 110, 48, 38, "#141647", 5) +
       circle(557, 116, 3.6, person) +
       line("M557 121L555 131L549 142M555 131L563 141M557 122L549 128M557 122L564 129", person, 3.4) +
       (state?.walk ? "" : wait);
@@ -409,11 +409,11 @@ const outdoorArt = (() => {
   }
   /** A stopped car in ordinary stories. In practice the car appears only in its own round. */
   function trafficAtCorner(state) {
-    if (!state) return `<g transform="translate(704 262) scale(-1.12 1.12)">${car("#c86a4c")}</g>`;
+    if (!state) return `<g transform="translate(704 262) scale(-1.12 1.12)">${car("#e54e11")}</g>`;
     if (state.car === "none") return "";
     const turning = state.car === "turning";
     return (
-      at(turning ? 10 : 34, 248, car("#c86a4c"), 1.38) +
+      at(turning ? 10 : 34, 248, car("#e54e11"), 1.38) +
       (turning
         ? line("M46 225Q46 193 80 193H142M121 173L142 193L121 213", ink, 16) +
           line("M46 225Q46 193 80 193H142M121 173L142 193L121 213", gold, 8)
@@ -422,35 +422,35 @@ const outdoorArt = (() => {
   }
   /** What stands in front of the street's trees. */
   const nearby = {
-    pickup: () => at(424, 212, car("#3f7fa6"), 2.35),
-    crossing: state => trafficAtCorner(state) + rect(551, 128, 9, 196, "#33465c", 3)
+    pickup: () => at(424, 212, car("#0a80b8"), 2.35),
+    crossing: state => trafficAtCorner(state) + rect(551, 128, 9, 196, "#373f74", 3)
   };
   const theBus =
     rect(383, 112, 312, 136, teal, 22) +
     rect(383, 186, 312, 16, gold) +
-    rect(395, 120, 180, 12, "#12514f", 5) +
-    repeat(5, i => rect(401 + i * 50, 137, 42, 42, "#d5ebf0", 5)) +
-    rect(652, 134, 36, 96, "#d5ebf0", 6) +
-    rect(668, 134, 4, 96, "#12514f") +
-    circle(444, 248, 25, "#203145") +
-    circle(444, 248, 10, "#9fb1bd") +
-    circle(612, 248, 25, "#203145") +
-    circle(612, 248, 10, "#9fb1bd") +
-    rect(380, 214, 12, 14, "#ffe9b0", 4);
+    rect(395, 120, 180, 12, "#045250", 5) +
+    repeat(5, i => rect(401 + i * 50, 137, 42, 42, "#b8f2ff", 5)) +
+    rect(652, 134, 36, 96, "#b8f2ff", 6) +
+    rect(668, 134, 4, 96, "#045250") +
+    circle(444, 248, 25, "#24295c") +
+    circle(444, 248, 10, "#83b5d5") +
+    circle(612, 248, 25, "#24295c") +
+    circle(612, 248, 10, "#83b5d5") +
+    rect(380, 214, 12, 14, "#ffe9b1", 4);
   /** How far down the bus stands on the road. */
   const BUS = 32;
   /** The bus stop on our side of the road. `here` is whether the bus has come: a story about a late bus shows an empty road. */
   function busStop(season, here = true) {
     const winter = season === "winter";
     return (
-      rect(0, 224, 720, 24, winter ? "#e6edf2" : "#d9cfc0") +
+      rect(0, 224, 720, 24, winter ? "#e6edf2" : "#e1ceb0") +
       (here ? "" : tree(470, season, 0.62, 1, 104) + tree(628, season, 0.5, 2, 130)) +
       roadside(winter, 246) +
       (here ? at(0, BUS, theBus + (winter ? path("M392 113Q470 100 540 106T690 114Z", snow) : "")) : "") +
       // Shelter with a bench and a route map.
-      rect(54, 88, 214, 208, "#b7dbe4", 0, see(0.72)) +
+      rect(54, 88, 214, 208, "#84e4fb", 0, see(0.72)) +
       rect(212, 122, 40, 58, paper, 3) +
-      line("M219 136H232V152H245M219 166H245", "#c86a4c", 3) +
+      line("M219 136H232V152H245M219 166H245", "#e54e11", 3) +
       circle(232, 144, 3.5, teal) +
       rect(76, 264, 120, 10, wood, 3) +
       rect(86, 274, 6, 46, ink) +
@@ -458,8 +458,8 @@ const outdoorArt = (() => {
       rect(42, 72, 238, 16, ink, 4) +
       repeat(3, i => rect(50 + 104 * i, 86, 9, 238, ink)) +
       (winter ? path("M40 74Q80 58 160 64T284 74Z", snow) : "") +
-      rect(300, 94, 8, 230, "#7c8f98") +
-      rect(284, 82, 40, 34, "#2f6fb0", 6) +
+      rect(300, 94, 8, 230, "#5d94ad") +
+      rect(284, 82, 40, 34, "#036ec2", 6) +
       rect(292, 90, 24, 14, "#ffffff", 3) +
       circle(298, 108, 2.6, "#ffffff") +
       circle(310, 108, 2.6, "#ffffff")
@@ -470,18 +470,18 @@ const outdoorArt = (() => {
     at(
       x,
       y,
-      oval(30, 92, 34, 7, "#c8d6e0") +
+      oval(30, 92, 34, 7, "#b1daf7") +
         circle(30, 72, 24, "#ffffff") +
         circle(30, 36, 17, "#ffffff") +
         circle(24, 32, 2.4, ink) +
         circle(36, 32, 2.4, ink) +
-        path("M30 36L46 40L30 41Z", "#e8833a") +
+        path("M30 36L46 40L30 41Z", "#f37b0c") +
         line("M23 44Q30 49 37 44", ink, 2) +
         circle(30, 64, 2.6, ink) +
         circle(30, 76, 2.6, ink) +
-        line("M8 66L-10 52M52 66L70 50", "#6a5044", 3.5) +
-        rect(17, 50, 27, 7, "#c9503f", 3) +
-        rect(36, 54, 8, 18, "#c9503f", 3) +
+        line("M8 66L-10 52M52 66L70 50", "#724c3b", 3.5) +
+        rect(17, 50, 27, 7, "#da3927", 3) +
+        rect(36, 54, 8, 18, "#da3927", 3) +
         rect(16, 14, 28, 8, ink, 2) +
         rect(20, -2, 20, 18, ink, 2)
     );
@@ -489,28 +489,28 @@ const outdoorArt = (() => {
   function park(season) {
     const winter = season === "winter",
       grass = winter
-        ? ["#dfe9ef", "#eef4f8"]
+        ? ["#ceedff", "#eef4f8"]
         : season === "fall"
-          ? ["#a79a58", "#8c9a5c"]
+          ? ["#b09909", "#899d2c"]
           : season === "spring"
-            ? ["#74b27f", "#62a573"]
-            : ["#679987", "#5b9078"];
+            ? ["#4ebb69", "#31ae5e"]
+            : ["#43a083", "#329771"];
     return (
       path("M0 205Q147 150 336 216Q553 160 720 208V300H0Z", grass[0]) +
       path("M0 262Q190 232 380 262T720 252V360H0Z", grass[1]) +
-      path("M234 360Q469 281 311 219Q541 285 444 360Z", winter ? "#cfd3d4" : "#e2c6a1") +
+      path("M234 360Q469 281 311 219Q541 285 444 360Z", winter ? "#cfd3d4" : "#f1c282") +
       // Pond with a duck, a bench and a drinking fountain.
-      oval(596, 262, 86, 20, winter ? "#c7dde8" : "#79b7cf") +
-      oval(590, 259, 60, 11, winter ? "#dcebf2" : "#97cbdd") +
+      oval(596, 262, 86, 20, winter ? "#a9e3fe" : "#48bce4") +
+      oval(590, 259, 60, 11, winter ? "#cceefe" : "#41d4fe") +
       (winter
         ? ""
         : at(
             570,
             240,
-            oval(16, 14, 15, 8, "#fff6df") + circle(30, 5, 7, "#fff6df") + path("M35 4L45 7L35 9Z", "#e8833a") + circle(32, 3, 1.4, ink)
+            oval(16, 14, 15, 8, "#fff6df") + circle(30, 5, 7, "#fff6df") + path("M35 4L45 7L35 9Z", "#f37b0c") + circle(32, 3, 1.4, ink)
           )) +
       rect(30, 216, 165, 32, wood, 5) +
-      rect(30, 230, 165, 4, "#9b6244") +
+      rect(30, 230, 165, 4, "#ab5827") +
       rect(24, 256, 178, 10, wood, 3) +
       rect(43, 264, 8, 30, ink) +
       rect(172, 264, 8, 30, ink) +
@@ -520,7 +520,7 @@ const outdoorArt = (() => {
             at(
               20 + ((i * 83) % 680),
               300 + ((i * 17) % 46),
-              line("M0 0V9", "#3f7f4a", 2) + circle(0, -2, 4.5, ["#f2779c", "#ffd65a", "#b48be8"][i % 3])
+              line("M0 0V9", "#0e8535", 2) + circle(0, -2, 4.5, ["#fe6b9a", "#fed65d", "#bb80ff"][i % 3])
             )
           )
         : "")
@@ -529,45 +529,45 @@ const outdoorArt = (() => {
   /** The community garden: raised beds and a shed, with pumpkins in fall and sunflowers in spring and summer. */
   function garden(season) {
     const winter = season === "winter",
-      grass = winter ? "#eef4f8" : season === "fall" ? "#93a069" : "#7da06f",
-      leaf = ["#4f8a49", "#6aa35a"];
+      grass = winter ? "#eef4f8" : season === "fall" ? "#90a343" : "#6da654",
+      leaf = ["#319029", "#4cab2a"];
     return (
       rect(0, 212, 720, 148, grass) +
-      repeat(16, i => rect(i * 46 + 6, 166, 16, 70, "#efe4cc", 4) + (winter ? oval(i * 46 + 14, 166, 10, 4, snow) : "")) +
-      rect(0, 182, 720, 8, "#d9c9a6") +
-      rect(0, 214, 720, 8, "#d9c9a6") +
-      path("M250 360Q300 300 330 236H390Q420 300 470 360Z", winter ? "#d5d9da" : "#c9a77c") +
+      repeat(16, i => rect(i * 46 + 6, 166, 16, 70, "#f7e3b7", 4) + (winter ? oval(i * 46 + 14, 166, 10, 4, snow) : "")) +
+      rect(0, 182, 720, 8, "#e3c78a") +
+      rect(0, 214, 720, 8, "#e3c78a") +
+      path("M250 360Q300 300 330 236H390Q420 300 470 360Z", winter ? "#d5d9da" : "#d9a256") +
       at(
         560,
         70,
-        rect(0, 60, 140, 112, "#9b5d44", 4) +
-          repeat(4, i => rect(0, 76 + i * 24, 140, 2, "#87503a")) +
-          path("M-12 66L70 10L152 66Z", "#5c3b30") +
-          rect(52, 104, 38, 68, "#6d4232", 3) +
+        rect(0, 60, 140, 112, "#ac512a", 4) +
+          repeat(4, i => rect(0, 76 + i * 24, 140, 2, "#964623")) +
+          path("M-12 66L70 10L152 66Z", "#653625") +
+          rect(52, 104, 38, 68, "#793a22", 3) +
           circle(84, 140, 2.6, gold) +
-          rect(16, 86, 26, 24, "#dcebee", 3) +
-          rect(100, 86, 26, 24, "#dcebee", 3) +
+          rect(16, 86, 26, 24, "#c1f2fb", 3) +
+          rect(100, 86, 26, 24, "#c1f2fb", 3) +
           (winter ? path("M-16 68L70 4L156 68L146 66L70 18L-4 66Z", snow) : "")
       ) +
       (winter
         ? ""
         : season === "fall"
           ? repeat(3, i =>
-              at(40 + i * 58, 206, oval(20, 18, 22, 17, "#d9732f") + oval(20, 18, 10, 17, "#e88f45") + rect(18, -4, 5, 8, "#4f7a3f", 2))
+              at(40 + i * 58, 206, oval(20, 18, 22, 17, "#e16d0e") + oval(20, 18, 10, 17, "#f48717") + rect(18, -4, 5, 8, "#3e7f1f", 2))
             )
           : /** Spring and summer: three sunflowers along the back. */
             repeat(3, i =>
               at(
                 34 + i * 62,
                 96,
-                rect(9, 30, 6, 120, "#4f7a3f") +
-                  oval(24, 90, 14, 6, "#5c8c4a") +
+                rect(9, 30, 6, 120, "#3e7f1f") +
+                  oval(24, 90, 14, 6, "#499127") +
                   repeat(10, j => {
                     const x = (12 + Math.cos(j * 0.63) * 20).toFixed(1),
                       y = (22 + Math.sin(j * 0.63) * 20).toFixed(1);
-                    return oval(x, y, 9, 5, "#f2c443", ` transform="rotate(${j * 36} ${x} ${y})"`);
+                    return oval(x, y, 9, 5, "#f7c20d", ` transform="rotate(${j * 36} ${x} ${y})"`);
                   }) +
-                  circle(12, 22, 12, "#7a4a26")
+                  circle(12, 22, 12, "#844404")
               )
             )) +
       [
@@ -580,8 +580,8 @@ const outdoorArt = (() => {
             x,
             y,
             rect(0, 0, 230, 58, wood, 6) +
-              rect(0, 28, 230, 3, "#9b6244") +
-              rect(8, -10, 214, 18, winter ? snow : "#5d4433", 8) +
+              rect(0, 28, 230, 3, "#ab5827") +
+              rect(8, -10, 214, 18, winter ? snow : "#654127", 8) +
               (winter
                 ? ""
                 : repeat(
@@ -593,7 +593,7 @@ const outdoorArt = (() => {
                         28 + i * 31,
                         -8,
                         5,
-                        season === "spring" ? ["#f2779c", "#ffffff", "#b48be8"][i % 3] : i % 3 === 0 ? "#d6503f" : "#e9b949"
+                        season === "spring" ? ["#fe6b9a", "#ffffff", "#bb80ff"][i % 3] : i % 3 === 0 ? "#e1412f" : "#f0b712"
                       )
                   ))
           )
@@ -605,19 +605,19 @@ const outdoorArt = (() => {
   /** A yard with lawn and hedge in the season’s colors. */
   function yard(season) {
     const winter = season === "winter",
-      hedge = winter ? ["#8fa9a0", "#a5bab2"] : season === "fall" ? ["#a8663a", "#c07f45"] : ["#3f7a46", "#4c8a50"],
-      lawn = winter ? ["#eaf1f6", "#f5f9fb"] : season === "fall" ? ["#a3ab60", "#b1b86c"] : ["#7fb069", "#8cbc74"];
+      hedge = winter ? ["#7dae9e", "#96bfb0"] : season === "fall" ? ["#b85b05", "#d07603"] : ["#198030", "#299038"],
+      lawn = winter ? ["#eaf1f6", "#f5f9fb"] : season === "fall" ? ["#a4ae18", "#b2bb2c"] : ["#69b73e", "#77c34a"];
     return (
-      rect(0, 40, 720, 190, "#d9c3a0") +
-      repeat(9, i => rect(0, 52 + i * 20, 720, 3, "#c7ae88")) +
-      rect(0, 30, 720, 16, "#7d4f3a") +
+      rect(0, 40, 720, 190, "#e5c083") +
+      repeat(9, i => rect(0, 52 + i * 20, 720, 3, "#d4aa68")) +
+      rect(0, 30, 720, 16, "#8a4727") +
       (winter ? path("M0 34Q120 16 260 28T520 26T720 32V44H0Z", snow) : "") +
-      rect(80, 80, 120, 90, "#dcebee", 4) +
-      line("M140 80V170M80 125H200", "#8b6b4f", 4) +
-      rect(74, 74, 132, 9, "#8b6b4f", 2) +
-      rect(72, 168, 136, 9, "#8b6b4f", 2) +
-      rect(520, 70, 110, 150, "#7d4f3a", 4) +
-      rect(540, 90, 70, 44, "#935f46", 3) +
+      rect(80, 80, 120, 90, "#c1f2fb", 4) +
+      line("M140 80V170M80 125H200", "#95673c", 4) +
+      rect(74, 74, 132, 9, "#95673c", 2) +
+      rect(72, 168, 136, 9, "#95673c", 2) +
+      rect(520, 70, 110, 150, "#8a4727", 4) +
+      rect(540, 90, 70, 44, "#a2562f", 3) +
       circle(616, 150, 4, gold) +
       repeat(18, i => circle(20 + i * 41, 214, 30, hedge[i % 2])) +
       (winter ? repeat(18, i => oval(20 + i * 41, 190, 24, 8, snow)) : "") +
@@ -626,23 +626,23 @@ const outdoorArt = (() => {
       at(
         40,
         250,
-        rect(0, 40, 110, 40, "#c0392b", 8) +
-          rect(6, 30, 98, 14, "#a93226", 6) +
-          circle(16, 86, 13, "#203145") +
-          circle(16, 86, 5, "#c9d6dc") +
-          circle(94, 86, 13, "#203145") +
-          circle(94, 86, 5, "#c9d6dc") +
+        rect(0, 40, 110, 40, "#ca2619", 8) +
+          rect(6, 30, 98, 14, "#b90802", 6) +
+          circle(16, 86, 13, "#24295c") +
+          circle(16, 86, 5, "#b1dbee") +
+          circle(94, 86, 13, "#24295c") +
+          circle(94, 86, 5, "#b1dbee") +
           path("M100 40L150 -40L158 -36L110 44Z", "#555555")
       ) +
       at(
         600,
         236,
-        path("M0 30H100L84 74H16Z", "#5f7f8f") +
-          circle(50, 86, 12, "#203145") +
-          repeat(6, i => circle(14 + i * 15, 24 - (i % 2) * 6, 10, winter ? snow : ["#c9763a", "#d99a3a", "#b5562f"][i % 3])) +
+        path("M0 30H100L84 74H16Z", "#2484ab") +
+          circle(50, 86, 12, "#24295c") +
+          repeat(6, i => circle(14 + i * 15, 24 - (i % 2) * 6, 10, winter ? snow : ["#d66d04", "#df9717", "#c14a0d"][i % 3])) +
           rect(96, 40, 46, 6, "#555555")
       ) +
-      at(470, 180, rect(0, 0, 6, 130, "#8a5a3c") + repeat(6, i => rect(-14 + i * 6, 128, 4, 22, "#777777")))
+      at(470, 180, rect(0, 0, 6, 130, "#985221") + repeat(6, i => rect(-14 + i * 6, 128, 4, 22, "#777777")))
     );
   }
 
@@ -678,7 +678,7 @@ const outdoorArt = (() => {
               repeat(5, i => rect(401 + i * 50, 137, 42, 42, lit, 5, see(glow))) +
                 rect(652, 134, 16, 96, lit, 5, see(glow * 0.8)) +
                 rect(672, 134, 16, 96, lit, 5, see(glow * 0.8)) +
-                path("M382 214L250 250V286L382 228Z", "#ffe9b0", see(0.2)) +
+                path("M382 214L250 250V286L382 228Z", "#ffe9b1", see(0.2)) +
                 rect(380, 214, 12, 14, "#fff6d8", 4)
             )
           : "") +
@@ -691,8 +691,8 @@ const outdoorArt = (() => {
         repeat(
           9,
           i =>
-            circle(260 + i * 26, 150 + Math.sin(i * 0.8) * 8, 4, "#ffe7a8") +
-            circle(260 + i * 26, 150 + Math.sin(i * 0.8) * 8, 9, "#ffe7a8", see(0.2))
+            circle(260 + i * 26, 150 + Math.sin(i * 0.8) * 8, 4, "#fee7aa") +
+            circle(260 + i * 26, 150 + Math.sin(i * 0.8) * 8, 9, "#fee7aa", see(0.2))
         )
       );
     if (kind === "yard") return rect(82, 83, 56, 85, lit, 2, see(glow)) + rect(142, 83, 56, 85, lit, 2, see(glow));
@@ -712,7 +712,7 @@ const outdoorArt = (() => {
           300 + ((i * 17) % 54),
           6,
           3.4,
-          ["#d9732f", "#c2452d", "#e2a23b"][i % 3],
+          ["#e16d0e", "#d0300e", "#e89f10"][i % 3],
           ` transform="rotate(${(i * 47) % 180} ${(i * 83) % 720} ${300 + ((i * 17) % 54)})"`
         )
       );
@@ -721,20 +721,20 @@ const outdoorArt = (() => {
   /** Clouds drifting across the sky: white by day, peach in the evening, blue-gray at night. */
   function clouds(phase) {
     const cloud = "M0 60Q14 40 34 50Q48 32 68 46Q88 44 86 62Z",
-      color = phase === "night" ? "#5a72a6" : phase === "evening" ? "#ffc3a6" : "#ffffff";
+      color = phase === "night" ? "#4e70bc" : phase === "evening" ? "#fec3a7" : "#ffffff";
     return `<g class="anim-drift">${at(20, -6, path(cloud, color, see(0.75)), 1.15)}${at(260, 22, path(cloud, color, see(0.55)), 0.9)}</g>`;
   }
   /** A car that passes on the road, behind the people. */
   const traffic = (kind, phase) =>
     kind !== "street"
       ? ""
-      : `<g class="anim-pass">${at(0, 264, shade(car("#5d8fb0"), phase) + (dark(phase) ? path("M116 22L176 14V40L116 28Z", "#ffe9b0", see(0.25)) + rect(111, 21, 6, 5, "#fff3c0", 2) : ""))}</g>`;
+      : `<g class="anim-pass">${at(0, 264, shade(car("#3491c7"), phase) + (dark(phase) ? path("M116 22L176 14V40L116 28Z", "#ffe9b1", see(0.25)) + rect(111, 21, 6, 5, "#fff3c0", 2) : ""))}</g>`;
   /** Gray clouds over what is far away. */
-  const grayed = rect(0, 0, 720, 300, "#5c6f80", 0, see(0.62));
+  const grayed = rect(0, 0, 720, 300, "#3e719c", 0, see(0.62));
   const rain =
-    rect(0, 0, 720, 360, "#40566b", 0, see(0.2)) +
-    repeat(5, i => oval(70 + i * 150, 338 + (i % 2) * 10, 46, 5, "#8fa9bd", see(0.55))) +
-    line(Array.from({ length: 70 }, (_, i) => `M${(i * 83 + 17) % 720} ${(i * 61) % 340}l-5 17`).join(""), "#dcebf5", 1.8, see(0.62));
+    rect(0, 0, 720, 360, "#454e85", 0, see(0.2)) +
+    repeat(5, i => oval(70 + i * 150, 338 + (i % 2) * 10, 46, 5, "#6aaddd", see(0.55))) +
+    line(Array.from({ length: 70 }, (_, i) => `M${(i * 83 + 17) % 720} ${(i * 61) % 340}l-5 17`).join(""), "#d2edfe", 1.8, see(0.62));
   const fronts = {
     street: mainStreet,
     blockparty: blockParty,

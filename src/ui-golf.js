@@ -2,9 +2,9 @@
 const golfGame = (() => {
   "use strict";
   const R = hobbyRules,
-    ink = "#1f2d44",
+    ink = "#212659",
     ASK = "Tap where you want the ball to go.",
-    brick = "#b5603f";
+    brick = "#cb4c0a";
   /** The game stays as it was when the window closes, until the page is opened again. */
   let at = 0,
     ball = [...R.holes[0].start],
@@ -21,26 +21,26 @@ const golfGame = (() => {
   const shape = (points, c, more = "") => `<path d="M${points.map(p => p.join(" ")).join("L")}Z" fill="${c}"${more}/>`;
   /** A green bush at x, y, made of three circles. */
   const bush = (x, y, s = 1) =>
-    `<g transform="translate(${x} ${y}) scale(${s})"><circle cx="-11" cy="4" r="12" fill="#5f9f6b"/><circle cx="11" cy="5" r="11" fill="#5f9f6b"/><circle cx="0" cy="-4" r="14" fill="#74b57d"/></g>`;
+    `<g transform="translate(${x} ${y}) scale(${s})"><circle cx="-11" cy="4" r="12" fill="#32a754"/><circle cx="11" cy="5" r="11" fill="#32a754"/><circle cx="0" cy="-4" r="14" fill="#4cbe64"/></g>`;
   /** The course from above: grass, walls, sand, water and rocks. */
   function course(hole) {
-    let art = rect(0, 0, 420, 460, "#dcebd0", 18) + [30, 150, 290, 400].map((y, i) => bush(i % 2 ? 24 : 396, y, 0.9)).join("");
+    let art = rect(0, 0, 420, 460, "#d5efbf", 18) + [30, 150, 290, 400].map((y, i) => bush(i % 2 ? 24 : 396, y, 0.9)).join("");
     // The bricks go outside the line where the ball bounces, so the grass is drawn over their inner half.
-    art += shape(hole.edge, "none", ` stroke="#8d4332" stroke-width="26" stroke-linejoin="round"`);
-    art += shape(hole.edge, "none", ` stroke="${brick}" stroke-width="18" stroke-linejoin="round"`) + shape(hole.edge, "#46a267");
+    art += shape(hole.edge, "none", ` stroke="#9f3015" stroke-width="26" stroke-linejoin="round"`);
+    art += shape(hole.edge, "none", ` stroke="${brick}" stroke-width="18" stroke-linejoin="round"`) + shape(hole.edge, "#05a859");
     // Stripes, as if the grass was just cut.
     const xs = hole.edge.map(p => p[0]),
       clip = "golf-grass-" + R.holes.indexOf(hole);
     art += `<clipPath id="${clip}">${shape(hole.edge, "#000")}</clipPath><g clip-path="url(#${clip})">`;
     // Stripes across the grass, as if it was just cut.
-    for (let y = 30; y < 430; y += 80) art += rect(Math.min(...xs), y, Math.max(...xs) - Math.min(...xs), 40, "#3f9860");
+    for (let y = 30; y < 430; y += 80) art += rect(Math.min(...xs), y, Math.max(...xs) - Math.min(...xs), 40, "#119d55");
     if (hole.water) {
       const [x, y, w, h] = hole.water,
         [bx, bw] = hole.bridge;
-      art += rect(x, y, w, h, "#5ba1ba");
+      art += rect(x, y, w, h, "#14a5cd");
       // Little waves on the water.
       for (let i = 0; i < 7; i++)
-        art += `<path d="M${x + 12 + i * 46} ${y + 16 + (i % 3) * 14}q7 -6 14 0t14 0" stroke="#d9eef4" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
+        art += `<path d="M${x + 12 + i * 46} ${y + 16 + (i % 3) * 14}q7 -6 14 0t14 0" stroke="#c6f3ff" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
       art += rect(bx, y - 8, bw, h + 16, "#b77954", 4);
       // The planks of the bridge.
       for (let i = 0; i < 6; i++) art += rect(bx, y - 4 + i * 11.5, bw, 2, "#955f3f");
@@ -49,7 +49,7 @@ const golfGame = (() => {
     // Each sand trap, with a few darker grains.
     for (const [x, y, w, h] of hole.sand || [])
       art +=
-        `<ellipse cx="${x}" cy="${y}" rx="${w}" ry="${h}" fill="#ecd59a" stroke="#d6bb77" stroke-width="4"/>` +
+        `<ellipse cx="${x}" cy="${y}" rx="${w}" ry="${h}" fill="#f9d36d" stroke="#e4b839" stroke-width="4"/>` +
         [
           [-0.5, -0.2],
           [0.1, -0.5],
@@ -57,22 +57,22 @@ const golfGame = (() => {
           [-0.1, 0.4],
           [-0.35, 0.3]
         ]
-          .map(([a, b]) => `<circle cx="${x + a * w}" cy="${y + b * h}" r="2.4" fill="#c9a95f"/>`)
+          .map(([a, b]) => `<circle cx="${x + a * w}" cy="${y + b * h}" r="2.4" fill="#d7a50a"/>`)
           .join("");
     art += "</g>";
     // Each brick wall on the course.
-    for (const block of hole.blocks || []) art += shape(block, brick, ` stroke="#8d4332" stroke-width="4" stroke-linejoin="round"`);
+    for (const block of hole.blocks || []) art += shape(block, brick, ` stroke="#9f3015" stroke-width="4" stroke-linejoin="round"`);
     // Each rock, with a light edge on top.
     for (const [x, y, size] of hole.rocks || [])
       art +=
-        `<circle cx="${x}" cy="${y}" r="${size}" fill="#8b98a3" stroke="#66737e" stroke-width="4"/>` +
-        `<path d="M${x - size * 0.6} ${y - size * 0.3}Q${x - size * 0.3} ${y - size * 0.75} ${x + size * 0.2} ${y - size * 0.7}" stroke="#b9c4cc" stroke-width="7" stroke-linecap="round" fill="none"/>`;
+        `<circle cx="${x}" cy="${y}" r="${size}" fill="#759bba" stroke="#507694" stroke-width="4"/>` +
+        `<path d="M${x - size * 0.6} ${y - size * 0.3}Q${x - size * 0.3} ${y - size * 0.75} ${x + size * 0.2} ${y - size * 0.7}" stroke="#a5c8e0" stroke-width="7" stroke-linecap="round" fill="none"/>`;
     const [sx, sy] = hole.start,
       [cx, cy] = hole.cup;
     return (
       art +
-      rect(sx - 26, sy - 17, 52, 34, "#2f7a4c", 8) +
-      `<circle cx="${cx}" cy="${cy}" r="${R.CUP + 3}" fill="#ffffff" opacity=".35"/><circle cx="${cx}" cy="${cy}" r="${R.CUP}" fill="#1c3329"/>`
+      rect(sx - 26, sy - 17, 52, 34, "#0d7d44", 8) +
+      `<circle cx="${cx}" cy="${cy}" r="${R.CUP + 3}" fill="#ffffff" opacity=".35"/><circle cx="${cx}" cy="${cy}" r="${R.CUP}" fill="#103527"/>`
     );
   }
   /** What stands up from the grass and covers the ball: the windmill. */
@@ -87,16 +87,16 @@ const golfGame = (() => {
       )
       .join("");
     return (
-      `<path d="M${x - 34} ${y - 108}H${x + 34}L${x + 46} ${y + 4}H${x - 46}Z" fill="#fff6df" stroke="#c9b48c" stroke-width="3"/>` +
-      `<path d="M${x - 44} ${y - 104}L${x} ${y - 142}L${x + 44} ${y - 104}Z" fill="#d9432f"/>` +
+      `<path d="M${x - 34} ${y - 108}H${x + 34}L${x + 46} ${y + 4}H${x - 46}Z" fill="#fff6df" stroke="#d5b16c" stroke-width="3"/>` +
+      `<path d="M${x - 44} ${y - 104}L${x} ${y - 142}L${x + 44} ${y - 104}Z" fill="#dd3d28"/>` +
       `<path d="M${x - 24} ${y + 5}V${y - 24}Q${x} ${y - 52} ${x + 24} ${y - 24}V${y + 5}Z" fill="${ink}"/>` +
       `<g class="anim-spin" style="transform-origin:${x}px ${y - 104}px">${sail}<circle cx="${x}" cy="${y - 104}" r="7" fill="#6d4232"/></g>`
     );
   }
   /** The flag stands in the cup, so it is drawn last. */
   const flag = ([x, y]) =>
-    `<path d="M${x} ${y}V${y - 54}" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/><path d="M${x + 2} ${y - 54}L${x + 34} ${y - 43}L${x + 2} ${y - 31}Z" fill="#d9432f"/>`;
-  const ballArt = `<ellipse cx="2" cy="4" rx="${R.BALL}" ry="${R.BALL - 1}" fill="#000000" opacity=".25"/><circle r="${R.BALL}" fill="#ffffff" stroke="#8d9aa8" stroke-width="1.2"/><circle cx="-2.5" cy="-2.5" r="1.3" fill="#c3ccd4"/><circle cx="2.4" cy="-1.4" r="1.3" fill="#c3ccd4"/><circle cx="-.2" cy="2.8" r="1.3" fill="#c3ccd4"/>`;
+    `<path d="M${x} ${y}V${y - 54}" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/><path d="M${x + 2} ${y - 54}L${x + 34} ${y - 43}L${x + 2} ${y - 31}Z" fill="#dd3d28"/>`;
+  const ballArt = `<ellipse cx="2" cy="4" rx="${R.BALL}" ry="${R.BALL - 1}" fill="#000000" opacity=".25"/><circle r="${R.BALL}" fill="#ffffff" stroke="#789cc2" stroke-width="1.2"/><circle cx="-2.5" cy="-2.5" r="1.3" fill="#b1cfe9"/><circle cx="2.4" cy="-1.4" r="1.3" fill="#b1cfe9"/><circle cx="-.2" cy="2.8" r="1.3" fill="#b1cfe9"/>`;
 
   /** Miniature golf: aim, choose how hard, putt, and count the hits on each hole. */
   function open() {
@@ -119,7 +119,7 @@ const golfGame = (() => {
       line.innerHTML = to
         ? `<path d="M${ball.map(Math.round).join(" ")}L${to.map(Math.round).join(" ")}" stroke="${ink}" stroke-width="7" stroke-linecap="round" opacity=".35"/><path d="M${ball.map(Math.round).join(" ")}L${to.map(Math.round).join(" ")}" stroke="#ffffff" stroke-width="4" stroke-dasharray="2 11" stroke-linecap="round"/>` +
           (ring
-            ? `<circle cx="${to[0]}" cy="${to[1]}" r="17" fill="#ffd65a" opacity=".45"/><circle cx="${to[0]}" cy="${to[1]}" r="17" fill="none" stroke="${ink}" stroke-width="3"/>`
+            ? `<circle cx="${to[0]}" cy="${to[1]}" r="17" fill="#fed65d" opacity=".45"/><circle cx="${to[0]}" cy="${to[1]}" r="17" fill="none" stroke="${ink}" stroke-width="3"/>`
             : "")
         : "";
     }

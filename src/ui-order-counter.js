@@ -26,9 +26,9 @@ function openOrder() {
     began = false;
   const tap = (id, name, tag, x, w, y = 128) => ({ id, name, tag, x, w, y, h: 428 - y, ty: 388 });
   const person = hobbyPlay.person,
-    ink = "#16344c",
+    ink = "#1b2150",
     white = "#fffef7",
-    teal = "#13685f";
+    teal = "#08695f";
   const rect = (x, y, w, h, c, r = 6) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}"/>`;
   /** Bold centered words at x, y. */
   const text = (x, y, t, s = 32, c = ink) =>
@@ -124,39 +124,39 @@ function openOrder() {
   }
   const bubble = hobbyPlay.bubble;
   const room =
-    sceneWithPeople("cafe", "counter-menu", [], { phase: "day", season: "none" }).innerHTML + rect(0, 358, 720, 78, "#b8a48e", 0);
+    sceneWithPeople("cafe", "counter-menu", [], { phase: "day", season: "none" }).innerHTML + rect(0, 358, 720, 78, "#c4a179", 0);
   const cafe =
     room +
     '<svg width="720" height="157" viewBox="0 0 720 157" overflow="hidden"><defs><clipPath id="order-counter-edge"><rect width="720" height="157"/></clipPath></defs><g clip-path="url(#order-counter-edge)">' +
     person("Morgan", 552, 278, 260) +
     "</g></svg>";
-  const shadow = '<ellipse cy="48" rx="82" ry="10" fill="#302016" opacity=".18"/>';
+  const shadow = '<ellipse cy="48" rx="82" ry="10" fill="#351e0e" opacity=".18"/>';
   const bowl =
-    '<path d="M-80 -9Q-73 43 -32 47H32Q73 43 80 -9" fill="#117278" stroke="#123b52" stroke-width="5"/><path d="M-70 13Q0 38 70 13" fill="none" stroke="#f7ebbc" stroke-width="8"/><ellipse cy="-9" rx="80" ry="19" stroke="#123b52" stroke-width="5" fill="#fff7da"/>';
+    '<path d="M-80 -9Q-73 43 -32 47H32Q73 43 80 -9" fill="#017379" stroke="#2a3164" stroke-width="5"/><path d="M-70 13Q0 38 70 13" fill="none" stroke="#feeb9e" stroke-width="8"/><ellipse cy="-9" rx="80" ry="19" stroke="#2a3164" stroke-width="5" fill="#fff7da"/>';
   const dishes = {
     soup:
       bowl +
-      '<ellipse cy="-7" rx="68" ry="13" fill="#bc3f23"/><path d="M-41 -8C-34 -19 -10 -5 -21 -4S-9 -11 3 -3M19 -8l8 -4m4 7l10 -5" fill="none" stroke="#ffca66" stroke-width="6"/><path d="M-37 -38q-12 -13 0 -24t0 -23M5 -35q-12 -13 0 -24t0 -23M44 -38q-12 -13 0 -24t0 -23" stroke="#95502d" stroke-width="6" stroke-linecap="round" fill="none"/>',
+      '<ellipse cy="-7" rx="68" ry="13" fill="#c63005"/><path d="M-41 -8C-34 -19 -10 -5 -21 -4S-9 -11 3 -3M19 -8l8 -4m4 7l10 -5" fill="none" stroke="#feca6b" stroke-width="6"/><path d="M-37 -38q-12 -13 0 -24t0 -23M5 -35q-12 -13 0 -24t0 -23M44 -38q-12 -13 0 -24t0 -23" stroke="#a34506" stroke-width="6" stroke-linecap="round" fill="none"/>',
     salad:
       bowl +
-      '<path d="M-64 -10Q-86 -45 -52 -44Q-49 -83 -17 -56Q8 -94 26 -51Q75 -79 65 -38Q94 -31 62 -8Q0 15 -64 -10Z" fill="#65a541" stroke="#215635" stroke-width="5"/><path d="M-46 -31l21 16m9 -26l10 22m45 -17l-17 14" stroke="#d2ed76" stroke-width="9" stroke-linecap="round"/><g fill="#df4323" stroke="#99311d" stroke-width="4"><circle cx="-31" cy="-45" r="13"/><circle cx="13" cy="-25" r="13"/><circle cx="49" cy="-41" r="11"/></g>',
+      '<path d="M-64 -10Q-86 -45 -52 -44Q-49 -83 -17 -56Q8 -94 26 -51Q75 -79 65 -38Q94 -31 62 -8Q0 15 -64 -10Z" fill="#54aa0a" stroke="#04592e" stroke-width="5"/><path d="M-46 -31l21 16m9 -26l10 22m45 -17l-17 14" stroke="#cef135" stroke-width="9" stroke-linecap="round"/><g fill="#e04221" stroke="#a32003" stroke-width="4"><circle cx="-31" cy="-45" r="13"/><circle cx="13" cy="-25" r="13"/><circle cx="49" cy="-41" r="11"/></g>',
     sandwich:
-      rect(-81, 12, 162, 31, "#874322", 13) +
-      rect(-76, 16, 152, 20, "#efb464", 9) +
-      '<path d="M-72 13Q-96 2 -69 -11H78Q97 14 61 15L30 11L-1 21L-28 10Z" fill="#5b9434" stroke="#326432" stroke-width="5"/>' +
-      rect(-77, -23, 154, 22, "#c84229", 9) +
-      '<path d="M-73 -29H69L37 -1L14 -13L-42 -3Z" fill="#ffc249"/><path d="M-80 -24Q-74 -71 -9 -68H19Q76 -67 81 -24Q82 -15 67 -15H-67Q-81 -15 -80 -24Z" fill="#efb464" stroke="#85472d" stroke-width="6"/><path d="M-40 -49l8 9m27 -13l8 10m24 -8l8 9" stroke="#fcdf98" stroke-width="7" stroke-linecap="round"/>'
+      rect(-81, 12, 162, 31, "#923900", 13) +
+      rect(-76, 16, 152, 20, "#ffad25", 9) +
+      '<path d="M-72 13Q-96 2 -69 -11H78Q97 14 61 15L30 11L-1 21L-28 10Z" fill="#4f9800" stroke="#116919" stroke-width="5"/>' +
+      rect(-77, -23, 154, 22, "#d23212", 9) +
+      '<path d="M-73 -29H69L37 -1L14 -13L-42 -3Z" fill="#fdc350"/><path d="M-80 -24Q-74 -71 -9 -68H19Q76 -67 81 -24Q82 -15 67 -15H-67Q-81 -15 -80 -24Z" fill="#ffad25" stroke="#953907" stroke-width="6"/><path d="M-40 -49l8 9m27 -13l8 10m24 -8l8 9" stroke="#fedf90" stroke-width="7" stroke-linecap="round"/>'
   };
   const meal = (kind, x, y, s = 1) => at(x, y, shadow + dishes[kind], s);
   /** A plate with a meal of `kind` on it, at x, y. */
   const plate = (kind, x, y) =>
-    at(x, y, '<ellipse rx="100" ry="31" fill="#fffdf1" stroke="#205669" stroke-width="5"/>' + meal(kind, 0, -49, 0.9));
+    at(x, y, '<ellipse rx="100" ry="31" fill="#fffdf1" stroke="#04576f" stroke-width="5"/>' + meal(kind, 0, -49, 0.9));
   /** A paper takeout bag with a handle, and the meal of `kind` peeking out. */
   const bag = kind =>
-    rect(-86, -60, 172, 152, "#874921", 9) +
-    rect(-80, -56, 160, 141, "#f2c583", 7) +
-    '<path d="M-37 -50V-65Q-37 -113 0 -113T37 -65V-50" stroke="#80401f" stroke-width="10" fill="none" stroke-linecap="round"/>' +
-    rect(-91, -62, 182, 23, "#b96a32", 6) +
+    rect(-86, -60, 172, 152, "#904302", 9) +
+    rect(-80, -56, 160, 141, "#fec163", 7) +
+    '<path d="M-37 -50V-65Q-37 -113 0 -113T37 -65V-50" stroke="#893905" stroke-width="10" fill="none" stroke-linecap="round"/>' +
+    rect(-91, -62, 182, 23, "#c3630d", 6) +
     rect(-61, -24, 122, 95, white, 12) +
     meal(kind, 0, 32, 0.55);
   /** One picture card on the menu board, with its word under it when it has one. */
@@ -202,10 +202,10 @@ function openOrder() {
     621,
     253,
     rect(-77, -86, 154, 172, ink, 9) +
-      rect(-69, -78, 138, 156, "#c4e6ed", 5) +
+      rect(-69, -78, 138, 156, "#9ceeff", 5) +
       text(0, -23, "Exit", 38) +
-      rect(-69, 34, 138, 44, "#b0c6b0", 0) +
-      '<circle cx="43" cy="12" r="10" fill="#16344c"/>'
+      rect(-69, 34, 138, 44, "#a4cba4", 0) +
+      '<circle cx="43" cy="12" r="10" fill="#1b2150"/>'
   );
   /** A receipt for the soup stays beside the salad as long as the order is mixed up. */
   function mixed() {
@@ -223,7 +223,7 @@ function openOrder() {
     );
   }
   /** The lower part of the counter, at the height of someone sitting. It is always there, for anyone who wants it (882). */
-  const ledge = rect(326, 214, 150, 13, "#b7744c", 4) + rect(334, 227, 134, 33, "#0f5a52", 0) + rect(334, 227, 134, 5, "#0b4740", 0);
+  const ledge = rect(326, 214, 150, 13, "#cf640d", 4) + rect(334, 227, 134, 33, "#065a52", 0) + rect(334, 227, 134, 5, "#004840", 0);
   /**
    * The right dish comes back (882). It waits where the player's hand is: on the counter top for someone standing, and on
    * the lower part for someone sitting. A player whose hands are on a walker or crutches gets it by their side all the same.
@@ -234,7 +234,7 @@ function openOrder() {
       dish = at(
         388,
         low ? 214 : 158,
-        '<ellipse rx="100" ry="24" fill="#fffdf1" stroke="#205669" stroke-width="6"/>' + meal(kind, 0, -38, 0.86),
+        '<ellipse rx="100" ry="24" fill="#fffdf1" stroke="#04576f" stroke-width="6"/>' + meal(kind, 0, -38, 0.86),
         0.5
       );
     return (
@@ -245,8 +245,8 @@ function openOrder() {
   const leaving = () =>
     cafe +
     rect(7, 10, 201, 341, ink, 10) +
-    rect(18, 21, 179, 319, "#c4e6ed", 5) +
-    rect(18, 241, 179, 99, "#b0c6b0", 0) +
+    rect(18, 21, 179, 319, "#9ceeff", 5) +
+    rect(18, 241, 179, 99, "#a4cba4", 0) +
     text(106, 66, "Exit", 38) +
     person("Player", 108, 339, 238);
   /** A bag for one person, with its number and what is in it. */
@@ -254,7 +254,7 @@ function openOrder() {
     at(
       x,
       248,
-      bag(kind) + '<circle cx="-72" cy="-54" r="27" fill="#ffdc76" stroke="#16344c" stroke-width="5"/>' + text(-72, -42, n, 34),
+      bag(kind) + '<circle cx="-72" cy="-54" r="27" fill="#ffdc78" stroke="#1b2150" stroke-width="5"/>' + text(-72, -42, n, 34),
       0.9
     );
   /** One order on the counter, under its number. Only the player's own shows what is in it; the other one is closed. */
@@ -264,18 +264,18 @@ function openOrder() {
       : at(
           x,
           276,
-          rect(-86, -60, 172, 152, "#874921", 9) +
-            rect(-80, -56, 160, 141, "#f2c583", 7) +
-            '<path d="M-37 -50V-65Q-37 -113 0 -113T37 -65V-50" stroke="#80401f" stroke-width="10" fill="none" stroke-linecap="round"/>' +
-            rect(-91, -62, 182, 23, "#b96a32", 6),
+          rect(-86, -60, 172, 152, "#904302", 9) +
+            rect(-80, -56, 160, 141, "#fec163", 7) +
+            '<path d="M-37 -50V-65Q-37 -113 0 -113T37 -65V-50" stroke="#893905" stroke-width="10" fill="none" stroke-linecap="round"/>' +
+            rect(-91, -62, 182, 23, "#c3630d", 6),
           0.55
         )) +
     rect(x - 58, 160, 116, 62, ink, 12) +
-    text(x, 206, n, 46, "#ffdc76");
+    text(x, 206, n, 46, "#ffdc78");
   /** The player's own slip, always in the same corner. */
   const slip = rect(12, 12, 176, 78, ink, 12) + rect(18, 18, 164, 66, white, 8) + text(100, 63, "Slip " + trip.mine, 36);
   const rollArt =
-    '<ellipse rx="42" ry="25" fill="#e0a455" stroke="#85472d" stroke-width="5"/><path d="M-16 -13l8 15M4 -16l8 15" stroke="#fcdf98" stroke-width="6" stroke-linecap="round"/>';
+    '<ellipse rx="42" ry="25" fill="#ee9e1b" stroke="#953907" stroke-width="5"/><path d="M-16 -13l8 15M4 -16l8 15" stroke="#fedf90" stroke-width="6" stroke-linecap="round"/>';
   /** What a friend or the ride writes, on a phone at the top. */
   const writes = (who, words, x, w) =>
     rect(x, 4, w, 98, ink, 16) +
@@ -293,7 +293,7 @@ function openOrder() {
         // The empty place on the menu says so in words, not only with a line through it.
         rect(317, 165, 230, 126, ink, 18) +
         rect(323, 171, 218, 114, "#e4e7ea", 14) +
-        text(432, 220, "Sandwich", 31, "#44546a") +
+        text(432, 220, "Sandwich", 31, "#454e84") +
         text(432, 262, "All gone", 33) +
         reply("Sorry!", 200)
       );
@@ -320,7 +320,7 @@ function openOrder() {
         base +
         slip +
         order(trip.theirs, 386) +
-        (step === "point" ? rect(128, 148, 180, 182, "#ffdc76", 20) + rect(136, 156, 164, 166, "#fffef7", 14) : "") +
+        (step === "point" ? rect(128, 148, 180, 182, "#ffdc78", 20) + rect(136, 156, 164, 166, "#fffef7", 14) : "") +
         order(trip.mine, 218) +
         (step === "point" ? reply("This one.", 230) : "")
       );

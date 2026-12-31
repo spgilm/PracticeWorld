@@ -12,23 +12,23 @@ function openKaraoke(round) {
   /** The pictures on the song covers, about 130 wide around 0,0. */
   const covers = {
     slow:
-      rect(-70, -70, 140, 140, "#27406b", 8) +
-      circle(38, -38, 17, "#fff1c4") +
+      rect(-70, -70, 140, 140, "#31387d", 8) +
+      circle(38, -38, 17, "#fff1c5") +
       [-48, -20, 6].map((x, i) => circle(x, -50 + (i % 2) * 16, 3, "#fff")).join("") +
       rect(-54, -14, 108, 54, ink, 10) +
       rect(-49, -9, 98, 44, gold, 7) +
-      [-40, -15, 10].map(x => rect(x, -2, 19, 17, "#d5ebf2", 3)).join("") +
+      [-40, -15, 10].map(x => rect(x, -2, 19, 17, "#c0f0ff", 3)).join("") +
       circle(-28, 40, 12, ink) +
       circle(28, 40, 12, ink) +
       circle(-28, 40, 5, "#dfe5e8") +
       circle(28, 40, 5, "#dfe5e8"),
     fast:
-      rect(-70, -70, 140, 140, "#d9573f", 8) +
+      rect(-70, -70, 140, 140, "#e6472b", 8) +
       shape("M8 -56L-34 10H-4L-14 54L36 -16H4L22 -56Z", gold, 6) +
       line("M-56 -30h16M-60 0h14M-56 30h18M46 -34h14M44 26h16", "#fff", 7),
     funny:
-      rect(-70, -70, 140, 140, "#7fb7a4", 8) +
-      shape("M-38 -14L-34 -42L-12 -28H12L34 -42L38 -14Q44 40 0 42T-38 -14Z", "#e8904a") +
+      rect(-70, -70, 140, 140, "#59bfa1", 8) +
+      shape("M-38 -14L-34 -42L-12 -28H12L34 -42L38 -14Q44 40 0 42T-38 -14Z", "#f98603") +
       shape("M-24 -34L-28 -62L-12 -50L0 -66L12 -50L28 -62L24 -34Z", gold, 4) +
       circle(-15, -2, 5, ink) +
       circle(15, -2, 5, ink) +
@@ -51,33 +51,33 @@ function openKaraoke(round) {
       .join("");
 
   const bulbs = [0, 1, 2, 3, 4, 5, 6, 7, 8]
-    .map(i => circle(30 + i * 83, 20 + (i % 2 ? 12 : 0), 15, "#ffd97a55") + circle(30 + i * 83, 20 + (i % 2 ? 12 : 0), 7, "#ffe29a"))
+    .map(i => circle(30 + i * 83, 20 + (i % 2 ? 12 : 0), 15, "#ffd97b55") + circle(30 + i * 83, 20 + (i % 2 ? 12 : 0), 7, "#fee29d"))
     .join("");
-  const wall = rect(0, 0, 720, 436, "#3a2c5c") + line("M-10 8Q30 26 72 14T196 24T320 14T444 24T568 14T730 22", "#1d1636", 4) + bulbs;
+  const wall = rect(0, 0, 720, 436, "#3d246c") + line("M-10 8Q30 26 72 14T196 24T320 14T444 24T568 14T730 22", "#1e1041", 4) + bulbs;
   /** The stage takes the whole width, with a ramp on the left. */
   const stage =
     wall +
     `<path d="M0 372L74 324H720V376H0Z" fill="#8a5a3c"/>` +
     `<path d="M74 324H720V338H54Z" fill="#a8744c"/>` +
-    rect(0, 376, 720, 60, "#241b3d");
-  const light = x => `<path d="M${x - 24} 0H${x + 24}L${x + 92} 338H${x - 92}Z" fill="#fff3c4" opacity=".16"/>`;
+    rect(0, 376, 720, 60, "#261549");
+  const light = x => `<path d="M${x - 24} 0H${x + 24}L${x + 92} 338H${x - 92}Z" fill="#fff3c6" opacity=".16"/>`;
   /** A microphone on a stand, at the height of whoever uses it. */
   const mic = (x, sits) => {
     const y = sits ? 204 : 136;
     return (
-      line(`M${x} ${y + 8}V334M${x - 24} 336h48`, "#c9d3da", 7) +
+      line(`M${x} ${y + 8}V334M${x - 24} 336h48`, "#b5d7ee", 7) +
       line(`M${x} ${y + 10}L${x - 10} ${y - 4}`, ink, 13) +
       circle(x - 13, y - 9, 13, ink) +
-      circle(x - 13, y - 9, 9, "#aebcc6")
+      circle(x - 13, y - 9, 9, "#97c0dc")
     );
   };
   /** The big screen. The line that is being sung is yellow. */
   const screen = (song, sung) => {
     const { title, lines } = karaokeTrip.songs[song];
     return (
-      rect(326, 50, 386, 196, "#0f1626", 14) +
-      rect(334, 58, 370, 180, "#1d3a66", 9) +
-      text(352, 96, title, 23, "#cfe0f2") +
+      rect(326, 50, 386, 196, "#0e0d3e", 14) +
+      rect(334, 58, 370, 180, "#2b3079", 9) +
+      text(352, 96, title, 23, "#c5e1ff") +
       (sung === "hey" ? words(519, 192, "Hey!", 78, gold) : words(519, 154, lines[0], 29, gold) + words(519, 204, lines[1], 29, "#fff"))
     );
   };
@@ -88,7 +88,7 @@ function openKaraoke(round) {
   const hallSign = x => rect(x - 67, 16, 134, 54, teal, 9) + words(x, 54, "Hall", 34, "#fff");
   const doorway =
     rect(520, 72, 174, 268, ink, 8) +
-    rect(528, 80, 158, 260, "#c2dedb", 5) +
+    rect(528, 80, 158, 260, "#aee4de", 5) +
     rect(546, 96, 122, 108, paper, 5) +
     circle(666, 246, 10, ink) +
     hallSign(607);
@@ -104,9 +104,9 @@ function openKaraoke(round) {
       me(130, ending === "wave" ? "wave" : undefined) +
       (together ? friend("Nia", 270) : "") +
       rect(392, 24, 304, 282, ink, 10) +
-      rect(402, 34, 284, 262, "#3a2c5c", 5) +
+      rect(402, 34, 284, 262, "#3d246c", 5) +
       `<svg x="402" y="34" width="284" height="262" viewBox="402 34 284 262">${friend(singer, 478, "wave")}${friend(other, 612)}</svg>` +
-      line("M424 90l32 -34M456 90l32 -34M612 268l40 -40", "#a8afc8", 7)
+      line("M424 90l32 -34M456 90l32 -34M612 268l40 -40", "#a2aeda", 7)
     );
   }
   /** A chair for a seated player unless they brought their own. */
@@ -174,7 +174,7 @@ function openKaraoke(round) {
               .map((name, i) => {
                 const y = 80 + i * 52;
                 return (
-                  rect(404, y, 282, 47, i === 3 ? "#ffe6a8" : "#eef2f0", 7) +
+                  rect(404, y, 282, 47, i === 3 ? "#fee6aa" : "#eef2f0", 7) +
                   text(420, y + 34, i + 1 + ".  " + name, 28) +
                   (ending && i === 3 ? line(`M416 ${y + 25}H${456 + 17 * name.length}`, red, 7) : "")
                 );
@@ -202,7 +202,7 @@ function openKaraoke(round) {
   const crowd = [62, 176, 548, 662]
     /** One person in the crowd. */
     .map((x, i) => {
-      const c = ["#17102b", "#20173a"][i % 2];
+      const c = ["#180b34", "#221046"][i % 2];
       return (
         line(`M${x - 34} 436Q${x - 52} 400 ${x - 44} 366M${x + 34} 436Q${x + 52} 400 ${x + 44} 366`, c, 17) +
         `<path d="M${x - 46} 440Q${x - 44} 402 ${x} 402T${x + 46} 440Z" fill="${c}"/>` +
@@ -213,7 +213,7 @@ function openKaraoke(round) {
   /** The stage from the tables: only the right side, and higher than the floor. */
   const fromTable =
     wall +
-    rect(0, 316, 720, 120, "#2a2045") +
+    rect(0, 316, 720, 120, "#2c1a52") +
     rect(372, 288, 348, 70, "#8a5a3c") +
     rect(364, 280, 356, 16, "#a8744c", 4) +
     `<path d="M372 282L300 340H372Z" fill="#7a4f34"/>`;
@@ -254,12 +254,12 @@ function openKaraoke(round) {
       (ending === "mic" || (how === "dance" && step === "middle") ? "" : mic(188, onWheels)) +
       nia +
       screen(song, how === "hey" && step === "middle" ? "hey" : undefined) +
-      (step === "middle" ? note(60, 150, gold, -10) + note(300, 296, "#8ec3c0", 8) : "") +
+      (step === "middle" ? note(60, 150, gold, -10) + note(300, 296, "#69cac6", 8) : "") +
       (ending === "mic"
         ? at(
             onWheels ? 236 : 246,
             onWheels ? 226 : 172,
-            line("M-22 6L8 -4", ink, 13) + circle(14, -6, 14, ink) + circle(14, -6, 10, "#aebcc6")
+            line("M-22 6L8 -4", ink, 13) + circle(14, -6, 14, ink) + circle(14, -6, 10, "#97c0dc")
           )
         : "") +
       (ending ? crowd : "")
@@ -270,10 +270,10 @@ function openKaraoke(round) {
   const crooked = [
     [474, 96, red, -34],
     [520, 60, gold, 26],
-    [678, 84, "#8ec3c0", 40],
-    [632, 52, "#f0a3b5", -20],
+    [678, 84, "#69cac6", 40],
+    [632, 52, "#fd9bb3", -20],
     [690, 168, gold, -46],
-    [452, 178, "#8ec3c0", 52]
+    [452, 178, "#69cac6", 52]
   ]
     .map(([x, y, c, turn]) => note(x, y, c, turn, 1.15))
     .join("");
@@ -318,14 +318,14 @@ function openKaraoke(round) {
         mic(262, onWheels) +
         mic(482) +
         note(60, 96, gold, -10) +
-        note(390, 82, "#8ec3c0", 8)
+        note(390, 82, "#69cac6", 8)
       );
     return (
       fromTable +
       atTable(110, "cup") +
       raised(light(470) + light(610) + friend("Omar", 440) + friend("Kwame", 545, "wave") + friend("Rosa", 660) + mic(484)) +
       note(300, 120, gold, 8) +
-      note(240, 190, "#8ec3c0", -12)
+      note(240, 190, "#69cac6", -12)
     );
   }
 

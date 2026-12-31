@@ -27,10 +27,10 @@ function openStrangeCall(round) {
     began = false;
   const tap = (id, name, tag, x, w, y = 128) => ({ id, name, tag, x, w, y, h: 428 - y, ty: 388 });
   const person = hobbyPlay.person,
-    ink = "#16344c",
+    ink = "#1b2150",
     white = "#fffef7",
-    gold = "#ffd060",
-    teal = "#13685f";
+    gold = "#ffd061",
+    teal = "#08695f";
   const rect = (x, y, w, h, c, r = 6) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}"/>`;
   /** Bold centered words at x, y. */
   const text = (x, y, t, s = 32, c = ink) =>
@@ -74,20 +74,20 @@ function openStrangeCall(round) {
         return [tap("next", last ? "Start again" : "Next round", last ? "Again" : "Next", 265, 252, 269)];
     }
   }
-  const home = sceneWithPeople("home", "call-home", [], { phase: "day", season: "none" }).innerHTML + rect(0, 358, 720, 78, "#c3ac92", 0);
-  const red = "#ac3940";
+  const home = sceneWithPeople("home", "call-home", [], { phase: "day", season: "none" }).innerHTML + rect(0, 358, 720, 78, "#d0a87a", 0);
+  const red = "#bf0e30";
   const handset =
-    '<path fill="#14685d" d="M-61 -45Q-52 -64 -32 -59L-13 -27L-25 -10Q-13 14 11 24L28 9L61 31Q66 52 42 60Q8 65 -31 24Q-69 -15 -61 -45"/>';
+    '<path fill="#09695d" d="M-61 -45Q-52 -64 -32 -59L-13 -27L-25 -10Q-13 14 11 24L28 9L61 31Q66 52 42 60Q8 65 -31 24Q-69 -15 -61 -45"/>';
   const locked =
-    '<path d="M-27 -5V-24A27 27 0 0 1 27 -24V-5" stroke="#19394b" stroke-width="13" fill="none"/>' +
+    '<path d="M-27 -5V-24A27 27 0 0 1 27 -24V-5" stroke="#292f62" stroke-width="13" fill="none"/>' +
     rect(-45, -7, 90, 58, teal, 12) +
     rect(-6, 10, 12, 25, white);
   const card =
     rect(-87, -50, 174, 100, ink, 13) + rect(-81, -44, 162, 88, teal, 9) + rect(-63, -23, 34, 23, gold) + text(17, 28, "Bank", 31, white);
   const barred =
-    '<circle r="48" stroke="#a7333d" fill="none" stroke-width="13"/><path d="M-32 -32L32 32" stroke="#a7333d" stroke-width="13"/>';
+    '<circle r="48" stroke="#b9002f" fill="none" stroke-width="13"/><path d="M-32 -32L32 32" stroke="#b9002f" stroke-width="13"/>';
   const tick =
-    '<path d="M-46 0L-12 31L46 -36" stroke="#14685d" stroke-width="18" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
+    '<path d="M-46 0L-12 31L46 -36" stroke="#09695d" stroke-width="18" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
   const gift =
     rect(-74, -42, 148, 84, red, 11) + rect(-53, -42, 18, 84, gold, 0) + rect(-74, -19, 148, 13, gold, 0) + text(15, 27, "Gift", 29, white);
   /** The sender's claim stays inside the device. The trusted bank is only shown after the player seeks it out. */
@@ -96,7 +96,7 @@ function openStrangeCall(round) {
     const size = (words, usual) => (words.length > 12 ? Math.round(usual * 0.86) : usual);
     return (
       rect(220, 12, 357, 328, ink, 38) +
-      rect(232, 24, 333, 304, "#e6f5f4", 27) +
+      rect(232, 24, 333, 304, "#d8f9f7", 27) +
       rect(345, 32, 107, 11, ink) +
       text(398, 86, head, size(head, 36)) +
       art +
@@ -111,7 +111,7 @@ function openStrangeCall(round) {
         return phone(
           "Unknown",
           at(395, 171, handset, 0.92) +
-            '<path d="M414 132Q442 134 446 159M415 111Q465 116 468 157" stroke="#16344c" stroke-width="9" stroke-linecap="round" fill="none"/>',
+            '<path d="M414 132Q442 134 446 159M415 111Q465 116 468 157" stroke="#1b2150" stroke-width="9" stroke-linecap="round" fill="none"/>',
           "Incoming call"
         );
       case "pin":
@@ -135,7 +135,7 @@ function openStrangeCall(round) {
           rect(-159, -56, 318, 183, ink, 17) +
             rect(-151, -49, 302, 168, white, 12) +
             at(0, -67, card, 1.3) +
-            '<path d="M-149 -42L0 55L149 -42V106H-149Z" fill="#badfe8" stroke="#17394a" stroke-width="6"/>' +
+            '<path d="M-149 -42L0 55L149 -42V106H-149Z" fill="#86e8ff" stroke="#282f62" stroke-width="6"/>' +
             text(0, 95, "New card", 37)
         );
       case "done":
@@ -148,8 +148,8 @@ function openStrangeCall(round) {
             194,
             rect(-135, -70, 270, 177, "#673b2d", 21) +
               at(-6, -78, card, 1.17) +
-              rect(-135, -29, 270, 142, "#9a5635", 16) +
-              rect(58, 12, 89, 57, "#613224", 12) +
+              rect(-135, -29, 270, 142, "#ac4803", 16) +
+              rect(58, 12, 89, 57, "#6d2812", 12) +
               rect(72, 28, 24, 24, gold, 12) +
               text(-30, 51, "Wallet", 35, white)
           );

@@ -51,11 +51,11 @@ const hobbyPlay = (() => {
       seated = head.includes('class="seated-upper"');
     return (
       `<g data-keep="caller"><!--caller:${name}-->` +
-      `<rect x="${x}" y="${y}" width="152" height="168" rx="14" fill="#18364a"/>` +
-      `<rect x="${x + 5}" y="${y + 5}" width="142" height="122" rx="10" fill="#dcebf0"/>` +
+      `<rect x="${x}" y="${y}" width="152" height="168" rx="14" fill="#262d60"/>` +
+      `<rect x="${x + 5}" y="${y + 5}" width="142" height="122" rx="10" fill="#c5f0ff"/>` +
       `<svg x="${x + 5}" y="${y + 5}" width="142" height="122" viewBox="289 ${seated ? 156 : 88} 142 122">${head}</svg>` +
-      `<rect x="${x + 110}" y="${y + 86}" width="28" height="44" rx="7" fill="#fff" stroke="#18364a" stroke-width="4"/>` +
-      `<rect x="${x + 116}" y="${y + 94}" width="16" height="24" rx="3" fill="#8fc7d6"/>` +
+      `<rect x="${x + 110}" y="${y + 86}" width="28" height="44" rx="7" fill="#fff" stroke="#262d60" stroke-width="4"/>` +
+      `<rect x="${x + 116}" y="${y + 94}" width="16" height="24" rx="3" fill="#67cde6"/>` +
       `<text x="${x + 76}" y="${y + 156}" font-size="24" font-weight="700" text-anchor="middle" fill="#fff">${name}</text></g>`
     );
   }
@@ -79,7 +79,7 @@ const hobbyPlay = (() => {
     const b = labelBox(t);
     if (!b) return "";
     const tag = t.tag.replace(/&/g, "&amp;").replace(/</g, "&lt;");
-    return `<rect x="${b.left}" y="${b.top}" width="${b.right - b.left}" height="68" rx="24" fill="#16344c" stroke="#ffdc76" stroke-width="6"/><text x="${(b.left + b.right) / 2}" y="${b.top + 46}" text-anchor="middle" font-size="36" font-weight="700" fill="#fff">${tag}</text>`;
+    return `<rect x="${b.left}" y="${b.top}" width="${b.right - b.left}" height="68" rx="24" fill="#1b2150" stroke="#ffdc78" stroke-width="6"/><text x="${(b.left + b.right) / 2}" y="${b.top + 46}" text-anchor="middle" font-size="36" font-weight="700" fill="#fff">${tag}</text>`;
   }
   /**
    * One button that reads something, and stops it while it is being read. When Listen is on, the next step would be read too,
@@ -124,10 +124,10 @@ const hobbyPlay = (() => {
       : [from[0] + right * near(Math.abs(toX - from[0]), 20, 34), from[1] + near(toY - from[1], -14, 14)];
     const [dx, dy] = down ? [13, 0] : [0, 13];
     return (
-      `<path d="M${from[0] - dx} ${from[1] - dy}L${tip[0]} ${tip[1]}L${from[0] + dx} ${from[1] + dy}Z" fill="#fff" stroke="#18364a" stroke-width="5" stroke-linejoin="round"/>` +
-      `<rect x="${x}" y="${y}" width="${w}" height="64" rx="20" fill="#fff" stroke="#18364a" stroke-width="5"/>` +
+      `<path d="M${from[0] - dx} ${from[1] - dy}L${tip[0]} ${tip[1]}L${from[0] + dx} ${from[1] + dy}Z" fill="#fff" stroke="#262d60" stroke-width="5" stroke-linejoin="round"/>` +
+      `<rect x="${x}" y="${y}" width="${w}" height="64" rx="20" fill="#fff" stroke="#262d60" stroke-width="5"/>` +
       `<path d="M${from[0] - dx * 0.8} ${from[1] - dy * 0.8}L${from[0] + dx * 0.8} ${from[1] + dy * 0.8}" stroke="#fff" stroke-width="7"/>` +
-      `<text x="${x + w / 2}" y="${y + 44}" font-size="33" font-weight="700" fill="#18364a" text-anchor="middle">${words}</text>`
+      `<text x="${x + w / 2}" y="${y + 44}" font-size="33" font-weight="700" fill="#262d60" text-anchor="middle">${words}</text>`
     );
   }
   /** Show the signs in the picture up close, in large words, with nothing to press but Go back (894). */
@@ -247,7 +247,7 @@ const hobbyPlay = (() => {
     const id = "trip-dim-" + ++views;
     return layer(
       `<mask id="${id}"><rect width="720" height="436" fill="white"/>${holes.map(h => rectOf(h, 'rx="16" fill="black"')).join("")}</mask>` +
-        `<rect width="720" height="436" fill="#0b1824" opacity=".68" mask="url(#${id})"/>`
+        `<rect width="720" height="436" fill="#0e0e3e" opacity=".68" mask="url(#${id})"/>`
     );
   }
   /** A still, dashed outline around each thing that is new since the last picture (892). */
@@ -256,8 +256,8 @@ const hobbyPlay = (() => {
       boxes
         .map(
           b =>
-            rectOf(b, 'rx="14" fill="none" stroke="#122d43" stroke-width="11"') +
-            rectOf(b, 'rx="14" fill="none" stroke="#ffdc76" stroke-width="6" stroke-dasharray="18 10"')
+            rectOf(b, 'rx="14" fill="none" stroke="#1f2456" stroke-width="11"') +
+            rectOf(b, 'rx="14" fill="none" stroke="#ffdc78" stroke-width="6" stroke-dasharray="18 10"')
         )
         .join("")
     );
@@ -273,7 +273,7 @@ const hobbyPlay = (() => {
     // Every symbol gets its ring, and its words once.
     for (const { words, box: b } of found) {
       art +=
-        rectOf(grow(b, 8), 'rx="12" fill="none" stroke="#122d43" stroke-width="9"') +
+        rectOf(grow(b, 8), 'rx="12" fill="none" stroke="#1f2456" stroke-width="9"') +
         rectOf(grow(b, 8), 'rx="12" fill="none" stroke="#fff" stroke-width="4"');
       if (labels.has(words)) continue;
       const wide = [...words].reduce((sum, c) => sum + (/[MWmw]/.test(c) ? 25 : /[ijl .’:,]/.test(c) ? 9 : /[A-Z]/.test(c) ? 20 : 16), 34),
@@ -294,9 +294,9 @@ const hobbyPlay = (() => {
     // The words go over the rings, so no ring runs through them.
     for (const [words, l] of labels)
       art +=
-        `<path d="${l.join}" stroke="#122d43" stroke-width="5"/>` +
-        rectOf(l, 'rx="16" fill="#fff" stroke="#122d43" stroke-width="5"') +
-        `<text x="${(l.x + l.right) / 2}" y="${l.y + 37}" font-size="26" font-weight="700" fill="#122d43" text-anchor="middle">${words.replace(/&/g, "&amp;").replace(/</g, "&lt;")}</text>`;
+        `<path d="${l.join}" stroke="#1f2456" stroke-width="5"/>` +
+        rectOf(l, 'rx="16" fill="#fff" stroke="#1f2456" stroke-width="5"') +
+        `<text x="${(l.x + l.right) / 2}" y="${l.y + 37}" font-size="26" font-weight="700" fill="#1f2456" text-anchor="middle">${words.replace(/&/g, "&amp;").replace(/</g, "&lt;")}</text>`;
     return layer(art);
   }
   /**
@@ -477,7 +477,7 @@ const hobbyPlay = (() => {
           frame.dataset.focus = id;
           frame.setAttribute("pointer-events", "none");
           /** A dark and a light frame around the part of the picture that goes with this button. */
-          frame.innerHTML = ["#122d43", "white"]
+          frame.innerHTML = ["#1f2456", "white"]
             .map(
               (stroke, i) =>
                 `<rect x="${x + 6}" y="${y + 6}" width="${w - 12}" height="${h - 12}" rx="18" fill="none" stroke="${stroke}" stroke-width="${i ? 5 : 11}"/>`

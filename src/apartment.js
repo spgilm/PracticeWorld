@@ -6,18 +6,18 @@ const apartment = (() => {
   "use strict";
   const KEY = "practiceworld.apartment.v1";
   const colors = Object.freeze({
-    sage: ["Sage green", "#a9c3ac"],
-    sky: ["Sky blue", "#a9cde3"],
-    sand: ["Sand", "#ead9bb"],
-    rose: ["Soft rose", "#eec4c4"],
-    lilac: ["Lilac", "#cfc3e8"],
-    cream: ["Cream", "#f4ecd8"],
-    navy: ["Navy", "#33507c"],
-    rust: ["Rust", "#b4593a"],
-    teal: ["Teal", "#1f7a73"],
-    gold: ["Gold", "#d99a2b"],
-    plum: ["Plum", "#74456f"],
-    gray: ["Gray", "#8b97a3"]
+    sage: ["Sage green", "#9bc9a1"],
+    sky: ["Sky blue", "#87d2fd"],
+    sand: ["Sand", "#f5d7a2"],
+    rose: ["Soft rose", "#febdbd"],
+    lilac: ["Lilac", "#d3befc"],
+    cream: ["Cream", "#fbebc5"],
+    navy: ["Navy", "#3e478f"],
+    rust: ["Rust", "#c8450c"],
+    teal: ["Teal", "#087b74"],
+    gold: ["Gold", "#dc9910"],
+    plum: ["Plum", "#7f3979"],
+    gray: ["Gray", "#7799bb"]
   });
   const wall = ["Wall", "sage", "sky", "sand", "rose", "lilac", "cream"],
     strong = ["navy", "rust", "teal", "gold", "plum", "gray"];
@@ -171,7 +171,7 @@ const apartment = (() => {
   const at = (x, y, s, k = 1) => `<g transform="translate(${x} ${y}) scale(${k})">${s}</g>`;
   const n = (k, f) => Array.from({ length: k }, (_, i) => f(i)).join("");
   const hex = id => colors[id][1],
-    ink = "#213951",
+    ink = "#1b2150",
     wood = "#b77954",
     dark = "#7a4a33";
   /** Color `c` made darker or lighter by `t`. */
@@ -194,13 +194,13 @@ const apartment = (() => {
     r(0, 0, 720, 12, shade(wall, 0.35)) +
     r(0, 278, 720, 122, floor) +
     n(11, i => p(`M${i * 72 - 1} 280H${i * 72 + 1}L${i * 98 - 128} 400H${i * 98 - 131}Z`, shade(floor, -0.13))) +
-    r(0, 262, 720, 18, "#f8f2e7") +
+    r(0, 262, 720, 18, "#fef1d9") +
     r(0, 262, 720, 2, "#ffffff") +
     r(0, 278, 720, 4, ink, 0, ' opacity=".2"');
   /** A window with its frame and cross bars; `view` is what is outside, or plain sky. */
   const windowPane = (x, y, w, h, view) =>
     r(x - 8, y - 8, w + 16, h + 16, "#ffffff", 4) +
-    (view || r(x, y, w, h, "#a9d8ec")) +
+    (view || r(x, y, w, h, "#8bddfd")) +
     l(`M${x + w / 2} ${y}V${y + h}M${x} ${y + h / 2}H${x + w}`, "#ffffff", 5) +
     r(x - 14, y + h + 8, w + 28, 9, "#ffffff", 3);
   /** A potted plant at `x`, `y`, `k` times its normal size. */
@@ -208,47 +208,47 @@ const apartment = (() => {
     at(
       x,
       y,
-      p("M30 60Q-10 40 4 8Q36 22 32 56Q18 6 42 0Q56 24 36 58Q46 20 72 26Q70 54 34 64", "#2f7a5c") + p("M10 60H60L52 112H18Z", "#cd734b"),
+      p("M30 60Q-10 40 4 8Q36 22 32 56Q18 6 42 0Q56 24 36 58Q46 20 72 26Q70 54 34 64", "#0a7d59") + p("M10 60H60L52 112H18Z", "#e75e06"),
       k
     );
   /** What stands in the corner, between x 0 and 100. */
   const extras = {
     plant: plant(6, 176, 1.25),
-    lamp: l("M46 326V150", "#5a4a3a", 7) + p("M6 152H86L70 96H22Z", "#f6e3a6") + o(46, 330, 30, 7, "#5a4a3a"),
+    lamp: l("M46 326V150", "#5f4830", 7) + p("M6 152H86L70 96H22Z", "#ffe283") + o(46, 330, 30, 7, "#5f4830"),
     guitar: at(
       20,
       150,
       '<g transform="translate(30 106) scale(.42)">' +
         p(
           "M0 -106C42 -112 76 -98 76 -60C76 -32 60 -24 60 -2C60 22 98 24 100 66C102 110 60 134 0 134C-60 134 -102 110 -100 66C-98 24 -60 22 -60 -2C-60 -24 -76 -32 -76 -60C-76 -98 -42 -112 0 -106Z",
-          "#d9793c"
+          "#e57015"
         ) +
-        o(0, -8, 27, 27, "#4a2d20") +
+        o(0, -8, 27, 27, "#522814") +
         r(-13, -302, 26, 264, "#6d4232") +
-        p("M-12 -298L-21 -318L-18 -374Q0 -384 18 -374L21 -318L12 -298Z", "#4a2d20") +
-        r(-40, 68, 80, 14, "#4a2d20", 4) +
-        l("M-6 -300V76M0 -300V76M6 -300V76", "#f4e6c8", 2.6) +
+        p("M-12 -298L-21 -318L-18 -374Q0 -384 18 -374L21 -318L12 -298Z", "#522814") +
+        r(-40, 68, 80, 14, "#522814", 4) +
+        l("M-6 -300V76M0 -300V76M6 -300V76", "#fde5b0", 2.6) +
         "</g>"
     ),
     none: ""
   };
   const arts = {
     // The frame of a painting that is gone. It waits for another one.
-    gone: r(0, 0, 120, 84, "#f4f1ea") + l("M60 28V56M46 42H74", "#8b97a3", 6),
-    mine: r(0, 0, 120, 84, "#ffffff") + p("M44 30L60 46L76 30L82 36L66 52L82 68L76 74L60 58L44 74L38 68L54 52L38 36Z", "#dfe6ee"),
-    hills: r(0, 0, 120, 84, "#cfe6ee") + o(92, 22, 10, 10, "#ffd98a") + p("M0 62L34 26L62 54L86 36L120 66V84H0Z", "#5d8f86"),
+    gone: r(0, 0, 120, 84, "#f4f1ea") + l("M60 28V56M46 42H74", "#7799bb", 6),
+    mine: r(0, 0, 120, 84, "#ffffff") + p("M44 30L60 46L76 30L82 36L66 52L82 68L76 74L60 58L44 74L38 68L54 52L38 36Z", "#d3e8ff"),
+    hills: r(0, 0, 120, 84, "#b4ecff") + o(92, 22, 10, 10, "#ffd98a") + p("M0 62L34 26L62 54L86 36L120 66V84H0Z", "#349688"),
     fish:
-      r(0, 0, 120, 84, "#1f5f7a") +
-      o(58, 42, 28, 17, "#f2a65a") +
-      p("M34 42L14 26V58Z", "#f2a65a") +
-      o(72, 37, 3, 3, "#17303a") +
-      o(96, 20, 4, 4, "#bfe6f0") +
-      o(102, 34, 3, 3, "#bfe6f0"),
+      r(0, 0, 120, 84, "#016080") +
+      o(58, 42, 28, 17, "#fda13b") +
+      p("M34 42L14 26V58Z", "#fda13b") +
+      o(72, 37, 3, 3, "#202658") +
+      o(96, 20, 4, 4, "#a3ecfe") +
+      o(102, 34, 3, 3, "#a3ecfe"),
     shapes:
-      r(0, 0, 120, 84, "#f7e3c4") +
-      o(44, 42, 24, 24, "#c9503f") +
-      r(58, 24, 42, 42, "#305f91", 0, ' opacity=".86"') +
-      p("M20 74L58 14L74 74Z", "#edc461", ' opacity=".86"')
+      r(0, 0, 120, 84, "#ffe1b4") +
+      o(44, 42, 24, 24, "#da3927") +
+      r(58, 24, 42, 42, "#045da8", 0, ' opacity=".86"') +
+      p("M20 74L58 14L74 74Z", "#f8c11f", ' opacity=".86"')
   };
   const draw = {
     /**
@@ -262,12 +262,12 @@ const apartment = (() => {
       return (
         shell(hex(h.wall), "#c9a27c") +
         // The door, with a window in it.
-        r(20, 88, 92, 192, "#f8f2e7", 5) +
+        r(20, 88, 92, 192, "#fef1d9", 5) +
         r(27, 95, 78, 185, "#6d4232", 3) +
-        `<svg x="38" y="108" width="56" height="66" viewBox="270 60 100 118" preserveAspectRatio="xMidYMid slice">${sky || r(270, 60, 100, 118, "#a9d8ec")}</svg>` +
+        `<svg x="38" y="108" width="56" height="66" viewBox="270 60 100 118" preserveAspectRatio="xMidYMid slice">${sky || r(270, 60, 100, 118, "#8bddfd")}</svg>` +
         l("M66 108V174M38 141H94", "#8a5a3c", 4) +
         r(38, 188, 56, 80, "#8a5a3c", 3) +
-        o(97, 196, 5, 5, "#e6bd55") +
+        o(97, 196, 5, 5, "#efba16") +
         (h.art === "none"
           ? ""
           : at(
@@ -293,7 +293,7 @@ const apartment = (() => {
                   (i % 3) * 4 + k * 56 + 10,
                   11,
                   42 - (i % 3) * 4,
-                  ["#c9503f", "#e9b949", "#3d6cb3", "#4f8a49", "#8a5f9e"][(i + k * 2) % 5],
+                  ["#da3927", "#f0b712", "#1c67d1", "#319029", "#9452b0"][(i + k * 2) % 5],
                   1
                 )
               )
@@ -313,8 +313,8 @@ const apartment = (() => {
           r(0, 288, 78, 9, wood, 4) +
             r(8, 297, 7, 52, dark) +
             r(63, 297, 7, 52, dark) +
-            r(26, 254, 28, 35, "#1f2d44", 5) +
-            r(30, 258, 20, 25, "#8fd0e0", 2)
+            r(26, 254, 28, 35, "#212659", 5) +
+            r(30, 258, 20, 25, "#5fd6f1", 2)
         ) +
         // The sofa: back, seat, arms and two cushions.
         at(
@@ -332,16 +332,16 @@ const apartment = (() => {
             r(252, 216, 34, 30, shade(sofa, 0.12), 14) +
             r(16, 306, 13, 17, dark, 3) +
             r(261, 306, 13, 17, dark, 3) +
-            p("M52 198L100 191L108 238L60 246Z", "#f0c86a") +
-            l("M60 206L100 230M96 200L66 236", "#d08f4b", 3) +
-            p("M196 192L240 200L232 246L188 238Z", "#e2785f")
+            p("M52 198L100 191L108 238L60 246Z", "#fec401") +
+            l("M60 206L100 230M96 200L66 236", "#de8815", 3) +
+            p("M196 192L240 200L232 246L188 238Z", "#fd5f3a")
         ) +
         at(at0.extra, 0, extras[h.extra])
       );
     },
     /** The kitchen. */
     kitchen: (h, sky) =>
-      shell(hex(h.wall), "#d9cfc0") +
+      shell(hex(h.wall), "#e1ceb0") +
       windowPane(
         392,
         58,
@@ -350,47 +350,47 @@ const apartment = (() => {
         sky && at(392, 58, `<svg width="150" height="92" viewBox="230 60 240 147" preserveAspectRatio="xMidYMid slice">${sky}</svg>`)
       ) +
       r(40, 70, 110, 86, "#fffdf4", 3) +
-      n(4, i => r(56, 88 + i * 15, 60 - i * 8, 5, "#9fb0bd") + r(126, 86 + i * 15, 9, 9, i < 2 ? "#4f8a49" : "#dfe6ee", 2)) +
+      n(4, i => r(56, 88 + i * 15, 60 - i * 8, 5, "#85b4d6") + r(126, 86 + i * 15, 9, 9, i < 2 ? "#319029" : "#d3e8ff", 2)) +
       r(180, 34, 190, 96, hex(h.cabinets), 4) +
       l("M275 40V124", shade(hex(h.cabinets), -0.2), 4) +
-      o(264, 84, 4, 4, "#e6d5a8") +
-      o(286, 84, 4, 4, "#e6d5a8") +
-      r(150, 214, 430, 14, "#f0ebe0", 3) +
+      o(264, 84, 4, 4, "#f0d486") +
+      o(286, 84, 4, 4, "#f0d486") +
+      r(150, 214, 430, 14, "#f6ead2", 3) +
       r(156, 228, 418, 108, hex(h.cabinets), 3) +
       n(5, i => r(372 + i * 41 - 8, 238, 34, 88, shade(hex(h.cabinets), 0.12), 3)) +
       r(226, 222, 120, 114, "#dfe5ea", 4) +
-      r(236, 252, 100, 56, "#33465c", 5) +
-      r(236, 206, 100, 10, "#33465c", 3) +
-      o(262, 205, 17, 5, "#1f2d3d") +
-      o(312, 205, 17, 5, "#1f2d3d") +
-      n(4, i => o(246 + i * 27, 238, 5, 5, "#33465c")) +
-      at(286, 170, r(0, 14, 52, 22, "#c9503f", 5) + r(-20, 18, 22, 6, ink, 3) + r(8, 6, 36, 8, "#a63f31", 3)) +
-      r(410, 206, 82, 10, "#c9d3d9", 3) +
-      l("M450 206V178Q450 164 466 164Q480 164 480 178", "#8fa0aa", 6) +
+      r(236, 252, 100, 56, "#373f74", 5) +
+      r(236, 206, 100, 10, "#373f74", 3) +
+      o(262, 205, 17, 5, "#202558") +
+      o(312, 205, 17, 5, "#202558") +
+      n(4, i => o(246 + i * 27, 238, 5, 5, "#373f74")) +
+      at(286, 170, r(0, 14, 52, 22, "#da3927", 5) + r(-20, 18, 22, 6, ink, 3) + r(8, 6, 36, 8, "#bd1402", 3)) +
+      r(410, 206, 82, 10, "#b5d7eb", 3) +
+      l("M450 206V178Q450 164 466 164Q480 164 480 178", "#74a5c0", 6) +
       r(520, 214, 34, 54, hex(h.towel), 2) +
       {
-        fruit: o(180, 206, 26, 10, "#ffffff") + o(170, 196, 9, 9, "#c9503f") + o(186, 194, 9, 9, "#e9b949") + o(196, 200, 8, 8, "#6fa35a"),
-        coffee: r(164, 162, 42, 52, "#33465c", 5) + r(170, 182, 30, 22, "#8fd0e0", 3) + r(174, 196, 20, 10, "#5a3a24"),
+        fruit: o(180, 206, 26, 10, "#ffffff") + o(170, 196, 9, 9, "#da3927") + o(186, 194, 9, 9, "#f0b712") + o(196, 200, 8, 8, "#56aa29"),
+        coffee: r(164, 162, 42, 52, "#373f74", 5) + r(170, 182, 30, 22, "#5fd6f1", 3) + r(174, 196, 20, 10, "#5a3a24"),
         flowers:
-          r(176, 184, 20, 30, "#8fbcd0", 4) +
+          r(176, 184, 20, 30, "#48c4f2", 4) +
           n(
             5,
             /** One flower on its stem, in one of three colors. */
             i =>
-              l(`M186 186L${166 + i * 10} ${156 + (i % 2) * 8}`, "#4f8a49", 3) +
-              o(166 + i * 10, 154 + (i % 2) * 8, 8, 8, ["#e0564a", "#f2c443", "#b48be8"][i % 3])
+              l(`M186 186L${166 + i * 10} ${156 + (i % 2) * 8}`, "#319029", 3) +
+              o(166 + i * 10, 154 + (i % 2) * 8, 8, 8, ["#ea493e", "#f7c20d", "#bb80ff"][i % 3])
           ),
         none: ""
       }[h.counter] +
       r(592, 54, 104, 282, "#e6ecf0", 8) +
-      l("M592 160H696", "#c3ced6", 4) +
-      r(602, 96, 7, 42, "#9fb1bd", 3) +
-      r(602, 182, 7, 60, "#9fb1bd", 3) +
+      l("M592 160H696", "#aed2eb", 4) +
+      r(602, 96, 7, 42, "#83b5d5", 3) +
+      r(602, 182, 7, 60, "#83b5d5", 3) +
       r(640, 76, 28, 22, "#ffd98a", 2) +
-      r(632, 112, 22, 20, "#f2b3c9", 2),
+      r(632, 112, 22, 20, "#feacc9", 2),
     /** The bedroom. */
     bedroom: (h, sky) =>
-      shell(hex(h.wall), "#c4a587") +
+      shell(hex(h.wall), "#d3a06c") +
       windowPane(
         46,
         58,
@@ -423,10 +423,10 @@ const apartment = (() => {
         bear: at(
           334,
           176,
-          o(24, 34, 20, 18, "#c98a4b") +
-            o(24, 10, 15, 14, "#c98a4b") +
-            o(12, -1, 5, 5, "#c98a4b") +
-            o(36, -1, 5, 5, "#c98a4b") +
+          o(24, 34, 20, 18, "#d9820a") +
+            o(24, 10, 15, 14, "#d9820a") +
+            o(12, -1, 5, 5, "#d9820a") +
+            o(36, -1, 5, 5, "#d9820a") +
             o(24, 14, 6, 5, "#f0d3a3") +
             o(19, 8, 2, 2, ink) +
             o(29, 8, 2, 2, ink)
@@ -438,44 +438,44 @@ const apartment = (() => {
         lamp:
           r(488, 250, 70, 76, wood, 4) +
           r(498, 262, 50, 22, "#9b6244", 2) +
-          l("M522 250V220", "#5a4a3a", 6) +
-          p("M500 222H544L536 190H508Z", "#ffe6a0"),
+          l("M522 250V220", "#5f4830", 6) +
+          p("M500 222H544L536 190H508Z", "#fee6a3"),
         string:
-          l("M200 40Q300 76 400 40T580 40", "#5a4a3a", 3) +
-          n(12, i => o(212 + i * 33, 46 + Math.abs(Math.sin(i * 0.9)) * 16, 6, 7, ["#ffd65a", "#ffb0c0", "#9fe0ff"][i % 3])),
-        moon: p("M540 150A34 34 0 1 0 540 210A27 27 0 1 1 540 150Z", "#ffe08a")
+          l("M200 40Q300 76 400 40T580 40", "#5f4830", 3) +
+          n(12, i => o(212 + i * 33, 46 + Math.abs(Math.sin(i * 0.9)) * 16, 6, 7, ["#fed65d", "#fdb1c0", "#a0e0fe"][i % 3])),
+        moon: p("M540 150A34 34 0 1 0 540 210A27 27 0 1 1 540 150Z", "#ffe08b")
       }[h.light] +
       r(580, 70, 120, 262, wood, 4) +
       r(588, 80, 50, 244, "#8f5f43", 3) +
       r(642, 80, 50, 244, "#8f5f43", 3) +
-      o(630, 206, 4, 4, "#e6d5a8") +
-      o(650, 206, 4, 4, "#e6d5a8"),
+      o(630, 206, 4, 4, "#f0d486") +
+      o(650, 206, 4, 4, "#f0d486"),
     /** The bathroom. */
     bathroom: h =>
       shell(hex(h.wall), "#dfe7ea") +
       n(6, i => l(`M0 ${40 + i * 40}H720`, shade(hex(h.wall), 0.3), 2)) +
       r(20, 300, 210, 44, "#ffffff", 16) +
       r(28, 270, 194, 46, "#f6fafc", 12) +
-      l("M16 52H236", "#8fa0aa", 7) +
+      l("M16 52H236", "#74a5c0", 7) +
       p("M22 54H150Q132 180 146 288H22Z", hex(h.curtain)) +
       n(4, i => l(`M${44 + i * 28} 58Q${36 + i * 28} 180 ${46 + i * 26} 284`, shade(hex(h.curtain), -0.14), 4)) +
-      l("M206 84V52M194 90H218", "#8fa0aa", 6) +
-      n(4, i => l(`M${198 + i * 5} 98V${118 + i * 4}`, "#9fd0e4", 2.4)) +
+      l("M206 84V52M194 90H218", "#74a5c0", 6) +
+      n(4, i => l(`M${198 + i * 5} 98V${118 + i * 4}`, "#6ed7fd", 2.4)) +
       r(268, 68, 126, 120, "#ffffff", 10) +
-      r(278, 78, 106, 100, "#d3ebf3", 6) +
+      r(278, 78, 106, 100, "#c0effe", 6) +
       l("M296 150L346 92M322 160L362 114", "#ffffff", 6) +
       r(262, 220, 140, 18, "#ffffff", 8) +
       p("M282 238H382L368 268H296Z", "#f2f7f9") +
       r(318, 268, 28, 60, "#e6eef1", 3) +
-      l("M332 220V204Q332 194 344 194", "#8fa0aa", 6) +
-      r(284, 196, 12, 24, "#4f8fbf", 3) +
-      l("M290 196V180", "#c9503f", 4) +
+      l("M332 220V204Q332 194 344 194", "#74a5c0", 6) +
+      r(284, 196, 12, 24, "#0e90da", 3) +
+      l("M290 196V180", "#da3927", 4) +
       r(434, 96, 120, 9, wood, 3) +
       r(452, 68, 54, 28, "#ffffff", 4) +
-      n(4, i => r(456 + i * 12.4, 72, 10, 9, ["#e0564a", "#e9b949", "#4f8a49", "#3d6cb3"][i], 2)) +
+      n(4, i => r(456 + i * 12.4, 72, 10, 9, ["#ea493e", "#f0b712", "#319029", "#1c67d1"][i], 2)) +
       {
-        duck: o(528, 86, 14, 10, "#f4d04a") + o(538, 74, 8, 8, "#f4d04a") + p("M545 74L554 77L545 80Z", "#e8833a"),
-        candle: r(520, 70, 16, 26, "#f4ecd8", 3) + o(528, 64, 4, 7, "#ffb03a"),
+        duck: o(528, 86, 14, 10, "#facf03") + o(538, 74, 8, 8, "#facf03") + p("M545 74L554 77L545 80Z", "#f37b0c"),
+        candle: r(520, 70, 16, 26, "#fbebc5", 3) + o(528, 64, 4, 7, "#fdb142"),
         plant: plant(512, 54, 0.38),
         none: ""
       }[h.shelf] +
@@ -487,8 +487,8 @@ const apartment = (() => {
       o(330, 362, 74, 12, shade(hex(h.mat), 0.3)) +
       p("M590 236H680L668 336H602Z", wood) +
       n(4, i => l(`M${594 + i * 3} ${256 + i * 20}H${676 - i * 3}`, "#8f5f43", 4)) +
-      p("M596 238Q606 208 630 224Q646 202 668 222L676 238Z", "#8fbcd0") +
-      p("M620 226Q640 214 652 232Z", "#e0a434")
+      p("M596 238Q606 208 630 224Q646 202 668 222L676 238Z", "#48c4f2") +
+      p("M620 226Q640 214 652 232Z", "#e5a206")
   };
   /** Where the light comes from in the evening: across, down and how far it reaches. */
   function lampsOf(id, h) {
@@ -510,9 +510,9 @@ const apartment = (() => {
    * the same way, so wall and furniture keep their colors.
    */
   const evening = (id, h) =>
-    r(0, 0, 720, 400, "#16213f", 0, ' opacity=".28"') +
+    r(0, 0, 720, 400, "#181b4d", 0, ' opacity=".28"') +
     lampsOf(id, h)
-      .map(([x, y, far]) => o(x, y, far, far, "#ffd98a", ' opacity=".18"') + o(x, y, far * 0.62, far * 0.62, "#ffe6a8", ' opacity=".26"'))
+      .map(([x, y, far]) => o(x, y, far, far, "#ffd98a", ' opacity=".18"') + o(x, y, far * 0.62, far * 0.62, "#fee6aa", ' opacity=".26"'))
       .join("");
   /**
    * A room in words (755): every choice in a short sentence, with the places someone left empty on purpose.

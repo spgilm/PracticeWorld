@@ -17,7 +17,7 @@ const celebrations = (() => {
       "A day about you. You can have a party, a quiet day, or skip it.",
       "own",
       1,
-      ["#e0564a", "#4f8fd0", "#e9b949"],
+      ["#ea493e", "#148ef0", "#f0b712"],
       "balloon"
     ),
     c(
@@ -27,7 +27,7 @@ const celebrations = (() => {
       "A new year for many people from China, Vietnam, Korea and other places. Families share a big meal.",
       move("02-06", "01-26", "02-13", "02-03"),
       15,
-      ["#c9302c", "#e0a434"],
+      ["#cd2827", "#e5a206"],
       "lantern"
     ),
     c(
@@ -37,7 +37,7 @@ const celebrations = (() => {
       "Muslims celebrate the end of Ramadan, a month of fasting. People pray, share food and give to others.",
       move("03-09", "02-26", "02-14", "02-04"),
       3,
-      ["#2f7d62", "#e0c070"],
+      ["#04805f", "#f0bc0c"],
       "moon",
       { around: true }
     ),
@@ -48,7 +48,7 @@ const celebrations = (() => {
       "On June 19, 1865, enslaved people in Galveston, Texas, learned they were free. It’s a day for freedom and Black history.",
       "06-19",
       1,
-      ["#c9302c", "#1f1f1f", "#2f7d3b"],
+      ["#cd2827", "#1f1f1f", "#0b812c"],
       "flag"
     ),
     c(
@@ -58,7 +58,7 @@ const celebrations = (() => {
       "LGBTQ+ people and their friends celebrate who they are and who they love. It’s in June.",
       "06-01",
       30,
-      ["#d6453d", "#e58a2b", "#e6c437", "#3e9455", "#3f74c4", "#7a4ea3"],
+      ["#dd3a35", "#ea870d", "#e8c422", "#0e9946", "#166ee6", "#833abd"],
       "flag"
     ),
     c(
@@ -68,7 +68,7 @@ const celebrations = (() => {
       "A festival of lights for Hindus, Sikhs, Jains and others. People light small lamps and share sweets.",
       move("10-29", "10-17", "11-05", "10-26"),
       1,
-      ["#e08a2b", "#c9302c", "#e9c14d"],
+      ["#e48816", "#cd2827", "#efbf1e"],
       "lamp"
     ),
     c(
@@ -78,7 +78,7 @@ const celebrations = (() => {
       "In Mexico and other places, families remember people who have died. They put out photos, flowers and food.",
       "11-01",
       2,
-      ["#e58a2b", "#a83a8f", "#2f8f9a"],
+      ["#ea870d", "#b02b94", "#0f919d"],
       "flag"
     ),
     c(
@@ -88,7 +88,7 @@ const celebrations = (() => {
       "A Jewish holiday that lasts eight nights. People light one more candle each night.",
       move("12-24", "12-12", "12-01", "12-20"),
       9,
-      ["#3f74c4", "#d9e2ec"],
+      ["#166ee6", "#cce4fe"],
       "star",
       { evening: true }
     ),
@@ -99,7 +99,7 @@ const celebrations = (() => {
       "Christians celebrate the birth of Jesus. Many people decorate a tree and give gifts.",
       "12-25",
       1,
-      ["#2f7d3b", "#c9302c", "#e9c14d"],
+      ["#0b812c", "#cd2827", "#efbf1e"],
       "light"
     ),
     c(
@@ -109,7 +109,7 @@ const celebrations = (() => {
       "A week to celebrate African American family, community and culture. People light a candle each night.",
       "12-26",
       7,
-      ["#1f1f1f", "#c9302c", "#2f7d3b"],
+      ["#1f1f1f", "#cd2827", "#0b812c"],
       "light"
     )
   ]);
@@ -147,17 +147,17 @@ const celebrations = (() => {
     /** The decoration for this item in the given color: a balloon, a lantern, a moon, a flag, a cup and more. */
     const one = color =>
       ({
-        balloon: `<path d="M0 34V8" stroke="#33465c" stroke-width="1.5"/><ellipse cx="0" cy="-8" rx="13" ry="16" fill="${color}"/><path d="M-4 8h8l-4 -5Z" fill="${color}"/>`,
-        lantern: `<path d="M0 -14V-4M0 24V36" stroke="#7a4a20" stroke-width="2"/><ellipse cx="0" cy="10" rx="17" ry="14" fill="${color}"/><path d="M-8 -3Q-12 10 -8 23M8 -3Q12 10 8 23M0 -4V24" stroke="#ffffff" stroke-width="1.4" opacity=".5" fill="none"/><path d="M-6 -6H6V-2H-6ZM-6 22H6V26H-6Z" fill="#8a5a20"/>`,
+        balloon: `<path d="M0 34V8" stroke="#373f74" stroke-width="1.5"/><ellipse cx="0" cy="-8" rx="13" ry="16" fill="${color}"/><path d="M-4 8h8l-4 -5Z" fill="${color}"/>`,
+        lantern: `<path d="M0 -14V-4M0 24V36" stroke="#814604" stroke-width="2"/><ellipse cx="0" cy="10" rx="17" ry="14" fill="${color}"/><path d="M-8 -3Q-12 10 -8 23M8 -3Q12 10 8 23M0 -4V24" stroke="#ffffff" stroke-width="1.4" opacity=".5" fill="none"/><path d="M-6 -6H6V-2H-6ZM-6 22H6V26H-6Z" fill="#8e580a"/>`,
         moon: `<path d="M7 -8A15 15 0 1 0 7 20A12 12 0 1 1 7 -8Z" fill="${color}"/>`,
         flag: `<path d="M-15 -8H15L0 20Z" fill="${color}"/>`,
-        lamp: `<path d="M0 -14Q9 0 0 6Q-9 0 0 -14Z" fill="#ffd65a"/><path d="M-18 6H18Q14 20 0 20T-18 6Z" fill="${color}"/>`,
+        lamp: `<path d="M0 -14Q9 0 0 6Q-9 0 0 -14Z" fill="#fed65d"/><path d="M-18 6H18Q14 20 0 20T-18 6Z" fill="${color}"/>`,
         star: `<path d="M0 -14L13 9H-13ZM0 17L13 -6H-13Z" fill="none" stroke="${color}" stroke-width="3.4" stroke-linejoin="round"/>`,
-        light: `<path d="M0 -14V-6" stroke="#33465c" stroke-width="2"/><ellipse cx="0" cy="4" rx="7" ry="11" fill="${color}"/>`
+        light: `<path d="M0 -14V-6" stroke="#373f74" stroke-width="2"/><ellipse cx="0" cy="4" rx="7" ry="11" fill="${color}"/>`
       })[item.shape];
     const n = 13,
       y = i => 34 + Math.sin((i / (n - 1)) * Math.PI * 3) ** 2 * 16;
-    return `<g class="celebration-art" data-celebration="${item.id}"><path d="M0 22${Array.from({ length: 3 }, (_, k) => `Q${120 + k * 240} 64 ${240 + k * 240} 22`).join("")}" fill="none" stroke="#33465c" stroke-width="2"/>${Array.from({ length: n }, (_, i) => `<g transform="translate(${20 + i * 56.7} ${y(i).toFixed(1)})">${one(item.colors[i % item.colors.length])}</g>`).join("")}</g>`;
+    return `<g class="celebration-art" data-celebration="${item.id}"><path d="M0 22${Array.from({ length: 3 }, (_, k) => `Q${120 + k * 240} 64 ${240 + k * 240} 22`).join("")}" fill="none" stroke="#373f74" stroke-width="2"/>${Array.from({ length: n }, (_, i) => `<g transform="translate(${20 + i * 56.7} ${y(i).toFixed(1)})">${one(item.colors[i % item.colors.length])}</g>`).join("")}</g>`;
   }
   /** A small party, one part at a time. */
   const party = Object.freeze([

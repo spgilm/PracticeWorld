@@ -75,22 +75,22 @@ function openRideBus(part) {
   }
 
   // Only the fictional stops and numbers from travel.js are used on signs.
-  const sign = (x, y, w, words, color = "#17344a", size = 36) =>
+  const sign = (x, y, w, words, color = "#252b5e", size = 36) =>
     `<rect x="${x}" y="${y}" width="${w}" height="72" rx="12" fill="${color}" stroke="white" stroke-width="4"/><text x="${x + w / 2}" y="${y + 36 + size * 0.34}" font-size="${size}" font-weight="700" fill="white" text-anchor="middle">${words}</text>`;
   const reader =
-    '<rect x="298" y="52" width="148" height="210" rx="19" fill="#18344a" stroke="white" stroke-width="6"/><rect x="315" y="75" width="114" height="60" rx="9" fill="#9de2d3"/><path d="M353 112l14 -18 15 18m-15 -18v27" fill="none" stroke="#15394c" stroke-width="7"/><g transform="rotate(-13 347 210)"><rect x="222" y="151" width="191" height="112" rx="13" fill="#f6c65d" stroke="#18344a" stroke-width="6"/><path d="M224 184h187" stroke="#18344a" stroke-width="21"/><circle cx="373" cy="228" r="16" fill="#136d77"/></g>';
+    '<rect x="298" y="52" width="148" height="210" rx="19" fill="#252b5e" stroke="white" stroke-width="6"/><rect x="315" y="75" width="114" height="60" rx="9" fill="#6eebd4"/><path d="M353 112l14 -18 15 18m-15 -18v27" fill="none" stroke="#282f62" stroke-width="7"/><g transform="rotate(-13 347 210)"><rect x="222" y="151" width="191" height="112" rx="13" fill="#ffc32f" stroke="#252b5e" stroke-width="6"/><path d="M224 184h187" stroke="#252b5e" stroke-width="21"/><circle cx="373" cy="228" r="16" fill="#066d78"/></g>';
   // The picture is taller than the scenes, so the sidewalk and the floor go on under the labels.
   const under = color => `<rect y="358" width="720" height="78" fill="${color}"/>`;
-  const inside = sceneWithPeople("busride", "ride-interior", [], { phase: "day", season: "none" }).innerHTML + under("#74848e");
+  const inside = sceneWithPeople("busride", "ride-interior", [], { phase: "day", season: "none" }).innerHTML + under("#5988a3");
   /** Where the player is on the bus: on a seat, by the pole, or in their own chair. */
   const onBoard = { usual: [56, 292, true], seat: [344, 292, true], pole: [486, 346, false] };
   /** A rounded card at x, y. */
   const card = (x, y, w, h, fill = "#fffaf0") =>
-    `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="${fill}" stroke="#17344a" stroke-width="5"/>`;
+    `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="${fill}" stroke="#252b5e" stroke-width="5"/>`;
   /** Bold centered words at x, y. */
-  const words = (x, y, t, size = 26, fill = "#17344a") =>
+  const words = (x, y, t, size = 26, fill = "#252b5e") =>
     `<text x="${x}" y="${y}" font-size="${size}" font-weight="700" fill="${fill}" text-anchor="middle">${t}</text>`;
-  const orange = "#e8762b";
+  const orange = "#ed7215";
   /** The usual stop sign on the pole, covered for today. */
   const covered =
     card(280, 76, 54, 50, orange) + `<path d="M292 88l30 26m0 -26l-30 26" stroke="#fff" stroke-width="6" stroke-linecap="round"/>`;
@@ -105,7 +105,7 @@ function openRideBus(part) {
   /** The temporary stop at the corner, where the 7 stops today. */
   const corner = tripArt.sign(
     "Temporary stop. Route 7.",
-    `<rect x="622" y="128" width="10" height="216" fill="#4a5560"/>` +
+    `<rect x="622" y="128" width="10" height="216" fill="#454e85"/>` +
       card(566, 44, 122, 96, orange) +
       words(627, 92, "7", 46, "#fff") +
       words(627, 126, "Temporary", 18, "#fff")
@@ -114,7 +114,7 @@ function openRideBus(part) {
   const mine = card(24, 12, 300, 66) + words(174, 55, "My bus: 7 · Job Center", 24);
   /** Both chair spaces on this bus are taken (524). */
   const chair = (x, y) =>
-    `<circle cx="${x}" cy="${y + 40}" r="22" fill="none" stroke="#17344a" stroke-width="6"/><path d="M${x - 8} ${y}v34h26" fill="none" stroke="#17344a" stroke-width="7" stroke-linecap="round"/><circle cx="${x - 8}" cy="${y - 12}" r="9" fill="#17344a"/>`;
+    `<circle cx="${x}" cy="${y + 40}" r="22" fill="none" stroke="#252b5e" stroke-width="6"/><path d="M${x - 8} ${y}v34h26" fill="none" stroke="#252b5e" stroke-width="7" stroke-linecap="round"/><circle cx="${x - 8}" cy="${y - 12}" r="9" fill="#252b5e"/>`;
   const spaces = tripArt.symbol(
     "Chairs: both spaces taken",
     card(24, 96, 300, 142) +
@@ -127,30 +127,30 @@ function openRideBus(part) {
   /** Inside on the changed day: the sign is dark, the driver's voice says the stop, and someone else has rung (523, 525). */
   function changedRide() {
     const dark =
-      `<rect x="140" y="6" width="430" height="72" rx="12" fill="#0d1620" stroke="#fff" stroke-width="4"/>` +
-      words(355, 52, "· · ·", 30, "#3c4d5c");
+      `<rect x="140" y="6" width="430" height="72" rx="12" fill="#0d0c3d" stroke="#fff" stroke-width="4"/>` +
+      words(355, 52, "· · ·", 30, "#3d467b");
     const lit =
-      `<rect x="580" y="6" width="132" height="72" rx="12" fill="#c62f2f" stroke="#fff" stroke-width="4"/>` +
+      `<rect x="580" y="6" width="132" height="72" rx="12" fill="#cb2529" stroke="#fff" stroke-width="4"/>` +
       words(646, 36, "Stop", 22, "#fff") +
       words(646, 64, "requested", 20, "#fff");
     // The driver's voice comes from the speaker. The words say what it says.
     const speaker =
       card(8, 6, 126, 72) +
-      `<path d="M30 30h14l18 -14v52l-18 -14H30z" fill="#17344a"/><path d="M74 30q10 12 0 24m12 -34q18 22 0 44m12 -54q26 32 0 64" fill="none" stroke="#17344a" stroke-width="5" stroke-linecap="round"/>`;
+      `<path d="M30 30h14l18 -14v52l-18 -14H30z" fill="#252b5e"/><path d="M74 30q10 12 0 24m12 -34q18 22 0 44m12 -54q26 32 0 64" fill="none" stroke="#252b5e" stroke-width="5" stroke-linecap="round"/>`;
     // The rider's own picture strip shows the same next stop.
     const strip =
       card(20, 238, 300, 90) +
       card(32, 250, 116, 66, "#dfe6ea") +
       words(90, 290, "Square", 20) +
-      `<path d="M156 283h24l-8 -8m8 8l-8 8" fill="none" stroke="#17344a" stroke-width="4" stroke-linecap="round"/>` +
-      card(188, 250, 120, 66, "#ffdc76") +
+      `<path d="M156 283h24l-8 -8m8 8l-8 8" fill="none" stroke="#252b5e" stroke-width="4" stroke-linecap="round"/>` +
+      card(188, 250, 120, 66, "#ffdc78") +
       words(248, 290, "Grocery", 20);
     return dark + lit + speaker + strip + hobbyPlay.person("Kofi", 650, 346, 232, false, "up|rest");
   }
   /** Draw the actual route on the bus, the red bell and the stop the player has reached. */
   function scene(v) {
     const { step, position } = state;
-    const street = kind => outdoorArt.draw(kind) + under("#d9cfc0");
+    const street = kind => outdoorArt.draw(kind) + under("#e1ceb0");
     if (v.trip.changes) {
       if (step === "moved")
         return (
@@ -188,7 +188,7 @@ function openRideBus(part) {
         ? [216, 570]
             .map(
               x =>
-                `<g data-tap="ring" cursor="pointer"><rect x="${x - 65}" y="91" width="130" height="138" fill="transparent"/><circle cx="${x}" cy="165" r="43" fill="#b51f28" stroke="#fff" stroke-width="8"/><path d="M${x - 19} 180h38l-6 -12v-12a13 13 0 0 0 -26 0v12Z" fill="white"/><circle cx="${x}" cy="187" r="4" fill="white"/></g>`
+                `<g data-tap="ring" cursor="pointer"><rect x="${x - 65}" y="91" width="130" height="138" fill="transparent"/><circle cx="${x}" cy="165" r="43" fill="#bb0720" stroke="#fff" stroke-width="8"/><path d="M${x - 19} 180h38l-6 -12v-12a13 13 0 0 0 -26 0v12Z" fill="white"/><circle cx="${x}" cy="187" r="4" fill="white"/></g>`
             )
             .join("")
         : "";

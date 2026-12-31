@@ -12,7 +12,7 @@ function openMosaic() {
   const svg = hobbyPlay.picture(
       `-16 -16 ${M.W + 32} ${M.H + 32}`,
       "",
-      `<rect x="-16" y="-16" width="${M.W + 32}" height="${M.H + 32}" rx="12" fill="#6d4b34"/><rect x="-6" y="-6" width="${M.W + 12}" height="${M.H + 12}" rx="4" fill="#fffaf0"/><g class="mosaic-art"></g><g class="mosaic-notes" pointer-events="none"></g><path class="mosaic-mark" fill="none" stroke="#13294a" stroke-width="7" stroke-linejoin="round" pointer-events="none"/>`
+      `<rect x="-16" y="-16" width="${M.W + 32}" height="${M.H + 32}" rx="12" fill="#774622"/><rect x="-6" y="-6" width="${M.W + 12}" height="${M.H + 12}" rx="4" fill="#fffaf0"/><g class="mosaic-art"></g><g class="mosaic-notes" pointer-events="none"></g><path class="mosaic-mark" fill="none" stroke="#1d2158" stroke-width="7" stroke-linejoin="round" pointer-events="none"/>`
     ),
     art = svg.querySelector(".mosaic-art"),
     notes = svg.querySelector(".mosaic-notes"),
@@ -84,10 +84,10 @@ function openMosaic() {
   function note([x, y], i, held) {
     if (!held && !way?.numbers) return "";
     return (
-      `<g transform="translate(${x} ${y})"><circle r="15" fill="#fffaf0" stroke="#13294a" stroke-width="2.5"/>` +
+      `<g transform="translate(${x} ${y})"><circle r="15" fill="#fffaf0" stroke="#1d2158" stroke-width="2.5"/>` +
       (held
-        ? '<path d="M-4.5 -1V-4A4.5 4.5 0 0 1 4.5 -4V-1" fill="none" stroke="#13294a" stroke-width="2.5"/><rect x="-7" y="-1.5" width="14" height="10" rx="2" fill="#13294a"/>'
-        : `<text y="6" font-size="17" font-weight="700" text-anchor="middle" fill="#13294a">${i + 1}</text>`) +
+        ? '<path d="M-4.5 -1V-4A4.5 4.5 0 0 1 4.5 -4V-1" fill="none" stroke="#1d2158" stroke-width="2.5"/><rect x="-7" y="-1.5" width="14" height="10" rx="2" fill="#1d2158"/>'
+        : `<text y="6" font-size="17" font-weight="700" text-anchor="middle" fill="#1d2158">${i + 1}</text>`) +
       "</g>"
     );
   }

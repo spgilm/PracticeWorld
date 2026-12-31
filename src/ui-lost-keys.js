@@ -8,7 +8,7 @@ function openLostKeys(round) {
   const me = (x, doing) => person("Player", x, 339, 243, false, doing),
     friend = (name, x, doing) => person(name, x, 339, 243, false, doing),
     handY = onWheels ? 268 : 232;
-  const green = "#2f6d73";
+  const green = "#0c7078";
 
   /** A key lying flat, pointing right, with its round top at x, y. */
   const key = (x, y, c = gold) =>
@@ -24,43 +24,43 @@ function openLostKeys(round) {
   const door = (x, number, open = false) =>
     rect(x - 8, 92, 136, 250, ink, 8) +
     (open
-      ? rect(x, 100, 120, 240, "#ffe3a3", 4) + rect(x, 100, 26, 240, green, 4)
-      : rect(x, 100, 120, 240, green, 4) + rect(x + 16, 120, 88, 90, "#3d7f86", 4) + circle(x + 100, 230, 7, gold)) +
+      ? rect(x, 100, 120, 240, "#fee3a5", 4) + rect(x, 100, 26, 240, green, 4)
+      : rect(x, 100, 120, 240, green, 4) + rect(x + 16, 120, 88, 90, "#03838d", 4) + circle(x + 100, 230, 7, gold)) +
     rect(x + 40, 64, 40, 24, paper, 4) +
     words(x + 60, 83, number, 20) +
-    rect(x - 12, 336, 144, 10, "#7a5a3c", 4);
+    rect(x - 12, 336, 144, 10, "#845626", 4);
   /** The street side: a brick wall, a dark window, two doors and a lamp that glows after dark. */
   function outside({ time = "evening", mine = false, omars = false, box = false } = {}) {
-    const sky = { day: "#cfe3f0", evening: "#f1c49a", night: "#3f5276" }[time],
-      wall = time === "night" ? "#7d5546" : "#b5765b";
+    const sky = { day: "#bfe6fe", evening: "#f1c49a", night: "#444d85" }[time],
+      wall = time === "night" ? "#884f39" : "#b5765b";
     return (
       rect(0, 0, 720, 436, sky) +
       rect(0, 30, 720, 312, wall) +
       [80, 140, 200, 260, 320].map(y => line(`M0 ${y}H720`, "rgba(0,0,0,.09)", 3)).join("") +
       rect(36, 118, 150, 110, ink, 6) +
-      rect(44, 126, 134, 94, time === "night" ? "#24324a" : "#9cc4d8", 3) +
+      rect(44, 126, 134, 94, time === "night" ? "#262c5f" : "#62cbfa", 3) +
       line("M111 126V220", ink, 5) +
       door(250, "4", mine) +
       door(560, "5", omars) +
-      (box ? rect(392, 196, 34, 46, "#5b6670", 6) + [206, 218, 230].map(y => line(`M401 ${y}h16`, "#d9e4e6", 3)).join("") : "") +
+      (box ? rect(392, 196, 34, 46, "#476885", 6) + [206, 218, 230].map(y => line(`M401 ${y}h16`, "#c2eaf1", 3)).join("") : "") +
       (time === "night" ? circle(470, 64, 60, "rgba(255,214,120,.28)") : "") +
-      line("M470 342V70", "#3a4651", 9) +
-      rect(452, 46, 36, 26, time === "night" ? "#ffe08a" : "#e8eef0", 8) +
-      rect(0, 338, 720, 98, "#c9c1b6")
+      line("M470 342V70", "#373f74", 9) +
+      rect(452, 46, 36, 26, time === "night" ? "#ffe08b" : "#e8eef0", 8) +
+      rect(0, 338, 720, 98, "#d1c0a8")
     );
   }
   /** A small bag at the player's hand. */
   const bag = x => line(`M${x + 26} ${handY + 10}q14 -22 28 0`, ink, 4) + rect(x + 18, handY + 8, 46, 38, "#8a5a3c", 8);
   /** Inside, by the front door: a plain wall, a hook rail and the back of the door, with or without its sign. */
   const entry = (sign = false, keysOnHook = false) =>
-    rect(0, 0, 720, 436, "#efe6d6") +
-    rect(0, 340, 720, 96, "#baa692") +
-    rect(0, 330, 720, 12, "#d8cbb4") +
+    rect(0, 0, 720, 436, "#f7e5c5") +
+    rect(0, 340, 720, 96, "#c6a37e") +
+    rect(0, 330, 720, 12, "#e1c99f") +
     rect(482, 92, 146, 250, ink, 8) +
     rect(490, 100, 130, 240, green, 4) +
     circle(504, 230, 7, gold) +
     (sign ? rect(510, 130, 90, 54, paper, 6) + words(555, 165, "Keys?", 22) : "") +
-    rect(398, 150, 64, 14, "#7a5a3c", 5) +
+    rect(398, 150, 64, 14, "#845626", 5) +
     line("M412 164v14M448 164v14", ink, 4) +
     (keysOnHook ? key(414, 196) : "");
 
@@ -76,10 +76,10 @@ function openLostKeys(round) {
         bag(170) +
         caller(how === "walt" ? "Walt" : "Robin", 392, 10)
       );
-    if (ending === "omar") return room("kitchen", "#b8c4a8") + me(200, "cup") + friend("Omar", 440, "cup");
+    if (ending === "omar") return room("kitchen", "#b3c896") + me(200, "cup") + friend("Omar", 440, "cup");
     if (ending === "cafe")
       return (
-        room("cafe", "#b99d82") +
+        room("cafe", "#c79869") +
         me(220, "cup") +
         sheet(500, 10, 200, 90, words(600, 48, how === "walt" ? "Walt" : "Robin", 22) + words(600, 82, "Here!", 28))
       );
@@ -130,9 +130,9 @@ function openLostKeys(round) {
       );
     if (step === "wait")
       return (
-        outside({ time: "night" }) + quoteCard(quote) + me(170, "think") + rect(586, 128, 68, 52, "#ffe08a", 4) + caller("Andre", 392, 10)
+        outside({ time: "night" }) + quoteCard(quote) + me(170, "think") + rect(586, 128, 68, 52, "#ffe08b", 4) + caller("Andre", 392, 10)
       );
-    const toolbox = rect(476, 300, 66, 40, "#b8352f", 6) + line("M492 300v-10h34v10", ink, 4),
+    const toolbox = rect(476, 300, 66, 40, "#c41c1e", 6) + line("M492 300v-10h34v10", ink, 4),
       neighbor = omar ? friend("Omar", 615) : "";
     if (step === "door")
       return (
@@ -192,8 +192,8 @@ function openLostKeys(round) {
               20,
               190,
               120,
-              rect(44, 40, 40, 56, "#5b6670", 6) +
-                [52, 66, 80].map(y => line(`M54 ${y}h20`, "#d9e4e6", 3)).join("") +
+              rect(44, 40, 40, 56, "#476885", 6) +
+                [52, 66, 80].map(y => line(`M54 ${y}h20`, "#c2eaf1", 3)).join("") +
                 words(146, 64, "By the", 18) +
                 words(146, 88, "front door", 18)
             )

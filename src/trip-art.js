@@ -4,11 +4,11 @@
  */
 const tripArt = (() => {
   "use strict";
-  const ink = "#16344c",
+  const ink = "#1b2150",
     paper = "#fffaf0",
-    gold = "#ffc955",
-    teal = "#176968",
-    red = "#b8352f";
+    gold = "#fdca5c",
+    teal = "#016a69",
+    red = "#c41c1e";
   const rect = (x, y, w, h, c, r = 0) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}" rx="${r}"/>`;
   const circle = (x, y, r, c) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
   /** A line with round ends, from a path such as "M10 10h40". */
@@ -55,7 +55,7 @@ const tripArt = (() => {
     art;
   /** A message that came in on the big phone, with one or two lines. */
   const message = (y, lines, c = "#fff") =>
-    rect(236, y, 404, 26 + 36 * lines.length, "#9fb2bd", 18) +
+    rect(236, y, 404, 26 + 36 * lines.length, "#82b7d4", 18) +
     rect(239, y + 3, 398, 20 + 36 * lines.length, c, 16) +
     lines.map((t, i) => text(256, y + 41 + 36 * i, t, 28)).join("");
   /** What the player wrote, on the other side. */

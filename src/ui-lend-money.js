@@ -4,7 +4,7 @@ function openLendMoney(round) {
   "use strict";
   const { person, playerWheels } = hobbyPlay;
   const { ink, paper, teal, gold, rect, circle, line, sheet, words, room, says } = tripArt;
-  const home = room("home", "#baa692");
+  const home = room("home", "#c6a37e");
   const player = doing => person("Player", 136, 335, 235, false, doing);
   /** What the player says starts close to their head, also when they sit in their own chair. */
   const mine = text => (playerWheels() ? says(text, 136, 150, 44) : says(text, 136));
@@ -13,7 +13,7 @@ function openLendMoney(round) {
   /** The bus fare moves toward Sam only on a yes. Friday appears only after a yes with a day agreed. */
   function bus({ step, ending, how }) {
     const x = ending === "bus" ? 390 : 210;
-    const fare = rect(x, 187, 122, 84, ink, 12) + rect(x + 6, 193, 110, 72, "#b5e5bb", 8) + words(x + 61, 246, "$3", 48);
+    const fare = rect(x, 187, 122, 84, ink, 12) + rect(x + 6, 193, 110, 72, "#9deda9", 8) + words(x + 61, 246, "$3", 48);
     const ride =
       rect(294, 92, 136, 83, ink, 15) +
       rect(300, 98, 124, 69, gold, 11) +
@@ -30,9 +30,9 @@ function openLendMoney(round) {
     const { step, ending } = state;
     const cash =
       rect(215, 120, 156, 141, ink, 17) +
-      rect(222, 127, 142, 127, "#984e35", 12) +
+      rect(222, 127, 142, 127, "#ab3c0f", 12) +
       rect(231, 105, 124, 88, ink, 9) +
-      rect(237, 111, 112, 76, "#b5e5bb", 6) +
+      rect(237, 111, 112, 76, "#9deda9", 6) +
       words(293, 164, "$" + lendMoneyTrip.balance(state), 46) +
       rect(222, 179, 142, 16, ink, 6) +
       rect(318, 201, 57, 38, ink, 10) +
@@ -66,11 +66,11 @@ function openLendMoney(round) {
       rect(391, 84, 130, 198, ink, 22) +
       rect(399, 100, 114, 154, paper, 11) +
       circle(456, 267, 7, paper) +
-      '<path d="M410 142l46-29 46 29Z" fill="#176968"/>' +
+      '<path d="M410 142l46-29 46 29Z" fill="#016a69"/>' +
       line("M426 152v26m30-26v26m30-26v26M416 186h80", teal, 9) +
       words(456, 235, "−$12", 38);
     if (step === "kept" && how === "together")
-      return room("store", "#c8c4b6") + player() + person("Casey", 590, 335, 235, false, "bag") + debit + mine("I’ll pay.");
+      return room("store", "#ccc4a7") + player() + person("Casey", 590, 335, 235, false, "bag") + debit + mine("I’ll pay.");
     const speech =
       step === "card"
         ? says("Your PIN?", 590, 140, 42)
@@ -92,7 +92,7 @@ function openLendMoney(round) {
   }
   /** A bill with an amount on it, at x, y. A longer amount gets smaller letters. */
   const bill = (x, y, t, w = 122) =>
-    rect(x, y, w, 84, ink, 12) + rect(x + 6, y + 6, w - 12, 72, "#b5e5bb", 8) + words(x + w / 2, y + 57, t, t.length > 3 ? 36 : 44);
+    rect(x, y, w, 84, ink, 12) + rect(x + 6, y + 6, w - 12, 72, "#9deda9", 8) + words(x + w / 2, y + 57, t, t.length > 3 ? 36 : 44);
   /** A small paper with a word and an amount under it. What came back and what is left each have their own. */
   const slip = (x, name, amount) => sheet(x, 170, 128, 118, words(x + 64, 216, name, 28) + words(x + 64, 265, amount, 42));
   /** A small table with two plates, and a chair for each person who doesn't bring their own. */
@@ -104,14 +104,14 @@ function openLendMoney(round) {
       .map(
         x =>
           `<ellipse cx="${x}" cy="236" rx="38" ry="9" fill="#fffdf1" stroke="${ink}" stroke-width="4"/>` +
-          rect(x - 24, 216, 48, 17, "#efb464", 8)
+          rect(x - 24, 216, 48, 17, "#ffad25", 8)
       )
       .join("");
   /** Omar's lunch. A gift has a bow and nothing left to pay; a loan keeps what came back apart from what is left. */
   function lunch(state) {
     const { step, ending, how } = state,
       { back, left } = lendMoneyTrip.loan(state),
-      cafe = room("cafe", "#b8a48e");
+      cafe = room("cafe", "#c4a179");
     if (ending === "sit")
       return (
         cafe +
@@ -129,7 +129,7 @@ function openLendMoney(round) {
       return (
         both +
         rect(300, 176, 122, 96, ink, 12) +
-        rect(306, 182, 110, 84, "#b5e5bb", 8) +
+        rect(306, 182, 110, 84, "#9deda9", 8) +
         `<path d="M361 176q-44 -40 -48 -8t48 8q44 -40 48 -8t-48 8" fill="${tripArt.red}" stroke="${ink}" stroke-width="4"/>` +
         rect(355, 176, 12, 96, tripArt.red) +
         sheet(296, 282, 130, 50, words(361, 316, "A gift", 28)) +
@@ -151,11 +151,11 @@ function openLendMoney(round) {
     const pin = x =>
       `<path d="M${x} 118q-12 0 -9 20q3 12 -4 24q-8 18 -3 34h32q5 -16 -3 -34q-7 -12 -4 -24q3 -20 -9 -20Z" fill="#fff" stroke="${ink}" stroke-width="4"/>` +
       rect(x - 8, 141, 16, 6, tripArt.red);
-    const lane = pin(236) + pin(272) + pin(308) + circle(362, 172, 25, "#4a3b84") + circle(354, 164, 4, paper) + circle(366, 162, 4, paper);
+    const lane = pin(236) + pin(272) + pin(308) + circle(362, 172, 25, "#4d2d9d") + circle(354, 164, 4, paper) + circle(366, 162, 4, paper);
     const total = sheet(206, 14, 192, 78, words(302, 66, (state.cheap ? "Game " : "Lane ") + money(price), 32));
     const shares = Array.from({ length: people }, (_, i) => bill(206 + i * (w + 8), 214, money(share), w)).join("");
     return (
-      room("centerhall", "#b9a78f") +
+      room("centerhall", "#c4a479") +
       player() +
       person("Nia", 566, 330, 238) +
       (people === 3 ? person("Alex", 656, 336, 246) : "") +

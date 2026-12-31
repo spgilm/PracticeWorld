@@ -38,8 +38,8 @@ const pottedPlants = (() => {
     return "Walt: How about " + plants[empty].some + "? That pot is empty.";
   }
   // ── Art: one pot, 140 wide and 200 high. The soil is at 132. ──
-  const G = "#5fa653",
-    G2 = "#3c7f45",
+  const G = "#3aad22",
+    G2 = "#0f852f",
     line = (d, c, w) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`,
     dot = (x, y, rx, ry, c, more = "") => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${c}"${more}/>`,
     leaf = (x, y, size, turn, c = G) =>
@@ -64,9 +64,9 @@ const pottedPlants = (() => {
               [102, 0.75]
             ],
         ([y, s]) =>
-          leaf(70, y, s, -72) + leaf(70, y, s, 72) + leaf(70, y - 4, s * 0.9, -34, "#79bd62") + leaf(70, y - 4, s * 0.9, 34, "#79bd62")
+          leaf(70, y, s, -72) + leaf(70, y, s, 72) + leaf(70, y - 4, s * 0.9, -34, "#5fc435") + leaf(70, y - 4, s * 0.9, 34, "#5fc435")
       ) +
-      leaf(70, full ? 78 : 96, full ? 0.9 : 0.7, 0, "#8fcc74"),
+      leaf(70, full ? 78 : 96, full ? 0.9 : 0.7, 0, "#76d443"),
     /** Sunflower: a tall stem with leaves, and the flower when ready. */
     sunflower: full =>
       line(`M70 132V${full ? 52 : 80}`, G2, 6) +
@@ -76,14 +76,14 @@ const pottedPlants = (() => {
         ? each(
             [...Array(14).keys()],
             i =>
-              `<ellipse cx="70" cy="16" rx="7" ry="17" fill="${i % 2 ? "#f4b92f" : "#ffd052"}" transform="rotate(${i * (360 / 14)} 70 42)"/>`
+              `<ellipse cx="70" cy="16" rx="7" ry="17" fill="${i % 2 ? "#f6b81d" : "#fed059"}" transform="rotate(${i * (360 / 14)} 70 42)"/>`
           ) +
           dot(70, 42, 17, 17, "#6b4229") +
           dot(70, 42, 9, 9, "#8a5a36")
-        : dot(70, 74, 11, 14, G2) + dot(70, 68, 6, 8, "#e2bd3f")),
+        : dot(70, 74, 11, 14, G2) + dot(70, 68, 6, 8, "#e6bc11")),
     /** Tomato: a vine on a stake, with tomatoes when ready. */
     tomato: full =>
-      line("M70 134V34", "#b98a56", 5) +
+      line("M70 134V34", "#cc8113", 5) +
       line(`M70 132Q58 112 70 96T70 ${full ? 48 : 74}`, G2, 5) +
       each(full ? [114, 94, 74, 58] : [114, 94], (y, i) => leaf(70, y, 0.8, i % 2 ? 66 : -66) + leaf(70, y - 4, 0.65, i % 2 ? -72 : 72)) +
       each(
@@ -101,12 +101,12 @@ const pottedPlants = (() => {
         /** One tomato: red with a shine when ready; before that, a yellow flower. */
         ([x, y]) =>
           full
-            ? dot(x, y, 12, 11, "#d1382f") +
-              dot(x - 4, y - 4, 3.4, 2.6, "#f3a096") +
+            ? dot(x, y, 12, 11, "#d4322a") +
+              dot(x - 4, y - 4, 3.4, 2.6, "#ff998e") +
               line(`M${x - 5} ${y - 10}L${x} ${y - 6}L${x + 5} ${y - 10}`, G2, 3)
             : each(
                 [0, 72, 144, 216, 288],
-                a => `<ellipse cx="${x}" cy="${y - 5}" rx="3" ry="5" fill="#ffd84f" transform="rotate(${a} ${x} ${y})"/>`
+                a => `<ellipse cx="${x}" cy="${y - 5}" rx="3" ry="5" fill="#fed857" transform="rotate(${a} ${x} ${y})"/>`
               )
       ),
     /** Mint: a few stems of leaves, more when ready. */
@@ -115,9 +115,9 @@ const pottedPlants = (() => {
         const top = full ? 62 + (i % 2) * 10 : 88,
           at = t => [70 + lean * (0.35 + t), 132 - (132 - top) * t];
         return (
-          line(`M${70 + lean * 0.35} 132L${at(1).join(" ")}`, "#4b8f6a", 4) +
-          each(full ? [0.35, 0.62, 0.88] : [0.45, 0.85], t => leaf(...at(t), 0.55, -60, "#6cc29a") + leaf(...at(t), 0.55, 60, "#4fae84")) +
-          leaf(...at(1), 0.5, 0, "#8ad8b4")
+          line(`M${70 + lean * 0.35} 132L${at(1).join(" ")}`, "#1b9560", 4) +
+          each(full ? [0.35, 0.62, 0.88] : [0.45, 0.85], t => leaf(...at(t), 0.55, -60, "#10cc8e") + leaf(...at(t), 0.55, 60, "#10b47d")) +
+          leaf(...at(1), 0.5, 0, "#54e2aa")
         );
       }),
     /** Lavender: thin stems that end in purple flowers, more when ready. */
@@ -127,16 +127,16 @@ const pottedPlants = (() => {
           x = t => round(70 + lean * (0.3 + 0.7 * t)),
           y = t => round(132 - (132 - top) * t);
         return (
-          line(`M${x(0)} 132L${x(1)} ${y(1)}`, "#7f9f78", 3) +
+          line(`M${x(0)} 132L${x(1)} ${y(1)}`, "#70a564", 3) +
           (full
             ? each(
                 [0.62, 0.71, 0.8, 0.89, 0.98],
                 /** Two lavender buds along a stem. */
                 (t, n) =>
-                  dot(x(t) - 3, y(t), 4, 4.6, n % 2 ? "#8d6fd0" : "#a98be3") +
-                  dot(x(t) + 3, y(t) - 3, 4, 4.6, n % 2 ? "#a98be3" : "#8d6fd0")
+                  dot(x(t) - 3, y(t), 4, 4.6, n % 2 ? "#9262ec" : "#af7fff") +
+                  dot(x(t) + 3, y(t) - 3, 4, 4.6, n % 2 ? "#af7fff" : "#9262ec")
               )
-            : dot(x(1), y(1), 4, 7, "#9db58f"))
+            : dot(x(1), y(1), 4, 7, "#93ba7a"))
         );
       })
   };
@@ -147,18 +147,18 @@ const pottedPlants = (() => {
     sunflower:
       each(
         [0, 45, 90, 135, 180, 225, 270, 315],
-        a => `<ellipse cx="0" cy="-10" rx="4.4" ry="8" fill="#f4b92f" transform="rotate(${a})"/>`
+        a => `<ellipse cx="0" cy="-10" rx="4.4" ry="8" fill="#f6b81d" transform="rotate(${a})"/>`
       ) + dot(0, 0, 6.5, 6.5, "#6b4229"),
-    tomato: dot(0, 1, 12, 11, "#d1382f") + line("M-6 -9L0 -5L6 -9", G2, 3),
-    mint: leaf(0, 12, 0.6, -38, "#6cc29a") + leaf(0, 12, 0.6, 38, "#4fae84") + leaf(0, 12, 0.6, 0, "#8ad8b4"),
-    lavender: line("M0 14V-2", "#7f9f78", 3) + each([4, -1, -6, -11], y => dot(-3.4, y, 4, 4, "#8d6fd0") + dot(3.4, y - 2, 4, 4, "#a98be3"))
+    tomato: dot(0, 1, 12, 11, "#d4322a") + line("M-6 -9L0 -5L6 -9", G2, 3),
+    mint: leaf(0, 12, 0.6, -38, "#10cc8e") + leaf(0, 12, 0.6, 38, "#10b47d") + leaf(0, 12, 0.6, 0, "#54e2aa"),
+    lavender: line("M0 14V-2", "#70a564", 3) + each([4, -1, -6, -11], y => dot(-3.4, y, 4, 4, "#9262ec") + dot(3.4, y - 2, 4, 4, "#af7fff"))
   };
   /** A small sign in the pot with the plant's name. */
   const sign = id =>
     line("M70 136V108", "#a9784a", 5) +
     `<rect x="46" y="62" width="48" height="48" rx="8" fill="#fffaf0" stroke="#8a5a3c" stroke-width="3"/><g transform="translate(70 87)">${picture[id]}</g>`;
   const pot =
-    '<path d="M28 138H112L100 194H40Z" fill="#c97a4e"/><path d="M96 138H112L100 194H88Z" fill="#a95f38" opacity=".55"/><rect x="22" y="126" width="96" height="18" rx="6" fill="#d98c5f" stroke="#8e5130" stroke-width="2.5"/><path d="M28 144L40 194H100L112 144" fill="none" stroke="#8e5130" stroke-width="2.5"/>' +
+    '<path d="M28 138H112L100 194H40Z" fill="#e1690e"/><path d="M96 138H112L100 194H88Z" fill="#ba5205" opacity=".55"/><rect x="22" y="126" width="96" height="18" rx="6" fill="#d98c5f" stroke="#9f4500" stroke-width="2.5"/><path d="M28 144L40 194H100L112 144" fill="none" stroke="#9f4500" stroke-width="2.5"/>' +
     dot(70, 132, 41, 6, "#5b3e2c");
   /** A drop of water or a star above the plant: what it needs, without reading. */
   const cue = stage =>
@@ -170,11 +170,11 @@ const pottedPlants = (() => {
             [118, 104, 0.8]
           ],
           ([x, y, s]) =>
-            `<path d="M0 -11L3 -3L11 0L3 3L0 11L-3 3L-11 0L-3 -3Z" fill="#ffd24a" stroke="#a8780f" stroke-width="1.6" transform="translate(${x} ${y}) scale(${s})"/>`
+            `<path d="M0 -11L3 -3L11 0L3 3L0 11L-3 3L-11 0L-3 -3Z" fill="#fed252" stroke="#a97801" stroke-width="1.6" transform="translate(${x} ${y}) scale(${s})"/>`
         )
       : stage === undefined
         ? ""
-        : '<path d="M118 62Q106 80 106 88A12 12 0 0 0 130 88Q130 80 118 62Z" fill="#4aa3dc" stroke="#1f5f8f" stroke-width="2.5"/><path d="M112 88A6 6 0 0 0 117 94" stroke="#ffffff" stroke-width="2.6" fill="none" stroke-linecap="round"/>';
+        : '<path d="M118 62Q106 80 106 88A12 12 0 0 0 130 88Q130 80 118 62Z" fill="#1aa4ed" stroke="#005f98" stroke-width="2.5"/><path d="M112 88A6 6 0 0 0 117 94" stroke="#ffffff" stroke-width="2.6" fill="none" stroke-linecap="round"/>';
   /** One pot as SVG markup, 140 by 200. */
   const art = (id, stage) =>
     pot +

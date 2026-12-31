@@ -13,7 +13,7 @@ function openPottedPlants() {
   // The garden is paler than the pots, so the pots are easy to find.
   const pale = document.createElementNS("http://www.w3.org/2000/svg", "rect");
   // A pale layer over the garden, behind the person.
-  for (const [k, v] of Object.entries({ width: 720, height: 360, fill: "#eef6ea", opacity: 0.5 })) pale.setAttribute(k, v);
+  for (const [k, v] of Object.entries({ width: 720, height: 360, fill: "#e8f9e0", opacity: 0.5 })) pale.setAttribute(k, v);
   garden.querySelector(".scene-person").before(pale);
   const left = i => 10 + i * 140,
     svg = hobbyPlay.picture(
@@ -43,7 +43,7 @@ function openPottedPlants() {
     can.setAttribute("class", "potted-can");
     can.setAttribute("pointer-events", "none");
     can.innerHTML =
-      '<g class="can"><path d="M0 0H52V44H0Z" fill="#4f8fd0" stroke="#1f3a5f" stroke-width="3" stroke-linejoin="round"/><path d="M0 14L-34 -8M-40 -2L-28 -14" stroke="#1f3a5f" stroke-width="7" stroke-linecap="round"/><path d="M52 6Q80 8 72 30Q66 42 52 38" fill="none" stroke="#1f3a5f" stroke-width="6"/></g><g class="drops" fill="#4aa3dc"><circle r="5" cx="-6"/><circle r="5" cx="4"/><circle r="5" cx="14"/></g>';
+      '<g class="can"><path d="M0 0H52V44H0Z" fill="#148ef0" stroke="#2b3270" stroke-width="3" stroke-linejoin="round"/><path d="M0 14L-34 -8M-40 -2L-28 -14" stroke="#2b3270" stroke-width="7" stroke-linecap="round"/><path d="M52 6Q80 8 72 30Q66 42 52 38" fill="none" stroke="#2b3270" stroke-width="6"/></g><g class="drops" fill="#1aa4ed"><circle r="5" cx="-6"/><circle r="5" cx="4"/><circle r="5" cx="14"/></g>';
     svg.append(can);
     const body = can.querySelector(".can"),
       drops = can.querySelector(".drops");

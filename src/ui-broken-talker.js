@@ -4,15 +4,15 @@ function openBrokenTalker(round) {
   "use strict";
   const { person } = hobbyPlay,
     { ink, paper, gold, teal, red, rect, circle, line, words, room, sheet, card, says, bigPhone, message, reply } = tripArt,
-    green = "#2d7a4b",
-    purple = "#6a4f9c";
+    green = "#057d43",
+    purple = "#6f41b5";
   const shape = (d, c) => `<path d="${d}" fill="${c}" stroke="${ink}" stroke-width="4" stroke-linejoin="round"/>`;
   /** An ear, about 50 high around 0,0. The player's own drawing uses it, too. */
   const ear = c =>
     shape("M-14 -8Q-14 -27 4 -27T20 -8Q20 4 11 11Q7 25 -3 25T-13 13Z", c) + line("M-4 -7Q-3 -17 5 -16T10 -4Q4 1 3 8", ink, 4);
   /** One small picture for each word, about 50 wide around 0,0. */
   const icons = {
-    Talker: rect(-27, -20, 54, 40, ink, 7) + rect(-21, -14, 42, 28, "#8ec3c0", 3) + line("M-12 -4h24M-12 5h14", ink, 4),
+    Talker: rect(-27, -20, 54, 40, ink, 7) + rect(-21, -14, 42, 28, "#69cac6", 3) + line("M-12 -4h24M-12 5h14", ink, 4),
     Broken: rect(-27, -20, 54, 40, ink, 7) + rect(-21, -14, 42, 28, "#dfe5e8", 3) + line("M-10 -14L2 -3 -5 4 8 14", red, 5),
     Help: circle(0, 0, 23, red) + circle(0, 0, 10, paper) + line("M-15 -15l7 7M15 -15l-7 7M-15 15l7-7M15 15l-7-7", paper, 7),
     Yes: line("M-18 2L-5 15 19 -15", green, 11),
@@ -42,13 +42,13 @@ function openBrokenTalker(round) {
           top = y + (i > 2 ? ch : 0) + 5,
           picked = on.includes(word);
         return (
-          rect(left, top, cw - 10, ch - 10, picked ? ink : "#9fb2bd", 12) +
+          rect(left, top, cw - 10, ch - 10, picked ? ink : "#82b7d4", 12) +
           rect(
             left + (picked ? 7 : 3),
             top + (picked ? 7 : 3),
             cw - (picked ? 24 : 16),
             ch - (picked ? 24 : 16),
-            picked ? "#ffe6a8" : "#fff",
+            picked ? "#fee6aa" : "#fff",
             8
           ) +
           (word
@@ -67,7 +67,7 @@ function openBrokenTalker(round) {
   /** Paper has a ring to hang it from and no screen. */
   const boardOf = (page, on) => sheet(218, 12, 490, 284, squares(230, 24, 466, 260, pages[page], on));
   /** The talker: a tablet with a thick case and a round button. */
-  const talker = (art, screen = "#dcebf0", color = teal) =>
+  const talker = (art, screen = "#c5f0ff", color = teal) =>
     rect(212, 8, 500, 290, ink, 30) +
     rect(219, 15, 486, 276, color, 24) +
     rect(236, 30, 426, 246, ink, 12) +
@@ -75,7 +75,7 @@ function openBrokenTalker(round) {
     circle(684, 153, 13, ink) +
     circle(684, 153, 8, "#dfe5e8") +
     art;
-  const black = "#141c28",
+  const black = "#121344",
     shine = `<path d="M262 256L352 50H398L308 256Z" fill="#fff" opacity=".07"/>`;
   const dark = art => talker(shine + (art || ""), black);
   const lit = (list, color, on) => talker(squares(244, 38, 410, 230, list, on), undefined, color);
@@ -95,9 +95,9 @@ function openBrokenTalker(round) {
   /** The player is on the left, and whoever is there stands next to them. The big thing is what this is about. */
   const pair = (place, other, big, mine, theirs) =>
     place + person("Player", other ? 76 : 104, 339, 240, false, mine) + (other ? person(other, 175, 339, 223, false, theirs) : "") + big;
-  const home = room("home", "#baa692"),
-    clinic = room("clinic", "#aebfbd"),
-    office = room("office", "#b9a78f");
+  const home = room("home", "#c6a37e"),
+    clinic = room("clinic", "#9fc3c0"),
+    office = room("office", "#c4a479");
 
   /** The morning round: the board at home, charging the talker, and leaving with the paper board. */
   function morning({ step, ending, medium }) {
@@ -139,13 +139,13 @@ function openBrokenTalker(round) {
       return pair(
         clinic,
         "Casey",
-        sheet(268, 22, 400, 264, `<g transform="translate(460 158) scale(3.8)">${ear(step === "ear" ? "#ffe6a8" : "#fff")}</g>`)
+        sheet(268, 22, 400, 264, `<g transform="translate(460 158) scale(3.8)">${ear(step === "ear" ? "#fee6aa" : "#fff")}</g>`)
       );
     if (step === "guess") return pair(clinic, "Casey", boardOf("body", ["Ear"]), "point");
     if (step === "ear") return pair(clinic, "Casey", boardOf("body", ["Ear", "Yes"]));
     /** One row of the paper board: a body part and Yes or No. */
     const row = (y, word, mark) =>
-      rect(256, y, 420, 112, "#deedee", 12) +
+      rect(256, y, 420, 112, "#c3f4f8", 12) +
       `<g transform="translate(318 ${y + 56}) scale(1.6)">${icons[word]}</g>` +
       words(462, y + 70, word + "?", 42) +
       `<g transform="translate(612 ${y + 56}) scale(1.7)">${icons[mark]}</g>`;
@@ -159,13 +159,13 @@ function openBrokenTalker(round) {
       return pair(
         home,
         helper,
-        bigPhone("The company", "#4d5f86", reply(88, "It’s broken.") + message(164, ["We can fix it", "in two weeks."]))
+        bigPhone("The company", "#445e97", reply(88, "It’s broken.") + message(164, ["We can fix it", "in two weeks."]))
       );
     if (step === "private")
       return pair(
         home,
         helper,
-        bigPhone("The company", "#4d5f86", reply(88, "Please don’t read it.") + message(164, ["We’ll write", "that down."]))
+        bigPhone("The company", "#445e97", reply(88, "Please don’t read it.") + message(164, ["We’ll write", "that down."]))
       );
     if (step === "loan" || step === "layout")
       return pair(home, "Nia", lit(["Nana", "Golf", "Tuba", "Yes", "No", "Hello"], purple, step === "layout" ? ["Yes"] : []));

@@ -6,19 +6,19 @@ function openLetMeTry(round) {
     { ink, paper, gold, teal, red, rect, circle, line, words, room, says } = tripArt;
   const outlined = (d, c) => `<path d="${d}" fill="${c}" stroke="${ink}" stroke-width="6" stroke-linejoin="round"/>`;
   const at = (x, y, art, s = 1, turn = 0) => `<g transform="translate(${x} ${y}) scale(${s}) rotate(${turn})">${art}</g>`;
-  const kitchen = room("kitchen", "#cbb99c"),
-    corner = room("crossing", "#c9bfb2"),
-    hall = room("home", "#baa692");
+  const kitchen = room("kitchen", "#d6b783"),
+    corner = room("crossing", "#d1bda3"),
+    hall = room("home", "#c6a37e");
   /** The table that the big things stand on. */
   const table = rect(380, 292, 330, 18, "#7b5237", 6) + rect(396, 310, 18, 34, "#5f3d28") + rect(676, 310, 18, 34, "#5f3d28");
 
   /** A jar of tomato sauce around 0,0, with its lid on or beside it. */
   const jar = open =>
-    outlined("M-58 -66Q-72 -56 -72 -36V72Q-72 90 -54 90H54Q72 90 72 72V-36Q72 -56 58 -66Z", "#c8452f") +
+    outlined("M-58 -66Q-72 -56 -72 -36V72Q-72 90 -54 90H54Q72 90 72 72V-36Q72 -56 58 -66Z", "#d33419") +
     rect(-54, -78, 108, 18, "#e9eef0", 4) +
     rect(-52, -18, 104, 68, paper, 6) +
     circle(0, 8, 19, red) +
-    line("M0 -10q8-9 16-6", "#2d7a4b", 6) +
+    line("M0 -10q8-9 16-6", "#057d43", 6) +
     words(0, 45, "Sauce", 24) +
     (open ? "" : rect(-62, -106, 124, 34, ink, 8) + rect(-56, -100, 112, 22, gold, 5));
   const turning =
@@ -28,8 +28,8 @@ function openLetMeTry(round) {
   const pot = (lean = -1) =>
     line(`M0 -30L${lean * 74} -140`, ink, 20) +
     line(`M0 -30L${lean * 74} -140`, "#c98f5c", 11) +
-    `<ellipse cx="0" cy="-34" rx="104" ry="24" fill="${ink}"/><ellipse cx="0" cy="-34" rx="94" ry="16" fill="#c8452f"/>` +
-    outlined("M-104 -32V54Q-104 78 -80 78H80Q104 78 104 54V-32Q60 -8 0 -8T-104 -32Z", "#5d7196") +
+    `<ellipse cx="0" cy="-34" rx="104" ry="24" fill="${ink}"/><ellipse cx="0" cy="-34" rx="94" ry="16" fill="#d33419"/>` +
+    outlined("M-104 -32V54Q-104 78 -80 78H80Q104 78 104 54V-32Q60 -8 0 -8T-104 -32Z", "#5470a6") +
     line("M-106 4h-22M106 4h22", ink, 16);
   const plate = `<ellipse cx="0" cy="0" rx="62" ry="15" fill="${ink}"/><ellipse cx="0" cy="-3" rx="54" ry="10" fill="#fff"/>`;
 
@@ -81,9 +81,9 @@ function openLetMeTry(round) {
       x,
       y,
       line("M-26 -58q0-34 26-34t26 34", ink, 8) +
-        outlined("M-34 -62L-46 -98 -24 -90 -8 -106 0 -64Z", "#5c9a5a") +
-        rect(8, -96, 24, 50, "#e8b05c", 10) +
-        outlined("M-56 -62H56L48 62H-48Z", "#d9b27c"),
+        outlined("M-34 -62L-46 -98 -24 -90 -8 -106 0 -64Z", "#34a236") +
+        rect(8, -96, 24, 50, "#f7aa0a", 10) +
+        outlined("M-56 -62H56L48 62H-48Z", "#ebac4b"),
       s
     );
   /** Two shelves in the player's kitchen, next to a small window with sun. */
@@ -91,7 +91,7 @@ function openLetMeTry(round) {
   /** Shelves with cups. `high` puts the cups on the top shelf. */
   const shelves = high =>
     rect(388, 12, 320, 284, ink, 12) +
-    rect(396, 20, 304, 268, "#f1dfc0", 7) +
+    rect(396, 20, 304, 268, "#fcdda6", 7) +
     rect(396, 132, 304, 16, "#a3704a") +
     rect(396, 270, 304, 18, "#a3704a") +
     [
@@ -103,8 +103,8 @@ function openLetMeTry(round) {
       .join("") +
     (high
       ? line("M548 250V178M548 178l-22 24M548 178l22 24", ink, 16) + line("M548 250V178M548 178l-22 24M548 178l22 24", gold, 8)
-      : rect(420, 78, 68, 54, "#8ec3c0", 6) +
-        rect(504, 62, 56, 70, "#e8b05c", 6) +
+      : rect(420, 78, 68, 54, "#69cac6", 6) +
+        rect(504, 62, 56, 70, "#f7aa0a", 6) +
         words(454, 114, "Tea", 25) +
         words(532, 106, "Rice", 23));
 

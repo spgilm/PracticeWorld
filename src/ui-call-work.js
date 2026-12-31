@@ -20,10 +20,10 @@ function openCallWork() {
     began = false;
   const tap = (id, name, tag, x, w, y = 128) => ({ id, name, tag, x, w, y, h: 428 - y, ty: 388 });
   const person = hobbyPlay.person,
-    ink = "#16344c",
+    ink = "#1b2150",
     white = "#fffef7",
-    gold = "#ffd060",
-    teal = "#13685f";
+    gold = "#ffd061",
+    teal = "#08695f";
   const rect = (x, y, w, h, c, r = 6) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}"/>`;
   /** Bold centered words at x, y. */
   const text = (x, y, t, s = 32, c = ink) =>
@@ -75,20 +75,20 @@ function openCallWork() {
   /** A place with nobody in it, and a floor of color `c`. */
   const room = (kind, c) =>
     sceneWithPeople(kind, "notify-" + kind, [], { phase: "day", season: "none" }).innerHTML + rect(0, 358, 720, 78, c, 0);
-  const home = room("home", "#c3ac92"),
+  const home = room("home", "#d0a87a"),
     work =
-      room("breakroom", "#e6dfd1") +
-      '<circle cx="414" cy="52" r="18" fill="#fffef7"/><path d="M429 52H414L405 46" stroke="#16344c" stroke-width="4" fill="none"/>',
+      room("breakroom", "#eddec1") +
+      '<circle cx="414" cy="52" r="18" fill="#fffef7"/><path d="M429 52H414L405 46" stroke="#1b2150" stroke-width="4" fill="none"/>',
     sign = (x, y, w, words) => rect(x, y, w, 65, ink, 12) + text(x + w / 2, y + 45, words, 34, white);
   const day =
     rect(-89, -80, 178, 160, ink, 14) +
     rect(-82, -73, 164, 146, white, 9) +
-    rect(-82, -73, 164, 48, "#a23846", 7) +
+    rect(-82, -73, 164, 48, "#b50e3a", 7) +
     text(0, -39, "Friday", 34, white) +
-    '<path d="M-10 21A24 24 0 1 1 -10 20M34 21A24 24 0 1 1 34 20" stroke="#a76a15" stroke-width="9" fill="none"/>';
+    '<path d="M-10 21A24 24 0 1 1 -10 20M34 21A24 24 0 1 1 34 20" stroke="#a96905" stroke-width="9" fill="none"/>';
   const clock =
     rect(-84, -76, 168, 152, ink, 17) +
-    rect(-73, -64, 146, 57, "#dbfcf2") +
+    rect(-73, -64, 146, 57, "#d2fff2") +
     text(0, -22, "10:15", 41) +
     rect(-58, 11, 116, 50, gold, 9) +
     text(0, 49, "IN", 37);
@@ -99,7 +99,7 @@ function openCallWork() {
       x,
       10,
       rect(-139, 0, 278, 327, ink, 35) +
-        rect(-128, 10, 256, 307, "#e3f6f5", 25) +
+        rect(-128, 10, 256, 307, "#d3fbf9", 25) +
         rect(-33, 19, 66, 9, ink) +
         text(0, 72, "Sofia", 44) +
         person("Sofia", 0, 251, 233) +
@@ -113,7 +113,7 @@ function openCallWork() {
     return (
       `<path d="M${x + 3} ${y}L${x + 38} ${y - 10}" stroke="${ink}" stroke-width="13" stroke-linecap="round"/>` +
       `<path d="M${x + 3} ${y}L${x + 38} ${y - 10}" stroke="${white}" stroke-width="7" stroke-linecap="round"/>` +
-      `<path d="M${x + 24} ${y - 6}L${x + 38} ${y - 10}" stroke="#c23b45" stroke-width="7" stroke-linecap="round"/>`
+      `<path d="M${x + 24} ${y - 6}L${x + 38} ${y - 10}" stroke="#cd263c" stroke-width="7" stroke-linecap="round"/>`
     );
   }
   /** What the call was for: a blanket and the sofa, or a blanket in their own chair. */
@@ -123,8 +123,8 @@ function openCallWork() {
       home +
       (helped ? person("Nia", 648, 339, 243) : "") +
       person("Player", 505, floor, 244, true) +
-      '<path d="M446 262Q505 248 564 262L572 327Q505 341 438 327Z" fill="#e39a62" stroke="#16344c" stroke-width="5" stroke-linejoin="round"/>' +
-      '<path d="M444 283Q505 270 566 283M441 306Q505 293 569 306" stroke="#fff3df" stroke-width="7" fill="none"/>' +
+      '<path d="M446 262Q505 248 564 262L572 327Q505 341 438 327Z" fill="#fd8b10" stroke="#1b2150" stroke-width="5" stroke-linejoin="round"/>' +
+      '<path d="M444 283Q505 270 566 283M441 306Q505 293 569 306" stroke="#fff3e0" stroke-width="7" fill="none"/>' +
       phone(180, "Reply") +
       bubble("Rest up.", 332, 14, 220, 300, 122)
     );
@@ -135,7 +135,7 @@ function openCallWork() {
     if (step === "stop")
       return (
         outdoorArt.draw("stop") +
-        rect(0, 358, 720, 78, "#d9cfc0", 0) +
+        rect(0, 358, 720, 78, "#e1ceb0", 0) +
         phone(536, "15 min late") +
         person("Player", 151, 339, 224, false, "phone") +
         sign(17, 7, 323, "Bus delayed")

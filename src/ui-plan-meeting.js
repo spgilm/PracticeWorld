@@ -5,7 +5,7 @@ function openPlanMeeting(round) {
   const { person, playerWheels } = hobbyPlay;
   const { ink, paper, gold, teal, red, rect, circle, line, words, room, chair, sheet, card, says } = tripArt;
   /** The meeting room, with a clean whiteboard behind the table, so that faces and words stand out. */
-  const hall = room("centerhall", "#cfc6b6") + rect(292, 34, 414, 208, ink, 10) + rect(300, 42, 398, 192, "#eef5f6", 5);
+  const hall = room("centerhall", "#d7c5a5") + rect(292, 34, 414, 208, ink, 10) + rect(300, 42, 398, 192, "#eef5f6", 5);
   /** The player's own chair, or the one they bring. */
   const seated = (x, doing) => (playerWheels() ? "" : chair(x)) + person("Player", x, playerWheels() ? 339 : 322, 246, true, doing);
   /** Someone on the far side of the table: head, shoulders and hands, never floating above it. */
@@ -30,9 +30,9 @@ function openPlanMeeting(round) {
       164,
       158,
       words(x + 36, y + 44, "4", 36, teal) +
-        (mark === "no" ? words(x + 104, y + 48, "No", 46, red) : line(`M${x + 66} ${y + 32}h74`, "#9fb2bd", 8)) +
+        (mark === "no" ? words(x + 104, y + 48, "No", 46, red) : line(`M${x + 66} ${y + 32}h74`, "#82b7d4", 8)) +
         pin(x + 54, y + 58) +
-        circle(x + 110, y + 118, 26, "#385a93") +
+        circle(x + 110, y + 118, 26, "#2457ab") +
         circle(x + 103, y + 109, 4, paper) +
         circle(x + 115, y + 107, 4, paper) +
         circle(x + 111, y + 119, 4, paper) +
@@ -46,9 +46,9 @@ function openPlanMeeting(round) {
       150,
       126,
       rect(x + 22, y + 26, 74, 52, gold, 9) +
-        rect(x + 29, y + 33, 17, 18, "#bfe3ea", 3) +
-        rect(x + 51, y + 33, 17, 18, "#bfe3ea", 3) +
-        rect(x + 73, y + 33, 17, 18, "#bfe3ea", 3) +
+        rect(x + 29, y + 33, 17, 18, "#8dedfe", 3) +
+        rect(x + 51, y + 33, 17, 18, "#8dedfe", 3) +
+        rect(x + 73, y + 33, 17, 18, "#8dedfe", 3) +
         circle(x + 40, y + 80, 9, ink) +
         circle(x + 78, y + 80, 9, ink) +
         (mark === "no" ? line(`M${x + 20} ${y + 86}L${x + 100} ${y + 22}`, red, 9) : "") +
@@ -59,7 +59,7 @@ function openPlanMeeting(round) {
             rect(x + 127, y + 56, 10, 20, teal, 4)
           : "") +
         (mark === "empty" ? words(x + 118, y + 72, "?", 48, teal) : "") +
-        line(`M${x + 24} ${y + 104}h${mark === "empty" ? 34 : 100}`, mark === "empty" ? "#9fb2bd" : ink, 7)
+        line(`M${x + 24} ${y + 104}h${mark === "empty" ? 34 : 100}`, mark === "empty" ? "#82b7d4" : ink, 7)
     );
   /** What goes on the plan, as a picture: a screen, two friends, or a day that stays the same. */
   const wish = (x, y, id) =>
@@ -91,7 +91,7 @@ function openPlanMeeting(round) {
       circle(x + 40, y + 48, 14, "#c48d68") +
         `<path d="M${x + 19} ${y + 98}q0-30 21-30t21 30Z" fill="${teal}"/>` +
         line(`M${x + 72} ${y + 76}h34m-12-12l12 12-12 12`, ink, 7) +
-        rect(x + 122, y + 52, 26, 48, "#385a93", 3) +
+        rect(x + 122, y + 52, 26, 48, "#2457ab", 3) +
         rect(x + 150, y + 34, 28, 66, red, 3) +
         rect(x + 129, y + 60, 12, 10, gold) +
         rect(x + 158, y + 44, 12, 10, gold) +
@@ -146,7 +146,7 @@ function openPlanMeeting(round) {
     const friend = ending === "friend",
       x = friend ? 640 : 590;
     return (
-      room("home", "#baa692") +
+      room("home", "#c6a37e") +
       (friend ? person("Nia", 528, 316, 243, true) : "") +
       person("Player", x, playerWheels() ? 337 : 316, 243, true) +
       pageFour(ending === "call" ? 210 : 262, 124, ending === "write" ? "no" : ending === "call" ? "out" : undefined) +
@@ -161,7 +161,7 @@ function openPlanMeeting(round) {
     const first = step === "sign",
       cover =
         words(316, 176, "My plan", 34, teal) +
-        line("M262 200h108M262 222h108", "#9fb2bd", 7) +
+        line("M262 200h108M262 222h108", "#82b7d4", 7) +
         line("M290 254h80", ink, 5) +
         line("M262 242l13 13m0-13l-13 13", red, 6);
     return (
@@ -181,11 +181,11 @@ function openPlanMeeting(round) {
   const agenda = first => {
     const row = {
       van: y =>
-        rect(26, y - 24, 40, 26, "#385a93", 5) +
-        rect(31, y - 19, 14, 11, "#bfe3ea", 2) +
+        rect(26, y - 24, 40, 26, "#2457ab", 5) +
+        rect(31, y - 19, 14, 11, "#8dedfe", 2) +
         circle(36, y + 4, 6, ink) +
         circle(56, y + 4, 6, ink),
-      money: y => rect(24, y - 25, 44, 28, "#2b7a4b", 4) + circle(46, y - 11, 8, "#dff0ea"),
+      money: y => rect(24, y - 25, 44, 28, "#0e7d45", 4) + circle(46, y - 11, 8, "#d1f5e9"),
       friends: y =>
         circle(37, y - 18, 9, "#a8714f") +
         circle(57, y - 18, 9, "#edc19e") +
@@ -212,7 +212,7 @@ function openPlanMeeting(round) {
         circle(66, 36, 12, "#edc19e") +
         `<path d="M18 74q0-24 20-24t20 24ZM46 74q0-24 20-24t20 24Z" fill="${teal}"/>`
       : [22, 42, 62, 82].map((x, i) => circle(x, 40, 9, ["#a8714f", "#edc19e", "#6b4630", "#c48d68"][i])).join("") +
-        `<path d="M12 74q0-22 40-22t40 22Z" fill="#385a93"/>`) +
+        `<path d="M12 74q0-22 40-22t40 22Z" fill="#2457ab"/>`) +
     tripArt.text(100, 42, id === "mine" ? "My" : "Group", 29) +
     tripArt.text(100, 76, id === "mine" ? "friends" : "events", 29) +
     "</g>";
@@ -246,11 +246,11 @@ function openPlanMeeting(round) {
     rect(20, 24, 44, 32, ink, 5) +
     `<path d="M37 32l14 8-14 8Z" fill="${gold}"/>` +
     (fixed
-      ? tripArt.text(78, 50, "Sunday", 26, "#5b6b75") +
+      ? tripArt.text(78, 50, "Sunday", 26, "#3f6f8a") +
         tripArt.symbol("Line: the old word", line("M76 41h94", red, 4)) +
         tripArt.text(186, 50, "Saturday", 30)
       : tripArt.symbol("Yellow: check this word", rect(72, 18, 128, 44, gold, 8)) + tripArt.text(80, 50, "Sunday", 32)) +
-    line("M20 74h290", "#9fb2bd", 4) +
+    line("M20 74h290", "#82b7d4", 4) +
     (fixed
       ? tripArt.text(20, 112, "Drew: help to cook", 30) +
         (note === "differ"
@@ -259,11 +259,11 @@ function openPlanMeeting(round) {
             ? tripArt.text(20, 152, "Me: I cook alone", 30, teal)
             : "") +
         (who
-          ? line("M20 176h290", "#9fb2bd", 4) +
+          ? line("M20 176h290", "#82b7d4", 4) +
             tripArt.text(20, 224, "Who asks? " + ({ jamie: "Jamie", me: "Me" }[who] || ""), 32) +
             (who === "nobody" ? tripArt.symbol("Question: nobody has it yet", circle(212, 214, 25, gold) + words(212, 227, "?", 36)) : "")
           : "")
-      : line("M20 112h270M20 152h230", "#9fb2bd", 8));
+      : line("M20 112h270M20 152h230", "#82b7d4", 8));
   /** Round 5: the page is what matters, so it is large, and each correction can be seen on it. */
   function whatISaid({ step, ending, how, note }) {
     const first = step === "check",
@@ -292,7 +292,7 @@ function openPlanMeeting(round) {
   }
   /** The list, the two goals or the page up close. */
   function closeUp({ round, step, ending, how, note }) {
-    const desk = rect(0, 0, 720, 436, "#cbb79c");
+    const desk = rect(0, 0, 720, 436, "#d7b484");
     if (step === "agenda" || step === "topic") return desk + put(188, 14, 1.6, agenda(how === "first"));
     if (step === "alike" || step === "explain") return desk + put(188, 12, 1.55, goal("mine")) + put(188, 178, 1.55, goal("group"));
     return round === 4 && step !== "check" ? desk + put(160, 12, 1.24, page(step !== "heard", note, ending)) : "";

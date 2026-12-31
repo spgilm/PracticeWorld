@@ -4,8 +4,8 @@ function openInterviewRide(round) {
   "use strict";
   const { person } = hobbyPlay;
   const { ink, gold, teal, red, rect, circle, room, sheet, words, text, bigPhone, message, reply } = tripArt;
-  const place = room("home", "#baa692");
-  const blue = "#365988";
+  const place = room("home", "#c6a37e");
+  const blue = "#21579d";
   /** A small picture of the van on the timetable. No driver has arrived yet. */
   const van =
     rect(595, 30, 68, 34, gold, 8) +
@@ -28,7 +28,7 @@ function openInterviewRide(round) {
           .map(([what, when], i) => {
             // Each row of the ride plan; the second row (the pickup) is yellow.
             const y = 90 + i * 65;
-            return rect(235, y, 456, 60, i === 1 ? "#fbebbf" : "#deedee", 8) + text(250, y + 42, what, 31) + words(588, y + 43, when, 35);
+            return rect(235, y, 456, 60, i === 1 ? "#ffebb3" : "#c3f4f8", 8) + text(250, y + 42, what, 31) + words(588, y + 43, when, 35);
           })
           .join("")
     );
@@ -94,7 +94,7 @@ function openInterviewRide(round) {
           ])
         );
       return (
-        room("library", "#b9a68e") +
+        room("library", "#c4a378") +
         player +
         times(
           "Library",

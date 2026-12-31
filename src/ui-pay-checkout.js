@@ -95,7 +95,7 @@ function openPayCheckout() {
         return [tap("next", v.last ? "Try again" : "Next round", v.last ? "Again" : "Next", 323, 326)];
     }
   }
-  const ink = "#18364a",
+  const ink = "#262d60",
     person = hobbyPlay.person;
   const rect = (x, y, w, h, fill, r = 6) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}"/>`;
   /** Bold centered words at x, y. */
@@ -108,24 +108,24 @@ function openPayCheckout() {
     '<svg width="720" height="193" overflow="hidden" viewBox="0 0 720 193">' +
     person("Mei", 539, 271, 201) +
     "</svg>" +
-    rect(331, 193, 389, 87, "#335e68", 0) +
-    rect(325, 193, 395, 15, "#18434e", 3) +
-    rect(336, 176, 240, 17, "#313c43", 3) +
-    rect(336, 179, 240, 3, "#6b8088", 0);
+    rect(331, 193, 389, 87, "#006272", 0) +
+    rect(325, 193, 395, 15, "#004453", 3) +
+    rect(336, 176, 240, 17, "#2d3468", 3) +
+    rect(336, 179, 240, 3, "#48869b", 0);
   /** The same goods are on the belt and on the three large product choices. */
   function product(id, x, y, scale = 1) {
     const art = {
       bread:
-        '<path d="M-31 0V-17a31 24 0 0 1 62 0V0Z" fill="#efa74d"/><path d="M-13 -37l-6 13M4 -40l-6 13M21 -35l-6 13" stroke="#ffe7a8" stroke-width="6"/>',
+        '<path d="M-31 0V-17a31 24 0 0 1 62 0V0Z" fill="#fca100"/><path d="M-13 -37l-6 13M4 -40l-6 13M21 -35l-6 13" stroke="#fee7aa" stroke-width="6"/>',
       milk:
-        '<path d="M-19 0V-47L-8 -63H11L20 -47V0Z" fill="#fff"/>' + rect(-19, -45, 39, 32, "#3483ae", 0) + text(0, -20, 24, "M", "white"),
-      soup: rect(-21, -49, 42, 49, "#cbdce3") + rect(-21, -41, 42, 34, "#af392a", 0) + rect(-12, -28, 24, 9, "#fff1c8"),
-      chicken: rect(-34, -44, 68, 44, "#fff4d3") + '<path fill="#d68961" d="M-23 -19Q-32 -38 -9 -36L14 -35Q32 -30 19 -13Q8 -1 -23 -19"/>',
+        '<path d="M-19 0V-47L-8 -63H11L20 -47V0Z" fill="#fff"/>' + rect(-19, -45, 39, 32, "#0584ba", 0) + text(0, -20, 24, "M", "white"),
+      soup: rect(-21, -49, 42, 49, "#afe2f6") + rect(-21, -41, 42, 34, "#bf1806", 0) + rect(-12, -28, 24, 9, "#fff1c9"),
+      chicken: rect(-34, -44, 68, 44, "#fff4d4") + '<path fill="#d68961" d="M-23 -19Q-32 -38 -9 -36L14 -35Q32 -30 19 -13Q8 -1 -23 -19"/>',
       coffee:
-        rect(-23, -57, 46, 57, "#7a4227") +
-        rect(-23, -55, 46, 9, "#eeb458", 2) +
-        '<ellipse cy="-24" rx="12" ry="15" fill="#f8cf93"/><path d="M0 -37Q9 -25 -2 -11" stroke="#754222" stroke-width="4" fill="none"/>',
-      shampoo: rect(-11, -68, 22, 20, "#464269") + rect(-20, -57, 40, 57, "#7764ad", 12) + rect(-13, -42, 26, 25, "#d9edff")
+        rect(-23, -57, 46, 57, "#893600") +
+        rect(-23, -55, 46, 9, "#fcaf09", 2) +
+        '<ellipse cy="-24" rx="12" ry="15" fill="#fecd84"/><path d="M0 -37Q9 -25 -2 -11" stroke="#7f3b02" stroke-width="4" fill="none"/>',
+      shampoo: rect(-11, -68, 22, 20, "#463e77") + rect(-20, -57, 40, 57, "#7a5ac6", 12) + rect(-13, -42, 26, 25, "#d9edff")
     };
     return `<g data-keep="item" transform="translate(${x} ${y}) scale(${scale})" stroke="${ink}" stroke-width="1.4"><!--item:${id}-->${art[id]}</g>`;
   }
@@ -142,7 +142,7 @@ function openPayCheckout() {
   }
   /** A paper bill at x, y for `amount`. */
   const bill = (x, y, amount) =>
-    rect(x, y, 110, 64, "#144d41") + rect(x + 5, y + 5, 100, 54, "#c4e6c2") + text(x + 55, y + 44, 33, C.money(amount));
+    rect(x, y, 110, 64, "#034e41") + rect(x + 5, y + 5, 100, 54, "#b4edb1") + text(x + 55, y + 44, 33, C.money(amount));
   /** Show the change as one five, two ones and two quarters. */
   function change() {
     return (
@@ -159,17 +159,17 @@ function openPayCheckout() {
   /** What the player came to buy, in a basket on the floor. */
   const basket = (x, y) =>
     ["bread", "milk", "soup"].map((id, i) => product(id, x - 36 + i * 38, y - 26, 0.72)).join("") +
-    `<path d="M${x - 66} ${y - 38}H${x + 66}L${x + 54} ${y + 12}Q${x} ${y + 18} ${x - 54} ${y + 12}Z" fill="#b8433a" stroke="${ink}" stroke-width="4"/>` +
-    [-30, 0, 30].map(d => rect(x + d - 5, y - 26, 10, 28, "#8c2f28", 3)).join("") +
+    `<path d="M${x - 66} ${y - 38}H${x + 66}L${x + 54} ${y + 12}Q${x} ${y + 18} ${x - 54} ${y + 12}Z" fill="#ca2522" stroke="${ink}" stroke-width="4"/>` +
+    [-30, 0, 30].map(d => rect(x + d - 5, y - 26, 10, 28, "#9e040c", 3)).join("") +
     `<path d="M${x - 52} ${y - 38}Q${x} ${y - 122} ${x + 52} ${y - 38}" fill="none" stroke="${ink}" stroke-width="7"/>`;
   /** What things go home in, standing on y 0 and 144 wide: a paper bag with a handle, a used box with tape, or nothing. */
   const holder = kind =>
     kind === "none"
       ? ""
       : kind === "box"
-        ? rect(-78, -92, 156, 92, ink, 4) + rect(-73, -87, 146, 82, "#c99a5f", 2) + rect(-73, -52, 146, 12, "#e4c391", 0)
-        : rect(-72, -125, 144, 125, "#f7ca82") +
-          '<path d="M-40 -106v-25a40 37 0 0 1 80 0v25" fill="none" stroke="#724629" stroke-width="9"/>';
+        ? rect(-78, -92, 156, 92, ink, 4) + rect(-73, -87, 146, 82, "#dd9215", 2) + rect(-73, -52, 146, 12, "#e4c391", 0)
+        : rect(-72, -125, 144, 125, "#ffc86b") +
+          '<path d="M-40 -106v-25a40 37 0 0 1 80 0v25" fill="none" stroke="#7e3e07" stroke-width="9"/>';
   /** How far up things stand in the bag, in the lower box or on the floor. */
   const inside = { box: -84, none: 0 };
   /** The packed bag in the player's hand: only what they paid for, and the receipt they took. */
@@ -190,7 +190,7 @@ function openPayCheckout() {
     text(603, 175, 15, C.money(total)) +
     "</g>";
   /** A dark sign with yellow words, as wide as `w`, that ends at the right side like Mei's total. */
-  const wideSign = (words, w, size = 36) => rect(710 - w, 6, w, 63, ink, 10) + text(710 - w / 2, 51, size, words, "#fdde80");
+  const wideSign = (words, w, size = 36) => rect(710 - w, 6, w, 63, ink, 10) + text(710 - w / 2, 51, size, words, "#fede7c");
   /** The tag that was on the shelf under the soup. */
   const shelfTag = () =>
     rect(14, 92, 206, 176, ink, 12) +
@@ -198,7 +198,7 @@ function openPayCheckout() {
     text(117, 130, 25, "On the shelf") +
     product("soup", 62, 218, 1.1) +
     text(148, 210, 36, C.money(C.shelfPrice)) +
-    rect(30, 236, 174, 14, "#b8433a", 4);
+    rect(30, 236, 174, 14, "#ca2522", 4);
   /** Three things to pick from in front of the counter, each over its own answer. */
   const threeCards = cards =>
     cards
@@ -220,11 +220,11 @@ function openPayCheckout() {
     rect(252, 206, 176, 56, light, 6) +
     text(340, 246, 34, words) +
     [0, 1, 2]
-      .map(i => `<path d="M${318 + i * 16} 278q12 20 0 40" fill="none" stroke="#ffc95f" stroke-width="7" stroke-linecap="round"/>`)
+      .map(i => `<path d="M${318 + i * 16} 278q12 20 0 40" fill="none" stroke="#fec964" stroke-width="7" stroke-linecap="round"/>`)
       .join("");
   /** What the player has on the card today. A refund on its way is never in this number. */
   const have = cents =>
-    rect(12, 10, 184, 74, ink, 12) + rect(18, 16, 172, 62, "#c4e6c2", 8) + text(104, 58, 30, "I have " + C.money(cents));
+    rect(12, 10, 184, 74, ink, 12) + rect(18, 16, 172, 62, "#b4edb1", 8) + text(104, 58, 30, "I have " + C.money(cents));
   /** The slip from when the shampoo went back. */
   const refundSlip = () =>
     rect(14, 92, 206, 200, ink) +
@@ -236,7 +236,7 @@ function openPayCheckout() {
   /** Round 4: the two prices, the bag, and a reader that stops before it says Paid. */
   function priceScene(v) {
     const { step, sack, fixed } = state;
-    const back = shop + rect(0, 358, 720, 78, "#cec2ae", 0) + cashier,
+    const back = shop + rect(0, 358, 720, 78, "#d7c09b", 0) + cashier,
       goods = v.items.map((id, i) => product(id, 365 + i * 65, 175, 0.88)).join("");
     if (step === "tag" || step === "checked")
       return (
@@ -265,7 +265,7 @@ function openPayCheckout() {
         person("Player", 100, 348, 244) +
         goods +
         totalSign(v.total) +
-        (step === "reader" ? reader(C.money(v.total), "#bfe9db") : reader("· · ·", "#cfd6da"))
+        (step === "reader" ? reader(C.money(v.total), "#a5f0d9") : reader("· · ·", "#cfd6da"))
       );
     if (step === "paid")
       return (
@@ -284,13 +284,13 @@ function openPayCheckout() {
     if (step === "done" && !bought)
       return (
         sceneWithPeople("home", "checkout-home", [], { phase: "day", season: "none" }).innerHTML +
-        rect(0, 358, 720, 78, "#c8ad8c", 0) +
+        rect(0, 358, 720, 78, "#d6a96f", 0) +
         person("Player", 336, 350, 260) +
         have(v.have) +
         refundSlip() +
         onItsWay
       );
-    const back = shop + rect(0, 358, 720, 78, "#cec2ae", 0) + cashier;
+    const back = shop + rect(0, 358, 720, 78, "#d7c09b", 0) + cashier;
     if (step === "late") return back + person("Player", 286, 348, 244) + have(v.have) + refundSlip();
     if (step === "status")
       return (
@@ -302,14 +302,14 @@ function openPayCheckout() {
           [product("coffee", 0, 0, 1.2), "Coffee"],
           [product("coffee", -34, 0, 1.05) + product("chicken", 32, 0, 0.95), "Both"],
           [
-            '<path d="M-46 -36L0 -76L46 -36V0H-46Z" fill="#b8433a" stroke="#18364a" stroke-width="5"/><rect x="-13" y="-32" width="26" height="32" fill="#fff6d8"/>',
+            '<path d="M-46 -36L0 -76L46 -36V0H-46Z" fill="#ca2522" stroke="#262d60" stroke-width="5"/><rect x="-13" y="-32" width="26" height="32" fill="#fff6d8"/>',
             "Home"
           ]
         ])
       );
     return back + person("Player", 268, 348, 244) + have(v.have) + onItsWay + carried(v.items);
   }
-  const totalSign = amount => rect(493, 6, 217, 63, ink, 10) + text(602, 53, 43, C.money(amount), "#fdde80");
+  const totalSign = amount => rect(493, 6, 217, 63, ink, 10) + text(602, 53, 43, C.money(amount), "#fede7c");
   /** The steps where what each thing costs decides what happens: the budget round until it is paid. */
   const pricing = () => state.round === 1 && ["budget", "remove", "pay"].includes(state.step);
   /** A small price card on the front of the counter, under the thing it belongs to. */
@@ -323,7 +323,7 @@ function openPayCheckout() {
    */
   function closeUp(v) {
     const { step, removed } = state;
-    const counter = rect(0, 0, 720, 436, "#e7eef0", 0) + rect(0, 246, 720, 190, "#1d5c5a", 0) + rect(0, 232, 720, 16, "#2b3a44", 0);
+    const counter = rect(0, 0, 720, 436, "#e7eef0", 0) + rect(0, 246, 720, 190, "#015e5c", 0) + rect(0, 232, 720, 16, "#2b3266", 0);
     /** A card for one thing, with its name and price. */
     const card = (x, id, top, price = C.money(C.prices[id])) =>
       rect(x - 64, top, 128, 80, "#fffaf0", 12) + text(x, top + 31, 24, named(id)) + text(x, top + 68, 30, price);
@@ -369,14 +369,14 @@ function openPayCheckout() {
     if (home)
       return (
         sceneWithPeople("home", "checkout-home", [], { phase: "day", season: "none" }).innerHTML +
-        rect(0, 358, 720, 78, "#c8ad8c", 0) +
+        rect(0, 358, 720, 78, "#d6a96f", 0) +
         person("Player", 336, 350, 260) +
         slip(C.receipt)
       );
     const inLine = step === "line",
       paper = round === 2,
       choosing = step === "remove";
-    const back = shop + rect(0, 358, 720, 78, "#cec2ae", 0) + cashier;
+    const back = shop + rect(0, 358, 720, 78, "#d7c09b", 0) + cashier;
     const queue = inLine
       ? spot(62) + spot(324) + person("Omar", 142, 324, 207) + person("Nia", 232, 334, 213)
       : paper || choosing
@@ -405,7 +405,7 @@ function openPayCheckout() {
     } else if (step === "belt") {
       front =
         basket(400, 330) +
-        '<path d="M500 318V214M476 238L500 212L524 238" fill="none" stroke="#18364a" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/><path d="M500 318V214M476 238L500 212L524 238" fill="none" stroke="#ffdc76" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>';
+        '<path d="M500 318V214M476 238L500 212L524 238" fill="none" stroke="#262d60" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/><path d="M500 318V214M476 238L500 212L524 238" fill="none" stroke="#ffdc78" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>';
     } else if (inLine) front = basket(524, 342);
     else {
       if (!["bag", "done"].includes(step)) front = v.items.map((id, i) => product(id, 365 + i * 65, 175, 0.88)).join("");
@@ -418,22 +418,22 @@ function openPayCheckout() {
         front +=
           bill(343, 247, C.cash) +
           rect(550, 233, 132, 83, ink, 9) +
-          rect(550, 250, 132, 14, "#92c4ce", 0) +
-          rect(565, 277, 36, 24, "#ffc95f");
+          rect(550, 250, 132, 14, "#3dcfe7", 0) +
+          rect(565, 277, 36, 24, "#fec964");
       if (step === "change") front += change();
       if (step === "pin")
         front +=
           rect(477, 190, 215, 146, ink, 14) +
-          rect(495, 206, 179, 50, "#bfe9db") +
+          rect(495, 206, 179, 50, "#a5f0d9") +
           text(584, 248, 43, "••••") +
-          '<path d="M532 271V302Q532 330 583 344Q634 330 634 302V271L583 260Z" fill="#f6c459" stroke="#18364a" stroke-width="5"/><path d="M562 300l14 13 28-33" fill="none" stroke="#18364a" stroke-width="9"/>';
+          '<path d="M532 271V302Q532 330 583 344Q634 330 634 302V271L583 260Z" fill="#fec12d" stroke="#262d60" stroke-width="5"/><path d="M562 300l14 13 28-33" fill="none" stroke="#262d60" stroke-width="9"/>';
       if (step === "done") front = carried(v.items);
       // Mei packs only what was paid for, and holds out the receipt until the player takes it.
       if (step === "bag")
         front =
           v.items.map((id, i) => product(id, 430 + i * 45, 226, 0.8)).join("") +
-          rect(403, 217, 144, 125, "#f7ca82") +
-          '<path d="M435 236v-25a40 37 0 0 1 80 0v25" fill="none" stroke="#724629" stroke-width="9"/>' +
+          rect(403, 217, 144, 125, "#ffc86b") +
+          '<path d="M435 236v-25a40 37 0 0 1 80 0v25" fill="none" stroke="#7e3e07" stroke-width="9"/>' +
           offered(v.total);
     }
     return back + queue + player + sign + front;

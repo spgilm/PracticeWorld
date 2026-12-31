@@ -38,7 +38,7 @@ test("a picture that is taller than its room goes on in the color of that room's
   assert.ok(used.size>=7,[...used].join());
   for(const kind of used){
     const art=room(kind), floor=[...art.matchAll(/<rect x="0" y="(?:238|240|246)" width="720" height="(?:120|122|114)" rx="0" fill="(#\w{6})"\/>/g)].at(-1)[1];
-    const want=rgb(floor).map((c,i)=>c*.91+rgb("#213951")[i]*.09), have=rgb(box.art.front(kind)||"#000000");
+    const want=rgb(floor).map((c,i)=>c*.91+rgb("#1b2150")[i]*.09), have=rgb(box.art.front(kind)||"#000000");
     want.forEach((c,i)=>assert.ok(Math.abs(c-have[i])<=2,kind+": "+floor+" with the shade is "+want.map(Math.round)+", not "+have));
   }
 });

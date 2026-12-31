@@ -16,20 +16,20 @@ function foodArt(id) {
   svg.classList.add("food-art");
   const art = {
     bread:
-      '<path d="M20 72V41Q2 20 32 11Q75 -2 118 11Q148 20 130 41V72Q75 87 20 72Z" fill="#db9a59" stroke="#85552e" stroke-width="4"/><path d="M29 65V39Q16 21 39 19Q75 8 111 19Q134 21 121 39V65Q75 77 29 65Z" fill="#ffe5ad"/><g fill="#cfab73"><circle cx="52" cy="33" r="3"/><circle cx="95" cy="48" r="3"/><circle cx="66" cy="60" r="2"/></g>',
+      '<path d="M20 72V41Q2 20 32 11Q75 -2 118 11Q148 20 130 41V72Q75 87 20 72Z" fill="#ee9013" stroke="#914e04" stroke-width="4"/><path d="M29 65V39Q16 21 39 19Q75 8 111 19Q134 21 121 39V65Q75 77 29 65Z" fill="#ffe5ae"/><g fill="#e0a63f"><circle cx="52" cy="33" r="3"/><circle cx="95" cy="48" r="3"/><circle cx="66" cy="60" r="2"/></g>',
     cheese:
-      '<path d="M12 20L124 12 143 65 26 79Z" fill="#ffd66b" stroke="#ae792e" stroke-width="4"/><g fill="#e8a73e"><circle cx="46" cy="38" r="8"/><circle cx="105" cy="29" r="7"/><circle cx="79" cy="61" r="9"/></g>',
+      '<path d="M12 20L124 12 143 65 26 79Z" fill="#ffd66b" stroke="#b47607" stroke-width="4"/><g fill="#eea51d"><circle cx="46" cy="38" r="8"/><circle cx="105" cy="29" r="7"/><circle cx="79" cy="61" r="9"/></g>',
     lettuce:
-      '<path d="M12 46Q1 23 24 24Q28 4 49 19Q68 1 83 20Q106 3 116 24Q143 14 141 43Q156 63 128 71Q108 87 86 73Q63 90 44 73Q15 83 12 46Z" fill="#78c87b" stroke="#34744a" stroke-width="4"/><path d="M18 48Q75 33 131 49M75 43L49 25M75 43L103 25M75 43L60 66M75 43L100 66" stroke="#b6e7a6" stroke-width="5" fill="none"/>',
+      '<path d="M12 46Q1 23 24 24Q28 4 49 19Q68 1 83 20Q106 3 116 24Q143 14 141 43Q156 63 128 71Q108 87 86 73Q63 90 44 73Q15 83 12 46Z" fill="#4bd158" stroke="#0e7840" stroke-width="4"/><path d="M18 48Q75 33 131 49M75 43L49 25M75 43L103 25M75 43L60 66M75 43L100 66" stroke="#a1ef86" stroke-width="5" fill="none"/>',
     tomato:
-      '<ellipse cx="75" cy="46" rx="61" ry="32" fill="#ee7768" stroke="#a53e40" stroke-width="4"/><ellipse cx="75" cy="46" rx="48" ry="23" fill="#f99b87"/><path d="M75 24V68M30 46H120" stroke="#fbd7ae" stroke-width="6"/><g fill="#ffe2ad"><ellipse cx="54" cy="35" rx="4" ry="2"/><ellipse cx="96" cy="35" rx="4" ry="2"/><ellipse cx="54" cy="56" rx="4" ry="2"/><ellipse cx="96" cy="56" rx="4" ry="2"/></g>',
+      '<ellipse cx="75" cy="46" rx="61" ry="32" fill="#fd6959" stroke="#bc0f2b" stroke-width="4"/><ellipse cx="75" cy="46" rx="48" ry="23" fill="#fd9883"/><path d="M75 24V68M30 46H120" stroke="#ffd6a7" stroke-width="6"/><g fill="#ffe2ae"><ellipse cx="54" cy="35" rx="4" ry="2"/><ellipse cx="96" cy="35" rx="4" ry="2"/><ellipse cx="54" cy="56" rx="4" ry="2"/><ellipse cx="96" cy="56" rx="4" ry="2"/></g>',
     cucumber:
-      '<ellipse cx="75" cy="46" rx="60" ry="32" fill="#39865c" stroke="#20523e" stroke-width="4"/><ellipse cx="75" cy="46" rx="50" ry="25" fill="#c7e9a3"/><ellipse cx="75" cy="46" rx="29" ry="15" fill="#e5f1bc"/><g fill="#9fc27d"><ellipse cx="61" cy="40" rx="4" ry="2"/><ellipse cx="88" cy="40" rx="4" ry="2"/><ellipse cx="75" cy="52" rx="4" ry="2"/></g>',
+      '<ellipse cx="75" cy="46" rx="60" ry="32" fill="#0f8a54" stroke="#05553b" stroke-width="4"/><ellipse cx="75" cy="46" rx="50" ry="25" fill="#bbf07c"/><ellipse cx="75" cy="46" rx="29" ry="15" fill="#e3f59c"/><g fill="#92c854"><ellipse cx="61" cy="40" rx="4" ry="2"/><ellipse cx="88" cy="40" rx="4" ry="2"/><ellipse cx="75" cy="52" rx="4" ry="2"/></g>',
     water:
-      '<path d="M48 10H102L94 79Q75 86 56 79Z" fill="#d9f4ff" stroke="#326389" stroke-width="4"/><path d="M53 43Q75 38 97 43L92 76Q75 83 58 76Z" fill="#6ac3f1"/>',
-    tea: '<path d="M39 28H104V66Q72 87 39 66Z" fill="#fff2d8" stroke="#78513b" stroke-width="4"/><path d="M104 34Q134 30 125 51Q120 64 104 58" fill="none" stroke="#78513b" stroke-width="6"/><ellipse cx="72" cy="28" rx="32" ry="8" fill="#c38c5a"/><path d="M63 15Q53 6 63 0M82 15Q72 6 82 0" stroke="#a9a29a" stroke-width="3" fill="none"/>',
+      '<path d="M48 10H102L94 79Q75 86 56 79Z" fill="#d9f4ff" stroke="#03639b" stroke-width="4"/><path d="M53 43Q75 38 97 43L92 76Q75 83 58 76Z" fill="#4fc5fd"/>',
+    tea: '<path d="M39 28H104V66Q72 87 39 66Z" fill="#fff2d8" stroke="#78513b" stroke-width="4"/><path d="M104 34Q134 30 125 51Q120 64 104 58" fill="none" stroke="#78513b" stroke-width="6"/><ellipse cx="72" cy="28" rx="32" ry="8" fill="#c38c5a"/><path d="M63 15Q53 6 63 0M82 15Q72 6 82 0" stroke="#b0a08e" stroke-width="3" fill="none"/>',
     juice:
-      '<path d="M48 10H102L94 79Q75 86 56 79Z" fill="#fff4db" stroke="#a66c35" stroke-width="4"/><path d="M53 34Q75 29 97 34L92 76Q75 83 58 76Z" fill="#f7b64b"/><path d="M78 43L91 2" stroke="#b75c76" stroke-width="5"/>'
+      '<path d="M48 10H102L94 79Q75 86 56 79Z" fill="#fff4dc" stroke="#b1660a" stroke-width="4"/><path d="M53 34Q75 29 97 34L92 76Q75 83 58 76Z" fill="#feb326"/><path d="M78 43L91 2" stroke="#cc4573" stroke-width="5"/>'
   };
   svg.innerHTML = art[id] || "";
   return svg;

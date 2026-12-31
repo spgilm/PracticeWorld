@@ -11,23 +11,23 @@ function roomFurniture(label) {
   svg.setAttribute("aria-hidden", "true");
   svg.classList.add("room-furniture-art");
   const seat =
-    '<rect x="15" y="20" width="130" height="62" rx="17" fill="#8cb2a1" stroke="#456c60" stroke-width="4"/><rect x="8" y="52" width="144" height="43" rx="13" fill="#5e8e7c"/><rect x="28" y="57" width="104" height="26" rx="8" fill="#c1d5c5"/><path d="M24 94V108M136 94V108" stroke="#725640" stroke-width="7"/>';
+    '<rect x="15" y="20" width="130" height="62" rx="17" fill="#74b99c" stroke="#32705f" stroke-width="4"/><rect x="8" y="52" width="144" height="43" rx="13" fill="#3a9578"/><rect x="28" y="57" width="104" height="26" rx="8" fill="#b5dabd"/><path d="M24 94V108M136 94V108" stroke="#7b5231" stroke-width="7"/>';
   const shelf =
-    '<rect x="18" y="6" width="124" height="108" rx="5" fill="#ab8766" stroke="#705a45" stroke-width="4"/><path d="M25 39H135M25 74H135" stroke="#705a45" stroke-width="5"/><g fill="#d6a453"><rect x="31" y="15" width="19" height="22"/><rect x="76" y="47" width="22" height="24"/></g><g fill="#739c9e"><rect x="57" y="13" width="15" height="24"/><rect x="103" y="46" width="19" height="25"/></g><g fill="#b7615a"><rect x="85" y="12" width="34" height="25"/><circle cx="46" cy="94" r="12"/><circle cx="74" cy="94" r="12"/></g>';
+    '<rect x="18" y="6" width="124" height="108" rx="5" fill="#bb8046" stroke="#775738" stroke-width="4"/><path d="M25 39H135M25 74H135" stroke="#775738" stroke-width="5"/><g fill="#e29f18"><rect x="31" y="15" width="19" height="22"/><rect x="76" y="47" width="22" height="24"/></g><g fill="#54a2a6"><rect x="57" y="13" width="15" height="24"/><rect x="103" y="46" width="19" height="25"/></g><g fill="#cc4d48"><rect x="85" y="12" width="34" height="25"/><circle cx="46" cy="94" r="12"/><circle cx="74" cy="94" r="12"/></g>';
   const table =
-    '<path d="M20 43L36 25H125L145 43L129 62H35Z" fill="#c9a776" stroke="#8a6d4b" stroke-width="4"/><path d="M32 60L26 111M130 60L137 111M67 62V99M104 62V99" stroke="#8a6d4b" stroke-width="8"/>';
+    '<path d="M20 43L36 25H125L145 43L129 62H35Z" fill="#d9a24a" stroke="#946934" stroke-width="4"/><path d="M32 60L26 111M130 60L137 111M67 62V99M104 62V99" stroke="#946934" stroke-width="8"/>';
   const cart =
-    '<path d="M14 15H30L47 77H127L144 30H34" fill="#b3ccd1" stroke="#607b87" stroke-width="6" stroke-linejoin="round"/><path d="M45 43H138M51 57H134M66 32L74 77M99 32L100 77" stroke="#607b87" stroke-width="3"/><circle cx="53" cy="100" r="10" fill="#43555e"/><circle cx="121" cy="100" r="10" fill="#43555e"/><rect x="52" y="20" width="35" height="33" rx="4" fill="#b6814f"/>';
+    '<path d="M14 15H30L47 77H127L144 30H34" fill="#8ed4e2" stroke="#31819f" stroke-width="6" stroke-linejoin="round"/><path d="M45 43H138M51 57H134M66 32L74 77M99 32L100 77" stroke="#31819f" stroke-width="3"/><circle cx="53" cy="100" r="10" fill="#444d83"/><circle cx="121" cy="100" r="10" fill="#444d83"/><rect x="52" y="20" width="35" height="33" rx="4" fill="#b6814f"/>';
   const tree =
-    '<path d="M80 38V110" stroke="#826044" stroke-width="16"/><g fill="#69976b"><circle cx="80" cy="39" r="35"/><circle cx="46" cy="53" r="28"/><circle cx="111" cy="51" r="29"/></g>';
+    '<path d="M80 38V110" stroke="#8d5b30" stroke-width="16"/><g fill="#4f9e56"><circle cx="80" cy="39" r="35"/><circle cx="46" cy="53" r="28"/><circle cx="111" cy="51" r="29"/></g>';
   const lamp =
-    '<path d="M80 48V106M52 108H108" stroke="#75674b" stroke-width="7"/><path d="M49 12H111L126 57H34Z" fill="#e5c77e" stroke="#a88a51" stroke-width="4"/>';
+    '<path d="M80 48V106M52 108H108" stroke="#7a663b" stroke-width="7"/><path d="M49 12H111L126 57H34Z" fill="#f4c33b" stroke="#b68502" stroke-width="4"/>';
   const shelter =
-    '<path d="M16 13H144V106M22 17V106M22 68H138" stroke="#52777d" stroke-width="8" fill="none"/><rect x="27" y="21" width="106" height="42" fill="#b7d6de" opacity=".8"/><path d="M40 85H120M47 87V106M113 87V106" stroke="#927c5d" stroke-width="7"/>';
+    '<path d="M16 13H144V106M22 17V106M22 68H138" stroke="#027e8c" stroke-width="8" fill="none"/><rect x="27" y="21" width="106" height="42" fill="#8bdff3" opacity=".8"/><path d="M40 85H120M47 87V106M113 87V106" stroke="#9a7a4b" stroke-width="7"/>';
   const door =
-    '<rect x="38" y="7" width="84" height="106" rx="4" fill="#795b45"/><rect x="44" y="12" width="72" height="100" rx="3" fill="#c9a679"/><rect x="53" y="23" width="54" height="40" rx="3" fill="#a5c9cf" stroke="#876a4d" stroke-width="4"/><circle cx="105" cy="80" r="4" fill="#544637"/>';
+    '<rect x="38" y="7" width="84" height="106" rx="4" fill="#825736"/><rect x="44" y="12" width="72" height="100" rx="3" fill="#d9a051"/><rect x="53" y="23" width="54" height="40" rx="3" fill="#71d3e2" stroke="#90663a" stroke-width="4"/><circle cx="105" cy="80" r="4" fill="#59442e"/>';
   const rack =
-    '<path d="M80 11V108M45 109H115M80 32L48 19M80 47L117 29" stroke="#846b50" stroke-width="8" stroke-linecap="round"/><path d="M47 22L27 39 40 75H66L72 39Z" fill="#5e8b9b"/>';
+    '<path d="M80 11V108M45 109H115M80 32L48 19M80 47L117 29" stroke="#8c683f" stroke-width="8" stroke-linecap="round"/><path d="M47 22L27 39 40 75H66L72 39Z" fill="#1291b2"/>';
   svg.innerHTML = /sofa|armchair|bench/i.test(label)
     ? seat
     : /shelf|display|boxes/i.test(label)

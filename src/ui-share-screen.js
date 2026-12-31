@@ -9,9 +9,9 @@ function openShareScreen(round) {
   /** The computer screen, with `art` on it. */
   const computer = art =>
     rect(206, 8, 504, 266, ink, 18) +
-    rect(218, 20, 480, 242, "#a9c9d6", 8) +
+    rect(218, 20, 480, 242, "#7bd0f0", 8) +
     art +
-    `<path d="M220 274H696L716 296H200Z" fill="#8c9aa5" stroke="${ink}" stroke-width="5" stroke-linejoin="round"/>`;
+    `<path d="M220 274H696L716 296H200Z" fill="#759dbc" stroke="${ink}" stroke-width="5" stroke-linejoin="round"/>`;
   /** A window with a colored bar on top. Everything in `art` is placed from its own corner. */
   const pane = (x, y, w, h, color, art) =>
     rect(x, y, w, h, ink, 9) +
@@ -35,12 +35,12 @@ function openShareScreen(round) {
     `<svg x="8" y="8" width="180" height="164" viewBox="8 8 180 164">${person(name, 98, name === "Player" && onWheels ? 313 : 424, 400)}</svg></svg>`;
   /** A space picture, size s: an orange planet with a gold ring and four stars. */
   const planet = (x, y, s) =>
-    `<g transform="translate(${x} ${y}) scale(${s})">${rect(0, 0, 90, 120, "#20304f", 8)}${circle(45, 62, 25, "#e08a4a")}${line("M10 74Q45 88 80 50", gold, 7)}` +
+    `<g transform="translate(${x} ${y}) scale(${s})">${rect(0, 0, 90, 120, "#252a5d", 8)}${circle(45, 62, 25, "#f08016")}${line("M10 74Q45 88 80 50", gold, 7)}` +
     [circle(18, 20, 4, "#fff"), circle(68, 16, 3, "#fff"), circle(74, 100, 4, "#fff"), circle(20, 104, 3, "#fff")].join("") +
     "</g>";
   /** The dog picture shown on the screen. */
   const dog = (x, y, s) =>
-    `<g transform="translate(${x} ${y}) scale(${s})">${rect(0, 0, 90, 120, "#9fd3a9", 8)}` +
+    `<g transform="translate(${x} ${y}) scale(${s})">${rect(0, 0, 90, 120, "#84db98", 8)}` +
     `<path d="M18 50q-14 32 2 44l10-32ZM72 50q14 32-2 44l-10-32Z" fill="#7b5237"/>` +
     `<path d="M20 66q0-30 25-30t25 30q0 38-25 38t-25-38Z" fill="#c98f5c"/>` +
     circle(36, 64, 4, ink) +
@@ -49,13 +49,13 @@ function openShareScreen(round) {
     "</g>";
   const movies = pane(230, 32, 222, 214, teal, planet(14, 40, 1.03) + dog(116, 40, 1.03));
   /** Two windows that aren't anybody else's business. */
-  const messages = pane(464, 152, 108, 94, "#4d5f86", rect(12, 30, 60, 20, "#c9d6ea", 8) + rect(36, 56, 60, 20, "#8ec3c0", 8));
+  const messages = pane(464, 152, 108, 94, "#445e97", rect(12, 30, 60, 20, "#bdd7fe", 8) + rect(36, 56, 60, 20, "#69cac6", 8));
   const bank = pane(
     582,
     152,
     108,
     94,
-    "#94601e",
+    "#995e00",
     `<path d="M26 42l28-16 28 16Z" fill="${teal}"/>` + line("M36 48v18M54 48v18M72 48v18M28 74h52", teal, 7)
   );
 
@@ -69,7 +69,7 @@ function openShareScreen(round) {
   /** The lake, as it looks in the player's own picture. */
   const lake =
     rect(230, 32, 316, 214, ink, 10) +
-    `<svg x="236" y="38" width="304" height="202" viewBox="190 90 340 226" preserveAspectRatio="xMidYMid slice">${room("park", "#8fbf7f")}` +
+    `<svg x="236" y="38" width="304" height="202" viewBox="190 90 340 226" preserveAspectRatio="xMidYMid slice">${room("park", "#79c75d")}` +
     person("Player", 300, onWheels ? 330 : 360, 260, false, "wave") +
     person("Nia", 420, 360, 250) +
     "</svg>";
@@ -96,11 +96,11 @@ function openShareScreen(round) {
     const nobody =
       rect(482, 34, 196, 112, ink, 14) +
       rect(490, 42, 180, 96, "#dfe5e8", 9) +
-      circle(580, 74, 22, "#7c8b95") +
-      `<path d="M536 138q0-40 44-40t44 40Z" fill="#7c8b95"/>` +
+      circle(580, 74, 22, "#638fab") +
+      `<path d="M536 138q0-40 44-40t44 40Z" fill="#638fab"/>` +
       words(580, 84, "?", 30, "#fff");
     // The player's own things are on it: a letter, and messages from friends.
-    const desk = pane(230, 32, 222, 154, "#4d5f86", line("M20 46h150M20 74h176M20 102h120", "#9fb2bd", 9)) + messages;
+    const desk = pane(230, 32, 222, 154, "#445e97", line("M20 46h150M20 74h176M20 102h120", "#82b7d4", 9)) + messages;
     if (ending === "dana") return computer(desk) + person("Dana", 640, 339, 243);
     if (ending === "call")
       return (
@@ -126,8 +126,8 @@ function openShareScreen(round) {
       62,
       224,
       188,
-      mail ? "#4d5f86" : teal,
-      mail ? envelope(22, 40) + line("M22 116h176M22 142h176M112 58h86M112 82h60", "#9fb2bd", 9) : planet(14, 40, 1.03) + dog(117, 40, 1.03)
+      mail ? "#445e97" : teal,
+      mail ? envelope(22, 40) + line("M22 116h176M22 142h176M112 58h86M112 82h60", "#82b7d4", 9) : planet(14, 40, 1.03) + dog(117, 40, 1.03)
     );
   /** Round 4: my own screen on the left, and on the right exactly what Nia sees. */
   function twoSides({ step, how, ending }) {
@@ -148,7 +148,7 @@ function openShareScreen(round) {
     if (step === "covered")
       return computer(
         rect(230, 32, 316, 214, ink, 10) +
-          rect(236, 38, 304, 202, "#5a6b77", 6) +
+          rect(236, 38, 304, 202, "#3d6e8e", 6) +
           rect(364, 84, 16, 62, paper, 5) +
           rect(394, 84, 16, 62, paper, 5) +
           words(388, 200, "Paused", 38, "#fff") +
@@ -164,7 +164,7 @@ function openShareScreen(round) {
       arrow = `<path d="M${ax} ${ay}v40l10-9 8 17 9-4-8-17h14Z" fill="#fff" stroke="${ink}" stroke-width="5" stroke-linejoin="round"/>`;
     return (
       computer(
-        pane(230, 32, 326, 214, "#94601e", line("M24 76h200M24 104h240M24 132h180M24 160h226", "#9fb2bd", 10)) +
+        pane(230, 32, 326, 214, "#995e00", line("M24 76h200M24 104h240M24 132h180M24 160h226", "#82b7d4", 10)) +
           dots +
           (open
             ? rect(424, 84, 126, 92, ink, 10) +
@@ -181,7 +181,7 @@ function openShareScreen(round) {
           (ending === "press" ? "" : words(628, 172, "Nia’s", 27) + words(628, 202, "screen", 27))
       ) +
       (ending === "press"
-        ? rect(536, 196, 118, 128, ink, 8) + rect(542, 202, 106, 116, "#fff", 4) + line("M558 228h72M558 250h72M558 272h50", "#9fb2bd", 8)
+        ? rect(536, 196, 118, 128, ink, 8) + rect(542, 202, 106, 116, "#fff", 4) + line("M558 228h72M558 250h72M558 272h50", "#82b7d4", 8)
         : "")
     );
   }
@@ -193,7 +193,7 @@ function openShareScreen(round) {
     trip: shareScreenTrip,
     /** The room with the big computer and what is on it at this step. */
     scene: state =>
-      room("home", "#baa692") +
+      room("home", "#c6a37e") +
       me(
         state.ending === "enough"
           ? "wave"

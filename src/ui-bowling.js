@@ -19,13 +19,13 @@ const bowlingGame = (() => {
   const rect = (x, y, w, h, c, r = 0) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}"/>`;
   const circle = (x, y, r, c, more = "") => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"${more}/>`;
   const pinArt =
-    '<ellipse cx="0" cy="0" rx="14" ry="5" fill="#000" opacity=".22"/><path d="M-5 -68Q-13 -57 -5 -48L-10 -24Q-17 -4 0 -4Q17 -4 10 -24L5 -48Q13 -57 5 -68Q0 -73 -5 -68Z" fill="#fffaf0" stroke="#8d9aa8" stroke-width="1.6"/><path d="M-6 -49H6M-7 -43H7" stroke="#d9432f" stroke-width="4"/>';
+    '<ellipse cx="0" cy="0" rx="14" ry="5" fill="#000" opacity=".22"/><path d="M-5 -68Q-13 -57 -5 -48L-10 -24Q-17 -4 0 -4Q17 -4 10 -24L5 -48Q13 -57 5 -68Q0 -73 -5 -68Z" fill="#fffaf0" stroke="#789cc2" stroke-width="1.6"/><path d="M-6 -49H6M-7 -43H7" stroke="#dd3d28" stroke-width="4"/>';
   const ballArt =
-    circle(0, 0, 34, "#3d6cb3") +
+    circle(0, 0, 34, "#1c67d1") +
     circle(-10, -12, 9, "#ffffff", ' opacity=".28"') +
-    circle(6, -14, 4, "#15233f") +
-    circle(17, -8, 4, "#15233f") +
-    circle(8, -2, 4, "#15233f");
+    circle(6, -14, 4, "#191d4e") +
+    circle(17, -8, 4, "#191d4e") +
+    circle(8, -2, 4, "#191d4e");
   /** The room, the lane and the bumpers. */
   function room() {
     /** The near and far ends of one side of the lane, in the picture. */
@@ -39,27 +39,27 @@ const bowlingGame = (() => {
       /** A strip along the lane from side to side, `a` and `b` times as wide, in color c. */
       strip = (a, b, c) =>
         `<path d="M${210 + (l.near.x - 210) * a} 460L${210 + (l.far.x - 210) * a} 112H${210 + (r.far.x - 210) * b}L${210 + (r.near.x - 210) * b} 460Z" fill="${c}"/>`;
-    let art = rect(0, 0, 420, 460, "#2b2750", 18) + rect(0, 0, 420, 112, "#3a3470", 18);
+    let art = rect(0, 0, 420, 460, "#2b215f", 18) + rect(0, 0, 420, 112, "#3b2a86", 18);
     // Sixteen lights in the dark above the lane.
     for (let i = 0; i < 16; i++)
-      art += circle((i * 131 + 20) % 420, 12 + ((i * 37) % 30), i % 3 ? 2 : 3.4, ["#ffd65a", "#8fd0e0", "#f2779c"][i % 3]);
+      art += circle((i * 131 + 20) % 420, 12 + ((i * 37) % 30), i % 3 ? 2 : 3.4, ["#fed65d", "#5fd6f1", "#fe6b9a"][i % 3]);
     // The boards on each side, the bumpers, and the wood.
-    art += strip(1.32, 1.32, "#4a4470") + strip(1.18, 1.18, "#e0564a") + strip(1.09, 1.09, "#a93a35") + strip(1, 1, "#e9b77a");
+    art += strip(1.32, 1.32, "#4a3f80") + strip(1.18, 1.18, "#ea493e") + strip(1.09, 1.09, "#bd0e1b") + strip(1, 1, "#feaf3e");
     // Lines between the boards of the lane.
     for (let i = 1; i < 6; i++) {
       const a = place(-R.LANE + (i * R.LANE) / 3, -114),
         b = place(-R.LANE + (i * R.LANE) / 3, 40);
-      art += `<path d="M${a.x} ${a.y}L${b.x} ${b.y}" stroke="#d29d60" stroke-width="1.8"/>`;
+      art += `<path d="M${a.x} ${a.y}L${b.x} ${b.y}" stroke="#e7930b" stroke-width="1.8"/>`;
     }
     // Arrows on the wood help with aiming.
     for (let i = -2; i <= 2; i++) {
       const a = place(i * 7, -52 + (2 - Math.abs(i)) * 5);
-      art += `<path d="M${a.x - 7} ${a.y + 8}L${a.x} ${a.y - 9}L${a.x + 7} ${a.y + 8}Z" fill="#a4513c"/>`;
+      art += `<path d="M${a.x - 7} ${a.y + 8}L${a.x} ${a.y - 9}L${a.x + 7} ${a.y + 8}Z" fill="#b93c1b"/>`;
     }
-    return art + rect(96, 34, 228, 80, "#17142e", 6);
+    return art + rect(96, 34, 228, 80, "#171037", 6);
   }
   const sign =
-    rect(88, 18, 244, 30, "#e0564a", 7) + [0, 1, 2, 3, 4].map(i => circle(122 + i * 44, 33, 6, i % 2 ? "#fffaf0" : "#ffd65a")).join("");
+    rect(88, 18, 244, 30, "#ea493e", 7) + [0, 1, 2, 3, 4].map(i => circle(122 + i * 44, 33, 6, i % 2 ? "#fffaf0" : "#fed65d")).join("");
 
   /** Go bowling: aim, roll, see which pins fall and keep score, taking turns with Morgan. */
   function open() {

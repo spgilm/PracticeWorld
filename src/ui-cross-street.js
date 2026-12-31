@@ -68,7 +68,7 @@ function openCrossStreet() {
     const v = C.view(state);
     const art =
       outdoorArt.draw("crossing", "day", "none", "", undefined, v) +
-      '<rect y="360" width="720" height="76" fill="#d9cfc0"/>' +
+      '<rect y="360" width="720" height="76" fill="#e1ceb0"/>' +
       (v.crowd ? hobbyPlay.person("Drew", 252, 284, 138) + hobbyPlay.person("Casey", 420, 294, 144) : "") +
       player(v);
     title.textContent = state.round + 1 + " of " + C.rounds.length + " · " + C.rounds[state.round];

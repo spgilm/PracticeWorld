@@ -36,7 +36,7 @@ function openPhotographyWalk() {
       const g = document.createElementNS("http://www.w3.org/2000/svg", "g"),
         x = photoWalk.frames.indexOf(frame) * 240;
       g.setAttribute("pointer-events", "none");
-      g.innerHTML = `<path d="M${x + 8} 42V8H${x + 42}M${x + 198} 8H${x + 232}V42M${x + 8} 318V352H${x + 42}M${x + 198} 352H${x + 232}V318" fill="none" stroke="#152a40" stroke-width="12" stroke-linecap="round"/><path d="M${x + 8} 42V8H${x + 42}M${x + 198} 8H${x + 232}V42M${x + 8} 318V352H${x + 42}M${x + 198} 352H${x + 232}V318" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>`;
+      g.innerHTML = `<path d="M${x + 8} 42V8H${x + 42}M${x + 198} 8H${x + 232}V42M${x + 8} 318V352H${x + 42}M${x + 198} 352H${x + 232}V318" fill="none" stroke="#1d2254" stroke-width="12" stroke-linecap="round"/><path d="M${x + 8} 42V8H${x + 42}M${x + 198} 8H${x + 232}V42M${x + 8} 318V352H${x + 42}M${x + 198} 352H${x + 232}V318" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>`;
       svg.append(g);
     }
     /** Tapping the picture frames a photo of what was tapped. */

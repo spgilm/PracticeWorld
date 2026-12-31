@@ -30,14 +30,14 @@ test("night and evening tint what is in front, and light comes only then",()=>{
 test("seasons change the scene: snow in winter, leaves in fall, blossom in spring",()=>{
   assert.match(art.draw("park","day","winter"),/anim-snow/);
   for(const s of ["spring","summer","fall"]) assert.doesNotMatch(art.draw("park","day",s),/anim-snow/);
-  assert.match(art.draw("street","day","spring"),/#f9c3d6/);
-  assert.match(art.draw("street","day","fall"),/#c2452d/);
+  assert.match(art.draw("street","day","spring"),/#ffc0d6/);
+  assert.match(art.draw("street","day","fall"),/#d0300e/);
   assert.equal(new Set(seasons.filter(s=>!["none","rain"].includes(s)).map(s=>art.draw("garden","day",s))).size,4);
 });
 
 test("a story can say that it rains, and that the bus hasn't come",()=>{
-  assert.match(art.draw("park","day","rain"),/#dcebf5/); assert.match(art.view("day","rain"),/#dcebf5/);
-  assert.doesNotMatch(art.draw("park","day","summer"),/#dcebf5/);
+  assert.match(art.draw("park","day","rain"),/#d2edfe/); assert.match(art.view("day","rain"),/#d2edfe/);
+  assert.doesNotMatch(art.draw("park","day","summer"),/#d2edfe/);
   const bus=/width="312" height="136"/;
   assert.match(art.draw("bus","day","none"),bus); assert.doesNotMatch(art.draw("stop","day","none"),bus);
 });
@@ -46,7 +46,7 @@ test("people in a picture stand on the sidewalk, never in the road",()=>{
   // Feet are at 341 (sceneWithPeople). What is drawn last at that height, over the whole width, is what they stand on.
   for(const kind of ["street","crossing","pickup","bus","stop"]) for(const season of ["winter","summer"]){
     const wide=[...art.draw(kind,"day",season).matchAll(/<rect x="0" y="(\d+)" width="720" height="(\d+)" rx="0" fill="(#\w+)"\/>/g)].filter(([,y,h])=>+y<=341&&+y+ +h>=341);
-    assert.ok(["#e6edf2","#d9cfc0"].includes(wide.at(-1)[3]),kind+" "+season+" "+wide.at(-1)[3]);
+    assert.ok(["#e6edf2","#e1ceb0"].includes(wide.at(-1)[3]),kind+" "+season+" "+wide.at(-1)[3]);
   }
 });
 

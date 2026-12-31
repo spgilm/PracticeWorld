@@ -10,7 +10,7 @@ function openInterviewDay(round) {
   const behindDesk = (name, doing) =>
     `<svg width="720" height="221" viewBox="0 0 720 221">${person(name, 646, 342, 246, false, doing)}</svg>`;
   /** The time in numbers, easier to read than two hands that both point at the ten. */
-  const clock = (x, y, time) => rect(x, y, 146, 70, ink, 15) + rect(x + 7, y + 7, 132, 56, "#d9f0f2", 10) + words(x + 73, y + 50, time, 40);
+  const clock = (x, y, time) => rect(x, y, 146, 70, ink, 15) + rect(x + 7, y + 7, 132, 56, "#b6f9ff", 10) + words(x + 73, y + 50, time, 40);
   /** A chair to wait or to sit in. Someone who uses a wheelchair keeps their own. */
   const seated = (x, doing) =>
     hobbyPlay.playerHas("guide-dog") || ["walker", "crutches"].includes(avatarKit.sanitize(globalThis.practiceAvatarProfile)?.mobility)
@@ -23,19 +23,19 @@ function openInterviewDay(round) {
   const photos =
     rect(268, 176, 186, 128, ink, 14) +
     rect(276, 184, 170, 112, paper, 9) +
-    rect(286, 196, 46, 88, "#cfe6df", 5) +
+    rect(286, 196, 46, 88, "#beebde", 5) +
     [208, 232, 256]
       .map(
         y =>
           rect(290, y + 10, 38, 5, "#8a5a3c") +
-          rect(293, y - 2, 9, 12, "#c23b45") +
+          rect(293, y - 2, 9, 12, "#cd263c") +
           rect(305, y - 2, 9, 12, gold) +
           rect(317, y - 2, 8, 12, teal)
       )
       .join("") +
-    rect(338, 196, 46, 88, "#f4dfb8", 5) +
-    [262, 248, 234, 220].map((y, i) => rect(344, y, 34, 11, ["#385a93", "#fffaf0", "#85476d", "#fffaf0"][i], 4)).join("") +
-    rect(390, 196, 46, 88, "#dbe5ef", 5) +
+    rect(338, 196, 46, 88, "#ffdd9d", 5) +
+    [262, 248, 234, 220].map((y, i) => rect(344, y, 34, 11, ["#2457ab", "#fffaf0", "#933773", "#fffaf0"][i], 4)).join("") +
+    rect(390, 196, 46, 88, "#cfe7ff", 5) +
     rect(394, 238, 38, 8, "#8a5a3c", 2) +
     rect(399, 246, 5, 28, "#8a5a3c") +
     rect(422, 246, 5, 28, "#8a5a3c") +
@@ -45,16 +45,16 @@ function openInterviewDay(round) {
     `<g transform="translate(${at} 172)">` +
     rect(0, 0, 118, 134, ink, 12) +
     rect(7, 7, 104, 120, paper, 7) +
-    line("M22 34h12M22 62h12M22 90h12", "#b84a32", 9) +
+    line("M22 34h12M22 62h12M22 90h12", "#c9330d", 9) +
     line("M48 34h46M48 62h38M48 90h46", ink, 7) +
     "</g>";
-  const carton = (x, y) => rect(x, y, 74, 56, ink, 7) + rect(x + 5, y + 5, 64, 46, box, 4) + rect(x + 30, y + 5, 14, 20, "#f4dfb8");
+  const carton = (x, y) => rect(x, y, 74, 56, ink, 7) + rect(x + 5, y + 5, 64, 46, box, 4) + rect(x + 30, y + 5, 14, 20, "#ffdd9d");
   /** A flat cart with a high handle, so that nobody has to lift and carry. */
   const cart = (x, full) =>
     `<g transform="translate(${x} 0)">` +
     line("M4 316V164h-24", ink, 10) +
     rect(0, 306, 186, 16, ink, 6) +
-    '<circle cx="34" cy="333" r="13" fill="#16344c"/><circle cx="152" cy="333" r="13" fill="#16344c"/>' +
+    '<circle cx="34" cy="333" r="13" fill="#1b2150"/><circle cx="152" cy="333" r="13" fill="#1b2150"/>' +
     (full ? carton(22, 250) + carton(100, 250) + carton(60, 194) : "") +
     "</g>";
 
@@ -62,11 +62,11 @@ function openInterviewDay(round) {
   function arriving({ step, ending, late }) {
     if (step === "outside" || step === "home" || ending === "left")
       return (
-        room("street", "#bcb5a2") + person("Player", 150, 339, 243) + (ending === "left" ? "" : clock(552, 26, late ? "9:58" : "9:50"))
+        room("street", "#c2b590") + person("Player", 150, 339, 243) + (ending === "left" ? "" : clock(552, 26, late ? "9:58" : "9:50"))
       );
     const waiting = step === "seat" || (step === "done" && ending !== "day");
     const front =
-      room("office", "#b7a08a") +
+      room("office", "#c49c75") +
       rect(333, 46, 334, 134, ink, 8) +
       rect(341, 54, 318, 118, paper, 4) +
       (step === "early" || step === "seat" ? words(468, 126, "Welcome", 46, teal) : "") +
@@ -85,7 +85,7 @@ function openInterviewDay(round) {
   }
   /** Round 2: Pat's office. What Pat asks is long in the picture, too. */
   function talking({ step, ending, waited, how }) {
-    const office = room("office", "#b7a08a") + behindDesk("Pat", ending ? undefined : "think") + seated(120);
+    const office = room("office", "#c49c75") + behindDesk("Pat", ending ? undefined : "think") + seated(120);
     const says = t => bubble(t, 392, 8, 48 + 17 * t.length, 618, 103);
     if (step === "long" && !waited) return office + bubble("…? …? …?", 392, 8, 238, 618, 103) + photos;
     if (step === "long") return office + says("Take your time.") + photos;
@@ -129,7 +129,7 @@ function openInterviewDay(round) {
                 rect(238, y, 208, 8, "#8a5a3c", 3) +
                 [0, 1, 2, 3, 4]
                   .map(
-                    i => rect(250 + i * 39, y - 39, 28, 38, [teal, gold, "#c23b45"][i % 3], 5) + rect(250 + i * 39, y - 36, 28, 5, paper)
+                    i => rect(250 + i * 39, y - 39, 28, 38, [teal, gold, "#cd263c"][i % 3], 5) + rect(250 + i * 39, y - 36, 28, 5, paper)
                   )
                   .join("")
             )
@@ -138,7 +138,7 @@ function openInterviewDay(round) {
             .map(
               i =>
                 rect(254, 120 + i * 37, 176, 36, ink, 12) +
-                rect(257, 123 + i * 37, 170, 30, [teal, paper, "#85476d", gold][i], 10) +
+                rect(257, 123 + i * 37, 170, 30, [teal, paper, "#933773", gold][i], 10) +
                 line("M391 " + (125 + i * 37) + "v25", ink, 4)
             )
             .join("")
@@ -150,7 +150,7 @@ function openInterviewDay(round) {
     const pat = speaker === "Pat",
       showing = ["shelf", "towels"].includes(ending);
     return (
-      room("office", "#b7a08a") +
+      room("office", "#c49c75") +
       behindDesk("Pat", pat ? "wave" : undefined) +
       person("Amina", 524, 331, 220, false, step === "panel" ? "wave" : undefined) +
       seated(108, showing ? "point" : undefined) +

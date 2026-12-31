@@ -52,13 +52,13 @@ function openCheckIn() {
     }
   }
   const person = hobbyPlay.person,
-    ink = "#18364a";
+    ink = "#262d60";
   const box = (x, y, w, h, c, r = 8) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}"/>`;
   /** Bold centered words at x, y. */
   const text = (x, y, t, s = 32, c = ink) =>
     `<text x="${x}" y="${y}" font-size="${s}" fill="${c}" font-weight="700" text-anchor="middle">${t}</text>`;
   const room =
-    sceneWithPeople("clinic", "check-in-room", [], { phase: "day", season: "none" }).innerHTML + box(0, 358, 720, 78, "#c5af96", 0);
+    sceneWithPeople("clinic", "check-in-room", [], { phase: "day", season: "none" }).innerHTML + box(0, 358, 720, 78, "#d2ab7f", 0);
   const desk =
     '<svg width="720" height="160" overflow="hidden" viewBox="0 0 720 160">' +
     person("Dana", 520, 282, 232) +
@@ -68,7 +68,7 @@ function openCheckIn() {
     box(466, 184, 133, 48, "#fff8df") +
     text(532, 219, "Dana");
   const pen =
-    '<path d="M0 0L60 -60" stroke="#18364a" stroke-width="16"/><path d="M2 -2L50 -50" stroke="#e9a32f" stroke-width="10"/><path d="M-10 10L-4 -6L6 4Z" fill="#18364a"/>';
+    '<path d="M0 0L60 -60" stroke="#262d60" stroke-width="16"/><path d="M2 -2L50 -50" stroke="#eca219" stroke-width="10"/><path d="M-10 10L-4 -6L6 4Z" fill="#262d60"/>';
   /** A card with only a symbol and a paper with a line. Neither can show private information. */
   function card(write) {
     return (
@@ -76,8 +76,8 @@ function openCheckIn() {
       box(474, 250, 169, 90, "#fffaf0", 9) +
       (write
         ? box(489, 318, 133, 4, ink) + '<g transform="translate(559 312)">' + pen + "</g>"
-        : '<circle cx="517" cy="280" r="17" fill="#347471"/>' +
-          box(490, 299, 54, 28, "#347471", 13) +
+        : '<circle cx="517" cy="280" r="17" fill="#067874"/>' +
+          box(490, 299, 54, 28, "#067874", 13) +
           box(556, 273, 69, 8, ink) +
           box(556, 291, 49, 8, ink))
     );
@@ -88,22 +88,22 @@ function openCheckIn() {
   const calendar =
     box(60, 22, 178, 150, ink, 14) +
     box(65, 27, 168, 140, "#fffaf0", 10) +
-    box(65, 27, 168, 34, "#b5483d", 10) +
+    box(65, 27, 168, 34, "#cb2720", 10) +
     [100, 198].map(x => box(x - 4, 14, 8, 26, ink, 4)).join("") +
-    [...Array(12)].map((_, i) => box(81 + (i % 4) * 37, 73 + Math.floor(i / 4) * 31, 26, 22, i === 6 ? "#f2b53c" : "#d5dfe3", 4)).join("");
+    [...Array(12)].map((_, i) => box(81 + (i % 4) * 37, 73 + Math.floor(i / 4) * 31, 26, 22, i === 6 ? "#f7b319" : "#bfe4f2", 4)).join("");
   /** A calmer room, with a sofa and a lamp. */
   const calmRoom =
-    box(0, 0, 720, 264, "#dcece7", 0) +
-    box(0, 252, 720, 14, "#86aaab", 0) +
-    box(0, 266, 720, 170, "#c9b39a", 0) +
-    '<ellipse cx="300" cy="316" rx="236" ry="34" fill="#b7d3cc"/>' +
-    box(36, 152, 213, 119, "#347471", 22) +
-    box(26, 196, 30, 92, "#2b615e", 12) +
-    box(229, 196, 30, 92, "#2b615e", 12) +
-    box(39, 254, 207, 32, "#24506a") +
+    box(0, 0, 720, 264, "#cef1e6", 0) +
+    box(0, 252, 720, 14, "#6cb0b2", 0) +
+    box(0, 266, 720, 170, "#d6b083", 0) +
+    '<ellipse cx="300" cy="316" rx="236" ry="34" fill="#a4d9cc"/>' +
+    box(36, 152, 213, 119, "#067874", 22) +
+    box(26, 196, 30, 92, "#066460", 12) +
+    box(229, 196, 30, 92, "#066460", 12) +
+    box(39, 254, 207, 32, "#3d457e") +
     box(296, 128, 8, 170, ink, 3) +
     box(274, 292, 52, 10, ink, 5) +
-    '<path d="M274 74H326L346 132H254Z" fill="#f6cf7d" stroke="#18364a" stroke-width="4"/>' +
+    '<path d="M274 74H326L346 132H254Z" fill="#ffcd5d" stroke="#262d60" stroke-width="4"/>' +
     box(60, 24, 164, 62, ink, 8) +
     box(65, 29, 154, 52, "#fffaf0", 5) +
     text(142, 66, "Quiet", 32);
@@ -112,12 +112,12 @@ function openCheckIn() {
     return (
       box(24, 31, 188, 253, ink) +
       box(31, 38, 174, 239, "#fffaf0") +
-      box(80, 17, 83, 33, "#357a78") +
+      box(80, 17, 83, 33, "#0e7d7b") +
       text(118, 94, "Form", 34) +
-      [0, 1, 2].map(i => box(47, 117 + i * 23, i === 2 ? 92 : 138, 8, "#8fa9b3")).join("") +
+      [0, 1, 2].map(i => box(47, 117 + i * 23, i === 2 ? 92 : 138, 8, "#67b0c9")).join("") +
       box(48, 246, 138, 4, ink) +
       (signed
-        ? '<path d="M76 207L106 231L159 179" fill="none" stroke="#247260" stroke-width="13" stroke-linecap="round"/>'
+        ? '<path d="M76 207L106 231L159 179" fill="none" stroke="#0d7460" stroke-width="13" stroke-linecap="round"/>'
         : '<g transform="translate(108 233)">' + pen + "</g>")
     );
   }
@@ -127,7 +127,7 @@ function openCheckIn() {
 
   // ── Rounds 4 to 7 ──
   const A = tripArt,
-    GRAY = "#9fb2bd";
+    GRAY = "#82b7d4";
   /** A drawing made smaller or larger, with its corner at x, y. */
   const at = (x, y, size, art) => `<g transform="translate(${x} ${y}) scale(${size})">${art}</g>`;
   const you = (x, doing, look) => person("Player", x, 340, 236, false, doing, look);
@@ -136,7 +136,7 @@ function openCheckIn() {
     A.symbol(
       yes ? "Check: it is sure" : "Question: not sure yet",
       A.circle(x, y, 27, ink) +
-        A.circle(x, y, 22, yes ? "#2b7a4b" : A.gold) +
+        A.circle(x, y, 22, yes ? "#0e7d45" : A.gold) +
         (yes ? A.line(`M${x - 10} ${y + 1}l7 8 14-17`, "#fff", 7) : A.words(x, y + 13, "?", 36))
     );
   /**
@@ -148,7 +148,7 @@ function openCheckIn() {
     const new1 = art => (marked && fresh ? A.symbol("Yellow: what is new", art) : "");
     return (
       A.sheet(0, 0, 220, 262) +
-      A.rect(7, 7, 206, 58, fresh || !marked ? A.teal : "#6b7f8a", 7) +
+      A.rect(7, 7, 206, 58, fresh || !marked ? A.teal : "#4a84a0", 7) +
       A.words(110, 48, fresh ? "Sent May 5" : "Sent May 1", 33, "#fff") +
       A.words(110, 98, "Visit 12", 29) +
       A.words(110, 142, "Thursday", 34) +
@@ -166,8 +166,8 @@ function openCheckIn() {
       A.line("M14 34l-8-16M22 28l-4-20M31 28l2-20M38 34l9-16", "#8a5a3c", 9) +
       '<path d="M8 32Q26 20 44 32V44Q26 60 8 44Z" fill="#8a5a3c"/>',
     ride:
-      '<path d="M2 36V26L12 24L18 10H38L46 24L52 28V36Z" fill="#b5483d"/>' +
-      A.rect(20, 14, 16, 10, "#dcebf0", 2) +
+      '<path d="M2 36V26L12 24L18 10H38L46 24L52 28V36Z" fill="#cb2720"/>' +
+      A.rect(20, 14, 16, 10, "#c5f0ff", 2) +
       A.circle(14, 38, 8, ink) +
       A.circle(41, 38, 8, ink)
   };
@@ -177,7 +177,7 @@ function openCheckIn() {
   const short = { letter: "Thu 4:00", friday: "Fri 10:00", monday: "Mon 1:00" };
   /** Round 4: at home with two letters, then on the phone with Dana. */
   function moved({ step, ending, time }) {
-    const home = A.room("home", "#baa692");
+    const home = A.room("home", "#c6a37e");
     if (step === "letters" || step === "moved")
       return (
         home +
@@ -240,18 +240,18 @@ function openCheckIn() {
   }
   /** The green door, with its number. `ajar` shows the room behind it. */
   const greenDoor = (x, y) =>
-    A.rect(x, y, 122, 236, "#1f4f3a", 5) +
-    A.rect(x + 9, y + 9, 104, 227, "#3b8f63", 3) +
-    A.rect(x + 31, y + 26, 60, 66, "#cfe6ee", 5) +
+    A.rect(x, y, 122, 236, "#005236", 5) +
+    A.rect(x + 9, y + 9, 104, 227, "#05945b", 3) +
+    A.rect(x + 31, y + 26, 60, 66, "#b4ecff", 5) +
     A.circle(x + 98, y + 134, 7, A.gold);
   /** The other side of the building: another floor, other walls and two seats by the window. */
   const sideRoom =
-    A.rect(0, 0, 720, 300, "#e9dfc9") +
-    A.rect(0, 288, 720, 14, "#b99b78") +
-    A.rect(0, 302, 720, 134, "#8fa69a") +
+    A.rect(0, 0, 720, 300, "#f1deb5") +
+    A.rect(0, 288, 720, 14, "#c89659") +
+    A.rect(0, 302, 720, 134, "#7fab95") +
     A.rect(22, 40, 186, 128, ink, 6) +
-    A.rect(30, 48, 170, 112, "#bfe3f2", 3) +
-    '<path d="M30 132Q70 108 112 126T200 120V160H30Z" fill="#8dbb84"/>' +
+    A.rect(30, 48, 170, 112, "#ace7fe", 3) +
+    '<path d="M30 132Q70 108 112 126T200 120V160H30Z" fill="#77c269"/>' +
     A.rect(112, 48, 6, 112, ink) +
     A.rect(14, 166, 202, 11, "#b77954", 4) +
     greenDoor(582, 62);
@@ -265,25 +265,25 @@ function openCheckIn() {
   function newDoor({ step, ending, how, spot, lena }) {
     if (step === "closed")
       return (
-        A.rect(0, 0, 720, 330, "#cdb79a") +
+        A.rect(0, 0, 720, 330, "#d9b481") +
         [40, 104, 168, 232, 296]
           .map(
             (y, i) =>
-              A.rect(0, y, 720, 3, "#b89f80") +
-              [...Array(9)].map((_, n) => A.rect(n * 90 + (i % 2) * 45, y - 61, 3, 61, "#b89f80")).join("")
+              A.rect(0, y, 720, 3, "#c59b65") +
+              [...Array(9)].map((_, n) => A.rect(n * 90 + (i % 2) * 45, y - 61, 3, 61, "#c59b65")).join("")
           )
           .join("") +
         A.rect(0, 326, 720, 110, "#aeb6b5") +
         A.rect(292, 22, 236, 56, A.teal, 8) +
         A.words(410, 61, "Town Clinic", 34, "#fff") +
-        A.rect(330, 92, 160, 236, "#24405a", 5) +
-        A.rect(341, 103, 66, 225, "#8fb7c9", 3) +
-        A.rect(413, 103, 66, 225, "#8fb7c9", 3) +
+        A.rect(330, 92, 160, 236, "#31386c", 5) +
+        A.rect(341, 103, 66, 225, "#52bee9", 3) +
+        A.rect(413, 103, 66, 225, "#52bee9", 3) +
         A.sign(
           "The front door is closed. Use the green door.",
-          A.sheet(306, 142, 208, 118, A.words(410, 190, "Closed", 36, A.red) + A.words(410, 236, "Green door", 32, "#1f6b45"))
+          A.sheet(306, 142, 208, 118, A.words(410, 190, "Closed", 36, A.red) + A.words(410, 236, "Green door", 32, "#076d42"))
         ) +
-        A.line("M546 200h92m-26-26l26 26-26 26", "#1f6b45", 15) +
+        A.line("M546 200h92m-26-26l26 26-26 26", "#076d42", 15) +
         you(140, "think", "right")
       );
     const inside = sideRoom;
@@ -307,9 +307,9 @@ function openCheckIn() {
       );
     const lenaIn = (lena === "all" && !["out", "pass"].includes(ending)) || ending === "stay";
     return (
-      A.rect(0, 0, 720, 300, "#dfeae8") +
-      A.rect(0, 288, 720, 14, "#86aaab") +
-      A.rect(0, 302, 720, 134, "#b8c7c4") +
+      A.rect(0, 0, 720, 300, "#d3eee9") +
+      A.rect(0, 288, 720, 14, "#6cb0b2") +
+      A.rect(0, 302, 720, 134, "#aacbc5") +
       greenDoor(588, 62) +
       (lenaIn
         ? person("Lena", 130, 340, 226, false, undefined, "right")
@@ -339,11 +339,11 @@ function openCheckIn() {
       .join("");
   /** Dana's list above the player's card, 380 by 252. */
   const twoNames = fixed =>
-    A.sheet(0, 0, 380, 118, A.text(22, 40, "Dana’s list", 27, "#4b5f6b")) +
+    A.sheet(0, 0, 380, 118, A.text(22, 40, "Dana’s list", 27, "#276382")) +
     name(26, 94, fixed ? "Hall" : "Hill", !fixed) +
     A.rect(0, 134, 380, 118, ink, 12) +
-    A.rect(7, 141, 366, 104, "#dff0ea", 7) +
-    A.text(22, 174, "My card", 27, "#2f5f55") +
+    A.rect(7, 141, 366, 104, "#d1f5e9", 7) +
+    A.text(22, 174, "My card", 27, "#076355") +
     name(26, 228, "Hall", !fixed);
   /**
    * One of the two forms, 230 by 262, with what the player answered.
@@ -359,14 +359,14 @@ function openCheckIn() {
         A.line("M47 98h24M47 110h24M47 122h14", GRAY, 5) +
         A.line("M96 109h38m-13-13l13 13-13 13", ink, 7) +
         A.circle(172, 96, 18, "#a8714f") +
-        '<path d="M140 146Q140 116 172 116T204 146Z" fill="#fff" stroke="#16344c" stroke-width="5"/>'
+        '<path d="M140 146Q140 116 172 116T204 146Z" fill="#fff" stroke="#1b2150" stroke-width="5"/>'
       : A.rect(64, 68, 102, 84, "#8a5a3c", 6) +
-        A.rect(73, 77, 84, 66, "#dcebf0", 3) +
+        A.rect(73, 77, 84, 66, "#c5f0ff", 3) +
         A.circle(115, 101, 15, "#c48d68") +
         `<path d="M88 143Q88 118 115 118T142 143Z" fill="${A.teal}"/>`) +
     A.line("M30 226h170", ink, 4) +
     (answer === "yes"
-      ? A.symbol("Name: you signed", A.line("M48 214c10-34 18-34 20-8s14 8 18-14 14 16 18 14 12-30 20-12 14 14 40 2", "#24508a", 7))
+      ? A.symbol("Name: you signed", A.line("M48 214c10-34 18-34 20-8s14 8 18-14 14 16 18 14 12-30 20-12 14 14 40 2", "#3b41a4", 7))
       : answer === "no"
         ? A.symbol("No: you didn’t sign", A.words(115, 214, "No", 44, A.red))
         : answer === "copy"
@@ -387,7 +387,7 @@ function openCheckIn() {
   }
   /** The papers of a step up close, for whoever wants to read them. */
   function closeUp({ round, step, ending, one, two }) {
-    const table = A.rect(0, 0, 720, 436, "#cbb79c");
+    const table = A.rect(0, 0, 720, 436, "#d7b484");
     if (round === 3 && (step === "letters" || step === "moved"))
       return table + at(62, 14, 1.24, letter(false, step === "moved")) + at(386, 14, 1.24, letter(true, step === "moved"));
     if (round !== 6) return "";

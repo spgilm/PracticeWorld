@@ -42,14 +42,14 @@ const hobbyStage = (() => {
     } else
       add(
         svg,
-        '<path d="M262 292L336 196" stroke="#c89a5a" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M252 306L268 284" stroke="#4a2d20" stroke-width="8" stroke-linecap="round" fill="none"/>'
+        '<path d="M262 292L336 196" stroke="#d9930f" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M252 306L268 284" stroke="#522814" stroke-width="8" stroke-linecap="round" fill="none"/>'
       );
     const [x, y] = tip.map(n => +n.toFixed(1));
     add(
       svg,
       cast
         ? `<path d="M${x} ${y}Q${((x + fx) / 2 + 3).toFixed(1)} ${fy + 20} ${fx} ${fy - 4}" fill="none" stroke="#ffffff" stroke-width="1.8" opacity=".9"/>`
-        : `<path d="M${x} ${y}V${y + 66}" fill="none" stroke="#ffffff" stroke-width="1.8" opacity=".9"/><path d="M${x} ${y + 66}v9a5 5 0 0 1 -9 0" fill="none" stroke="#dfe6ee" stroke-width="2.4" stroke-linecap="round"/><circle cx="${x}" cy="${y + 58}" r="5" fill="#d9432f"/>`
+        : `<path d="M${x} ${y}V${y + 66}" fill="none" stroke="#ffffff" stroke-width="1.8" opacity=".9"/><path d="M${x} ${y + 66}v9a5 5 0 0 1 -9 0" fill="none" stroke="#d3e8ff" stroke-width="2.4" stroke-linecap="round"/><circle cx="${x}" cy="${y + 58}" r="5" fill="#dd3d28"/>`
     );
   }
   /** The mirror shows the player's own look, so a new outfit appears twice. */

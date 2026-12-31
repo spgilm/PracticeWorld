@@ -20,10 +20,10 @@ function openJoinIn(round) {
     began = false;
   const tap = (id, name, tag, x, w, y = 128) => ({ id, name, tag, x, w, y, h: 428 - y, ty: 388 });
   const person = hobbyPlay.person,
-    ink = "#16344c",
+    ink = "#1b2150",
     white = "#fffef7",
-    gold = "#ffd060",
-    teal = "#13685f";
+    gold = "#ffd061",
+    teal = "#08695f";
   const rect = (x, y, w, h, c, r = 6) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}"/>`;
   /** Bold centered words at x, y. */
   const text = (x, y, t, s = 32, c = ink) =>
@@ -120,13 +120,13 @@ function openJoinIn(round) {
     rect(0, 358, 720, 78, placeArt.front("centerhall"), 0);
   const bubble = hobbyPlay.bubble;
   const ellipse = (x, y, rx, ry, c) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${c}"/>`;
-  const suit = '<path d="M0 16C-35 -5 -12 -24 0 -10C12 -24 35 -5 0 16" fill="#b8373b"/>';
+  const suit = '<path d="M0 16C-35 -5 -12 -24 0 -10C12 -24 35 -5 0 16" fill="#c51b2e"/>';
   const card = rect(-24, -32, 48, 64, ink, 6) + rect(-21, -29, 42, 58, white, 4) + suit;
   const back =
     rect(-24, -32, 48, 64, ink, 6) +
     rect(-21, -29, 42, 58, white, 4) +
-    rect(-17, -25, 34, 50, "#42639c", 3) +
-    '<path d="M0 -17L11 0L0 17L-11 0Z" fill="#a8e3ec"/>';
+    rect(-17, -25, 34, 50, "#3060b4", 3) +
+    '<path d="M0 -17L11 0L0 17L-11 0Z" fill="#80eaf9"/>';
   const fan =
     '<g transform="rotate(-22) translate(-30 0)">' +
     card +
@@ -136,23 +136,23 @@ function openJoinIn(round) {
     card +
     "</g>";
   const cup =
-    '<path d="M-38 -30L-25 47H25L38 -30Z" stroke="#17435c" stroke-width="6" fill="#fbfffe"/><path d="M-30 -8H30L21 43H-21Z" fill="#4da1bd"/>' +
+    '<path d="M-38 -30L-25 47H25L38 -30Z" stroke="#31386f" stroke-width="6" fill="#fbfffe"/><path d="M-30 -8H30L21 43H-21Z" fill="#0ea4cb"/>' +
     ellipse(0, -30, 38, 11, ink) +
-    ellipse(0, -30, 32, 6, "#a4dbed");
+    ellipse(0, -30, 32, 6, "#7fe1ff");
   const book =
-    '<path d="M0 -31Q-27 -46 -66 -35V37Q-33 27 0 44Q30 27 66 37V-35Q32 -46 0 -31Z" fill="#fffdf0" stroke="#694437" stroke-width="7"/><path d="M0 -28V41M-53 -13H-16M-53 5H-16M16 -13H53M16 5H53" stroke="#294960" stroke-width="6"/>';
+    '<path d="M0 -31Q-27 -46 -66 -35V37Q-33 27 0 44Q30 27 66 37V-35Q32 -46 0 -31Z" fill="#fffdf0" stroke="#694437" stroke-width="7"/><path d="M0 -28V41M-53 -13H-16M-53 5H-16M16 -13H53M16 5H53" stroke="#384075" stroke-width="6"/>';
   const lock =
-    '<path d="M-25 0V-24A25 25 0 0 1 25 -24V0" stroke="#18364a" stroke-width="12" fill="none"/>' +
+    '<path d="M-25 0V-24A25 25 0 0 1 25 -24V0" stroke="#262d60" stroke-width="12" fill="none"/>' +
     rect(-44, -6, 88, 59, ink, 12) +
     rect(-38, 0, 76, 47, gold, 8) +
     ellipse(0, 19, 10, 10, ink) +
     rect(-5, 19, 10, 18, ink);
   const wave =
-    '<path d="M-41 -42Q-68 -10 -43 26M-56 -53Q-91 -11 -59 37M40 -44Q69 -13 45 21M56 -56Q92 -17 61 32" stroke="#20425f" stroke-width="8" stroke-linecap="round" fill="none"/><path d="M-19 38L-44 0Q-47 -17 -30 -9L-19 2L-34 -36Q-34 -50 -21 -44L-9 -19L-17 -50Q-14 -65 -4 -55L6 -25L3 -51Q7 -63 16 -53L21 -20L23 -39Q34 -49 37 -34L40 2Q41 27 19 41Z" fill="#ffc763" stroke="#16344c" stroke-width="5" stroke-linejoin="round"/>';
+    '<path d="M-41 -42Q-68 -10 -43 26M-56 -53Q-91 -11 -59 37M40 -44Q69 -13 45 21M56 -56Q92 -17 61 32" stroke="#32396f" stroke-width="8" stroke-linecap="round" fill="none"/><path d="M-19 38L-44 0Q-47 -17 -30 -9L-19 2L-34 -36Q-34 -50 -21 -44L-9 -19L-17 -50Q-14 -65 -4 -55L6 -25L3 -51Q7 -63 16 -53L21 -20L23 -39Q34 -49 37 -34L40 2Q41 27 19 41Z" fill="#ffc763" stroke="#1b2150" stroke-width="5" stroke-linejoin="round"/>';
   /** Faces stay above the table. Keep the deck separate from the message card. */
   function table(dealt, played) {
     let group =
-      ellipse(460, 323, 193, 18, "#b9af9e") +
+      ellipse(460, 323, 193, 18, "#c1ae8d") +
       person("Kwame", 334, 311, 216) +
       person("Ines", 463, 312, 216, false, state.step === "returnDeck" ? "out" : state.ending === "bye" ? "wave" : undefined) +
       person("Kofi", 612, 317, 222);
@@ -160,8 +160,8 @@ function openJoinIn(round) {
       rect(341, 248, 30, 75, "#735038") +
       rect(532, 248, 30, 75, "#735038") +
       ellipse(454, 254, 187, 55, "#875637") +
-      ellipse(454, 241, 187, 55, "#d99b5d") +
-      ellipse(454, 239, 172, 45, "#19675e");
+      ellipse(454, 241, 187, 55, "#ee9011") +
+      ellipse(454, 239, 172, 45, "#07685e");
     group +=
       at(365, 219, back, 0.6) + at(440, 219, back, 0.66) + at(578, 243, back, 0.78) + at(571, 238, back, 0.78) + at(463, 251, card, 0.66);
     if (dealt) group += at(334, 251, played ? back : fan, 0.63);
@@ -193,9 +193,9 @@ function openJoinIn(round) {
     if (ending === "kwame" || ending === "break") {
       const windowView =
         rect(119, 20, 468, 236, ink, 14) +
-        rect(128, 29, 450, 218, "#b7dfef") +
-        ellipse(356, 233, 210, 35, "#a3ceaa") +
-        rect(128, 208, 450, 40, "#a3ceaa") +
+        rect(128, 29, 450, 218, "#9de4ff") +
+        ellipse(356, 233, 210, 35, "#8dd59b") +
+        rect(128, 208, 450, 40, "#8dd59b") +
         rect(349, 28, 9, 220, white);
       return (
         room +
@@ -244,9 +244,9 @@ function openJoinIn(round) {
       kofi = hobbyPlay.playerHas("guide-dog") ? 452 : 402;
     /** A sleeve along the path d, dark with color on top. */
     const sleeve = (d, color) =>
-      `<path d="${d}" fill="none" stroke="#16344c" stroke-width="30" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${color}" stroke-width="23" stroke-linecap="round"/>`;
+      `<path d="${d}" fill="none" stroke="#1b2150" stroke-width="30" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${color}" stroke-width="23" stroke-linecap="round"/>`;
     return (
-      sleeve(`M${kofi - 14} 152Q${kofi - 52} ${shoulder - 14} ${x - 30} ${shoulder + 12}`, "#526e8f") +
+      sleeve(`M${kofi - 14} 152Q${kofi - 52} ${shoulder - 14} ${x - 30} ${shoulder + 12}`, "#446e9e") +
       person("Player", x, 340, 268) +
       person("Kofi", kofi, 340, 268) +
       bubble("Yes, please.", 40, 40, 240, x - 24, wheels ? 164 : 112) +

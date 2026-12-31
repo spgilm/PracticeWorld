@@ -5,7 +5,7 @@ function openLostPhone(round) {
   const { person, playerWheels } = hobbyPlay,
     { ink, paper, gold, teal, red, rect, circle, line, words, room, chair, card, says, sheet, text, bigPhone, message, reply } = tripArt,
     onWheels = playerWheels(),
-    blue = "#3f6fa8";
+    blue = "#1d6dc2";
   const star = tripArt.symbol(
     "Star: it marks your phone",
     `<path d="M0-20L6-7 20-6 9 4 13 18 0 10-13 18-9 4-20-6-6-7Z" transform="translate(34 66)" fill="${gold}"/>`
@@ -16,7 +16,7 @@ function openLostPhone(round) {
   /** The same phone from the front, open: a dog in a hat. */
   const opened = (x, y) =>
     rect(x, y, 106, 180, ink, 20) +
-    rect(x + 8, y + 9, 90, 162, "#cfe8df", 13) +
+    rect(x + 8, y + 9, 90, 162, "#beeedd", 13) +
     `<path d="M${x + 24} ${y + 84}q-16 34 2 48l10-34ZM${x + 82} ${y + 84}q16 34-2 48l-10-34Z" fill="#7b5237"/>` +
     `<path d="M${x + 27} ${y + 102}q0-30 26-30t26 30q0 40-26 40t-26-40Z" fill="#c98f5c"/>` +
     circle(x + 43, y + 100, 4, ink) +
@@ -29,15 +29,15 @@ function openLostPhone(round) {
     const d = `M${x - 62} ${y - 26}q-14 26 0 52M${x - 84} ${y - 38}q-20 38 0 76M${x + 62} ${y - 26}q14 26 0 52M${x + 84} ${y - 38}q20 38 0 76`;
     return line(d, ink, 15) + line(d, gold, 7);
   };
-  const home = room("home", "#baa692");
+  const home = room("home", "#c6a37e");
   /** A winter coat on its hook: long sleeves, a collar, buttons and two pockets. */
   const edge = `stroke="${ink}" stroke-width="6" stroke-linejoin="round"`;
   const coat =
     rect(34, 56, 128, 14, "#7b5237", 7) +
     line("M98 66v18", ink, 8) +
-    `<path d="M66 100L36 126 22 236H50L72 150ZM130 100L160 126 174 236H146L124 150Z" fill="#96291f" ${edge}/>` +
+    `<path d="M66 100L36 126 22 236H50L72 150ZM130 100L160 126 174 236H146L124 150Z" fill="#a40200" ${edge}/>` +
     `<path d="M74 92H122L142 116 156 288H40L54 116Z" fill="${red}" ${edge}/>` +
-    `<path d="M74 88L98 122 122 88 134 104 98 144 62 104Z" fill="#96291f" ${edge}/>` +
+    `<path d="M74 88L98 122 122 88 134 104 98 144 62 104Z" fill="#a40200" ${edge}/>` +
     line("M98 146V286M58 222h24M114 222h24", ink, 5) +
     [166, 200, 234, 262].map(y => circle(108, y, 5, gold)).join("");
 
@@ -54,7 +54,7 @@ function openLostPhone(round) {
         rect(568, 122, 106, 50, paper, 5) +
         words(621, 157, "BUS", 31, teal) +
         rect(566, 198, 76, 32, ink, 6) +
-        rect(571, 203, 66, 22, "#8fd0b0", 3) +
+        rect(571, 203, 66, 22, "#66d9a7", 3) +
         line("M572 262l96-14", ink, 12)
       );
     if (step === "look")
@@ -80,7 +80,7 @@ function openLostPhone(round) {
     return home + person("Player", 200, 339, 243, false, "shrug");
   }
   /** Everything behind the desk is cut off by its top, so that nobody floats. */
-  const library = room("library", "#b9a78f");
+  const library = room("library", "#c4a479");
   /** The library desk with `who` behind it, cut off at the desk's top. */
   const desk = who =>
     `<svg width="720" height="226" viewBox="0 0 720 226">${person(who, 566, 346, 243)}</svg>` +
@@ -100,7 +100,7 @@ function openLostPhone(round) {
   }
   const computer =
     rect(322, 44, 372, 224, ink, 16) +
-    rect(334, 56, 348, 200, "#dcebf0", 8) +
+    rect(334, 56, 348, 200, "#c5f0ff", 8) +
     rect(490, 266, 36, 40, ink) +
     rect(430, 302, 156, 16, ink, 8) +
     rect(356, 70, 304, 172, blue, 18) +
@@ -152,9 +152,9 @@ function openLostPhone(round) {
   /** Round 3: Nia's phone is large, because the message is what this is about. */
   function found({ step, ending }) {
     const nia = home + person("Player", 104, onWheels ? 338 : 339, 246, false, ["message", "hurry"].includes(step) ? "think" : undefined);
-    if (step === "message") return nia + bigPhone("Unknown number", "#6d7f8c", message(92, ["We found your phone!", "Send the PIN."]));
+    if (step === "message") return nia + bigPhone("Unknown number", "#5082a4", message(92, ["We found your phone!", "Send the PIN."]));
     if (step === "hurry")
-      return nia + bigPhone("Unknown number", "#6d7f8c", message(84, ["We found it."]) + message(156, ["Hurry!", "Just the PIN."]));
+      return nia + bigPhone("Unknown number", "#5082a4", message(84, ["We found it."]) + message(156, ["Hurry!", "Just the PIN."]));
     if (step === "still") return home + person("Player", 210, 339, 243, false, "shrug") + person("Nia", 330, 339, 243);
     if (step === "library")
       return (
@@ -162,13 +162,13 @@ function openLostPhone(round) {
         bigPhone(
           "Library",
           teal,
-          `<svg x="232" y="84" width="196" height="190" viewBox="0 0 196 190">${rect(0, 0, 196, 190, "#cfe3ea", 16)}${person("Rosa", 98, 424, 400)}</svg>` +
+          `<svg x="232" y="84" width="196" height="190" viewBox="0 0 196 190">${rect(0, 0, 196, 190, "#b0eafd", 16)}${person("Rosa", 98, 424, 400)}</svg>` +
             words(560, 160, "What does", 34) +
             words(560, 204, "it look like?", 34)
         )
       );
     if (ending === "stop")
-      return nia + bigPhone("Phone company", "#4d5f86", reply(92, "I lost my phone.") + message(170, ["We stopped your", "number."]));
+      return nia + bigPhone("Phone company", "#445e97", reply(92, "I lost my phone.") + message(170, ["We stopped your", "number."]));
     return (
       library +
       desk("Rosa") +
@@ -186,7 +186,7 @@ function openLostPhone(round) {
       `<g transform="translate(${x + 36 + i * 62} ${y + 38})">${art}</g>`;
     return (
       rect(x, y, 264, 76, ink, 12) +
-      box(0, rect(-11, -20, 22, 40, ink, 5) + rect(-7, -14, 14, 26, "#cfe8df", 2), at === "phone") +
+      box(0, rect(-11, -20, 22, 40, ink, 5) + rect(-7, -14, 14, 26, "#beeedd", 2), at === "phone") +
       box(1, words(0, 13, "?", 38), at === "phone") +
       box(2, rect(-16, -16, 32, 32, blue, 5), at === "blue") +
       box(3, `<path d="M0-20L6-7 20-6 9 4 13 18 0 10-13 18-9 4-20-6-6-7Z" fill="${gold}" stroke="${ink}" stroke-width="3"/>`, at === "star")
@@ -200,7 +200,7 @@ function openLostPhone(round) {
         person("Dana", 420, 339, 243, false, "wave") +
         person("Player", 280, 339, 243) +
         rect(486, 150, 130, 92, ink, 12) +
-        rect(494, 158, 114, 76, "#cfe8df", 7) +
+        rect(494, 158, 114, 76, "#beeedd", 7) +
         [0, 1, 2, 3, 4, 5]
           .map(i => rect(502 + (i % 3) * 35, 165 + Math.floor(i / 3) * 33, 29, 27, [teal, gold, red, blue, gold, teal][i], 5))
           .join("")
@@ -210,7 +210,7 @@ function openLostPhone(round) {
       [0, 1, 2, 3, 4, 5, 6, 7, 8]
         .map(
           i =>
-            rect(290 + (i % 3) * 54, 130 + Math.floor(i / 3) * 40, 48, 34, ["#d5ebe5", "#fff3cf", "#f3d5d2"][i % 3], 6) +
+            rect(290 + (i % 3) * 54, 130 + Math.floor(i / 3) * 40, 48, 34, ["#c5f0e5", "#fff3cf", "#fed1cc"][i % 3], 6) +
             circle(314 + (i % 3) * 54, 147 + Math.floor(i / 3) * 40, 9, [teal, gold, red][i % 3])
         )
         .join("");
@@ -238,7 +238,7 @@ function openLostPhone(round) {
   /** The front of number 1: somebody else's cake. */
   const cake = (x, y) =>
     rect(x, y, 106, 180, ink, 20) +
-    rect(x + 8, y + 9, 90, 162, "#f3d5d2", 13) +
+    rect(x + 8, y + 9, 90, 162, "#fed1cc", 13) +
     rect(x + 22, y + 92, 62, 42, "#c98f5c", 6) +
     rect(x + 22, y + 84, 62, 16, "#fff", 7) +
     rect(x + 50, y + 58, 7, 26, teal, 3) +
@@ -285,7 +285,7 @@ function openLostPhone(round) {
             rect(356, y, 38, 38, ink, 8) +
             rect(361, y + 5, 28, 28, "#fff", 5) +
             (done ? line(`M365 ${y + 19}l8 9 14-19`, teal, 7) : "") +
-            text(412, y + 30, name, 32, done ? "#5a6b77" : ink)
+            text(412, y + 30, name, 32, done ? "#3d6e8e" : ink)
           );
         })
         .join("")

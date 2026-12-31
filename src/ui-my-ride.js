@@ -6,15 +6,15 @@ function openMyRide(round) {
     { ink, paper, gold, teal, red, rect, circle, line, words, room, card, says, headphones, sheet, sign } = tripArt,
     { mine, other } = myRideTrip,
     onWheels = playerWheels();
-  const blue = "#3f6fa8",
-    dark = "#294d79",
-    glass = "#d5ecf2";
+  const blue = "#1d6dc2",
+    dark = "#3a428d",
+    glass = "#bdf1ff";
   /** The parked car in this street is blue, too. It's gone here, so that every blue thing is a van. */
-  const street = room("street", "#c9c1b6") + rect(0, 262, 132, 46, "#4d5d70") + rect(8, 285, 44, 4, "#ffe9b8");
+  const street = room("street", "#d1c0a8") + rect(0, 262, 132, 46, "#345d8c") + rect(8, 285, 44, 4, "#ffe9b8");
   /** A license plate at x, y, white with dark words. */
   const plate = (x, y, t, size = 31) =>
     rect(x - 78, y - 25, 156, 50, ink, 9) + rect(x - 73, y - 20, 146, 40, "#fff", 6) + words(x, y + 11, t, size);
-  const wheel = x => circle(x, 196, 28, "#1d2833") + circle(x, 196, 13, "#c9d3da");
+  const wheel = x => circle(x, 196, 28, "#1c2052") + circle(x, 196, 13, "#b5d7ee");
 
   /** A van from the side, 340 wide and 230 high. Its plate hangs below the back window, large enough to read. */
   function van(x, y, s, number, { driver, open, id } = {}) {
@@ -29,7 +29,7 @@ function openMyRide(round) {
         : "") +
       line("M212 50H236Q246 50 252 60L280 104H212Z", ink, 4) +
       (open
-        ? rect(110, 42, 92, 148, "#1c2f42", 6) +
+        ? rect(110, 42, 92, 148, "#222759", 6) +
           (onWheels ? "" : rect(122, 104, 58, 16, "#8a5a3c", 6) + rect(118, 116, 62, 34, "#a3704a", 6))
         : rect(118, 50, 76, 52, glass, 8) + line("M110 40V190M202 40V190M178 122h14", ink, 4)) +
       circle(327, 138, 9, gold) +
@@ -49,7 +49,7 @@ function openMyRide(round) {
     words(x + 144, y + 46, mine.driver, 32, teal) +
     `<g transform="translate(${x + 98} ${y + 48}) scale(.27)">${van(0, 0, 1)}</g>` +
     plate(x + 106, y + 132, mine.plate, 32);
-  const ramp = `<path d="M458 296H552L528 350H430Z" fill="#9aa7b0" stroke="${ink}" stroke-width="5" stroke-linejoin="round"/>`;
+  const ramp = `<path d="M458 296H552L528 350H430Z" fill="#83abc5" stroke="${ink}" stroke-width="5" stroke-linejoin="round"/>`;
 
   /** The player at the curb, between the phone and the van. */
   const atVan = person("Player", 274, 339, 236);
@@ -107,20 +107,20 @@ function openMyRide(round) {
       rect(70, 108, 116, 74, glass, 10) +
       rect(236, 108, 116, 74, glass, 10) +
       `<path d="M404 108H458Q484 108 498 128L548 200H404Z" fill="${glass}"/>` +
-      rect(46, 284, 536, 14, "#7c8b95") +
-      (onWheels ? "" : rect(146, 176, 26, 104, "#6b7c88", 10) + rect(150, 256, 110, 28, "#6b7c88", 10)) +
-      rect(388, 176, 26, 104, "#6b7c88", 10) +
-      rect(392, 256, 100, 28, "#6b7c88", 10) +
+      rect(46, 284, 536, 14, "#638fab") +
+      (onWheels ? "" : rect(146, 176, 26, 104, "#4f7f9f", 10) + rect(150, 256, 110, 28, "#4f7f9f", 10)) +
+      rect(388, 176, 26, 104, "#4f7f9f", 10) +
+      rect(392, 256, 100, 28, "#4f7f9f", 10) +
       line("M536 288L548 214", ink, 9) +
       line("M526 214L572 222", ink, 13) +
       person("Player", 214, onWheels ? 300 : 306, 226, true, quiet ? undefined : "ears") +
       (onWheels ? straps : "") +
       person("Riley", 452, 306, 226, true) +
-      (belt || round3(step, ending) ? line("M196 194L234 246", ink, 9) + line("M196 194L234 246", "#5d6f7c", 4) : "") +
-      circle(132, 322, 32, "#1d2833") +
-      circle(132, 322, 14, "#c9d3da") +
-      circle(584, 322, 32, "#1d2833") +
-      circle(584, 322, 14, "#c9d3da") +
+      (belt || round3(step, ending) ? line("M196 194L234 246", ink, 9) + line("M196 194L234 246", "#3f7294", 4) : "") +
+      circle(132, 322, 32, "#1c2052") +
+      circle(132, 322, 14, "#b5d7ee") +
+      circle(584, 322, 32, "#1c2052") +
+      circle(584, 322, 14, "#b5d7ee") +
       (quiet ? "" : music) +
       (phones ? headphones(214, onWheels ? 300 : 306, 226, true) : "")
     );
@@ -141,7 +141,7 @@ function openMyRide(round) {
     const { step, ending } = state;
     if (ending === "out")
       return (
-        room("bank", "#b9a990") +
+        room("bank", "#c3a77a") +
         person("Player", 160, 339, 243, false, "phone") +
         (state.sound === "phones" ? headphones(160, 339, 243) : "") +
         playerSays("I’m at the bank.", 160)
@@ -161,8 +161,8 @@ function openMyRide(round) {
       when + ": pickup at the " + door.toLowerCase() + (street ? ", " + street : "") + ".",
       rect(x, 16, 270, 178, ink, 18) +
         rect(x + 8, 24, 254, 162, today ? paper : "#d9dde0", 12) +
-        words(x + 135, 64, when, 30, today ? teal : "#5d6b75") +
-        words(x + 135, 112, door, 38, today ? ink : "#5d6b75") +
+        words(x + 135, 64, when, 30, today ? teal : "#456e8a") +
+        words(x + 135, 112, door, 38, today ? ink : "#456e8a") +
         (today ? rect(x + 40, 124, 190, 7, gold, 3) : "") +
         (street ? words(x + 135, 162, street, 26) : "")
     );

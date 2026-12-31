@@ -66,7 +66,7 @@ function openLaundryTrip() {
     }
   }
   const person = hobbyPlay.person,
-    ink = "#16344c",
+    ink = "#1b2150",
     gold = "#ffcf58",
     white = "#fffdf5";
   const rect = (x, y, w, h, c, r = 6) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}"/>`;
@@ -76,16 +76,16 @@ function openLaundryTrip() {
     `<text x="${x}" y="${y}" font-size="${s}" font-weight="700" fill="${c}" text-anchor="middle">${t}</text>`;
   const at = (x, y, art, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})">${art}</g>`;
   const room =
-    sceneWithPeople("laundromat", "laundry-room", [], { phase: "day", season: "none" }).innerHTML + rect(0, 358, 720, 78, "#e7e1d6", 0);
+    sceneWithPeople("laundromat", "laundry-room", [], { phase: "day", season: "none" }).innerHTML + rect(0, 358, 720, 78, "#ede0c8", 0);
   const clothes =
-    '<path d="M-30 8Q-29 -20 -13 -9Q0 -37 16 -9Q34 -7 28 12Q3 27 -30 8" fill="#db6748"/><path d="M-29 7Q-14 -8 5 1Q15 -9 29 7Q26 29 0 30Q-22 28 -29 7" fill="#ffc44d"/>';
+    '<path d="M-30 8Q-29 -20 -13 -9Q0 -37 16 -9Q34 -7 28 12Q3 27 -30 8" fill="#ef5326"/><path d="M-29 7Q-14 -8 5 1Q15 -9 29 7Q26 29 0 30Q-22 28 -29 7" fill="#fec452"/>';
   /** The player's own clothes: blue with white stripes, so they can be told apart by shape too, even in gray. */
   const mine =
     '<g data-keep="mine"><!--prop:mine-->' +
-    '<path d="M-30 8Q-29 -20 -13 -9Q0 -37 16 -9Q34 -7 28 12Q3 27 -30 8" fill="#2f6f8f"/><path d="M-29 7Q-14 -8 5 1Q15 -9 29 7Q26 29 0 30Q-22 28 -29 7" fill="#4a8fb0"/>' +
+    '<path d="M-30 8Q-29 -20 -13 -9Q0 -37 16 -9Q34 -7 28 12Q3 27 -30 8" fill="#05709a"/><path d="M-29 7Q-14 -8 5 1Q15 -9 29 7Q26 29 0 30Q-22 28 -29 7" fill="#1592c1"/>' +
     '<path d="M-24 10l14 -14M-10 18l18 -18M6 22l16 -16M-14 -4l10 -10" stroke="white" stroke-width="4" stroke-linecap="round"/></g>';
   const spin =
-    '<path d="M-25 4Q-8 -11 9 2Q20 8 27 1Q23 29 0 28Q-21 28 -25 4" fill="#56b7d1"/><path d="M-21 6A21 21 0 1 1 16 13L6 12M16 13L18 2" stroke="white" fill="none" stroke-width="5" stroke-linecap="round"/>';
+    '<path d="M-25 4Q-8 -11 9 2Q20 8 27 1Q23 29 0 28Q-21 28 -25 4" fill="#05bbde"/><path d="M-21 6A21 21 0 1 1 16 13L6 12M16 13L18 2" stroke="white" fill="none" stroke-width="5" stroke-linecap="round"/>';
   /** Shapes, motion marks and numbers work even when someone cannot tell the colors apart. */
   function machine(status, n, active) {
     const filled = ["full", "mine", "washed"].includes(status),
@@ -104,35 +104,35 @@ function openLaundryTrip() {
       63 + 116 * (n - 1),
       178,
       rect(-53, -58, 106, 109, ink, 11) +
-        rect(-48, -53, 96, 99, active ? gold : "#d7e4ec", 8) +
+        rect(-48, -53, 96, 99, active ? gold : "#c3e8fe", 8) +
         disk(0, 6, 36, ink) +
-        disk(0, 6, 30, stopped ? "#ad2c36" : status === "empty" ? "#bad7dd" : "#2d576d") +
+        disk(0, 6, 30, stopped ? "#ba022a" : status === "empty" ? "#90e0ef" : "#434c83") +
         at(0, 6, inside) +
         text(0, -31, String(n), 25, ink)
     );
   }
   const bottle =
-    rect(-26, -62, 52, 41, "#1a485b") +
-    rect(-47, -38, 94, 116, "#126f77", 18) +
+    rect(-26, -62, 52, 41, "#353d71") +
+    rect(-47, -38, 94, 116, "#047078", 18) +
     rect(-36, -12, 72, 65, white, 12) +
-    '<path fill="#377ebe" d="M0 -4Q-40 46 0 45Q40 46 0 -4"/>';
+    '<path fill="#077dd1" d="M0 -4Q-40 46 0 45Q40 46 0 -4"/>';
   const cap =
-    rect(-45, -26, 90, 64, ink, 12) + rect(-39, -21, 78, 53, "#56afac") + rect(-40, -20, 80, 12, "#e2f2fc") + rect(-24, 5, 48, 7, white);
+    rect(-45, -26, 90, 64, ink, 12) + rect(-39, -21, 78, 53, "#1cb4b1") + rect(-40, -20, 80, 12, "#dff3ff") + rect(-24, 5, 48, 7, white);
   const book =
-    '<path fill="#fff7de" stroke="#234b65" stroke-width="7" d="M0 -36Q-34 -61 -80 -45V41Q-32 26 0 51Q35 26 80 41V-45Q35 -61 0 -36V51"/>' +
-    [-66, 18].map(x => [-22, -1, 20].map(y => rect(x, y, 46, 5, "#56747d")).join("")).join("");
+    '<path fill="#fff7de" stroke="#394177" stroke-width="7" d="M0 -36Q-34 -61 -80 -45V41Q-32 26 0 51Q35 26 80 41V-45Q35 -61 0 -36V51"/>' +
+    [-66, 18].map(x => [-22, -1, 20].map(y => rect(x, y, 46, 5, "#187b92")).join("")).join("");
   const phones =
-    '<path d="M-56 11V-6A56 56 0 0 1 56 -6V11" fill="none" stroke="#17394f" stroke-width="17"/>' +
+    '<path d="M-56 11V-6A56 56 0 0 1 56 -6V11" fill="none" stroke="#292f63" stroke-width="17"/>' +
     [-76, 39].map(x => rect(x, -6, 37, 70, ink, 15) + rect(x + 7, 0, 23, 57, gold, 9)).join("");
   const bankCard =
-    rect(0, 0, 152, 91, ink, 10) + rect(7, 7, 138, 77, "#178680") + rect(7, 21, 138, 16, ink, 0) + rect(21, 51, 32, 19, gold);
+    rect(0, 0, 152, 91, ink, 10) + rect(7, 7, 138, 77, "#048781") + rect(7, 21, 138, 16, ink, 0) + rect(21, 51, 32, 19, gold);
   /** The player's clothes folded: the same blue and stripes as in the basket and the washer. */
   const folded =
     '<g data-keep="mine"><!--prop:mine-->' +
     [0, 1, 2]
       .map(
         i =>
-          rect(-68, -25 + i * 21, 136, 23, ["#2f6f8f", "#4a8fb0", "#2f6f8f"][i], 8) +
+          rect(-68, -25 + i * 21, 136, 23, ["#05709a", "#1592c1", "#05709a"][i], 8) +
           [-48, -24, 0, 24, 48]
             .map(x => `<path d="M${x - 6} ${-6 + i * 21}l12 -14" stroke="white" stroke-width="3.5" stroke-linecap="round"/>`)
             .join("")
@@ -144,7 +144,7 @@ function openLaundryTrip() {
     return at(
       642,
       286,
-      '<path d="M-62 -6L-53 45Q-51 53 -37 53H37Q51 53 53 45L62 -6Z" fill="#e8c18a" stroke="#5a402a" stroke-width="5"/>' +
+      '<path d="M-62 -6L-53 45Q-51 53 -37 53H37Q51 53 53 45L62 -6Z" fill="#fabb5b" stroke="#5a402a" stroke-width="5"/>' +
         at(0, -32, isFolded ? folded : yours ? mine : clothes, isFolded ? 0.82 : 1.8) +
         rect(-68, -12, 136, 17, "#704633") +
         [-40, -20, 0, 20, 40].map(x => rect(x - 5, 13, 10, 26, "#99734b")).join("")
@@ -161,22 +161,22 @@ function openLaundryTrip() {
   const sign = kind =>
     rect(-62, -98, 124, 58, white, 8) +
     (kind === "towels"
-      ? rect(-52, -90, 30, 42, "#d65a7a", 4) + rect(-52, -76, 30, 6, white, 0)
-      : '<path d="M-54 -86l11 -6h11q3 7 9 0h11l11 6-7 10h-6v24h-28v-24h-6Z" fill="#3e8e5a"/>') +
+      ? rect(-52, -90, 30, 42, "#e64476", 4) + rect(-52, -76, 30, 6, white, 0)
+      : '<path d="M-54 -86l11 -6h11q3 7 9 0h11l11 6-7 10h-6v24h-28v-24h-6Z" fill="#02934d"/>') +
     text(16, -60, kind === "towels" ? "Towels" : "Shirts", 22, ink);
   /** A basket with its label. The load that waits keeps its label and stays unwashed. */
   const labeled = (x, kind, full = true) =>
     at(
       x,
       286,
-      '<path d="M-62 -6L-53 45Q-51 53 -37 53H37Q51 53 53 45L62 -6Z" fill="#e8c18a" stroke="#5a402a" stroke-width="5"/>' +
+      '<path d="M-62 -6L-53 45Q-51 53 -37 53H37Q51 53 53 45L62 -6Z" fill="#fabb5b" stroke="#5a402a" stroke-width="5"/>' +
         (full ? at(0, -32, kind === "towels" ? clothes : mine, 1.6) : "") +
         rect(-68, -12, 136, 17, "#704633") +
         sign(kind)
     );
   /** Someone's scarf, left in washer 5 (554). */
-  const scarf = '<path d="M-30 -6Q0 -24 30 -6L26 6Q0 -10 -26 6Z" fill="#c43c6b"/><path d="M14 2L22 26L30 24L24 0" fill="#c43c6b"/>';
-  const lostBox = rect(344, 236, 188, 104, "#7b5a3c", 10) + rect(352, 244, 172, 44, white, 6) + text(438, 274, "Lost &amp; found", 21, ink);
+  const scarf = '<path d="M-30 -6Q0 -24 30 -6L26 6Q0 -10 -26 6Z" fill="#cd2b69"/><path d="M14 2L22 26L30 24L24 0" fill="#cd2b69"/>';
+  const lostBox = rect(344, 236, 188, 104, "#855525", 10) + rect(352, 244, 172, 44, white, 6) + text(438, 274, "Lost &amp; found", 21, ink);
   /** The numbered token the player keeps (551). */
   const token =
     rect(10, 8, 196, 64, ink, 10) +
@@ -186,7 +186,7 @@ function openLaundryTrip() {
     text(130, 50, "Token", 28, ink);
   /** Two dryers, both busy (552). */
   const dryers = [430, 576]
-    .map(x => rect(x, 9, 120, 106, ink, 14) + disk(x + 60, 62, 40, "#2d576d") + at(x + 60, 62, spin) + text(x + 60, 30, "Busy", 18, white))
+    .map(x => rect(x, 9, 120, 106, ink, 14) + disk(x + 60, 62, 40, "#434c83") + at(x + 60, 62, spin) + text(x + 60, 30, "Busy", 18, white))
     .join("");
   /** Round 4: two loads, a scarf, the token, and the dryers. */
   function twoLoads(art) {
@@ -200,7 +200,7 @@ function openLaundryTrip() {
     // The load done today goes in a bag or stays in the dryer. The other basket is still full and labeled.
     return (
       art +
-      (ending === "home" ? at(468, 300, rect(-44, -40, 88, 92, "#5d7d8f", 14) + at(0, 6, load === "towels" ? clothes : mine, 1.2)) : "") +
+      (ending === "home" ? at(468, 300, rect(-44, -40, 88, 92, "#2282ad", 14) + at(0, 6, load === "towels" ? clothes : mine, 1.2)) : "") +
       labeled(634, other)
     );
   }
@@ -239,9 +239,9 @@ function openLaundryTrip() {
       art +=
         rect(481, 9, 116, 106, gold, 14) +
         disk(539, 62, 42, ink) +
-        disk(539, 62, 33, "#c8e4e9") +
+        disk(539, 62, 33, "#a0edfa") +
         at(539, 62, mine, 0.9) +
-        '<path d="M539 305V251M514 274L539 249L564 274" stroke="#16344c" stroke-width="13" stroke-linecap="round" fill="none"/>';
+        '<path d="M539 305V251M514 274L539 249L564 274" stroke="#1b2150" stroke-width="13" stroke-linecap="round" fill="none"/>';
     if (step === "dry" || (!withRay && step === "done")) art += basket(state.folded);
     if (step === "dry") art += at(123, 223, folded);
     if (step === "free") art += basket(false, false);

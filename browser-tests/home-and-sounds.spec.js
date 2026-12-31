@@ -25,13 +25,13 @@ test("try a new look and put it back, see it in the evening and hear it in words
   await press(d,"Put it back"); await expect(said).toContainText("back to how it was"); expect(await spot()).toBe(left);
   await press(d,"Try a new look first"); await press(d,"Sofa on the right"); await press(d,"Keep this look"); await expect(said).toContainText("saved"); expect((await saved()).layout).toBe("right");
   const light=d.getByRole("group",{name:"Light",exact:true}), art=()=>d.locator(".room-picture svg").first().innerHTML();
-  // The evening is a dark blue layer over the room (#16213f). The wall under it keeps its color.
+  // The evening is a dark blue layer over the room (#181b4d). The wall under it keeps its color.
   const wall=await page.evaluate(()=>apartment.colors[apartment.load(localStorage).living.wall][1]);
   await expect(light).toHaveCount(1); await expect(light.getByRole("button",{name:"Daylight",exact:true})).toBeVisible();
   await press(light,"Daylight");
-  const day=await art(); expect(day).not.toContain("#16213f");
+  const day=await art(); expect(day).not.toContain("#181b4d");
   await expect(light.getByRole("button",{name:"Daylight",exact:true})).toHaveAttribute("aria-pressed","true");
-  await press(light,"Evening"); expect(await art()).toContain("#16213f");
+  await press(light,"Evening"); expect(await art()).toContain("#181b4d");
   await expect(light.getByRole("button",{name:"Evening",exact:true})).toHaveAttribute("aria-pressed","true");
   for(const picture of [day,await art()]) expect(picture).toContain(wall);
   expect(await saved()).toEqual({...before,layout:"right"});

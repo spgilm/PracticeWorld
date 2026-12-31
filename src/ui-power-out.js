@@ -11,33 +11,33 @@ function openPowerOut(round) {
   /** Where the player's hand is, so a light or a phone can be drawn in it. */
   const hand = x => [x + 36, onWheels ? 268 : 232];
   /** Night with no power: everything darker, except what comes after. */
-  const dark = `<rect width="720" height="436" fill="#0e162c" opacity=".62"/>`;
+  const dark = `<rect width="720" height="436" fill="#0e0e3f" opacity=".62"/>`;
   /** A flashlight in the hand and its beam. */
   const beam = ([x, y], to = 1) =>
     `<path d="M${x} ${y}L${x + 260 * to} ${y - 90}L${x + 260 * to} ${y + 60}Z" fill="#ffec96" opacity=".42"/>` +
-    rect(x - 8, y - 7, 26, 14, "#5b6670", 4);
+    rect(x - 8, y - 7, 26, 14, "#476885", 4);
   /** A phone held up, with a screen that glows. */
-  const phone = ([x, y], glow = true) => rect(x - 4, y - 44, 30, 52, ink, 6) + rect(x, y - 40, 22, 40, glow ? "#e8f3ff" : "#3d4a5c", 3);
+  const phone = ([x, y], glow = true) => rect(x - 4, y - 44, 30, 52, ink, 6) + rect(x, y - 40, 22, 40, glow ? "#e8f3ff" : "#3b4479", 3);
   /** A big phone screen on the right, to show what's on it. */
   const screen = inside =>
-    rect(470, 34, 200, 266, ink, 26) + rect(482, 54, 176, 226, paper, 12) + rect(548, 40, 44, 6, "#5b6670", 3) + inside;
+    rect(470, 34, 200, 266, ink, 26) + rect(482, 54, 176, 226, paper, 12) + rect(548, 40, 44, 6, "#476885", 3) + inside;
   /** A text from someone, on that screen. */
   const text = (from, msg) =>
     screen(
-      words(570, 82, from, 20) + rect(494, 96, 152, 96, "#dceefc", 14) + words(570, 130, msg[0], 18) + words(570, 158, msg[1] || "", 18)
+      words(570, 82, from, 20) + rect(494, 96, 152, 96, "#d9eeff", 14) + words(570, 130, msg[0], 18) + words(570, 158, msg[1] || "", 18)
     );
   /** A toaster at x, y. */
   const toaster = (x, y) =>
-    rect(x, y, 70, 46, "#c9d1d9", 12) + line(`M${x + 16} ${y + 6}h38M${x + 16} ${y + 16}h38`, ink, 4) + rect(x + 70, y + 16, 10, 8, ink, 2);
+    rect(x, y, 70, 46, "#b9d3ee", 12) + line(`M${x + 16} ${y + 6}h38M${x + 16} ${y + 16}h38`, ink, 4) + rect(x + 70, y + 16, 10, 8, ink, 2);
   /** A TV at x, y, its screen lit when on. */
   const tv = (x, y, on) =>
     rect(x, y, 170, 104, ink, 8) +
-    rect(x + 10, y + 10, 150, 84, on ? "#8fd0e6" : "#28303c", 4) +
+    rect(x + 10, y + 10, 150, 84, on ? "#5fd6fa" : "#23295c", 4) +
     line(`M${x + 85} ${y + 104}v18M${x + 50} ${y + 122}h70`, ink, 6);
   /** A lamp at x, y, glowing when on. */
   const lamp = (x, y, on) =>
     (on ? `<circle cx="${x}" cy="${y + 10}" r="56" fill="#ffec96" opacity=".35"/>` : "") +
-    shape(`M${x - 26} ${y + 24}L${x - 16} ${y - 16}H${x + 16}L${x + 26} ${y + 24}Z`, on ? "#ffe9a8" : "#e7d8b5", 4) +
+    shape(`M${x - 26} ${y + 24}L${x - 16} ${y - 16}H${x + 16}L${x + 26} ${y + 24}Z`, on ? "#fee9aa" : "#f1d79a", 4) +
     line(`M${x} ${y + 24}V${y + 110}M${x - 22} ${y + 110}H${x + 22}`, ink, 6);
   /** A table with cards on it. */
   const cards = (x, y) =>
@@ -51,7 +51,7 @@ function openPowerOut(round) {
   /** A red battery radio at x, y, with its sound waves. */
   const radio = (x, y) =>
     rect(x, y, 120, 70, red, 12) +
-    circle(x + 36, y + 36, 20, "#5b6670") +
+    circle(x + 36, y + 36, 20, "#476885") +
     rect(x + 70, y + 18, 34, 10, paper, 3) +
     line(`M${x + 20} ${y}l20 -36`, ink, 4) +
     line(`M${x + 140} ${y + 10}q14 -16 0 -32M${x + 156} ${y + 18}q24 -26 0 -52`, gold, 5);
@@ -73,7 +73,7 @@ function openPowerOut(round) {
 
   /** Round 1: the lights go out, is it only you, and who to tell. */
   function lightsOut({ step, how, ending }) {
-    const home = room("home", "#baa692");
+    const home = room("home", "#c6a37e");
     if (step === "dark")
       return (
         home +
@@ -93,7 +93,7 @@ function openPowerOut(round) {
         me(110, "out") +
         (how === "app"
           ? phone(hand(110)) +
-            screen(rect(494, 80, 152, 130, "#d4e7c9", 8) + shape("M520 110h96v70h-96Z", "#e57373", 3) + words(570, 236, "Outage", 20))
+            screen(rect(494, 80, 152, 130, "#cbecb8", 8) + shape("M520 110h96v70h-96Z", "#fe5961", 3) + words(570, 236, "Outage", 20))
           : beam(hand(110), neighbor ? 0.7 : 1)) +
         (neighbor ? friend("Omar", 450) + beam([486, 232], -0.7) : "")
       );
@@ -111,11 +111,11 @@ function openPowerOut(round) {
 
   /** Round 2: the fridge, the toaster and the TV, and an evening by flashlight. */
   function inTheDark({ step, ending }) {
-    const kitchen = room("kitchen", "#b8c4a8");
+    const kitchen = room("kitchen", "#b3c896");
     if (step === "fridge") return kitchen + dark + me(200, "think") + beam(hand(200));
     if (step === "plug")
       return (
-        room("home", "#baa692") +
+        room("home", "#c6a37e") +
         tv(440, 110, false) +
         toaster(330, 246) +
         rect(300, 292, 130, 48, "#a3704a", 6) +
@@ -124,34 +124,34 @@ function openPowerOut(round) {
         me(110, "out") +
         beam(hand(110))
       );
-    if (step === "pass") return room("home", "#baa692") + dark + me(200) + beam(hand(200));
+    if (step === "pass") return room("home", "#c6a37e") + dark + me(200) + beam(hand(200));
     if (ending === "cards")
       return (
-        room("home", "#baa692") +
+        room("home", "#c6a37e") +
         dark +
         me(150) +
         friend("Omar", 560) +
         cards(240, 260) +
         `<circle cx="355" cy="210" r="90" fill="#ffec96" opacity=".32"/>`
       );
-    if (ending === "radio") return room("home", "#baa692") + dark + me(170) + radio(380, 250);
+    if (ending === "radio") return room("home", "#c6a37e") + dark + me(170) + radio(380, 250);
     // Bedtime: the flashlight waits on the table by the bed.
     return (
-      room("home", "#baa692") +
+      room("home", "#c6a37e") +
       dark +
       rect(20, 250, 74, 90, "#a3704a", 6) +
-      rect(36, 234, 40, 16, "#5b6670", 4) +
+      rect(36, 234, 40, 16, "#476885", 4) +
       rect(104, 214, 30, 136, "#a3704a", 8) +
       rect(130, 318, 420, 32, "#a3704a", 6) +
       rect(140, 272, 100, 44, paper, 18) +
-      rect(232, 260, 318, 62, "#7c8fb5", 18) +
+      rect(232, 260, 318, 62, "#6f8ecd", 18) +
       me(630)
     );
   }
 
   /** Round 3: a line down on the sidewalk, who to tell, and the power back on. */
   function lineDown({ step, how, ending }) {
-    const street = room("street", "#c9c1b6");
+    const street = room("street", "#d1c0a8");
     const distantLine = `<g transform="translate(228 12) scale(.76)">${fallen()}</g>`;
     if (step === "wire") return street + distantLine + me(100);
     if (step === "tell")
@@ -164,11 +164,11 @@ function openPowerOut(round) {
         friend("Omar", how === "warn" ? 340 : 240) +
         phone(hand(100))
       );
-    if (step === "back") return room("home", "#baa692") + tv(470, 130, false) + lamp(650, 150, true) + me(200, "wave");
-    if (ending === "fridge") return room("kitchen", "#b8c4a8") + me(200, "think") + says("Don’t taste it.", 200, 100);
+    if (step === "back") return room("home", "#c6a37e") + tv(470, 130, false) + lamp(650, 150, true) + me(200, "wave");
+    if (ending === "fridge") return room("kitchen", "#b3c896") + me(200, "think") + says("Don’t taste it.", 200, 100);
     if (ending === "plug")
       return (
-        room("home", "#baa692") +
+        room("home", "#c6a37e") +
         tv(440, 110, true) +
         toaster(330, 246) +
         rect(300, 292, 130, 48, "#a3704a", 6) +
@@ -176,7 +176,7 @@ function openPowerOut(round) {
         me(150)
       );
     return (
-      room("home", "#baa692") + lamp(650, 150, true) + me(110, "out") + phone(hand(110)) + text("Robin", ["Great news!", "Thank you!"])
+      room("home", "#c6a37e") + lamp(650, 150, true) + me(110, "out") + phone(hand(110)) + text("Robin", ["Great news!", "Thank you!"])
     );
   }
 

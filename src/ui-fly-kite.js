@@ -5,7 +5,7 @@ function openFlyKite(round) {
   const { person, playerWheels } = hobbyPlay,
     { ink, paper, gold, teal, red, rect, circle, line, words, room, says } = tripArt,
     onWheels = playerWheels(),
-    green = "#3f9a5a";
+    green = "#109f4d";
   const shape = (d, c, edge = 5) => `<path d="${d}" fill="${c}" stroke="${ink}" stroke-width="${edge}" stroke-linejoin="round"/>`;
   const at = (x, y, art, s = 1, turn = 0) => `<g transform="translate(${x} ${y}) scale(${s}) rotate(${turn})">${art}</g>`;
   const me = (x, doing) => person("Player", x, 339, 243, false, doing),
@@ -28,7 +28,7 @@ function openFlyKite(round) {
     at(x, y, circle(-36, 6, 24, c) + circle(0, -10, 32, c) + circle(36, 4, 24, c) + rect(-60, 4, 122, 28, c, 14), s);
   /** Lines that show the wind. */
   const wind = (y, from = 40) => line(`M${from} ${y}q40 -18 80 0t80 0`, "#ffffffcc", 6);
-  const sky = storm => rect(0, 0, 720, 436, storm ? "#8494a8" : "#bfe3f2");
+  const sky = storm => rect(0, 0, 720, 436, storm ? "#6d95c7" : "#ace7fe");
   /** A row of trees far away, from x 0 to 720. */
   const treeLine = (y, c) =>
     [20, 90, 150, 230, 300, 380, 450, 520, 600, 660, 720].map((x, i) => circle(x, y - (i % 3) * 8, 34, c)).join("");
@@ -38,17 +38,17 @@ function openFlyKite(round) {
     const back =
       sky(storm) +
       (storm
-        ? cloud(130, 70, 1.4, "#5f6878") + cloud(420, 50, 1.6, "#56606f") + cloud(660, 80, 1.2, "#5f6878")
+        ? cloud(130, 70, 1.4, "#5b687f") + cloud(420, 50, 1.6, "#466088") + cloud(660, 80, 1.2, "#5b687f")
         : cloud(110, 64) + cloud(640, 44, 0.8));
     if (spot === "hill")
       return (
         back +
-        rect(0, 236, 720, 200, storm ? "#7a9a6d" : "#9cc58a") +
-        [60, 170, 520, 640].map(x => circle(x, 236, 15, "#4f7f5b") + rect(x - 3, 236, 6, 16, "#6b4a32")).join("") +
-        `<ellipse cx="330" cy="262" rx="60" ry="12" fill="#8ec3d6"/>` +
-        `<path d="M0 300Q360 256 720 300V436H0Z" fill="${storm ? "#5c8350" : "#6fa35c"}"/>`
+        rect(0, 236, 720, 200, storm ? "#6ba054" : "#8acc6b") +
+        [60, 170, 520, 640].map(x => circle(x, 236, 15, "#38844f") + rect(x - 3, 236, 6, 16, "#6b4a32")).join("") +
+        `<ellipse cx="330" cy="262" rx="60" ry="12" fill="#68c8e8"/>` +
+        `<path d="M0 300Q360 256 720 300V436H0Z" fill="${storm ? "#4d883a" : "#55aa2e"}"/>`
       );
-    return back + treeLine(258, storm ? "#3f6a4a" : "#4f7f5b") + rect(0, 262, 720, 174, storm ? "#6f9a5f" : "#86b86f");
+    return back + treeLine(258, storm ? "#296e40" : "#38844f") + rect(0, 262, 720, 174, storm ? "#5ba13d" : "#70c044");
   }
   /** Two power poles on the right, with three wires. */
   const wires =
@@ -60,7 +60,7 @@ function openFlyKite(round) {
     if (step === "spot")
       return (
         park("field") +
-        `<path d="M250 262Q360 150 480 262Z" fill="#6fa35c"/>` +
+        `<path d="M250 262Q360 150 480 262Z" fill="#55aa2e"/>` +
         wires +
         me(100) +
         friend("Nia", 200, "wave") +
@@ -145,30 +145,30 @@ function openFlyKite(round) {
   }
 
   /** Rain over the whole picture. */
-  const rain = [...Array(26)].map((_, i) => line(`M${(i * 53) % 740} ${(i * 37) % 300}l-10 26`, "#e2ecf5", 4)).join("");
+  const rain = [...Array(26)].map((_, i) => line(`M${(i * 53) % 740} ${(i * 37) % 300}l-10 26`, "#daedff", 4)).join("");
   /** The front of the café, about 210 wide from x. */
   const cafe = x =>
     rect(x, 122, 180, 218, "#c8a27a") +
     [0, 1, 2, 3, 4, 5].map(i => rect(x - 6 + i * 32, 112, 32, 30, i % 2 ? paper : red)).join("") +
     words(x + 90, 180, "Café", 30) +
-    rect(x + 16, 200, 70, 70, "#d5ebf2", 6) +
+    rect(x + 16, 200, 70, 70, "#c0f0ff", 6) +
     rect(x + 104, 200, 60, 140, teal, 6) +
     circle(x + 152, 272, 5, gold);
   /** A small car from the side, from x. */
   const car = x =>
     shape(
       `M${x} 300V262Q${x} 244 ${x + 30} 240L${x + 54} 200Q${x + 62} 190 ${x + 78} 190H${x + 150}Q${x + 166} 190 ${x + 176} 204L${x + 198} 240Q${x + 224} 244 ${x + 224} 266V300Z`,
-      "#4d79b5"
+      "#3377cf"
     ) +
-    rect(x + 64, 204, 46, 34, "#d5ebf2", 5) +
-    rect(x + 118, 204, 46, 34, "#d5ebf2", 5) +
+    rect(x + 64, 204, 46, 34, "#c0f0ff", 5) +
+    rect(x + 118, 204, 46, 34, "#c0f0ff", 5) +
     circle(x + 52, 302, 22, ink) +
     circle(x + 172, 302, 22, ink) +
-    circle(x + 52, 302, 9, "#aebcc6") +
-    circle(x + 172, 302, 9, "#aebcc6");
+    circle(x + 52, 302, 9, "#97c0dc") +
+    circle(x + 172, 302, 9, "#97c0dc");
   /** A picnic roof: a roof on posts, open on every side, with a table. */
   const picnic = x =>
-    shape(`M${x} 160L${x + 100} 110L${x + 200} 160Z`, "#9b4a3c") +
+    shape(`M${x} 160L${x + 100} 110L${x + 200} 160Z`, "#af3523") +
     line(`M${x + 18} 160V330M${x + 182} 160V330`, "#7b5237", 10) +
     rect(x + 46, 268, 110, 14, "#a3704a", 4) +
     line(`M${x + 62} 282V318M${x + 140} 282V318`, "#7b5237", 8);
@@ -190,8 +190,8 @@ function openFlyKite(round) {
     if (step === "shelter")
       return (
         sky(true) +
-        cloud(360, 40, 1.8, "#56606f") +
-        rect(0, 330, 720, 106, "#6f9a5f") +
+        cloud(360, 40, 1.8, "#466088") +
+        rect(0, 330, 720, 106, "#5ba13d") +
         cafe(8) +
         car(320) +
         at(550, 46, picnic(0), 0.84) +
@@ -214,11 +214,11 @@ function openFlyKite(round) {
     return (
       sky(true) +
       rain +
-      `<path d="${glass}" fill="#d5ebf2"/>` +
+      `<path d="${glass}" fill="#c0f0ff"/>` +
       person("Player", 250, onWheels ? 321 : 404, 300, false) +
       person("Nia", 470, 404, 300, false) +
       kite(560, 150, { s: 0.4, turn: 60, tail: false }) +
-      `<path d="${body}${glass}" fill="#4d79b5" fill-rule="evenodd" stroke="${ink}" stroke-width="6"/>` +
+      `<path d="${body}${glass}" fill="#3377cf" fill-rule="evenodd" stroke="${ink}" stroke-width="6"/>` +
       line("M356 76V436", ink, 6) +
       line("M194 168l22 -32M206 178l14 -20M394 120l16 -22", "#fff", 5)
     );

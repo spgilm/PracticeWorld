@@ -6,8 +6,8 @@ function openDogWalk(round) {
     { ink, gold, red, rect, circle, line, room, chair, says } = tripArt,
     onWheels = playerWheels(),
     fur = "#c98f5c",
-    cream = "#f4ead8",
-    grass = "#56886f";
+    cream = "#fce9c6",
+    grass = "#3d8d69";
   const shape = (d, fill, edge = 5) => `<path d="${d}" fill="${fill}" stroke="${ink}" stroke-width="${edge}" stroke-linejoin="round"/>`;
   /**
    * Pickle looks to the right, with his collar at 0,0 and his feet at 66. `mood` is "happy", "shy" or "run".
@@ -53,8 +53,8 @@ function openDogWalk(round) {
   /** A squirrel at x, y, with a bushy tail. */
   const squirrel = (x, y) =>
     `<g transform="translate(${x} ${y})">` +
-    shape("M-16 20Q-52 16 -46 -22Q-38 -52 -14 -40Q-28 -22 -12 2Z", "#b5632f") +
-    shape("M-14 24Q-20 -8 4 -14Q0 -36 20 -36Q38 -34 38 -20Q36 -8 22 -8Q26 12 14 24Z", "#d07f45") +
+    shape("M-16 20Q-52 16 -46 -22Q-38 -52 -14 -40Q-28 -22 -12 2Z", "#c05a02") +
+    shape("M-14 24Q-20 -8 4 -14Q0 -36 20 -36Q38 -34 38 -20Q36 -8 22 -8Q26 12 14 24Z", "#e07511") +
     circle(25, -24, 4, ink) +
     "</g>";
   /** A dog treat shaped like a bone, at x, y. */
@@ -68,7 +68,7 @@ function openDogWalk(round) {
   function before({ step, ending }) {
     if (step === "hot")
       return (
-        room("street", "#c9c1b6") +
+        room("street", "#d1c0a8") +
         circle(549, 75, 58, gold) +
         [0, 45, 90, 135, 180, 225, 270, 315].map(a => `<g transform="rotate(${a} 549 75)">${line("M549 6v-18", gold, 10)}</g>`).join("") +
         [420, 480, 540, 600, 660].map(x => line(`M${x} 298q-12 -12 0 -24t0 -24`, red, 7)).join("") +
@@ -79,10 +79,10 @@ function openDogWalk(round) {
     if (ending === "grass")
       return park + me(180) + leash(180, 432, 306) + `<g transform="rotate(180 400 290)">${dog(400, 290, { s: 1.1 })}</g>`;
     if (ending === "evening")
-      return room("street", "#c9c1b6") + rect(0, 0, 720, 436, "rgba(38,40,92,.28)") + leash(220, 396, 286) + me(220) + dog(392, 273);
+      return room("street", "#d1c0a8") + rect(0, 0, 720, 436, "rgba(38,40,92,.28)") + leash(220, 396, 286) + me(220) + dog(392, 273);
     const ray = person("Ray", 590, 316, 246, true, step === "asked" ? "out" : undefined);
     return (
-      room("home", "#baa692") +
+      room("home", "#c6a37e") +
       ray +
       me(150) +
       dog(420, 273, { flip: ending !== "no", mood: "happy" }) +
@@ -146,11 +146,11 @@ function openDogWalk(round) {
     if (step === "back") return park + leash(240, 402, 286) + me(240) + dog(398, 273) + (how === "treat" ? treat(496, 262) : "");
     if (step === "ray" || ["tell", "later"].includes(ending))
       return (
-        room("home", "#baa692") +
+        room("home", "#c6a37e") +
         person("Ray", 590, 316, 246, true, ending === "tell" ? "out" : undefined) +
         me(150) +
-        shape("M452 318H532L520 344H464Z", "#3f6fa8") +
-        `<ellipse cx="492" cy="319" rx="38" ry="7" fill="#aee0ee"/>` +
+        shape("M452 318H532L520 344H464Z", "#1d6dc2") +
+        `<ellipse cx="492" cy="319" rx="38" ry="7" fill="#8be6fe"/>` +
         dog(410, 273) +
         says(ending === "tell" ? "Me, too!" : ending === "later" ? "Thank you!" : "How was it?", 590, 152, 50)
       );

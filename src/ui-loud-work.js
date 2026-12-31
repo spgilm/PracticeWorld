@@ -20,7 +20,7 @@ function openLoudWork(round) {
     rect(34, 138, 122, 86, ink, 14) +
     rect(41, 145, 108, 72, red, 9) +
     circle(74, 181, 25, ink) +
-    circle(74, 181, 17, "#e9d9bd") +
+    circle(74, 181, 17, "#f3d7a5") +
     circle(74, 181, 6, ink) +
     rect(108, 156, 34, 16, paper, 4) +
     circle(116, 197, 8, gold) +
@@ -30,19 +30,19 @@ function openLoudWork(round) {
   const lamp = on =>
     line("M306 0V28M414 0V28", ink, 5) +
     rect(270, 24, 180, 74, ink, 10) +
-    rect(277, 31, 166, 60, "#8fa0ab", 6) +
+    rect(277, 31, 166, 60, "#74a4c2", 6) +
     rect(288, 44, 144, 12, on ? "#fff7c9" : "#dfe8ec", 6) +
     rect(288, 66, 60, 12, on ? "#fff7c9" : "#dfe8ec", 6) +
-    rect(360, 66, 72, 12, "#66757f", 6) +
+    rect(360, 66, 72, 12, "#4c7994", 6) +
     (on ? line("M252 50l-20 -8M252 74l-20 8M468 50l20 -8M468 74l20 8", gold, 8) : "");
   /** A machine; `on` draws it running. */
   const machine = on =>
     rect(512, 246, 196, 84, ink, 10) +
-    rect(519, 253, 182, 70, "#7d8f9c", 6) +
-    rect(500, 230, 214, 22, "#26303c", 10) +
-    [522, 562, 602, 642, 682].map(x => circle(x, 241, 7, "#c9d3da")).join("") +
+    rect(519, 253, 182, 70, "#6193b5", 6) +
+    rect(500, 230, 214, 22, "#23295b", 10) +
+    [522, 562, 602, 642, 682].map(x => circle(x, 241, 7, "#b5d7ee")).join("") +
     rect(556, 150, 104, 82, ink, 10) +
-    rect(564, 158, 88, 48, "#aee6dd", 6) +
+    rect(564, 158, 88, 48, "#8aeee0", 6) +
     line("M580 172v20M590 172v20M600 172v20M612 172v20M622 172v20M636 172v20", ink, 5) +
     circle(608, 219, 6, on ? red : "#dfe8ec") +
     rect(676, 196, 32, 36, "#c98f5c", 3) +
@@ -75,15 +75,15 @@ function openLoudWork(round) {
   const corner =
     room("warehouse", floorColor) +
     rect(180, 62, 24, 270, ink, 8) +
-    rect(186, 68, 12, 258, "#8ec3c0", 5) +
+    rect(186, 68, 12, 258, "#69cac6", 5) +
     rect(204, 30, 300, 222, ink, 10) +
-    rect(212, 38, 284, 206, "#bfe0dc", 6) +
+    rect(212, 38, 284, 206, "#a8e6df", 6) +
     rect(504, 62, 24, 270, ink, 8) +
-    rect(510, 68, 12, 258, "#8ec3c0", 5) +
+    rect(510, 68, 12, 258, "#69cac6", 5) +
     rect(410, 200, 84, 60, "#c98f5c", 4) +
-    rect(442, 200, 16, 20, "#f4dfb8") +
+    rect(442, 200, 16, 20, "#ffdd9d") +
     rect(394, 256, 110, 14, "#5f3d28", 5);
-  const breakRoom = room("breakroom", "#cfc9bb");
+  const breakRoom = room("breakroom", "#d5c8ac");
   const resting = doing => (onWheels ? "" : chair(420)) + person("Player", 420, onWheels ? 339 : 322, 240, true, doing);
   /** Round 2: each idea as it really is after a week, with what it doesn't solve. */
   function trying({ step, idea, kept, ending }) {
@@ -110,7 +110,7 @@ function openLoudWork(round) {
   function pause({ step, how, amount, ending }) {
     if (step === "now") return work() + me("ears");
     if (ending === "back") return work(false) + me("box");
-    if (ending === "home") return room("home", "#baa692") + person("Player", 520, onWheels ? 337 : 316, 243, true);
+    if (ending === "home") return room("home", "#c6a37e") + person("Player", 520, onWheels ? 337 : 316, 243, true);
     return (
       breakRoom +
       resting(amount === "water" ? "cup" : undefined) +

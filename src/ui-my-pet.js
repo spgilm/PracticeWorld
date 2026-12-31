@@ -27,14 +27,14 @@ function openMyPet() {
         (room.away
           ? '<rect data-pet-tool="pet" x="562" y="134" width="144" height="146" fill="transparent"/>'
           : '<rect data-pet-tool="pet" x="378" y="124" width="176" height="184" fill="transparent"/>') +
-        '<g data-pet-tool="brush"><rect x="36" y="245" width="132" height="100" rx="18" fill="#fff6df" stroke="#213951" stroke-width="3"/><path d="M64 310L125 266" stroke="#9a5736" stroke-width="16" stroke-linecap="round"/><rect x="95" y="258" width="50" height="27" rx="8" fill="#c78f61" stroke="#213951" stroke-width="3"/><path d="M102 285v13m12-13v13m12-13v13m12-13v13" stroke="#213951" stroke-width="4"/></g>' +
-        '<g data-pet-tool="play"><rect x="178" y="245" width="132" height="100" rx="18" fill="#fff6df" stroke="#213951" stroke-width="3"/><circle cx="244" cy="295" r="34" fill="#d64c3e" stroke="#213951" stroke-width="3"/><path d="M220 271Q258 295 220 319M268 271Q230 295 268 319" fill="none" stroke="#fff" stroke-width="6"/></g>';
+        '<g data-pet-tool="brush"><rect x="36" y="245" width="132" height="100" rx="18" fill="#fff6df" stroke="#1b2150" stroke-width="3"/><path d="M64 310L125 266" stroke="#ac4906" stroke-width="16" stroke-linecap="round"/><rect x="95" y="258" width="50" height="27" rx="8" fill="#c78f61" stroke="#1b2150" stroke-width="3"/><path d="M102 285v13m12-13v13m12-13v13m12-13v13" stroke="#1b2150" stroke-width="4"/></g>' +
+        '<g data-pet-tool="play"><rect x="178" y="245" width="132" height="100" rx="18" fill="#fff6df" stroke="#1b2150" stroke-width="3"/><circle cx="244" cy="295" r="34" fill="#e03e31" stroke="#1b2150" stroke-width="3"/><path d="M220 271Q258 295 220 319M268 271Q230 295 268 319" fill="none" stroke="#fff" stroke-width="6"/></g>';
       svg.append(tools);
       // The bed goes behind the pet and the ball, so a resting pet lies in it.
       const bed = document.createElementNS("http://www.w3.org/2000/svg", "g");
       bed.dataset.petTool = "rest";
       bed.innerHTML =
-        '<rect x="540" y="282" width="168" height="72" fill="transparent"/><ellipse cx="624" cy="320" rx="80" ry="27" fill="#6a62a6" stroke="#213951" stroke-width="4"/><ellipse cx="624" cy="312" rx="66" ry="17" fill="#cdbbe0"/>';
+        '<rect x="540" y="282" width="168" height="72" fill="transparent"/><ellipse cx="624" cy="320" rx="80" ry="27" fill="#6a5abf" stroke="#1b2150" stroke-width="4"/><ellipse cx="624" cy="312" rx="66" ry="17" fill="#d3b4f2"/>';
       svg.querySelector(".scene-people").before(bed);
     }
     /** Tapping the picture: a tool is used, the pet is petted, or a pet is chosen. */

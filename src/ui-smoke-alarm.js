@@ -31,10 +31,10 @@ function openSmokeAlarm(round) {
     began = false;
   const tap = (id, name, tag, x, w, y = 128) => ({ id, name, tag, x, w, y, h: 428 - y, ty: 388 });
   const person = hobbyPlay.person,
-    ink = "#16344c",
+    ink = "#1b2150",
     white = "#fffef7",
-    gold = "#ffd060",
-    teal = "#13685f";
+    gold = "#ffd061",
+    teal = "#08695f";
   const rect = (x, y, w, h, c, r = 6) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}"/>`;
   /** Bold centered words at x, y. */
   const text = (x, y, t, s = 32, c = ink) =>
@@ -82,9 +82,9 @@ function openSmokeAlarm(round) {
   /** A place with nobody in it, and a floor of color `color`. */
   const room = (kind, color) =>
     sceneWithPeople(kind, "alarm-" + kind, [], { phase: "day", season: "none" }).innerHTML + rect(0, 358, 720, 78, color, 0);
-  const kitchen = room("kitchen", "#d9cdb8"),
-    home = room("home", "#bda791"),
-    street = room("street", "#bcb5a2");
+  const kitchen = room("kitchen", "#e2cca4"),
+    home = room("home", "#caa37c"),
+    street = room("street", "#c2b590");
   const ellipse = (cx, cy, rx, ry, fill) => `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${fill}"/>`;
   const card = (x, y, w, label) => rect(x, y, w, 63, ink, 12) + text(x + w / 2, y + 44, label, 34, white);
   /** One small line for a chirp. Three pairs of lines for a full alarm. */
@@ -93,7 +93,7 @@ function openSmokeAlarm(round) {
     // Sound lines on both sides of the alarm, one more for each time it beeps.
     for (let i = 0; i < repeat; i++) {
       const dx = 68 + 16 * i;
-      lines += `<path d="M${dx} -19q18 20 0 40 M-${dx} -19q-18 20 0 40" stroke="#91372f" fill="none" stroke-linecap="round" stroke-width="9"/>`;
+      lines += `<path d="M${dx} -19q18 20 0 40 M-${dx} -19q-18 20 0 40" stroke="#a61112" fill="none" stroke-linecap="round" stroke-width="9"/>`;
     }
     return at(
       x,
@@ -102,50 +102,50 @@ function openSmokeAlarm(round) {
         ellipse(0, -11, 61, 25, ink) +
         rect(-61, -12, 122, 24, ink, 0) +
         ellipse(0, 11, 61, 27, ink) +
-        rect(-54, -9, 108, 23, "#c7d9de", 0) +
-        ellipse(0, -9, 54, 19, "#e0edf4") +
+        rect(-54, -9, 108, 23, "#a9e0ee", 0) +
+        ellipse(0, -9, 54, 19, "#d3f0ff") +
         ellipse(0, 12, 54, 19, white) +
         rect(-36, 5, 38, 6, ink) +
         rect(-36, 15, 38, 6, ink) +
-        ellipse(24, 12, 8, 7, repeat ? "#be3b29" : teal)
+        ellipse(24, 12, 8, 7, repeat ? "#c92712" : teal)
     );
   }
   const exit =
     rect(556, 81, 155, 265, ink, 6) +
-    rect(566, 91, 135, 255, "#caf1f6", 2) +
-    rect(566, 236, 135, 110, "#84bd85", 0) +
-    rect(565, 203, 137, 23, "#537965", 0) +
+    rect(566, 91, 135, 255, "#b3f6ff", 2) +
+    rect(566, 236, 135, 110, "#66c56b", 0) +
+    rect(565, 203, 137, 23, "#427d60", 0) +
     rect(566, 92, 135, 68, teal) +
     text(633, 139, "Exit", 37, white) +
     '<path d="M567 108L599 135V327L567 346Z" fill="#995f3f"/>' +
     ellipse(589, 234, 7, 7, gold);
   // A plate of toast in the foreground. Keep the ceiling alarm separate from the food.
   const stove =
-    rect(374, 90, 135, 30, "#f1e7d3", 0) +
-    rect(374, 120, 135, 86, "#dfe9e4", 0) +
-    rect(375, 166, 132, 3, "#c9d8d1", 0) +
+    rect(374, 90, 135, 30, "#f9e6c0", 0) +
+    rect(374, 120, 135, 86, "#d5ede1", 0) +
+    rect(375, 166, 132, 3, "#bdddce", 0) +
     rect(389, 202, 34, 5, ink) +
     rect(442, 202, 34, 5, ink);
   const burnt =
     stove +
     ellipse(420, 285, 110, 41, ink) +
     ellipse(420, 284, 104, 36, white) +
-    ellipse(420, 288, 84, 23, "#aacad1") +
-    '<path d="M355 268V198Q327 151 403 146Q490 135 477 190L486 252Q485 276 465 276L375 290Q354 287 355 268Z" fill="#a56131" stroke="#5d351f" stroke-width="7"/>' +
-    '<path d="M366 257V194Q352 162 403 158Q469 151 466 188L474 253Q452 270 370 273Z" fill="#442a24"/>' +
+    ellipse(420, 288, 84, 23, "#7cd3e5") +
+    '<path d="M355 268V198Q327 151 403 146Q490 135 477 190L486 252Q485 276 465 276L375 290Q354 287 355 268Z" fill="#b15906" stroke="#5d351f" stroke-width="7"/>' +
+    '<path d="M366 257V194Q352 162 403 158Q469 151 466 188L474 253Q452 270 370 273Z" fill="#4b261d"/>' +
     ellipse(392, 191, 10, 7, "#805038") +
     ellipse(435, 244, 8, 6, "#805038");
   const bag =
-    '<path d="M-33 -33V-61Q0 -99 33 -61V-33" fill="none" stroke="#422622" stroke-width="13"/>' +
-    rect(-67, -51, 134, 116, "#712f2a", 22) +
-    rect(-59, -44, 118, 102, "#b35237", 14) +
-    rect(-43, -4, 86, 47, "#ffb761", 12) +
-    rect(-34, 7, 68, 6, "#723b2f");
+    '<path d="M-33 -33V-61Q0 -99 33 -61V-33" fill="none" stroke="#49211c" stroke-width="13"/>' +
+    rect(-67, -51, 134, 116, "#811b19", 22) +
+    rect(-59, -44, 118, 102, "#c83b06", 14) +
+    rect(-43, -4, 86, 47, "#fdb866", 12) +
+    rect(-34, 7, 68, 6, "#802f1e");
   const low =
     rect(-40, -79, 80, 158, ink, 10) +
     rect(-20, -89, 40, 12, ink, 3) +
     rect(-32, -71, 64, 142, white, 6) +
-    rect(-27, 44, 54, 22, "#be3b29", 3);
+    rect(-27, 44, 54, 22, "#c92712", 3);
   const player = person("Player", 81, 340, 253),
     covering = person("Player", 81, 340, 253, false, "ears");
   const neighbor = person("Nia", 351, 340, 249);
@@ -156,13 +156,13 @@ function openSmokeAlarm(round) {
     const sign =
       rect(218, 70, 12, 271, ink) + rect(92, 11, 264, 74, ink, 12) + rect(99, 18, 250, 60, teal, 8) + text(224, 61, "Meet here", 39, white);
     const front =
-      '<path d="M462 150L592 78L724 150V341H480V150Z" fill="#cdb594" stroke="#16344c" stroke-width="7" stroke-linejoin="round"/><path d="M452 156L592 76L736 158" fill="none" stroke="#7a4a35" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '<path d="M462 150L592 78L724 150V341H480V150Z" fill="#dab278" stroke="#1b2150" stroke-width="7" stroke-linejoin="round"/><path d="M452 156L592 76L736 158" fill="none" stroke="#7a4a35" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>' +
       rect(543, 186, 98, 155, ink) +
       rect(551, 194, 82, 147, "#995f3f", 3) +
       ellipse(618, 270, 6, 6, gold) +
       rect(660, 196, 48, 56, ink) +
-      rect(666, 202, 36, 44, "#8d969e", 2) +
-      '<path d="M545 188Q520 150 556 128Q542 96 580 88Q588 52 628 66Q668 50 672 92Q704 108 684 140Q692 176 652 176Q620 196 594 178Q566 198 545 188Z" fill="#747d86" opacity=".9"/><path d="M572 158Q592 134 580 112M622 154Q642 128 628 98" fill="none" stroke="#a9b1b8" stroke-width="8" stroke-linecap="round"/>';
+      rect(666, 202, 36, 44, "#7b99b2", 2) +
+      '<path d="M545 188Q520 150 556 128Q542 96 580 88Q588 52 628 66Q668 50 672 92Q704 108 684 140Q692 176 652 176Q620 196 594 178Q566 198 545 188Z" fill="#637f9a" opacity=".9"/><path d="M572 158Q592 134 580 112M622 154Q642 128 628 98" fill="none" stroke="#98b4cb" stroke-width="8" stroke-linecap="round"/>';
     return (
       street +
       front +
@@ -180,11 +180,11 @@ function openSmokeAlarm(round) {
     if (round === 0) {
       const clear = ending === "clear";
       const air = clear
-        ? '<path d="M186 41H278Q311 42 293 19M176 67H306Q330 66 318 91M210 91H269" fill="none" stroke="#0b5b71" stroke-width="10" stroke-linecap="round"/>'
+        ? '<path d="M186 41H278Q311 42 293 19M176 67H306Q330 66 318 91M210 91H269" fill="none" stroke="#005b72" stroke-width="10" stroke-linecap="round"/>'
         : '<path d="M387 136Q350 119 374 100M419 133Q385 115 411 94" fill="none" stroke="#555859" stroke-width="8"/>';
       return (
         kitchen +
-        rect(15, 136, 135, 70, "#dfe9e4", 0) +
+        rect(15, 136, 135, 70, "#d5ede1", 0) +
         burnt +
         exit +
         air +
@@ -196,9 +196,9 @@ function openSmokeAlarm(round) {
     if (round === 1)
       return (
         kitchen +
-        rect(15, 136, 135, 70, "#dfe9e4", 0) +
+        rect(15, 136, 135, 70, "#d5ede1", 0) +
         stove +
-        '<path d="M0 0H720V62Q633 99 574 69Q503 112 418 84Q305 164 190 87Q96 127 0 87Z" fill="#747d86"/>' +
+        '<path d="M0 0H720V62Q633 99 574 69Q503 112 418 84Q305 164 190 87Q96 127 0 87Z" fill="#637f9a"/>' +
         exit +
         alarm(481, 3) +
         person("Player", 124, 340, 248) +

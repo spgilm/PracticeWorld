@@ -5,21 +5,21 @@ function openShouldAnswer(round) {
   const { person, bubble, playerWheels } = hobbyPlay,
     { ink, teal, red, rect, circle, line, words, room, text, bigPhone: phone, message: got, reply: sent } = tripArt,
     onWheels = playerWheels();
-  const home = room("home", "#baa692"),
+  const home = room("home", "#c6a37e"),
     me = doing => person("Player", 104, onWheels ? 338 : 339, 246, false, doing);
   /** A link is blue and underlined, as on a real phone. */
-  const link = y => text(256, y, "parcel-pay.example", 28, "#1d5fa8") + line(`M256 ${y + 8}h272`, "#1d5fa8", 4);
+  const link = y => text(256, y, "parcel-pay.example", 28, "#065eb2") + line(`M256 ${y + 8}h272`, "#065eb2", 4);
 
   /** The parcel round: a text from an unknown number about a parcel, and the page it links to that asks for a card number. */
   function parcel({ step, how, ending }) {
     if (step === "page")
       return phone(
         "parcel-pay.example",
-        "#6d7f8c",
+        "#5082a4",
         words(458, 112, "Pay $1.99 now!", 34, red) +
           rect(262, 132, 392, 56, ink, 10) +
           rect(266, 136, 384, 48, "#fff", 8) +
-          text(280, 170, "Card number", 28, "#5a6b77") +
+          text(280, 170, "Card number", 28, "#3d6e8e") +
           rect(338, 208, 240, 58, red, 14) +
           words(458, 247, "Pay", 32, "#fff")
       );
@@ -27,7 +27,7 @@ function openShouldAnswer(round) {
       return phone(
         "My shop",
         teal,
-        circle(458, 144, 44, "#d5ebe5") +
+        circle(458, 144, 44, "#c5f0e5") +
           `<path d="M434 128l24-12 24 12v30l-24 12-24-12Z" fill="#c98f5c" stroke="${ink}" stroke-width="5" stroke-linejoin="round"/>` +
           line("M434 128l24 12 24-12M458 140v30", ink, 5) +
           words(458, 238, "0 parcels", 38)
@@ -35,10 +35,10 @@ function openShouldAnswer(round) {
     if (ending)
       return phone(
         ending === "report" ? "7726" : "Messages",
-        "#4d5f86",
-        ending === "report" ? sent(92, "Your parcel is…") + got(176, ["Thank you!"]) : words(458, 176, "No messages", 34, "#5a6b77")
+        "#445e97",
+        ending === "report" ? sent(92, "Your parcel is…") + got(176, ["Thank you!"]) : words(458, 176, "No messages", 34, "#3d6e8e")
       );
-    return phone("Unknown number", "#6d7f8c", got(90, ["Your parcel is waiting.", "Pay $1.99 today:", ""]) + link(203));
+    return phone("Unknown number", "#5082a4", got(90, ["Your parcel is waiting.", "Pay $1.99 today:", ""]) + link(203));
   }
   /** The code round: a sign-in code arrives, a message asks for it, and Nia says not to share it. */
   function code({ step, ending }) {
@@ -46,16 +46,16 @@ function openShouldAnswer(round) {
       return (
         phone(
           "Kwame",
-          "#c27a2c",
-          `<svg x="232" y="84" width="196" height="190" viewBox="0 0 196 190">${rect(0, 0, 196, 190, "#cfe3ea", 16)}${person("Kwame", 98, 424, 400)}</svg>`
+          "#c77711",
+          `<svg x="232" y="84" width="196" height="190" viewBox="0 0 196 190">${rect(0, 0, 196, 190, "#b0eafd", 16)}${person("Kwame", 98, 424, 400)}</svg>`
         ) + bubble(ending ? "Thanks!" : "Not me!", 440, 118, 212, 400, 152)
       );
-    if (ending === "warn") return phone("Nia", "#9a6a10", sent(92, "Don’t send a code!") + got(170, ["Thank you!", "I almost did."]));
-    if (ending === "quiet") return phone("", "#22313d", rect(218, 20, 480, 264, "#22313d", 20) + words(458, 172, "3:15", 72, "#dfe8ec"));
+    if (ending === "warn") return phone("Nia", "#9c6900", sent(92, "Don’t send a code!") + got(170, ["Thank you!", "I almost did."]));
+    if (ending === "quiet") return phone("", "#23295b", rect(218, 20, 480, 264, "#23295b", 20) + words(458, 172, "3:15", 72, "#dfe8ec"));
     const key = got(78, ["Code: 4028", "Don’t share it."], "#fff3cf");
     return phone(
       step === "please" ? "Kwame?" : "2 messages",
-      "#4d5f86",
+      "#445e97",
       step === "please"
         ? got(84, ["Send the code?"]) + got(154, ["Please!! It’s urgent!", "I’m your friend."])
         : key + got(180, ["Kwame: Send me", "the code?"])
@@ -64,26 +64,26 @@ function openShouldAnswer(round) {
   /** The picnic, as it looks in Nia's picture. In the other one, everybody waves. */
   const picture = (x, y, s, other) =>
     rect(x - 5, y - 5, 340 * s + 10, 200 * s + 10, ink, 10) +
-    `<svg x="${x}" y="${y}" width="${340 * s}" height="${200 * s}" viewBox="190 90 340 200">${room("park", "#8fbf7f")}` +
+    `<svg x="${x}" y="${y}" width="${340 * s}" height="${200 * s}" viewBox="190 90 340 200">${room("park", "#79c75d")}` +
     person("Player", 310, onWheels ? 318 : 352, 260, false, other ? "wave" : "shrug") +
     person("Nia", 430, 352, 250, false, other ? "wave" : "up") +
     "</svg>";
   /** The photo round: a photo about to be posted, who sees it, and asking Nia to take one down. */
   function photo({ step, other, who, ending }) {
     const shown = picture(236, 84, 0.93, other);
-    if (step === "photo") return phone("Nia", "#9a6a10", shown + words(628, 160, "Post", 34) + words(628, 200, "it?", 34));
-    if (step === "who") return phone("Nia", "#9a6a10", shown + words(626, 160, "Who", 34) + words(626, 200, "sees it?", 30));
+    if (step === "photo") return phone("Nia", "#9c6900", shown + words(628, 160, "Post", 34) + words(628, 200, "it?", 34));
+    if (step === "who") return phone("Nia", "#9c6900", shown + words(626, 160, "Who", 34) + words(626, 200, "sees it?", 30));
     if (step === "later" || ending === "leave")
       return phone(
         who === "all" ? "Everyone" : "Friends",
-        "#4d5f86",
+        "#445e97",
         shown +
           heart(628, 128, who === "all" ? 312 : 6) +
           (who === "all" && !ending ? rect(572, 206, 112, 52, "#fff", 14) + words(628, 242, "Ugh.", 30, red) : "")
       );
     return phone(
       "Nia",
-      "#9a6a10",
+      "#9c6900",
       sent(92, ending === "down" ? "Take it down?" : "No, please.") +
         got(172, [ending === "down" ? "Done! Thanks for" : "OK! I won’t.", ...(ending === "down" ? ["telling me."] : [])])
     );
@@ -98,7 +98,7 @@ function openShouldAnswer(round) {
     const w = alone ? 170 : 340;
     return (
       rect(x - 5, y - 5, w * s + 10, 200 * s + 10, ink, 10) +
-      `<svg x="${x}" y="${y}" width="${w * s}" height="${200 * s}" viewBox="${alone ? 225 : 190} 90 ${w} 200">${room("park", "#8fbf7f")}` +
+      `<svg x="${x}" y="${y}" width="${w * s}" height="${200 * s}" viewBox="${alone ? 225 : 190} 90 ${w} 200">${room("park", "#79c75d")}` +
       person("Nia", 310, 352, 250, false, "wave") +
       (alone ? "" : person("Kwame", 430, 352, 256)) +
       "</svg>"
@@ -106,13 +106,13 @@ function openShouldAnswer(round) {
   };
   /** Round 4: the picture, the two answers, and what is left when Kwame isn't in it. */
   function twoFriends({ step, ending }) {
-    if (step === "answers") return phone("2 messages", "#4d5f86", got(88, ["Nia: Yes!"]) + got(166, ["Kwame: No, please.", "Not me."]));
-    if (ending === "show") return phone("Kwame", "#c27a2c", sent(92, "Is this one OK?") + got(170, ["That’s fine.", "Thanks for asking!"]));
+    if (step === "answers") return phone("2 messages", "#445e97", got(88, ["Nia: Yes!"]) + got(166, ["Kwame: No, please.", "Not me."]));
+    if (ending === "show") return phone("Kwame", "#c77711", sent(92, "Is this one OK?") + got(170, ["That’s fine.", "Thanks for asking!"]));
     if (step === "cut" || ending === "nia")
-      return phone("My picture", "#4d5f86", friends(300, 84, 0.93, true) + (ending ? heart(590, 150, 4) : ""));
+      return phone("My picture", "#445e97", friends(300, 84, 0.93, true) + (ending ? heart(590, 150, 4) : ""));
     return phone(
       "My picture",
-      "#4d5f86",
+      "#445e97",
       friends(236, 84, 0.93) + (ending ? lock(628, 150) : words(628, 160, "Post", 34) + words(628, 200, "it?", 34))
     );
   }
@@ -127,14 +127,14 @@ function openShouldAnswer(round) {
     words(x, y + 98, note, 26);
   /** Round 5: a post, and an eye that says how many people can see it now. */
   function audience({ step, ending }) {
-    if (ending === "gone") return phone("The group", "#4d5f86", words(458, 176, "No picture", 36, "#5a6b77"));
-    if (ending === "write") return phone("The group", "#4d5f86", sent(92, "Please don’t keep it.") + got(172, ["Mei: Sure!"]));
+    if (ending === "gone") return phone("The group", "#445e97", words(458, 176, "No picture", 36, "#3d6e8e"));
+    if (ending === "write") return phone("The group", "#445e97", sent(92, "Please don’t keep it.") + got(172, ["Mei: Sure!"]));
     const shown =
       rect(231, 79, 326, 196, ink, 10) +
-      `<svg x="236" y="84" width="316" height="186" viewBox="0 60 510 300">${room("home", "#baa692")}</svg>`;
-    if (step === "nine") return phone("Seen before", "#6d7f8c", shown + eye(628, 130, "9", "saw it"));
+      `<svg x="236" y="84" width="316" height="186" viewBox="0 60 510 300">${room("home", "#c6a37e")}</svg>`;
+    if (step === "nine") return phone("Seen before", "#5082a4", shown + eye(628, 130, "9", "saw it"));
     const all = step === "posted" || ending === "same";
-    return phone(all ? "The group" : "Three friends", "#4d5f86", shown + eye(628, 130, all ? "24" : "3", "see it"));
+    return phone(all ? "The group" : "Three friends", "#445e97", shown + eye(628, 130, all ? "24" : "3", "see it"));
   }
 
   hobbyPlay.conversation({

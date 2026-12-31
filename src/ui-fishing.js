@@ -2,7 +2,7 @@
 const fishingGame = (() => {
   "use strict";
   const R = hobbyRules,
-    ink = "#1f2d44";
+    ink = "#212659";
   /** How many fish are in the bucket on the dock, until the page is opened again. */
   let bucket = 0;
   /** The sides of each kind of fish. All of them look left, from 12 to 186. `low` and `high` are the edges of the body. */
@@ -37,13 +37,13 @@ const fishingGame = (() => {
    */
   function art(id, met = true) {
     if (id === "boot")
-      return `<path d="M70 14H124V66Q168 70 174 92V104H70Z" fill="${met ? "#6d4b34" : "#b9c7d4"}" stroke="${met ? "#4a2d20" : "#a5b5c4"}" stroke-width="4" stroke-linejoin="round"/>${met ? '<path d="M66 104H178V112H66Z" fill="#2b2430"/><path d="M80 30H112M80 46H112M82 62H112" stroke="#d9c39a" stroke-width="4" stroke-linecap="round"/><path d="M138 84Q150 60 142 40M150 86Q168 66 158 50" stroke="#5f9f6b" stroke-width="5" fill="none" stroke-linecap="round"/>' : ""}`;
+      return `<path d="M70 14H124V66Q168 70 174 92V104H70Z" fill="${met ? "#774622" : "#a3caee"}" stroke="${met ? "#522814" : "#8db8df"}" stroke-width="4" stroke-linejoin="round"/>${met ? '<path d="M66 104H178V112H66Z" fill="#2d2234"/><path d="M80 30H112M80 46H112M82 62H112" stroke="#e5c079" stroke-width="4" stroke-linecap="round"/><path d="M138 84Q150 60 142 40M150 86Q168 66 158 50" stroke="#32a754" stroke-width="5" fill="none" stroke-linecap="round"/>' : ""}`;
     const look = R.fish[id][3],
       b = bodies[look.shape],
       whole = "M12 60" + b.high + b.low + "Z",
       tail = "M178 58L212 28Q202 58 212 90Z",
       [ex, ey] = eyeAt[look.shape];
-    if (!met) return `<path d="${tail}${b.fin}${b.under}${whole}" fill="#b9c7d4"/>`;
+    if (!met) return `<path d="${tail}${b.fin}${b.under}${whole}" fill="#a3caee"/>`;
     const clip = "fish-" + id,
       marks = [];
     if (look.bars)
@@ -108,7 +108,7 @@ const fishingGame = (() => {
       const id = R.bite(spot[0], kept().fish, dark()),
         here = at,
         swim = document.createElementNS("http://www.w3.org/2000/svg", "g");
-      swim.innerHTML = `<path d="M0 0Q14 -12 32 -3L46 -12V12L32 3Q14 12 0 0Z" fill="#1d4d63" opacity=".6"/>`;
+      swim.innerHTML = `<path d="M0 0Q14 -12 32 -3L46 -12V12L32 3Q14 12 0 0Z" fill="#394178" opacity=".6"/>`;
       water.querySelector(".lake-float").before(swim);
       const from = x > 520 ? -90 : 90,
         flip = from > 0 ? 1 : -1;

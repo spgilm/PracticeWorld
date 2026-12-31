@@ -10,28 +10,28 @@ function openFindGroup(round) {
   const shape = (d, fill) => `<path d="${d}" fill="${fill}" stroke="${ink}" stroke-width="5" stroke-linejoin="round"/>`;
   // Sunlit high windows, wainscoting and a continuous level floor.
   const gallery =
-    rect(0, 0, 720, 436, "#c6af92") +
-    rect(0, 0, 720, 275, "#f6e4ca") +
+    rect(0, 0, 720, 436, "#d3ac78") +
+    rect(0, 0, 720, 275, "#fee2b9") +
     [14, 154, 294, 434, 574]
       .map(
         x =>
           rect(x, 12, 132, 220, "#ac7450", 64) +
-          rect(x + 8, 20, 116, 208, "#cae8eb", 58) +
+          rect(x + 8, 20, 116, 208, "#a0f2fa", 58) +
           rect(x + 61, 20, 10, 190, "#fff8ec") +
           rect(x + 6, 91, 120, 9, "#fff8ec")
       )
       .join("") +
-    rect(0, 192, 720, 91, "#698d91") +
+    rect(0, 192, 720, 91, "#2496a1") +
     rect(0, 190, 720, 10, ink) +
-    rect(0, 274, 720, 9, "#394f57");
+    rect(0, 274, 720, 9, "#2f515c");
   /** A whale and a clock differ in outline as well as color. Each fits a 200 by 164 frame. */
   const whale =
     shape(
       "M-94 7Q-92-49-27-46Q18-45 50 3Q68 23 77-15Q41-13 44-50Q68-53 82-33Q87-64 105-59Q113-30 91-14Q98 55 30 57Q-79 72-94 7Z",
-      "#408ec9"
+      "#008edd"
     ) +
-    '<path d="M-88 18Q-32 50 41 33Q76 29 86 10Q75 49 32 54Q-70 70-88 18" fill="#e1f6f7"/>' +
-    shape("M-28 21Q-5 10 11 28L23 45Q-5 52-28 21Z", "#306a99") +
+    '<path d="M-88 18Q-32 50 41 33Q76 29 86 10Q75 49 32 54Q-70 70-88 18" fill="#cafcff"/>' +
+    shape("M-28 21Q-5 10 11 28L23 45Q-5 52-28 21Z", "#036aaa") +
     circle(-60, -5, 6, ink) +
     line("M-94 8q16 8 31 6", ink, 5);
   const clock =
@@ -52,7 +52,7 @@ function openFindGroup(round) {
       scale,
       rect(-125, -96, 250, 192, photo ? ink : teal, photo ? 26 : 8) +
         rect(-115, -85, photo ? 202 : 230, 170, paper, 7) +
-        (photo ? circle(106, 0, 11, "#bbd5db") : "") +
+        (photo ? circle(106, 0, 11, "#95dded") : "") +
         tripArt.symbol(
           `${photo ? "Photo" : "Card"}: meet at the ${spot === "whale" ? "blue whale" : "big clock"}`,
           mark(spot, photo ? -14 : 0, 0, 0.89)
@@ -108,19 +108,19 @@ function openFindGroup(round) {
   /** A coiled fossil on a stand, or a piece of the moon in its case. */
   function exhibit(moon = false) {
     return (
-      rect(221, 228, 226, 98, "#826046", 7) +
+      rect(221, 228, 226, 98, "#8d5b33", 7) +
       sheet(
         183,
         30,
         302,
         220,
         moon
-          ? shape("M225 175L263 101L348 62L416 111L441 180L352 211L264 201Z", "#778da1") +
+          ? shape("M225 175L263 101L348 62L416 111L441 180L352 211L264 201Z", "#5790c0") +
               circle(285, 156, 23, ink) +
               circle(364, 119, 12, ink) +
               circle(389, 171, 19, ink)
           : circle(334, 135, 88, ink) +
-              circle(334, 135, 81, "#f0ad67") +
+              circle(334, 135, 81, "#ffa63e") +
               line("M332 137c-10-16 12-29 27-12c23 28-8 65-45 44c-49-28-19-99 38-86c60 14 70 104-1 129", ink, 10) +
               line("M269 101l26 15m-33 42 31-12m16-88 10 29m65-18-9 25m21 42 17-3", ink, 6)
       )

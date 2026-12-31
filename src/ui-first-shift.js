@@ -20,10 +20,10 @@ function openFirstShift(round) {
     began = false;
   const tap = (id, name, tag, x, w, y = 128) => ({ id, name, tag, x, w, y, h: 428 - y, ty: 388 });
   const person = hobbyPlay.person,
-    ink = "#16344c",
+    ink = "#1b2150",
     white = "#fffef7",
-    gold = "#ffd060",
-    teal = "#13685f";
+    gold = "#ffd061",
+    teal = "#08695f";
   const rect = (x, y, w, h, c, r = 6) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}"/>`;
   /** Bold centered words at x, y. */
   const text = (x, y, t, s = 32, c = ink) =>
@@ -74,22 +74,22 @@ function openFirstShift(round) {
     "</svg>" +
     rect(0, 358, 720, 78, floor, 0);
   const lounge =
-      room("breakroom", "#e6dfd1") +
-      '<circle cx="414" cy="52" r="18" fill="#fffef7"/><path d="M414 37V52L403 58" stroke="#16344c" stroke-width="4" fill="none"/>',
-    store = room("store", "#e1d9c9");
+      room("breakroom", "#eddec1") +
+      '<circle cx="414" cy="52" r="18" fill="#fffef7"/><path d="M414 37V52L403 58" stroke="#1b2150" stroke-width="4" fill="none"/>',
+    store = room("store", "#e8d8b8");
   const tick =
-    '<path d="M-21 0L-6 14L22 -16" fill="none" stroke="#146453" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>';
+    '<path d="M-21 0L-6 14L22 -16" fill="none" stroke="#006553" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>';
   const clock =
     rect(-81, -85, 162, 186, ink, 19) +
-    rect(-68, -72, 136, 69, "#c6f5d9", 10) +
+    rect(-68, -72, 136, 69, "#acfdcf", 10) +
     text(0, -24, "8:00", 44) +
-    rect(-62, 13, 124, 13, "#071a2c") +
+    rect(-62, 13, 124, 13, "#0f1041") +
     rect(-49, 34, 98, 53, gold, 10) +
     text(0, 73, "IN", 39);
   const badge = rect(-36, -21, 72, 42, white, 5) + rect(-30, -15, 22, 30, gold) + rect(-2, -11, 31, 7, ink) + rect(-2, 3, 21, 6, ink);
   const apron =
-    '<path d="M-36 -58C-33 -129 33 -129 36 -58" stroke="#144940" stroke-width="15" fill="none"/><path d="M-40 -60H40L48 0L79 106H-79L-48 0Z" fill="#197768" stroke="#144940" stroke-width="6"/>' +
-    rect(-44, 21, 88, 58, "#94d7b5", 11) +
+    '<path d="M-36 -58C-33 -129 33 -129 36 -58" stroke="#004b40" stroke-width="15" fill="none"/><path d="M-40 -60H40L48 0L79 106H-79L-48 0Z" fill="#0e7868" stroke="#004b40" stroke-width="6"/>' +
+    rect(-44, 21, 88, 58, "#6ae0ab", 11) +
     at(18, -34, badge, 0.82);
   // The same apron sits below the chin on a seated or standing character.
   const uniform = (x, floor, tall) => at(x, floor - tall * (hobbyPlay.playerWheels() ? 0.342 : 0.634), apron, tall / 632);
@@ -120,7 +120,7 @@ function openFirstShift(round) {
   }
   const maker =
     rect(-78, -50, 156, 135, ink, 18) +
-    rect(-66, -39, 132, 45, "#ccf5ea") +
+    rect(-66, -39, 132, 45, "#b3fcea") +
     text(0, -5, "$2", 35) +
     rect(-53, 21, 106, 48, gold, 13) +
     text(0, 55, "Print", 32);
@@ -134,8 +134,8 @@ function openFirstShift(round) {
       if (checked) art += hobbyPlay.bubble("Good that you checked.", 135, 27, 462, 562, 131);
       return (
         art +
-        rect(222, 133, 207, 191, "#a65d33", 12) +
-        rect(230, 141, 191, 174, "#df9c58", 7) +
+        rect(222, 133, 207, 191, "#b55203", 12) +
+        rect(230, 141, 191, 174, "#f39203", 7) +
         rect(303, 141, 45, 78, "#ffe4b3", 0) +
         at(326, 250, '<g transform="rotate(' + (straight ? 0 : -19) + ')">' + sticker + "</g>") +
         (straight ? at(396, 165, tick, 0.75) : "")
@@ -146,25 +146,25 @@ function openFirstShift(round) {
     return art + at(319, 244, maker);
   }
   const sign =
-    '<path d="M-32 -77H32L62 73H-62Z" stroke="#754824" stroke-width="7" fill="#ffd657" stroke-linejoin="round"/>' +
+    '<path d="M-32 -77H32L62 73H-62Z" stroke="#7f4202" stroke-width="7" fill="#fed65d" stroke-linejoin="round"/>' +
     rect(-19, -65, 38, 10, ink) +
     text(0, 5, "!", 54) +
     text(0, 48, "Wet", 32);
   // Orange, with the broken jar and its label, so it is clear at once that this is tomato sauce.
   const sauce =
-    '<ellipse cy="4" rx="94" ry="24" fill="#d9682c"/><ellipse cx="62" cy="-10" rx="44" ry="17" fill="#d9682c"/><ellipse cx="30" cy="4" rx="38" ry="8" fill="#ee9350"/>' +
-    '<path d="M-72 -10V-66L-56 -52L-40 -74L-24 -56L-8 -70V-10Q-8 2 -40 2Q-72 2 -72 -10Z" fill="#dff6fa" stroke="#26485c" stroke-width="4" stroke-linejoin="round"/>' +
-    '<path d="M-69 -22H-11V-10Q-11 -1 -40 -1Q-69 -1 -69 -10Z" fill="#d9682c"/>' +
+    '<ellipse cy="4" rx="94" ry="24" fill="#e06112"/><ellipse cx="62" cy="-10" rx="44" ry="17" fill="#e06112"/><ellipse cx="30" cy="4" rx="38" ry="8" fill="#ff881c"/>' +
+    '<path d="M-72 -10V-66L-56 -52L-40 -74L-24 -56L-8 -70V-10Q-8 2 -40 2Q-72 2 -72 -10Z" fill="#d5f9ff" stroke="#363e73" stroke-width="4" stroke-linejoin="round"/>' +
+    '<path d="M-69 -22H-11V-10Q-11 -1 -40 -1Q-69 -1 -69 -10Z" fill="#e06112"/>' +
     rect(-70, -46, 60, 25, white, 2) +
-    '<circle cx="-40" cy="-33" r="9" fill="#d23f2c"/><path d="M-48 -41L-40 -38L-32 -41L-38 -45Z" fill="#3f8a4a"/>' +
-    '<path d="M18 -4L31 -28L43 -2ZM56 -8L78 -31L90 -12Z" fill="#dff6fa" stroke="#26485c" stroke-width="4" stroke-linejoin="round"/>' +
-    '<ellipse cx="112" cy="4" rx="22" ry="8" fill="#d8b13a" stroke="#26485c" stroke-width="4"/>';
+    '<circle cx="-40" cy="-33" r="9" fill="#d73723"/><path d="M-48 -41L-40 -38L-32 -41L-38 -45Z" fill="#019032"/>' +
+    '<path d="M18 -4L31 -28L43 -2ZM56 -8L78 -31L90 -12Z" fill="#d5f9ff" stroke="#363e73" stroke-width="4" stroke-linejoin="round"/>' +
+    '<ellipse cx="112" cy="4" rx="22" ry="8" fill="#dcb00c" stroke="#363e73" stroke-width="4"/>';
   const broom =
     rect(-8, -188, 16, 184, ink) +
     rect(-11, -199, 22, 53, teal) +
-    '<path d="M-26 -16H26L55 43H-55Z" fill="#fabe57" stroke="#885723" stroke-width="5"/><path d="M-13 14L-22 43M13 14L22 43" stroke="#885723" stroke-width="6"/>' +
+    '<path d="M-26 -16H26L55 43H-55Z" fill="#febc45" stroke="#8e5409" stroke-width="5"/><path d="M-13 14L-22 43M13 14L22 43" stroke="#8e5409" stroke-width="6"/>' +
     rect(-36, -23, 72, 28, teal);
-  const pan = '<path d="M-16 -51H16L49 -6L-49 -6Z" fill="#73bdb8" stroke="#194559" stroke-width="6"/>' + rect(-8, -91, 16, 52, ink);
+  const pan = '<path d="M-16 -51H16L49 -6L-49 -6Z" fill="#2fc5be" stroke="#323a6e" stroke-width="6"/>' + rect(-8, -91, 16, 52, ink);
   /** The sign stays until cleanup. A pause really takes the player away from the spill. */
   function spill() {
     const { step } = state;

@@ -117,11 +117,11 @@ function openElevator(round) {
 
   const box = (x, y, w, h, fill, more = "") => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" ${more}/>`,
     /** Bold words at x, y, centered unless `more` says otherwise. */
-    text = (x, y, size, words, fill = "#17344a", more = 'text-anchor="middle"') =>
+    text = (x, y, size, words, fill = "#252b5e", more = 'text-anchor="middle"') =>
       `<text x="${x}" y="${y}" font-size="${size}" font-weight="700" fill="${fill}" ${more}>${words}</text>`;
-  const LINE = 'stroke="#17344a" stroke-width="5"';
+  const LINE = 'stroke="#252b5e" stroke-width="5"';
   /** Every floor has a wall of its own color, so it looks like another place when the door opens. */
-  const WALL = { P: "#cfd3d6", 1: "#eadfc9", 2: "#d3e6e2", 3: "#dcdcf0" };
+  const WALL = { P: "#cfd3d6", 1: "#f2deb5", 2: "#c4ebe3", 3: "#dbdafe" };
   const people = list => list.map(([name, x, floor, tall]) => hobbyPlay.person(name, x, floor, tall)).join("");
   /** The two halves of a closed door, or their edges when it is open. */
   function halves(x, y, w, h, open) {
@@ -130,13 +130,13 @@ function openElevator(round) {
       .map(
         /** Each half of the door, with a light stripe. */
         at =>
-          box(at, y, part, h, "#bccad3", 'stroke="#5b7080" stroke-width="3"') +
-          box(at + part * 0.22, y + 12, part * 0.16, h - 24, "#dbe5ea")
+          box(at, y, part, h, "#a4cee9", 'stroke="#39739b" stroke-width="3"') +
+          box(at + part * 0.22, y + 12, part * 0.16, h - 24, "#c6eafb")
       )
       .join("");
   }
   /** The number of the floor and the way it is going. */
-  const display = (x, y, words) => box(x, y, 124, 48, "#15222c", 'rx="10"') + text(x + 62, y + 37, 36, words, "#ffc65c");
+  const display = (x, y, words) => box(x, y, 124, 48, "#16194a", 'rx="10"') + text(x + 62, y + 37, 36, words, "#fdc762");
 
   /** In front of the elevator. The sign says what is on each floor, and where the player wants to go is yellow. */
   function hall(v) {
@@ -148,16 +148,16 @@ function openElevator(round) {
         .map(
           /** A line of the sign for each floor, the one the player wants in yellow. */
           (id, i) =>
-            (id === v.ride.to ? box(24, 20 + i * 40, 208, 40, "#ffdc76", 'rx="8"') : "") +
-            text(44, 51 + i * 40, 30, id, "#17344a", "") +
-            text(78, 51 + i * 40, 30, E.floors[id][0].toUpperCase() + E.floors[id].slice(1), "#17344a", "")
+            (id === v.ride.to ? box(24, 20 + i * 40, 208, 40, "#ffdc78", 'rx="8"') : "") +
+            text(44, 51 + i * 40, 30, id, "#252b5e", "") +
+            text(78, 51 + i * 40, 30, E.floors[id][0].toUpperCase() + E.floors[id].slice(1), "#252b5e", "")
         )
         .join("");
     const car =
-      box(250, 66, 220, 276, "#8b9daa") +
-      box(250, 66, 220, 22, "#f7f2df") +
-      box(262, 222, 196, 9, "#5b6e7b", 'rx="4"') +
-      '<path fill="#5f6d78" d="M250 342L272 312H448L470 342Z"/>';
+      box(250, 66, 220, 276, "#6fa1c3") +
+      box(250, 66, 220, 22, "#fcf2cd") +
+      box(262, 222, 196, 9, "#3b7193", 'rx="4"') +
+      '<path fill="#47708e" d="M250 342L272 312H448L470 342Z"/>';
     const crowd =
       state.step !== "door"
         ? ""
@@ -183,16 +183,16 @@ function openElevator(round) {
           return (
             (state.step === "call"
               ? ""
-              : `<circle cx="560" cy="${y}" r="38" fill="${lit ? "#ffdc76" : "#d3dbe0"}" ${LINE}/><path fill="#17344a" d="M540 ${way ? y + 12 : y - 12}h40l-20 ${way ? -28 : 28}Z"/>`) +
+              : `<circle cx="560" cy="${y}" r="38" fill="${lit ? "#ffdc78" : "#d3dbe0"}" ${LINE}/><path fill="#252b5e" d="M540 ${way ? y + 12 : y - 12}h40l-20 ${way ? -28 : 28}Z"/>`) +
             text(660, y + 11, 28, way ? "Up" : "Down")
           );
         })
         .join("");
     const ground =
       box(0, 0, 720, 350, WALL[v.floor]) +
-      box(0, 340, 720, 12, "#8a7a66") +
-      box(0, 350, 720, 86, "#b9a58c") +
-      box(236, 52, 248, 292, "#566a79", 'rx="6"');
+      box(0, 340, 720, 12, "#90795b") +
+      box(0, 350, 720, 86, "#c5a275") +
+      box(236, 52, 248, 292, "#356d93", 'rx="6"');
     if (v.ride.parking) return parkingHall(v, ground, car, open, plate);
     return (
       ground +
@@ -212,11 +212,11 @@ function openElevator(round) {
   function parkingHall(v, ground, car, open, plate) {
     const { step, together, asked } = state,
       closed =
-        box(14, 66, 210, 276, "#566a79", 'rx="6"') +
+        box(14, 66, 210, 276, "#356d93", 'rx="6"') +
         halves(24, 76, 190, 262, false) +
         tripArt.sign(
           "Closed.",
-          box(48, 120, 142, 56, "#c62f2f", 'rx="8" stroke="#fff" stroke-width="4"') + text(119, 158, 30, "Closed", "#fff")
+          box(48, 120, 142, 56, "#cb2529", 'rx="8" stroke="#fff" stroke-width="4"') + text(119, 158, 30, "Closed", "#fff")
         );
     const atP = step === "done",
       // Who is in the car: Mei and Lee leave room for one; after waiting, the next car has Mei and room for two.
@@ -260,7 +260,7 @@ function openElevator(round) {
     const number = (id, x, y) =>
       step === "panel"
         ? ""
-        : `<circle cx="${x}" cy="${y}" r="40" fill="${id === v.ride.to && step !== "reach" ? "#ffdc76" : "#fff"}" ${LINE}/>` +
+        : `<circle cx="${x}" cy="${y}" r="40" fill="${id === v.ride.to && step !== "reach" ? "#ffdc78" : "#fff"}" ${LINE}/>` +
           text(x, y + 13, 38, id);
     const panel =
       box(440, 14, 270, 410, "#e6ecef", 'rx="20" ' + LINE) +
@@ -269,12 +269,12 @@ function openElevator(round) {
       number("3", 640, 144) +
       number("P", 510, 248) +
       number("1", 640, 248) +
-      box(462, 316, 226, 88, "#b51f28", `rx="22" stroke="${asking ? "#ffdc76" : "#7d141b"}" stroke-width="${asking ? 9 : 5}"`) +
+      box(462, 316, 226, 88, "#bb0720", `rx="22" stroke="${asking ? "#ffdc78" : "#810716"}" stroke-width="${asking ? 9 : 5}"`) +
       '<path fill="#fff" d="M489 376h40l-7-13v-14a13 13 0 0 0-26 0v14ZM503 380a6 6 0 0 0 12 0Z"/>' +
       text(606, 374, 40, "Help", "#fff");
     const outside = open
       ? box(36, 64, 240, 288, WALL[v.floor]) +
-        box(36, 330, 240, 22, "#b9a58c") +
+        box(36, 330, 240, 22, "#c5a275") +
         text(at, 190, 96, v.floor) +
         text(at, 232, 30, E.floors[v.floor])
       : "";
@@ -300,19 +300,19 @@ function openElevator(round) {
       : "";
     const says = step === "alarm" ? "Practice only" : step === "answer" ? "Where are you?" : step === "help" ? "Help is coming." : "";
     const bubble = says
-      ? '<path fill="#fff" stroke="#17344a" stroke-width="5" d="M42 14H402Q420 14 420 32V40L452 52L420 62V70Q420 88 402 88H42Q24 88 24 70V32Q24 14 42 14Z"/>' +
+      ? '<path fill="#fff" stroke="#252b5e" stroke-width="5" d="M42 14H402Q420 14 420 32V40L452 52L420 62V70Q420 88 402 88H42Q24 88 24 70V32Q24 14 42 14Z"/>' +
         text(222, 64, 38, says)
       : "";
     return (
-      box(0, 0, 720, 356, "#a4b4bf") +
-      box(0, 0, 720, 12, "#f7f2df") +
-      box(296, 40, 128, 300, "#b1c0c9", 'rx="6"') +
+      box(0, 0, 720, 356, "#8ab8d6") +
+      box(0, 0, 720, 12, "#fcf2cd") +
+      box(296, 40, 128, 300, "#98c5de", 'rx="6"') +
       back +
-      box(0, 356, 720, 80, "#5f6d78") +
-      box(24, 52, 264, 304, "#566a79", 'rx="6"') +
+      box(0, 356, 720, 80, "#47708e") +
+      box(24, 52, 264, 304, "#356d93", 'rx="6"') +
       outside +
       halves(36, 64, 240, 288, open) +
-      box(296, 236, 128, 11, "#5b6e7b", 'rx="5"') +
+      box(296, 236, 128, 11, "#3b7193", 'rx="5"') +
       panel +
       visitor +
       parking +

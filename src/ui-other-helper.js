@@ -4,13 +4,13 @@ function openOtherHelper(round) {
   "use strict";
   const { person } = hobbyPlay,
     { ink, paper, gold, teal, red, rect, circle, line, words, room, sheet, card, says, text, bigPhone, message, reply } = tripArt,
-    blue = "#365988";
-  const home = room("home", "#baa692"),
-    kitchen = room("kitchen", "#cbb99c"),
-    office = room("office", "#b9a78f");
+    blue = "#21579d";
+  const home = room("home", "#c6a37e"),
+    kitchen = room("kitchen", "#d6b783"),
+    office = room("office", "#c4a479");
   /** Someone's face in a frame, like a photo on a list. */
   const face = (name, x, y, s = 1) =>
-    `<svg x="${x}" y="${y}" width="${92 * s}" height="${92 * s}" viewBox="0 0 190 190">${rect(0, 0, 190, 190, ink, 26)}${rect(9, 9, 172, 172, "#cfe3ea", 19)}` +
+    `<svg x="${x}" y="${y}" width="${92 * s}" height="${92 * s}" viewBox="0 0 190 190">${rect(0, 0, 190, 190, ink, 26)}${rect(9, 9, 172, 172, "#b0eafd", 19)}` +
     `<svg x="9" y="9" width="172" height="172" viewBox="9 9 172 172">${person(name, 95, 424, 400)}</svg></svg>`;
   /** Who comes today or tomorrow. The one the player asked for has a yellow row. */
   const list = (title, rows) =>
@@ -26,7 +26,7 @@ function openOtherHelper(round) {
           .map(([name, when, picked], i) => {
             const y = 82 + i * 104;
             return (
-              rect(394, y, 300, 98, picked ? "#ffe6a8" : "#deedee", 8) +
+              rect(394, y, 300, 98, picked ? "#fee6aa" : "#c3f4f8", 8) +
               face(name, 398, y + 3) +
               text(502, y + 43, name, 30) +
               text(502, y + 79, when, 29)
@@ -84,10 +84,10 @@ function openOtherHelper(round) {
     rect(400, 292, 300, 18, "#7b5237", 6) +
     rect(416, 310, 18, 34, "#5f3d28") +
     rect(666, 310, 18, 34, "#5f3d28") +
-    `<ellipse cx="550" cy="198" rx="112" ry="26" fill="${ink}"/><ellipse cx="550" cy="198" rx="102" ry="18" fill="#e0913f"/>` +
+    `<ellipse cx="550" cy="198" rx="112" ry="26" fill="${ink}"/><ellipse cx="550" cy="198" rx="102" ry="18" fill="#eb8b06"/>` +
     `<path d="M438 200Q444 290 520 290H580Q656 290 662 200Q610 226 550 226T438 200Z" fill="${paper}" stroke="${ink}" stroke-width="7" stroke-linejoin="round"/>` +
-    [516, 556, 590].map((x, i) => circle(x, 198 + (i % 2) * 5, 8, i % 2 ? "#5c9a5a" : red)).join("") +
-    line("M540 158q-14-18 0-34t0-34", "#9fb2bd", 8);
+    [516, 556, 590].map((x, i) => circle(x, 198 + (i % 2) * 5, 8, i % 2 ? "#34a236" : red)).join("") +
+    line("M540 158q-14-18 0-34t0-34", "#82b7d4", 8);
 
   /** A busy day: asking the office for someone else (only Drew is free; Robin can come tomorrow) and asking Taylor what to change. */
   function busy({ step, ending }) {
@@ -95,9 +95,9 @@ function openOtherHelper(round) {
     const phone = (name, color, art) =>
       home + person("Player", 104, 339, 243, false, ending ? undefined : "phone") + bigPhone(name, color, art);
     if (step === "office")
-      return phone("The office", "#4d5f86", reply(88, "Can someone else come?") + message(164, ["Sorry. Only Drew", "is free today."]));
+      return phone("The office", "#445e97", reply(88, "Can someone else come?") + message(164, ["Sorry. Only Drew", "is free today."]));
     if (step === "when")
-      return phone("The office", "#4d5f86", reply(88, "When, then?") + message(164, ["Robin can come", "tomorrow at 9 AM."]));
+      return phone("The office", "#445e97", reply(88, "When, then?") + message(164, ["Robin can come", "tomorrow at 9 AM."]));
     if (step === "boss")
       return phone(
         "Taylor",
@@ -139,7 +139,7 @@ function openOtherHelper(round) {
       rect(3, -21, 30, 44, "#fff", 4) +
       words(18, 13, "A", 32),
     Kofi:
-      `<path d="M-40 -14H40V14Q40 28 26 28H-26Q-40 28 -40 14Z" fill="#5d7196" stroke="${ink}" stroke-width="6" stroke-linejoin="round"/>` +
+      `<path d="M-40 -14H40V14Q40 28 26 28H-26Q-40 28 -40 14Z" fill="#5470a6" stroke="${ink}" stroke-width="6" stroke-linejoin="round"/>` +
       line("M-44 -6h-12M44 -6h12M-34 -22h68M-6 -28h12", ink, 6)
   };
   /** A profile card for one helper: their name and what they do. */

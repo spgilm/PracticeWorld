@@ -126,22 +126,22 @@
       ["long-skirt", "Long skirt"]
     ],
     pants: [
-      ["slate", "Slate", "#344b5a"],
-      ["ink", "Black", "#222333"],
-      ["jeans", "Denim", "#486691"],
-      ["sand", "Khaki", "#b5926b"]
+      ["slate", "Slate", "#3a4278"],
+      ["ink", "Black", "#212238"],
+      ["jeans", "Denim", "#3b65a1"],
+      ["sand", "Khaki", "#bf8f56"]
     ],
     outfit: [
-      ["teal", "Teal", "#286c62"],
-      ["blue", "Blue", "#385a93"],
-      ["plum", "Plum", "#85476d"],
-      ["gold", "Gold", "#94601e"],
-      ["work", "Work uniform", "#2f4f6f"],
-      ["sports", "Sports red", "#b23a3a"],
-      ["dressy", "Dressy black", "#26262e"],
-      ["winter", "Winter green", "#2f6b4a"],
-      ["summer", "Summer coral", "#e07a5f"],
-      ["weekend", "Weekend denim", "#4a6d94"]
+      ["teal", "Teal", "#066f63"],
+      ["blue", "Blue", "#2857a8"],
+      ["plum", "Plum", "#913a72"],
+      ["gold", "Gold", "#985e02"],
+      ["work", "Work uniform", "#3f477d"],
+      ["sports", "Sports red", "#c31828"],
+      ["dressy", "Dressy black", "#262631"],
+      ["winter", "Winter green", "#0c6f43"],
+      ["summer", "Summer coral", "#f66741"],
+      ["weekend", "Weekend denim", "#3b6da3"]
     ],
     accessory: [
       ["none", "None"],
