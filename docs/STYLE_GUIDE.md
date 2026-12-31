@@ -80,6 +80,10 @@ Give a list whose labels are whole sentences one column on a phone. A sentence i
 
 ## A picture and something to do
 
+**What stays on says so.** A mirror, a stencil, a lock or one sound alone stays on until someone turns it off. Put a `.helper-line` under the picture: a few words for what is on, and the button that ends it. Nobody should have to remember it, or look for it in a fold.
+
+**Try first, then use.** A change to the whole piece (other paper, a border, another ending) shows in the picture right away and only counts after its own button. Go back leaves everything as it was.
+
 On a screen 1000px wide or more, a picture sits beside what the person can do, so nothing hides below the fold. On a phone the two stack. Don't build this by hand:
 
 - In a window: `const { scene, words } = storySpread(page, heading)`. Put the picture in `scene` and the rest in `words`.
