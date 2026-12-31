@@ -66,7 +66,9 @@ test("bus route: a stop on the way, by keyboard, and one closed square with a wa
     cell = i => d.locator('[data-cell="' + i + '"]'),
     status = d.locator(".game-status");
   await press(d, "Add a stop on the way");
-  await cell(8).click();
+  // A building can still be reached with the arrow keys, and it says why the bus can't stop there.
+  await cell(8).focus();
+  await page.keyboard.press("Enter");
   await expect(status).toHaveText("The bus can’t stop there. Pick an open square.");
   await cell(7).focus();
   await page.keyboard.press("Enter");
