@@ -406,12 +406,16 @@ if (typeof window !== "undefined")
       pointer = { x: event.clientX, y: event.clientY };
       // A new screen can put another answer under a pointer that hasn't moved. That one waits for a fresh look.
       if (picked && Math.hypot(pointer.x - picked.x, pointer.y - picked.y) > 16) picked = null;
-      gaze = scanKit.look(gaze, node, performance.now(), more.lift && picked !== null);
-      if (gaze.on === was.on && !(gaze.left && gaze.done)) return;
+      const now = performance.now();
+      gaze = scanKit.look(gaze, node, now, more.lift && picked !== null);
+      // A look that begins now, also on the same control after a real look away. Otherwise the ring goes on as it was, or, for a
+      // control that was picked already, goes away with the pointer.
+      const begins = gaze !== was && gaze.on !== null && gaze.since === now;
+      if (!begins && !(gaze.left && gaze.done)) return;
       cancelAnimationFrame(frame);
       ring?.remove();
       ring = null;
-      if (!node) return;
+      if (!begins) return;
       drawRing(node, gaze.done);
       if (!gaze.done) fill();
     });

@@ -34,7 +34,9 @@ test("when it stops: help, a talk board and staying inside, all by keyboard",asy
   await page.keyboard.press("Tab");
   for(const id of ["up","wait","in","3","stay","off","next","down","wait","in","1","off","next","up","in","2","pull","help","practice","board"]){
     const target=keys.locator('[data-action="'+id+'"]');
-    for(let i=0;i<4&&!await target.evaluate(b=>b===document.activeElement);i++) await page.keyboard.press(id==="help"?"Shift+Tab":"Tab");
+    // The same answer keeps the focus when the answers change places, so the next one can be before it.
+    const back=await target.evaluate(b=>!!(document.activeElement.compareDocumentPosition(b)&Node.DOCUMENT_POSITION_PRECEDING));
+    for(let i=0;i<4&&!await target.evaluate(b=>b===document.activeElement);i++) await page.keyboard.press(back?"Shift+Tab":"Tab");
     await expect(target).toBeFocused();
     await page.keyboard.press("Enter");
     if(id==="help") await expect(say).toContainText("No real call");

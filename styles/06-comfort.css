@@ -78,7 +78,7 @@ body.dwell-rest :is(.lesson-choices,.kit-choices,.word-choices,.hobby-keys>.hobb
 .steady-page .setting-fold{margin:0}
 .pw-workspace .steady-page .setting-fold>:not(summary){margin:12px 14px}
 .speed-trial>button{display:block;width:calc(100% - 28px)}
-.speed-sample{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.speed-sample{display:grid;grid-template-columns:repeat(auto-fit,minmax(max(4.4em,calc(33.33% - 8px)),1fr));gap:12px}
 .pw-workspace .speed-sample>button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-width:0;min-height:88px;margin:0;padding:8px 4px}
 .speed-sample .pick-pic{font-size:1.7rem}
 .pw-workspace .speed-sample>.speed-stop{grid-column:1/-1;min-height:56px}
