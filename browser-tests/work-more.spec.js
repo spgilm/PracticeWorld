@@ -158,3 +158,15 @@ test("a canceled extra shift leaves the table alone and Saturday belongs only to
   await overtime.locator("summary").click();await expect(overtime.locator("li")).toHaveText(["Saturday · 4 hours (240 min)"]);
   await expect(d.locator("details").filter({hasText:"Regular pay"})).not.toContainText("Saturday");
 });
+
+test("the weekly chart grows with the reader and keeps hours proportional on a small phone",async({page})=>{
+  await page.setViewportSize({width:320,height:844});await page.goto(url);await page.evaluate(()=>openPayBasics("week"));
+  const day=page.locator(".hours-chart strong").first(),bars=page.locator(".hours-chart .hours-bar");
+  const size=()=>day.evaluate(e=>parseFloat(getComputedStyle(e).fontSize)),normal=await size();
+  await page.evaluate(()=>{document.documentElement.classList.add("large-text");document.body.classList.add("large");});
+  expect(await size()).toBeGreaterThan(normal);
+  await press(page.locator("dialog.pay-basics"),"A week with overtime");
+  const widths=await bars.evaluateAll(es=>es.map(e=>e.getBoundingClientRect().width));
+  expect(widths[0]).toBeGreaterThan(0);expect(Math.abs(widths[0]-2*widths[5])).toBeLessThan(1);expect(widths[6]).toBe(0);
+  await expect(page.getByRole("img",{name:/Mon: 8 hours.*Sat: 4 hours.*Sun: 0 hours/})).toBeVisible();
+});

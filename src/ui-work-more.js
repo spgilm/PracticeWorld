@@ -465,11 +465,11 @@ function openPayBasics(part = "papers") {
       h = S.title("My hours and pay");
     chart.setAttribute("role", "img");
     chart.setAttribute("aria-label", row[2].map((n, i) => days[i] + ": " + n + " hours").join(", "));
-    /** A bar for each day, as tall as the hours worked. */
+    /** Scale each bar by hours worked. On narrow screens the bars run across the page. */
     row[2].forEach((n, i) => {
       const c = el("div");
       const bar = el("span", undefined, "hours-bar");
-      bar.style.height = n * 10 + "px";
+      bar.style.setProperty("--shift-hours", String(n));
       c.append(el("span", String(n)), bar, el("strong", days[i]));
       chart.append(c);
     });

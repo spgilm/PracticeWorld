@@ -727,8 +727,16 @@ body.large .chapter-words{grid-column:1/3}
 .paper-boxes :is(dt,dd){margin:0}.paper-boxes dt{font-weight:800}
 .paper-answer{margin:6px 0!important;padding:8px 10px;border-bottom:3px solid var(--look-ink);background:var(--look-paper);font-style:italic}
 .hours-chart{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;align-items:end;margin:12px 0;padding:10px;border:2px solid var(--look-seam);border-radius:var(--look-radius);background:var(--look-surface)}
-.hours-chart>div{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:min(.9rem,3.9vw);overflow-wrap:normal}
-.hours-bar{display:block;width:70%;border-radius:6px 6px 0 0;background:var(--look-main)}
+.hours-chart>div{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:1rem;overflow-wrap:normal}
+.hours-bar{display:block;width:70%;height:calc(var(--shift-hours)*10px);border-radius:6px 6px 0 0;background:var(--look-main)}
+/* The day, hours and bar share a row when seven day names would crowd one another. */
+@media(max-width:540px){
+ .hours-chart{grid-template-columns:1fr}
+ .hours-chart>div{display:grid;grid-template-columns:3.5em 1.5em minmax(0,1fr);text-align:left}
+ .hours-chart strong{grid-area:1/1}
+ .hours-chart>div>span:first-child{grid-area:1/2}
+ .hours-chart .hours-bar{grid-area:1/3;width:calc(var(--shift-hours)*12.5%);height:.8em;border-radius:0 6px 6px 0}
+}
 .job-list{display:grid;gap:10px;margin:10px 0}
 .pw-workspace .lesson-entry.job-card{margin:0;text-align:left}
 .job-card .entry-words{flex:1;gap:4px}
