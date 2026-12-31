@@ -88,7 +88,7 @@ html.theme-calm{--look-main:#41616a;--look-main-hover:#34505a;--look-warm:#ead9a
 :where(dialog,.panel:not(.world-home),.vs-card,.vs-step-card,.vs-group,.mt-panel){--key-fill:var(--look-key)}
 /* A page box that holds cards has no fill of its own, and these boxes have a tint. There a button is white again. */
 :where(.panel:not(.world-home):has(.panel,.big-card,.vs-card,.vs-now,.vs-step-card,.vs-group,.mt-panel,.explore-section),
- .vs-now,.vs-next,.vs-finish,.vs-card.is-done,.day-now,.step-peek,.scene-actions,.room-task,.context-offer,.hands-panel,.skill-helper,.scene-inventory,.life-dialog,.skill-dialog,.daily-destination,.learner-chat-scene,.learner-more,.player-turn,.cafe-play-welcome,.cafe-servings,.pet-play-scene,.market-container,
+ .vs-now,.vs-next,.vs-finish,.vs-card.is-done,.day-now,.step-peek,.scene-actions,.room-task,.context-offer,.hands-panel,.skill-helper,.scene-inventory,.life-dialog,.skill-dialog,.daily-destination,.learner-chat-scene,.learner-more,.player-turn,.cafe-play-welcome,.cafe-servings,.pet-play-scene,.market-container,.downtown-scene,.recreation-scene,.activity-scene,.leisure-scene,
  .academy-walk,.academy-state-rules,.story-path,.story-another,.my-stories-part,.my-stories-bar,.two-ways section,.question-card,.message-card,.change-ask,.speech-ask,.supporter-ask,.saved-all,.guide-card,.goal-card,.try-today,.phone-voicemail,.med-card,.advocacy-big,.coach-preview,.benefits-counselor,.street-news,.street-trip,.room-try,.garden-bed,.kit-done,.shift-before,.place-memory){--key-fill:var(--look-surface)}
 :where(body:not(.high-contrast-play)) button:hover{background:var(--look-main-soft);border-color:var(--look-main)}
 /* Chosen: a soft fill and a thick edge, so it shows without color too. */

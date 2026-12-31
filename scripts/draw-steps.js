@@ -164,7 +164,7 @@ const TRIPS = {
     inFront: [
       // The car's rim and its yellow bar are in front of the player on purpose, at the top of the wheel.
       { words: /The wheel stops|looks so small|You hold the bar/, shape: 'width="292" height="20" fill="#1b2150"' },
-      { words: /The wheel stops|looks so small|You hold the bar/, shape: 'width="280" height="9" fill="#ffc955"' }
+      { words: /The wheel stops|looks so small|You hold the bar/, shape: 'width="280" height="9" fill="#fdca5c"' }
     ],
     presses: "wheel look next play top more low bear next stay ears",
     also: [

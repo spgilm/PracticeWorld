@@ -90,8 +90,8 @@ function sceneStatus(words, scene, earlier) {
 /** Read the same desk, pool and uncovered lift that appear on the inspection sheet. A changed drawing needs another look. */
 function poolScene(art) {
   if (art.includes(">Front desk</text>")) return "desk";
-  if (art.includes('width="720" height="228" fill="#5fb3d1"')) return "water";
-  if (art.includes('width="720" height="50" fill="#5fb3d1"') && /M\d+ 246V150H\d+/.test(art)) return "lift";
+  if (art.includes('width="720" height="228" fill="#0cb7e4"')) return "water";
+  if (art.includes('width="720" height="50" fill="#0cb7e4"') && /M\d+ 246V150H\d+/.test(art)) return "lift";
   return "unknown";
 }
 
