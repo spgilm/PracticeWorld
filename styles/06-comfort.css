@@ -123,6 +123,9 @@ g.is-heard>rect:first-child{stroke:#ffdc78;stroke-width:10;stroke-dasharray:18 1
 /* Offline note and voice download (item 95) */
 .offline-note{width:fit-content;max-width:calc(100% - 2rem);margin:.6rem auto;padding:.5rem 1rem;border:1px solid var(--look-seam);border-radius:var(--look-radius);background:var(--look-surface);color:var(--look-ink);box-shadow:var(--look-shadow);font-weight:700;text-align:center}
 .offline-tools .offline-most{margin:0 0 14px}
+/* Two by two, or four in a row, and never three and one */
+body:not(.large,.letters-wider) .offline-tools .offline-most{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (min-width:44rem){body:not(.large,.letters-wider) .offline-tools .offline-most{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .offline-one .vs-field select{display:block;width:100%;margin-top:6px}
 .offline-ask:empty{display:none}
 .offline-tools progress{width:min(100%,22rem);height:1.2rem;margin:.6rem auto;display:block;accent-color:var(--look-main)}

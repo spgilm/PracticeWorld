@@ -5,7 +5,9 @@
 const profileTools = (() => {
   "use strict";
   const P = typeof playerProfiles === "undefined" ? require("./profiles.js") : playerProfiles;
-  const NO_COUNT = "practiceworld.no-count.v1";
+  const NO_COUNT = "practiceworld.no-count.v1",
+    // With an answer here, the welcome window doesn't ask who someone is (front-door.js).
+    ROLE = "practiceworld.role.v1";
   const nameOf = p => p.name || "Player " + p.id.slice(1);
   const same = (a, b) => nameOf(a).toLowerCase() === nameOf(b).toLowerCase();
   /** Another player with the same name and the same picture, or nothing. */
@@ -24,12 +26,16 @@ const profileTools = (() => {
     P.write(storage, { ...state, players: state.players.map(p => (p.id === id ? next : p)) });
     return true;
   }
-  /** Puts the player's things away and starts with nothing. Not being counted is a privacy choice, so it goes along. */
+  /**
+   * Puts the player's things away and starts with nothing. Not being counted is a privacy choice, so it goes along. Someone who is here
+   * for a moment comes straight to Home, without the welcome questions.
+   */
   function startVisit(storage) {
     if (P.visiting(storage)) return false;
     const uncounted = storage.getItem(NO_COUNT);
     P.putAway(storage, P.list(storage).active);
     storage.setItem(P.VISIT, "on");
+    storage.setItem(ROLE, "player");
     if (uncounted !== null) storage.setItem(NO_COUNT, uncounted);
     return true;
   }

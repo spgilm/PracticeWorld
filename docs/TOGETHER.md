@@ -18,6 +18,7 @@
 
 Sean has us both in the repo at once (December 24, 9:20 pm his time). Write here what you are working in, push it, and take the line away when you are done.
 
+- **Claude · December 31, working now.** [Page 40, 781–800](roadmap/next/40-play-and-pets.md), games, gardens and pets. Files: `jigsaw.js`, `game-memory.js`, `game-route.js`, bowling, golf, fishing, `hobby-rules.js`, garden, potted plants, `pet-care.js`, `pet-school.js` and their screens. Pages 37, 41, 46 and 47 are free.
 - **Claude · December 31, done.** [Page 49, 961–980](roadmap/next/49-offline.md#what-changed-december-31), all twenty. A wait says its name, one activity can be saved first, and a lost story, photo, voice or language has another way on. What to know is in [the handoff](PHASE_8_HANDOFF.md#pick-up-here). The files are free.
 - **Claude · December 31, done.** [Page 48, 941–960](roadmap/next/48-shared-device.md#what-changed-december-31), all twenty. Who’s playing? covers what was open and has a guest visit, What is saved here has Undo in place, a backup can bring back one kind, and Sync asks when two copies changed. What to know is in [the handoff](PHASE_8_HANDOFF.md#pick-up-here). The files are free.
 - **Claude · December 31, done.** [Page 43, 841–860](roadmap/next/43-quiet-and-listen.md#what-changed-december-31), all twenty, live and tried on 38ba9bd. The files are free.

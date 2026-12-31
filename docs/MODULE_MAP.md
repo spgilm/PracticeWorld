@@ -7,7 +7,7 @@ Sizes are what a visitor downloads: without comments, and after compression. The
 | At the start | Files | Size | Compressed |
 | --- | --- | --- | --- |
 | Scripts | 87 (joined into 4) | 612.0 KB | 198.5 KB |
-| Styles | 13 (joined into 1) | 339.4 KB | 64.5 KB |
+| Styles | 13 (joined into 1) | 339.6 KB | 64.5 KB |
 
 | Group | Loads first | Files | Size | Compressed |
 | --- | --- | --- | --- | --- |
@@ -132,7 +132,7 @@ Sizes are what a visitor downloads: without comments, and after compression. The
 | **stepVideo** | – | [video-store.js](../src/video-store.js), [ui-step-video.js](../src/ui-step-video.js) | 4.7 KB | 2.0 KB |
 | **dayPlan** | readAlong | [day-changes.js](../src/day-changes.js), [ui-day-edit.js](../src/ui-day-edit.js), [ui-day-steps.js](../src/ui-day-steps.js), [ui-day-changes.js](../src/ui-day-changes.js) | 40.1 KB | 12.0 KB |
 | **staffNotes** | – | [staff-notes.js](../src/staff-notes.js), [ui-staff-notes.js](../src/ui-staff-notes.js) | 5.2 KB | 2.2 KB |
-| **players** | – | [profile-tools.js](../src/profile-tools.js), [ui-profiles.js](../src/ui-profiles.js) | 11.6 KB | 4.1 KB |
+| **players** | – | [profile-tools.js](../src/profile-tools.js), [ui-profiles.js](../src/ui-profiles.js) | 11.7 KB | 4.1 KB |
 | **saves** | – | [backup.js](../src/backup.js), [backup-check.js](../src/backup-check.js), [ui-backup.js](../src/ui-backup.js), [saved-things.js](../src/saved-things.js), [saved-more.js](../src/saved-more.js), [ui-saved-things.js](../src/ui-saved-things.js) | 37.3 KB | 11.9 KB |
 | **setup** | saves | [share-setup.js](../src/share-setup.js), [ui-share-setup.js](../src/ui-share-setup.js), [setup-wizard.js](../src/setup-wizard.js), [ui-setup-wizard.js](../src/ui-setup-wizard.js) | 8.1 KB | 3.3 KB |
 | **tour** | – | [tour.js](../src/tour.js), [ui-tour.js](../src/ui-tour.js) | 2.8 KB | 1.4 KB |

@@ -44,6 +44,8 @@ Try two fictional profiles, a blocked storage write and an old backup. Inspect t
 
 **Checked.** Every new test for this page passed on [0ceab2d](https://github.com/spgilm/PracticeWorld/commit/0ceab2d). One older test failed there, and it found a mistake that had nothing to do with this page: a state’s rules could show before their translation had arrived. That is fixed, with a test of its own.
 
+**Seen live on 1ace4b6, December 31.** Who’s playing? covered Settings and Home completely. A guest visit started, showed **Playing: Guest** and **End the visit** on Home, and ended with the player’s own pictures back in their places. The guest had to answer the welcome questions first, so a guest comes straight to Home now.
+
 **What it doesn’t do.** Nothing here is locked. A person who uses this browser can pick any player. A covered window is for politeness and for less confusion, not for secrets.
 
 ## Who’s playing?

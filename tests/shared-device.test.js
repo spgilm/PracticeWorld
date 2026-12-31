@@ -53,6 +53,7 @@ test("a guest visit leaves nothing behind, and the player gets everything back e
   assert.equal(P.active(s).id, "guest");
   assert.equal(s.getItem("practiceworld.health-cards.v1"), null);
   assert.equal(s.getItem("practiceworld.no-count.v1"), "true", "not being counted goes along");
+  assert.equal(s.getItem("practiceworld.role.v1"), "player", "a guest isn't asked who they are");
   s.setItem("practiceworld.comics.v1", "[1]");
   s.setItem("practiceworld.no-count.v1", "false");
   assert.equal(T.endVisit(s), true);

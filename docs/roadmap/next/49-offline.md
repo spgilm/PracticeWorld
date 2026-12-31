@@ -40,6 +40,10 @@ Use a cold visit, a partial cache, a second visit and a changed revision. In Act
 - An older page that asks for a file that is gone offers the same activity in the newest version. The address holds only its public name.
 - The page and its first scripts are kept as one set in a place of their own. A new set counts only when all of it is there.
 
+**Checked.** All nine jobs passed on 1ace4b6. The run before it found two mistakes in the new code: files the browser had taken away weren’t counted in the size of a download, and an activity that opened after Try again didn’t count as used.
+
+**Seen live on 1ace4b6, December 31.** With the real service worker, Use without internet said that every activity is saved, showed the four pictures that person uses most, and answered “Fly a kite: saved. It opens without internet.”
+
 **Not checked by a person.** The connection was dropped by a test, for the page and the service worker. How a phone behaves on a train, and how it takes files away when it is full, only a phone can show.
 
 ## Use without internet
