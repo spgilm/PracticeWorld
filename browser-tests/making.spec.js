@@ -23,7 +23,7 @@ test("a finger paints inside a stencil right away, and what is cut stays when th
   // The first touch on the page closes the choices and draws.
   const box=await pageOf(d).boundingBox(); await page.mouse.move(box.x+20,box.y+box.height/2); await page.mouse.down(); await page.mouse.move(box.x+box.width-20,box.y+box.height/2,{steps:5}); await page.mouse.up();
   await expect(d.locator(".paint-way")).toBeHidden(); await expect(pageOf(d)).toHaveAccessibleName("1 line. Some of it is inside a heart."); await expect(pageOf(d).locator("[data-mark] [clip-path]")).toHaveCount(1);
-  await press(d,"Lift the stencil"); await expect(pageOf(d).locator("[data-mark] [clip-path]")).toHaveCount(1); await expect(d.locator(".paint-mark path")).toHaveCount(0);
+  await press(d,"Paint anywhere"); await expect(d.locator(".helper-line")).toHaveCount(0); await expect(pageOf(d).locator("[data-mark] [clip-path]")).toHaveCount(1); await expect(d.locator(".paint-mark path")).toHaveCount(0);
 });
 test("a color comes from the picture, by touch or from the list, and nothing changes in the picture (764)",async({page})=>{
   const d=await flower(page); await unfold(d,"More ways to paint"); await press(d,"Use a color from my picture"); await expect(d.getByRole("button",{name:"Pink (flower)"})).toBeVisible();
@@ -74,7 +74,7 @@ test("comic: a box without words, who talks first, a close-up and the same room 
   const d=await start(page,"openComicMaker","Comic maker"); await press(d,"A joke"); const pic=d.locator(".comic-art[role=img]").first(), views=()=>pic.locator(".comic-scene").getAttribute("viewBox"), whole=await views(); await unfold(d,"More for this box");
   await d.getByRole("group",{name:"Who talks first?"}).getByRole("button",{name:"Me"}).click(); await expect(pic).toHaveAccessibleName(/I say: “Who’s there\?” Sam says: “Knock, knock!”/); await expect(pic.locator(".comic-turn")).toHaveText(["1","2"]);
   await press(d,"Sam up close"); expect(await views()).not.toBe(whole); await expect(pic).toHaveAccessibleName(/Close-up of Sam/); await expect(pic.locator(".comic-say").first()).toBeVisible(); await press(d,"The whole place"); expect(await views()).toBe(whole);
-  await press(d,"No words in this box"); await expect(d.getByRole("button",{name:"No words in this box"})).toBeFocused(); await expect(pic).toHaveAccessibleName(/Nobody says a word\. $|Nobody says a word\.$/); await expect(pic.locator(".comic-say")).toHaveCount(0); await expect(d.getByRole("textbox",{name:"Words under the box"})).toHaveCount(0);
+  await press(d,"No words in this box"); await expect(d).toContainText("If you save it this way, the words are gone."); await expect(d.getByRole("button",{name:"No words in this box"})).toBeFocused(); await expect(pic).toHaveAccessibleName(/Nobody says a word\. $|Nobody says a word\.$/); await expect(pic.locator(".comic-say")).toHaveCount(0); await expect(d.getByRole("textbox",{name:"Words under the box"})).toHaveCount(0);
   await press(d,"No words in this box"); await expect(pic).toHaveAccessibleName(/Knock, knock!/); await press(d,"Use this room again"); await expect(d.getByRole("button",{name:"Box 4"})).toBeVisible(); await expect(d.getByRole("button",{name:"Box 2"})).toHaveAttribute("aria-pressed","true"); await expect(pic).toHaveAccessibleName(/^Box 2\. Home\. Sam, excited\. Me\.\s*$/);
 });
 test("comic: another ending is only a try until someone keeps one (775)",async({page})=>{

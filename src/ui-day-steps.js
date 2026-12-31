@@ -167,7 +167,7 @@ const daySteps = (() => {
       .querySelector(".vs-step-label")
       ?.after(
         button(
-          now.full ? "Show my words" : "Show the whole words",
+          now.full ? "Show my words" : "Show the original step",
           () => again({ full: !now.full }, now.full ? mine : row.steps[real].label, ".step-words"),
           "step-words"
         )
@@ -190,7 +190,7 @@ const daySteps = (() => {
       const { [key]: _, ...rest } = desk.day().cues;
       desk.update({ cues: words ? { ...rest, [key]: words } : rest });
       dialog.close();
-      again({ full: false }, words ? "Your words are on this step." : "The whole words are back.");
+      again({ full: false }, words ? "Your words are on this step." : "The original step is back.");
     };
     form.addEventListener("submit", event => {
       event.preventDefault();
@@ -199,11 +199,11 @@ const daySteps = (() => {
     const go = el("button", "Use my words", "vs-primary");
     go.type = "submit";
     form.append(field, go);
-    if (cues[key]) form.append(button("Use the whole words", () => save("")));
+    if (cues[key]) form.append(button("Remove my words", () => save("")));
     dialog.append(
       el("p", "The step says: " + row.steps[real].label + "."),
       form,
-      el("p", "Your words are saved with My day. You can see the whole words at any time.", "vs-note")
+      el("p", "Your words are saved with My day. You can still see the original step.", "vs-note")
     );
     input.focus();
   }
@@ -329,7 +329,7 @@ const daySteps = (() => {
         }
       ],
       [row.practice && !now.repeat, "🎮", "Practice this", () => startPractice(row, at.index)],
-      [!locked, "✏️", "My own words", () => writeWords(row, real)],
+      [!locked, "✏️", "Write my own words", () => writeWords(row, real)],
       [
         now.plain || hasPhotos(row.id),
         "🖼️",

@@ -2,13 +2,18 @@
 
 The short version for visitors is the [What's new](https://practiceworld.onrender.com/whats-new.html) page. Details for each piece are in [the roadmap](docs/ROADMAP.md) and [the handoff](docs/PHASE_8_HANDOFF.md).
 
+## December 31, 2026
+
+- **My day.** Skip one activity, add open time or write a step in your own words. A break waiting in a choice stays there. A change for today leaves your plan for tomorrow alone.
+- **Paint and comics.** Paint anywhere removes the outline and keeps the paint. A silent box tells you what happens to its words when you save.
+
 ## December 30, 2026
 
 - **Making things my way.** Paint with a mirror, inside a heart or on other paper, move a stamp, and use a color that is in your picture already. In a mosaic, swap two tiles, keep the ones you like, make a border, or add stripes or dots. A comic can have a box without words, a close-up, and another ending to compare. A beat can have two parts and softer sounds.
 
 - **A full gallery asks first.** The thirteenth mosaic used to push out the oldest one. Now you pick which one comes down, or keep them all.
 
-- **My day when plans change.** Press Just for today to do something else, leave something out, pick one of two or leave open time. Tomorrow is as usual. Try another order before you use it, keep a break where it is, or plan tomorrow.
+- **My day when plans change.** Press Just for today to do something else, leave something out, pick one of two or leave open time. Try another order before you use it, keep a break where it is, or plan tomorrow.
 
 - **More help with a step.** Look at what comes next, do a part again, keep your place, use your own short words or ask about the step. Practice only getting on or off the bus, and come back to the same step.
 

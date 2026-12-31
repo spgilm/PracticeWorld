@@ -28,6 +28,10 @@ Claude built all twenty. They were looked at in the app before the push: on a ph
 
 **Live, December 30.** The public site at [b2e3541](https://github.com/spgilm/PracticeWorld/commit/b2e3541915e81f6606f785e1864e2ddbfc030c28), on a phone at 390 wide: a tree and its twin, a flower that moved, yellow paper, two tiles with a lock after an idea, a border, two mosaics side by side in the gallery, a box up close, two endings kept, a softer drum one beat later, and part 1 waiting for the first beat. Nobody has listened to it there: how soft Soft sounds is a question for a person with a phone.
 
+## Second reading, December 31
+
+The player picked a shape. “Lift the stencil” introduced an object the player never chose. **Paint anywhere** says what the next stroke can do, and the message confirms the old paint stays. In **More for this box**, “Who talks first?” and “How close?” fit the picture. Turning off words is reversible during editing. Saving the silent box removes the words, so it now says so while the player can still change their mind. The [phone paths](../../../browser-tests/making.spec.js) check both the old paint and the return of the joke.
+
 ## Paint studio
 
 [paint.js](../../../src/paint.js) · [ui-paint.js](../../../src/ui-paint.js)

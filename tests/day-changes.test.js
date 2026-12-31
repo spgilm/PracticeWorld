@@ -122,3 +122,15 @@ test("the bus practice can begin at getting on or getting off, on the way to the
     assert.equal(v.ready,true,"the stop is next"); assert.equal(v.right,true); let s=off; for(const id of ["ring","ride","off"]) s=R.choose(s,id).state; assert.equal(s.step,"done"); assert.equal(s.missed,false);
   }
 });
+
+test("a choice owns its break, a skipped break stays skipped and Undo has a free place (701–705)",()=>{
+  const choosing=dayWith(d=>C.offer(d,"laundry","break"),d=>C.addBreak(d,"bus"));
+  assert.deepEqual(choosing.keep,["work-break"]); assert.deepEqual(C.addBreak(choosing,"lunch"),{});
+  const picked={...choosing,...C.pick(choosing,"choice-1","break")};
+  assert.equal(ids(picked.rows).filter(id=>id==="break").length,1);
+  const off=dayWith(d=>C.addBreak(d,"lunch"),d=>C.keepBreak(d,"break",false),d=>C.setAside(d,"break"),d=>C.addBreak(d,"bus"));
+  assert.equal(off.aside[0].row.id,"break"); assert.ok(!ids(off.rows).includes("break"));
+  const swapped=dayWith(d=>C.swap(d,"lunch","walk"));
+  assert.ok(!C.others(swapped).some(item=>item.id==="lunch"));
+  assert.deepEqual(ids(C.unswap(swapped,"walk").rows),usual);
+});

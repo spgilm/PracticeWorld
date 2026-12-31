@@ -253,6 +253,9 @@ globalThis.dayPlan = (() => {
     /** What there is to do when nothing on the day can change any more. */
     const nothing = heading => show(heading, [el("p", "Everything on your day is done, or it stays where it is.")]);
 
+    /** A change for today leaves a separate plan for tomorrow alone. */
+    const tomorrowNote = () =>
+      C.tomorrow(desk.day(), new Date()).planned ? "Your plan for tomorrow stays the same." : "Tomorrow is as usual.";
     /** 701. */
     function instead() {
       const rows = C.open(desk.day());
@@ -260,7 +263,7 @@ globalThis.dayPlan = (() => {
       show("Which one do you want to change?", [
         cards(rows, row =>
           other("What do you want to do instead?", row, item =>
-            done(C.swap(desk.day(), row.id, item.id), item.label + " is on today instead of " + row.label + ". Tomorrow is as usual.")
+            done(C.swap(desk.day(), row.id, item.id), item.label + " is on today instead of " + row.label + ". " + tomorrowNote())
           )
         )
       ]);
@@ -268,7 +271,7 @@ globalThis.dayPlan = (() => {
     /** 702 and 703. */
     function notToday() {
       const rows = C.open(desk.day());
-      if (!rows.length) return nothing("Not today");
+      if (!rows.length) return nothing("Skip one activity");
       show("What isn’t happening today?", [
         cards(rows, row =>
           done(C.setAside(desk.day(), row.id), row.label + " is off today. It isn’t marked done. You can put it back from My day.")
@@ -279,10 +282,12 @@ globalThis.dayPlan = (() => {
     function oneOfTwo() {
       const rows = C.open(desk.day());
       if (!rows.length) return nothing("Pick one of two");
-      show("Which one do you want to choose about?", [
+      if (desk.day().rows.filter(row => row.kind === "choice").length >= 9)
+        return show("Pick one of two", [note("There are nine choices waiting. Pick one on My day first.")]);
+      show("Which activity needs a second choice?", [
         cards(rows, row =>
           other(
-            "What is the other one?",
+            "What else could you do then?",
             row,
             item =>
               done(C.offer(desk.day(), row.id, item.id), "My day asks: " + row.label + " or " + item.label + "? Pick when you’re ready."),
@@ -301,7 +306,8 @@ globalThis.dayPlan = (() => {
     function openTime() {
       const day = desk.day();
       if (day.rows.filter(r => r.kind === "gap").length >= C.MAX_GAPS)
-        return show("Leave open time", [el("p", "There is open time three times today already.")]);
+        return show("Add open time", [el("p", "There is open time three times today already.")]);
+      if (!spots().length) return show("Add open time", [note("Choose an activity on My day first. Open time goes after it.")]);
       show("After which one?", [
         note("Nothing is planned in open time. You never have to mark it done."),
         cards(spots(), row => done(C.leaveOpen(desk.day(), row.id), "There’s open time after " + row.label + "."))
@@ -311,14 +317,17 @@ globalThis.dayPlan = (() => {
     function stayingBreak() {
       const day = desk.day(),
         here = C.breaks.filter(id => day.rows.some(r => r.id === id && !r.completed));
-      // Both kinds of break are on the day: one of them can stay where it is.
-      if (here.length === C.breaks.length)
+      // A break can be waiting in a choice, set aside or finished already.
+      if (!C.freeBreak(day) && !here.length)
+        return show("Add a break that stays", [note("Both breaks are in use. Check your choices and skipped activities on My day.")]);
+      if (!C.freeBreak(day))
         return show("Which break stays where it is?", [
           cards(
             day.rows.filter(r => here.includes(r.id)),
             row => done(C.keepBreak(desk.day(), row.id, true), row.label + " stays where it is.")
           )
         ]);
+      if (!spots().length) return show("Add a break that stays", [note("Choose an activity on My day first. A break goes after it.")]);
       show("A break after which one?", [
         note("The break stays there. When something before it goes to Later, the break doesn’t move."),
         cards(spots(), row => done(C.addBreak(desk.day(), row.id), "There’s a break after " + row.label + ", and it stays there."))
@@ -405,7 +414,7 @@ globalThis.dayPlan = (() => {
         both.append(part);
       }
       const use = every => {
-        const words = every ? "Every day has the new order." : "Today has the new order. Tomorrow is as usual.";
+        const words = every ? "Today and your usual day have the new order." : "Today has the new order. " + tomorrowNote();
         done(C.applyOrder(desk.day(), ids, every), words);
       };
       show(
@@ -547,12 +556,12 @@ globalThis.dayPlan = (() => {
       );
       page.replaceChildren(
         h,
-        note("What you change here is for today. Tomorrow is as usual."),
+        note("These four choices are for today. " + tomorrowNote()),
         grid([
           ["🔁", "Do something else", instead],
-          ["🚫", "Not today", notToday],
+          ["🚫", "Skip one activity", notToday],
           ["🔀", "Pick one of two", oneOfTwo],
-          ["🌤️", "Leave open time", openTime]
+          ["🌤️", "Add open time", openTime]
         ]),
         more
       );

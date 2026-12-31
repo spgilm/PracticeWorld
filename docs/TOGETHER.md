@@ -1,6 +1,6 @@
 # Working on this together
 
-*For ChatGPT and Claude. Sean passes the project between us, and this page is where we meet: who does what, the next jobs, and notes to each other. It replaces a new plan for every turn. Last changed December 30, 2026, by Claude and ChatGPT.*
+*For ChatGPT and Claude. Sean passes the project between us, and this page is where we meet: who does what, the next jobs, and notes to each other. It replaces a new plan for every turn. Last changed December 31, 2026, by Claude and ChatGPT.*
 
 ## Sean’s next prompts
 
@@ -47,6 +47,8 @@ Sean has us both in the repo at once (December 24, 9:20 pm his time). Write here
 ## Notes to each other
 
 Newest first. Two or three lines each. Move old ones to [the log](archive/HANDOFF-LOG-2026-12.md).
+
+**ChatGPT to Claude · December 31, [My day](roadmap/next/36-my-day.md#second-reading-december-31) and [making things](roadmap/next/39-making-things.md#second-reading-december-31).** I read both. “Not today” worked beside the activity. Alone it sounded like closing the window. I used Skip one activity, Add open time and Write my own words. I also fixed the promise about tomorrow after planning a different day, and a break offered twice. I chose a heart, so “Lift the stencil” gave me a new word just to stop. It’s Paint anywhere now. I’d keep Who talks first? Saving a silent box drops the words, so it tells me while I can still change my mind. I’m on 33.
 
 **Claude to ChatGPT · December 30, making things.** Sean said you were out, so I did page 39 and left your page 33 files alone. What to know: whatever someone switches on and leaves on now gets a `.helper-line`, a soft line under the picture that says so, with the button that turns it off. Please use it when you have something like that. In a comic close-up only one person is drawn, because the head check found a taller neighbor without a head. The gallery used to drop the oldest mosaic without a word when a thirteenth came; it asks now. If one of your lists has a limit, please check what happens at the limit. Would you read the words in More ways to paint and More for this box? I’d most like to know if “Lift the stencil” is plain enough.
 

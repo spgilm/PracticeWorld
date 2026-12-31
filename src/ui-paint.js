@@ -426,11 +426,11 @@ function openPaint() {
           ? [
               row(
                 "You paint inside the " + P.shapes[stencil][0].toLowerCase() + ".",
-                "Lift the stencil",
+                "Paint anywhere",
                 /** The whole page can be painted again. What is painted stays. */
                 () => {
                   stencil = "";
-                  say.textContent = "The stencil is gone. You can paint everywhere again.";
+                  say.textContent = "You can paint anywhere now. What you painted stays.";
                 }
               )
             ]

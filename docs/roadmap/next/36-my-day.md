@@ -14,8 +14,8 @@ Claude built all twenty. They were looked at in the app before the push: on a ph
 
 | Items | Before | What to try now |
 | --- | --- | --- |
-| 701–704 | Take an activity off, or add one, for every day. | On My day, press **Just for today**. *Do something else* puts another activity in the same place. *Not today* takes one off without a done mark. *Pick one of two* leaves the choice on My day until someone is ready. The box **Different today** has a way back for each. |
-| 705, 710 | A break moved like everything else, and there was no empty time. | *Add a break that stays* (under See more) has no Later. *Leave open time* is never marked done. While it is open time, Home says so and doesn’t tell anyone what to do. |
+| 701–704 | Take an activity off, or add one, for every day. | On My day, press **Just for today**. *Do something else* puts another activity in the same place. *Skip one activity* takes one off without a done mark. *Pick one of two* leaves the choice on My day until someone is ready. The box **Different today** has a way back for each. |
+| 705, 710 | A break moved like everything else, and there was no empty time. | *Add a break that stays* (under See more) has no Later. *Add open time* is never marked done. While it is open time, Home says so and doesn’t tell anyone what to do. |
 | 706, 707, 720 | Each press on Move up changed the day. | *Change the order* tries an order first, shows Now and New side by side, and can go through the moves one by one. Use it today or every day. *Plan tomorrow* is for one date. |
 | 708, 709 | One at a time had Now and Next. | **What came before this?** looks back. **Print these two** puts two large pictures on paper. |
 | 711–715 | The step, Back and Next. | **More help with this step** is closed until someone opens it. It has the next step, a part again, a place to come back to and my own words. A step of my own can go in either order with the next one. |
@@ -28,6 +28,10 @@ Claude built all twenty. They were looked at in the app before the push: on a ph
 **Moved.** The editing tools and the Staff practice page came out of the first download, which is about 5,000 bytes smaller now. My day loads its group `dayPlan` when it opens. Until that is here, or without a connection, the day, its steps, Done and Later work.
 
 **Live, December 30.** The public site at [4c70a65](https://github.com/spgilm/PracticeWorld/commit/4c70a65c09d1b3d581fd1f0478d7c3a7fb154de8), on a phone at 390 wide: a new order for today, Different today and the way back to the usual day, a plan for Friday that left today alone, open time in First, then and on Home, steps 2 to 4 again, and back at the same step after closing the bus. Read aloud and a real change of date were not tried there; the second is tested in `tests/day-changes.test.js`.
+
+## Second reading, December 31
+
+“Not today” worked next to a named activity. Standing alone it sounded like closing the window. “Leave open time” could mean ending it. The buttons now say **Skip one activity**, **Add open time** and **Write my own words**. **Show the original step** brings the full instruction back. I also found that a separate plan for tomorrow could be described as a usual day. The date check now changes that message. A break waiting in a choice or set aside cannot be added again. A substitute keeps the original free for Undo. See the [rules](../../../tests/day-changes.test.js) and [two changes on different dates](../../../browser-tests/day-plan.spec.js).
 
 ## A change for today
 

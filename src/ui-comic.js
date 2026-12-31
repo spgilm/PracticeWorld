@@ -310,7 +310,9 @@ function openComicMaker() {
           b.quiet = !b.quiet;
           changed = true;
           draw("quiet");
-          note.textContent = b.quiet ? "Faces and hands tell this box. Pick them above." : "This box can have words again.";
+          note.textContent = b.quiet
+            ? "Only faces and hands show. If you save it this way, the words are gone."
+            : "This box can have words again.";
         });
         quiet.setAttribute("aria-pressed", String(Boolean(b.quiet)));
         quiet.dataset.focus = "quiet";

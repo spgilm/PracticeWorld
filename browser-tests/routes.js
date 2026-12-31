@@ -75,7 +75,7 @@ const DEEP={
   "comic-close":[["openComicMaker"],"How I’d like it to go",".comic-special summary","The box up close"], "comic-turn":[["openComicMaker"],"A joke",".comic-special summary",'.comic-special [data-value="turn"]'],
   "comic-quiet":[["openComicMaker"],"A joke",".comic-special summary","No words in this box"], "comic-endings":[["openComicMaker"],"A joke","Keep my comic","Try another ending","Compare the endings"],
   "beat-one":[["openMusicMaker"],".song-tuner summary","Hear only this sound","Soft"], "beat-part":[["openMusicMaker"],"Part 2"],
-  "day-changed":[["openMyDay"],"Just for today","Leave open time","Get dressed","Change something else","Pick one of two","Free time","Read or listen to a book","Change something else","Not today","Do laundry","Change something else","Do something else","Take the bus","Go for a walk","Done"]
+  "day-changed":[["openMyDay"],"Just for today","Add open time","Get dressed","Change something else","Pick one of two","Free time","Read or listen to a book","Change something else","Skip one activity","Do laundry","Change something else","Do something else","Take the bus","Go for a walk","Done"]
 };
 /** The Account window asks which ways to sign in are on. Answering here keeps it the same every time, with no wait. */
 const sameAccount=page=>page.route("**/auth/v1/settings",r=>r.fulfill({json:{external:{anonymous_users:true,google:false,email:true}}}));

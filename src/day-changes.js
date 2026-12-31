@@ -20,7 +20,12 @@ const dayChanges = (() => {
   const open = day => day.rows.filter(row => !row.completed && !row.kind && !isKept(day, row.id));
   /** Activities that could go on today: not there yet, not set aside and not one of two to pick from. */
   const others = day => {
-    const taken = [...kit.idsOf(day.rows), ...(day.aside || []).map(a => a.row.id), ...day.rows.flatMap(row => row.options || [])];
+    const taken = [
+      ...kit.idsOf(day.rows),
+      ...(day.aside || []).map(a => a.row.id),
+      ...day.rows.flatMap(row => row.options || []),
+      ...day.rows.map(row => row.instead)
+    ];
     return [...day.custom, ...kit.library].filter(item => !taken.includes(item.id));
   };
 
@@ -115,14 +120,15 @@ const dayChanges = (() => {
 
   /** The two breaks in the library. */
   const breaks = ["break", "work-break"];
+  /** A break offered as one of two choices or set aside is still spoken for. */
+  const freeBreak = day => breaks.find(id => others(day).some(item => item.id === id));
   /** 705. A break after an activity that stays there: it has no Later and nothing takes its place. */
   function addBreak(day, after) {
-    const id = breaks.find(b => !has(day.rows, b)),
+    const id = freeBreak(day),
       at = day.rows.findIndex(r => r.id === after);
     if (!id || at < 0) return {};
     return today(day, [...day.rows.slice(0, at + 1), kit.rowFor(kit.find(id)), ...day.rows.slice(at + 1)], {
-      keep: [...(day.keep || []), id],
-      aside: (day.aside || []).filter(a => a.row.id !== id)
+      keep: [...(day.keep || []), id]
     });
   }
   /** Keeps a break where it is, or lets it move again. For every day. */
@@ -221,6 +227,7 @@ const dayChanges = (() => {
     pick,
     leaveOpen,
     closeOpen,
+    freeBreak,
     addBreak,
     keepBreak,
     isKept,

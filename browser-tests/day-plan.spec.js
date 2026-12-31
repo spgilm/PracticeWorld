@@ -21,7 +21,7 @@ test("something else, not today and one of two change only today, and each can b
   await start(page); const usual=await order(page); let d=await today(page);
   await press(d,"Do something else","Do laundry"); await expect(d.getByRole("heading",{name:"What do you want to do instead?"})).toBeFocused();
   await press(d,"Go for a walk"); await expect(heard(page)).toContainText("Go for a walk is on today instead of Do laundry");
-  await press(d,"Change something else","Not today","Take the bus","Change something else","Pick one of two","Free time","Read or listen to a book","Done"); await expect(d).toBeHidden(); await expect(control(page,"Just for today")).toBeFocused();
+  await press(d,"Change something else","Skip one activity","Take the bus","Change something else","Pick one of two","Free time","Read or listen to a book","Done"); await expect(d).toBeHidden(); await expect(control(page,"Just for today")).toBeFocused();
   const box=page.getByRole("region",{name:"Different today"}); await expect(box.locator("li")).toHaveCount(2); await expect(card(page,"bus")).toHaveCount(0); await expect(card(page,"walk")).toBeVisible();
   // The day is as it was left after a reload, and nothing was marked done.
   await page.reload(); await press(page,"My day"); await expect(box.locator("li")).toHaveCount(2); await expect(page.locator(".vs-card.is-done")).toHaveCount(0);
@@ -36,7 +36,7 @@ test("Later is for today, and Change my day is for every day",async({page})=>{
   const next=await order(page); expect(next[0]).toBe("get-dressed"); expect(next).not.toContain("bus"); expect(next.indexOf("lunch")).toBeLessThan(usual.indexOf("lunch"));
 });
 test("a break stays, and open time is now without anything to mark (705, 710)",async({page})=>{
-  await start(page); let d=await today(page); await d.locator("summary").click(); await press(d,"Add a break that stays","Breakfast","Change something else","Leave open time","Get dressed","Done");
+  await start(page); let d=await today(page); await d.locator("summary").click(); await press(d,"Add a break that stays","Breakfast","Change something else","Add open time","Get dressed","Done");
   await expect(card(page,"break")).toContainText("Stays here"); await expect(control(card(page,"break"),"Later")).toHaveCount(0); await expect(card(page,"gap-1").getByRole("button")).toHaveText(["Take open time away"]);
   await press(card(page,"get-dressed"),"Done"); await expect(heard(page)).toContainText("Now there’s open time. After that: Breakfast.");
   await press(page,"One at a time"); await expect(page.locator(".vs-card h3")).toHaveText(["Now Open time","Next Breakfast"]);
@@ -56,6 +56,8 @@ test("tomorrow can be different, and only tomorrow (720)",async({page})=>{
   await start(page); const usual=await order(page); await press(card(page,"get-dressed"),"Done"); const d=await today(page); await d.locator("summary").click(); await press(d,"Plan tomorrow");
   await expect(d.getByRole("heading",{name:"Tomorrow, Thursday"})).toBeFocused(); await press(d,"Leave out Do laundry"); await expect(control(d,"Put in Do laundry")).toBeFocused(); await press(d,"Lunch earlier","Use this on Thursday","Done");
   expect(await order(page)).toEqual(usual); await expect(card(page,"get-dressed")).toHaveClass(/is-done/);
+  const again=await today(page); await expect(again).toContainText("Your plan for tomorrow stays the same.");
+  await press(again,"Do something else","Do laundry","Go for a walk"); await expect(again).toContainText("Your plan for tomorrow stays the same."); await press(again,"Done");
   await page.clock.setFixedTime(new Date("2026-12-31T08:00:00")); await page.reload(); await press(page,"My day"); const planned=await order(page); expect(planned).not.toContain("laundry"); expect(planned.indexOf("lunch")).toBe(usual.indexOf("lunch")-1); await expect(page.getByRole("region",{name:"Different today"})).toContainText("the order you planned");
   await page.clock.setFixedTime(new Date("2027-01-01T08:00:00")); await page.reload(); await press(page,"My day"); expect(await order(page)).toEqual(usual);
 });
@@ -80,8 +82,8 @@ test("two steps of my own go in either order, with my own short words (712, 713)
   const step=page.locator(".vs-step-label"), at=page.locator(".vs-progress"); await page.getByText("More help with this step").click(); await press(page,"This or the next one first");
   const both=page.locator(".step-either"); await expect(both.getByRole("button")).toHaveCount(2); await expect(control(page,"Next step")).toHaveCount(0); await press(both,"Get my paints");
   await expect(step).toHaveText("Get my paints"); await press(page,"Next step"); await expect(step).toHaveText("Fill the cup with water");
-  await press(page,"My own words"); const d=page.getByRole("dialog",{name:"My own words for this step"}); await expect(d).toContainText("Fill the cup with water"); await d.getByLabel("Short words for this step").fill("  Water  first "); await press(d,"Use my words");
-  await expect(step).toHaveText("Water first"); await press(page,"Show the whole words"); await expect(step).toHaveText("Fill the cup with water"); await press(page,"Next step"); await expect(step).toHaveText("Paint"); await expect(at).toHaveText("Step 3 of 3");
+  await press(page,"Write my own words"); const d=page.getByRole("dialog",{name:"My own words for this step"}); await expect(d).toContainText("Fill the cup with water"); await d.getByLabel("Short words for this step").fill("  Water  first "); await press(d,"Use my words");
+  await expect(step).toHaveText("Water first"); await press(page,"Show the original step"); await expect(step).toHaveText("Fill the cup with water"); await press(page,"Next step"); await expect(step).toHaveText("Paint"); await expect(at).toHaveText("Step 3 of 3");
   // Asking for help keeps someone's own words out until they want them in.
   await press(page,"Ask about this step"); const ask=page.getByRole("dialog",{name:"Ask about this step"}); await expect(ask.locator(".vs-help-message")).toHaveText("Can you help me with the step I’m at?"); await press(ask,"Say which step it is"); await expect(ask.locator(".vs-help-message")).toContainText("Paint.");
 });
