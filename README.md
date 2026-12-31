@@ -8,7 +8,7 @@
 
 ## Who made it
 
-Sean Gilmore started PracticeWorld and built the first version, which was small and rough. Then he handed the building to two AI assistants, **Claude** and **ChatGPT**. Nearly everything here now is their work, at his direction: he decides what it's for and what comes next, tries it and says what isn't good enough yet. They share the code through [one page of notes](docs/TOGETHER.md), and [the case study](https://practiceworld.onrender.com/case-study.html#made) says more. In the commit history ChatGPT's work is under Sean's name.
+Sean Gilmore started PracticeWorld small and built the first version. Then he used a team of AI, **Claude** and **ChatGPT**, to branch it out further. Nearly everything here now is their work, at his direction: he decides what it's for and what comes next, tries it and says what isn't good enough yet. They share the code through [one page of notes](docs/TOGETHER.md), and [the case study](https://practiceworld.onrender.com/case-study.html#made) says more. In the commit history ChatGPT's work is under Sean's name.
 
 It's a portfolio project, made for fun and to show what's possible. It isn't a product.
 
