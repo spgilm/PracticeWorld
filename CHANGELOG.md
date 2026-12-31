@@ -4,6 +4,10 @@ The short version for visitors is the [What's new](https://practiceworld.onrende
 
 ## December 30, 2026
 
+- **Making things my way.** Paint with a mirror, inside a heart or on other paper, move a stamp, and use a color that is in your picture already. In a mosaic, swap two tiles, keep the ones you like, make a border, or add stripes or dots. A comic can have a box without words, a close-up, and another ending to compare. A beat can have two parts and softer sounds.
+
+- **A full gallery asks first.** The thirteenth mosaic used to push out the oldest one. Now you pick which one comes down, or keep them all.
+
 - **My day when plans change.** Press Just for today to do something else, leave something out, pick one of two or leave open time. Tomorrow is as usual. Try another order before you use it, keep a break where it is, or plan tomorrow.
 
 - **More help with a step.** Look at what comes next, do a part again, keep your place, use your own short words or ask about the step. Practice only getting on or off the bus, and come back to the same step.

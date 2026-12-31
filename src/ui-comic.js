@@ -1,4 +1,24 @@
 /** ui-comic.js — The comic maker: make up to six boxes, read, print or share them (roadmap item 178). */
+/**
+ * Moves in on one person, or on what someone holds (774). Only the frame changes, so the whole room is still there.
+ * @param {SVGElement} svg The room with its people.
+ * @param {object} b The box. `b.close` says what to show.
+ */
+function comicCloseUp(svg, b) {
+  const folk = [...svg.querySelectorAll(".scene-person")],
+    who = folk[b.close === "two" ? 1 : b.close === "hands" ? b.who.findIndex(comicKit.holds) : 0];
+  if (!who) return svg;
+  const [x, y, size] = who
+      .getAttribute("transform")
+      .match(/-?[\d.]+/g)
+      .map(Number),
+    // Someone who sits, or who isn't tall, is lower in their own drawing.
+    lower = /chair/.test(who.dataset.mobility) ? 182 : who.dataset.short ? 80 : 0,
+    [left, top, w, h] = b.close === "hands" ? [-88, 128 + lower, 416, 260] : [-88, -34 + lower, 416, 260];
+  svg.setAttribute("viewBox", [x + left * size, y + top * size, w * size, h * size].join(" "));
+  svg.setAttribute("preserveAspectRatio", "xMidYMid slice");
+  return svg;
+}
 /** One box as a picture with speech bubbles. The words are also given as one line for screen readers. */
 function comicBox(b, i) {
   const K = comicKit,
@@ -6,20 +26,23 @@ function comicBox(b, i) {
     art = el("div", undefined, "comic-art");
   art.setAttribute("role", "img");
   art.setAttribute("aria-label", K.say(b, i));
-  art.append(
-    sceneWithPeople(
-      b.place,
-      "comic-scene",
-      b.who.map(p => ({ name: p.n, ...(p.m ? { feeling: p.m } : {}), ...(p.d ? { doing: p.d } : {}) }))
-    )
+  const scene = sceneWithPeople(
+    b.place,
+    "comic-scene",
+    b.who.map(p => ({ name: p.n, ...(p.m ? { feeling: p.m } : {}), ...(p.d ? { doing: p.d } : {}) }))
   );
-  /** Each person's words in a bubble: one bubble alone, or first and second. A screen reader hears them in the picture's one-line description instead. */
-  b.who.forEach((p, n) => {
-    if (p.say) {
-      const s = el("p", p.say, "comic-say is-" + (b.who.length === 1 ? "only" : n ? "second" : "first"));
-      s.setAttribute("aria-hidden", "true");
-      art.append(s);
-    }
+  art.append(b.close ? comicCloseUp(scene, b) : scene);
+  // In a close-up the bubbles go under the picture, so they never cover the face.
+  art.classList.toggle("is-close", Boolean(b.close));
+  const talk = K.talkers(b);
+  /** Each person's words in a bubble on their side, in the order they talk. A screen reader hears them in the picture's one-line description instead. */
+  talk.forEach((p, n) => {
+    const s = el("p", undefined, "comic-say is-" + (b.who.length === 1 ? "only" : b.who.indexOf(p) ? "second" : "first"));
+    // When the person on the right talks first, a number shows the order.
+    if (b.turn && talk.length > 1) s.append(el("span", String(n + 1), "comic-turn"));
+    s.append(p.say);
+    s.setAttribute("aria-hidden", "true");
+    art.append(s);
   });
   f.append(art);
   if (b.text) f.append(el("figcaption", b.text));
@@ -88,6 +111,9 @@ function openComicMaker() {
     tools.append(
       button("Read aloud", () => practiceAudio.readText(K.read(c))),
       button("Change it", () => edit(copy(c))),
+      ...(c.boxes.length > 1
+        ? [c.other ? button("Pick one ending", () => endings(c, c)) : button("Try another ending", () => tryEnding(c))]
+        : []),
       button("Print", () => printSheet(c.title || "My comic", [strip(c)])),
       button("Share", () => share(c)),
       button("Turn it into a story", () => toStory(c)),
@@ -108,6 +134,56 @@ function openComicMaker() {
       button("All comics", () => list(true))
     );
     page.replaceChildren(h, strip(c), tools);
+    h.focus();
+  }
+  /** Starts a different last box for a comic that is kept. The kept one doesn't change until someone picks (775). */
+  const tryEnding = c => edit({ ...copy(c), other: K.again(c.boxes.at(-1)) }, c);
+  /**
+   * Both endings side by side. Nothing is kept until someone picks.
+   * @param {object} c The comic with two endings.
+   * @param {object} was The comic as it is kept now.
+   */
+  function endings(c, was) {
+    const h = title("Which ending do you like?"),
+      pair = el("div", undefined, "comic-strip"),
+      tools = el("div", undefined, "day-actions"),
+      /** Keeps the comic with this ending, or with both. */
+      keep = (which, words) => {
+        const old = store(),
+          next = K.endWith(c, which);
+        if (
+          !K.save(
+            localStorage,
+            old.map(x => (x.id === c.id ? next : x))
+          )
+        ) {
+          announce("This browser is not saving right now.");
+          return;
+        }
+        show(next);
+        /** Puts the comic back as it was before. */
+        undoNote(words, () => {
+          K.save(localStorage, old);
+          show(was);
+        });
+      },
+      /** One ending with its own button. */
+      side = (words, b, which) => {
+        const box = el("section", undefined, "comic-ending");
+        box.append(
+          el("h4", words),
+          comicBox(b, c.boxes.length - 1),
+          button("Keep " + words.toLowerCase(), () => keep(which, "The comic has one ending now."), "vs-primary")
+        );
+        return box;
+      };
+    pair.append(side("The first ending", c.boxes.at(-1), "first"), side("The other ending", c.other, "other"));
+    tools.append(
+      button("Keep both", () => keep("both", "The comic has two endings now.")),
+      button("Change the other ending", () => edit(copy(c), was)),
+      button("Go back", () => show(was))
+    );
+    page.replaceChildren(h, el("p", "Your comic stays as it is until you pick."), pair, tools);
     h.focus();
   }
   /** Makes the comic into a story to practice. The story maker loads first. */
@@ -179,10 +255,10 @@ function openComicMaker() {
     );
     h.focus();
   }
-  /** Change a comic. `at` is the box being worked on. */
-  function edit(c) {
-    let at = 0;
-    const h = title(c.id ? "Change your comic" : "Your new comic"),
+  /** Change a comic. `at` is the box being worked on. With `was`, someone tries another ending for that comic, so only the ending is here. */
+  function edit(c, was) {
+    let at = was ? c.boxes.length : 0;
+    const h = title(was ? "Another ending" : c.id ? "Change your comic" : "Your new comic"),
       name = el("input"),
       nameLabel = el("label", "Name of the comic", "vs-field"),
       steps = el("div", undefined, "comic-steps"),
@@ -207,7 +283,87 @@ function openComicMaker() {
       look = () => {
         const tidy = K.clean(c);
         view.replaceChildren(isOther() ? comicOther(tidy) : comicBox(tidy.boxes[at], at));
+        // The same box again, small and next to the choices that change it, because on a phone the big one is out of sight there.
+        if (openMore)
+          form.querySelector(".comic-mini")?.replaceChildren(comicBox(isOther() ? tidy.other : tidy.boxes[at], isOther() ? at - 1 : at));
       };
+    let openMore = false;
+    /** What can be special about a box (771–774): no words, who talks first, a close-up, and the same room again. */
+    function special(b) {
+      const more = el("details", undefined, "comic-part comic-special"),
+        two = b.who.length === 2,
+        [one, other] = b.who.map(p => K.nameOf(p.n)),
+        mini = el("div", undefined, "comic-mini");
+      mini.setAttribute("aria-hidden", "true");
+      more.open = openMore;
+      more.ontoggle = () => {
+        openMore = more.open;
+        look();
+      };
+      more.append(el("summary", "More for this box"), mini);
+      if (b.who.length) {
+        /** Only faces and hands tell this box, or words come back. */
+        const quiet = button("No words in this box", () => {
+          b.quiet = !b.quiet;
+          changed = true;
+          draw("quiet");
+          note.textContent = b.quiet ? "Faces and hands tell this box. Pick them above." : "This box can have words again.";
+        });
+        quiet.setAttribute("aria-pressed", String(Boolean(b.quiet)));
+        quiet.dataset.focus = "quiet";
+        more.append(quiet);
+      }
+      if (two && !b.quiet)
+        more.append(
+          el("h4", "Who talks first?"),
+          pickRow(
+            "Who talks first?",
+            [
+              ["", one],
+              ["turn", other === one ? other + ", on the right" : other]
+            ],
+            () => [b.turn ? "turn" : ""],
+            /** Changes the order of the bubbles. Nobody moves. */
+            v => {
+              b.turn = v === "turn";
+              changed = true;
+              look();
+            }
+          )
+        );
+      if (b.who.length)
+        more.append(
+          el("h4", "How close?"),
+          pickRow(
+            "How close?",
+            [
+              ["", "The whole place"],
+              ["one", one + " up close"],
+              ...(two ? [["two", other === one ? "The second person up close" : other + " up close"]] : []),
+              ...(b.who.some(K.holds) ? [["hands", "The " + b.who.find(K.holds).d + " up close"]] : [])
+            ],
+            () => [K.canClose(b, b.close) ? b.close || "" : ""],
+            /** Moves in, or shows the whole place again. */
+            v => {
+              b.close = v;
+              changed = true;
+              look();
+            }
+          )
+        );
+      if (!isOther() && c.boxes.length < K.BOXES)
+        more.append(
+          /** The next box starts with the same place and people. This box stays as it is. */
+          button("Use this room again", () => {
+            Object.assign(c, K.reuse(c, at));
+            at++;
+            changed = true;
+            draw("step");
+            note.textContent = "Box " + (at + 1) + " has the same room. Nobody has said anything yet.";
+          })
+        );
+      return more;
+    }
     /** The box in hand and its choices. `focus` puts the keyboard back. */
     function draw(focus) {
       steps.replaceChildren(
@@ -234,7 +390,7 @@ function openComicMaker() {
         steps.append(
           /** Adds a box after the last, in the same place with the same people saying nothing yet. */
           button("Add a box", () => {
-            c.boxes.push({ ...K.box(c.boxes.at(-1).place), who: c.boxes.at(-1).who.map(p => ({ ...p, say: "" })) });
+            c.boxes.push(K.again(c.boxes.at(-1)));
             at = c.boxes.length - 1;
             changed = true;
             draw("step");
@@ -245,7 +401,7 @@ function openComicMaker() {
         steps.append(
           /** Adds another ending, starting from the last box. */
           button("Add another ending", () => {
-            c.other = copy({ ...c.boxes.at(-1), text: "", who: c.boxes.at(-1).who.map(p => ({ ...p, say: "" })) });
+            c.other = K.again(c.boxes.at(-1));
             at = c.boxes.length;
             changed = true;
             draw("step");
@@ -332,11 +488,15 @@ function openComicMaker() {
             v => {
               p.d = v;
               changed = true;
+              // What can be seen up close depends on what someone holds.
+              form.querySelector(".comic-special").replaceWith(special(b));
               look();
             }
           )
         );
-        f.append(wl, sl, more);
+        // A box without words has no place to write them.
+        more.open = Boolean(b.quiet);
+        f.append(wl, ...(b.quiet ? [] : [sl]), more);
         if (b.who.length > 1 || i)
           f.append(
             /** Takes this person out of the box. */
@@ -358,8 +518,11 @@ function openComicMaker() {
             draw("who" + (b.who.length - 1));
           })
         );
-      form.append(underLabel);
-      if (isOther())
+      if (!b.quiet) form.append(underLabel);
+      form.append(special(b));
+      if (was) {
+        // Only the new ending is being made, so nothing else can be taken out here.
+      } else if (isOther())
         form.append(
           /** Takes the other ending out. */
           button("Take out the other ending", () => {
@@ -386,37 +549,51 @@ function openComicMaker() {
       else if (focus === "form") form.querySelector("select,button,summary").focus();
       else if (focus) form.querySelector('[data-focus="' + focus + '"]')?.focus();
     }
-    tools.append(
-      button(
-        "Keep my comic",
-        /** Keeps the comic on this device, up to the most allowed. */
-        () => {
-          const clean = K.clean(c),
-            all = store();
-          if (!c.id && all.length >= K.MOST) {
-            note.textContent = "You have " + K.MOST + " comics. Delete one first.";
-            return;
-          }
-          if (!c.id) c.id = "c" + Date.now();
-          const kept = { ...clean, id: c.id },
-            next = all.some(x => x.id === c.id) ? all.map(x => (x.id === c.id ? kept : x)) : [kept, ...all];
-          if (!K.save(localStorage, next)) {
-            note.textContent = "This browser is not saving right now.";
-            return;
-          }
-          changed = false;
-          show(kept);
-          announce("Kept on this device.");
-        },
-        "vs-primary"
-      ),
-      /** Back to all comics, asking first if there are changes not kept. */
-      button("All comics", () => {
-        if (changed && !confirm("Leave without keeping your comic?")) return;
-        list(true);
-      })
+    if (was)
+      tools.append(
+        button("Compare the endings", () => endings(K.clean(c), was), "vs-primary"),
+        /** Both the new ending and what was tried with it are gone. The kept comic never changed. */
+        button("Go back without it", () => show(was))
+      );
+    else
+      tools.append(
+        button(
+          "Keep my comic",
+          /** Keeps the comic on this device, up to the most allowed. */
+          () => {
+            const clean = K.clean(c),
+              all = store();
+            if (!c.id && all.length >= K.MOST) {
+              note.textContent = "You have " + K.MOST + " comics. Delete one first.";
+              return;
+            }
+            if (!c.id) c.id = "c" + Date.now();
+            const kept = { ...clean, id: c.id },
+              next = all.some(x => x.id === c.id) ? all.map(x => (x.id === c.id ? kept : x)) : [kept, ...all];
+            if (!K.save(localStorage, next)) {
+              note.textContent = "This browser is not saving right now.";
+              return;
+            }
+            changed = false;
+            show(kept);
+            announce("Kept on this device.");
+          },
+          "vs-primary"
+        ),
+        /** Back to all comics, asking first if there are changes not kept. */
+        button("All comics", () => {
+          if (changed && !confirm("Leave without keeping your comic?")) return;
+          list(true);
+        })
+      );
+    page.replaceChildren(
+      h,
+      ...(was ? [el("p", "Your comic stays as it is. This is only a different last box.")] : [nameLabel, steps]),
+      view,
+      form,
+      note,
+      tools
     );
-    page.replaceChildren(h, nameLabel, steps, view, form, note, tools);
     draw();
     h.focus();
   }

@@ -1,5 +1,7 @@
 /** paint.js — The paint studio (roadmap item 172). A picture is a list of strokes, stamps, shapes and colored parts, so undo,
- * redo and sharp printing all work. The page is 600 by 400. Pictures stay on this device. */
+ * redo and sharp printing all work. The page is 600 by 400. Pictures stay on this device.
+ * A mark can have a mirror twin (`m`) or stay inside a stencil (`in`). Moving a stamp is one more thing on the list, `{t: "move", i}`,
+ * so the stamp keeps its place among the others and one Undo puts it back (items 761–765). */
 const paintKit = (() => {
   "use strict";
   const KEY = "practiceworld.paint.v1",
@@ -97,6 +99,14 @@ const paintKit = (() => {
       () =>
         '<circle r="34" fill="#f2b632"/><circle cx="-12" cy="-8" r="4.5" fill="#1f2d44"/><circle cx="12" cy="-8" r="4.5" fill="#1f2d44"/><path d="M-16 8Q0 26 16 8" stroke="#1f2d44" stroke-width="5" fill="none" stroke-linecap="round"/>'
     ]
+  });
+  /** Outlines to paint inside of. They are shapes, drawn large in the middle of the page. */
+  const stencils = Object.freeze(["heart", "star", "circle", "cloud"]),
+    STENCIL_AT = "translate(300 200) scale(4.6)";
+  /** Where a mirror twin goes: `side` is left and right, `up` is top and bottom. */
+  const mirrors = Object.freeze({
+    side: ["Left and right", "matrix(-1 0 0 1 600 0)"],
+    up: ["Top and bottom", "matrix(1 0 0 -1 0 400)"]
   });
   /** `n` copies of a shape spaced evenly around a circle of radius `r`; `f` draws each one. */
   const ring = (n, r, f) =>
@@ -231,31 +241,50 @@ const paintKit = (() => {
   });
   const num = (v, max) => (Number.isFinite(v) ? Math.round(Math.min(max, Math.max(0, v))) : 0),
     hue = c => (colors.some(x => x[0] === c) ? c : colors[0][0]);
-  /** One thing on the page, or null when it makes no sense. */
-  function cleanItem(raw, drawing) {
+  /** Shapes and stamps can be moved later. A line stays where it was drawn. */
+  const canMove = it => it?.t === "shape" || it?.t === "stamp";
+  /** Where a shape or a stamp is, and how big. */
+  const place = raw => ({ x: num(raw.x, W), y: num(raw.y, H), s: [0.6, 1, 1.8].includes(raw.s) ? raw.s : 1 });
+  /** What a mark can have besides its color and place: a mirror twin and a stencil. Only there when it is used. */
+  const extras = raw => ({
+    ...(typeof raw.m === "string" && Object.hasOwn(mirrors, raw.m) ? { m: raw.m } : {}),
+    ...(stencils.includes(raw.in) ? { in: raw.in } : {})
+  });
+  /** One thing on the page, or null when it makes no sense. `items` is what is on the page already, for something that is moved. */
+  function cleanItem(raw, drawing, items = []) {
     if (!raw || typeof raw !== "object") return null;
     if (raw.t === "line") {
       if (!Array.isArray(raw.p) || raw.p.length < 2) return null;
       const p = raw.p.slice(0, MOST_POINTS * 2);
       if (p.length % 2) p.pop();
-      return { t: "line", c: hue(raw.c), w: sizes.some(s => s[0] === raw.w) ? raw.w : 4, p: p.map((v, i) => num(v, i % 2 ? H : W)) };
+      return {
+        t: "line",
+        c: hue(raw.c),
+        w: sizes.some(s => s[0] === raw.w) ? raw.w : 4,
+        p: p.map((v, i) => num(v, i % 2 ? H : W)),
+        ...extras(raw)
+      };
     }
     if (raw.t === "shape" && typeof raw.id === "string" && Object.hasOwn(shapes, raw.id))
-      return { t: "shape", id: raw.id, c: hue(raw.c), x: num(raw.x, W), y: num(raw.y, H), s: [0.6, 1, 1.8].includes(raw.s) ? raw.s : 1 };
+      return { t: "shape", id: raw.id, c: hue(raw.c), ...place(raw), ...extras(raw) };
     if (raw.t === "stamp" && typeof raw.id === "string" && Object.hasOwn(stamps, raw.id))
-      return { t: "stamp", id: raw.id, x: num(raw.x, W), y: num(raw.y, H), s: [0.6, 1, 1.8].includes(raw.s) ? raw.s : 1 };
+      return { t: "stamp", id: raw.id, ...place(raw), ...extras(raw) };
     if (raw.t === "fill" && Number.isInteger(raw.r) && part(drawing, raw.r)) return { t: "fill", r: raw.r, c: hue(raw.c) };
     if (raw.t === "paper") return { t: "paper", c: hue(raw.c) };
+    if (raw.t === "move" && Number.isInteger(raw.i) && canMove(items[raw.i]))
+      return { t: "move", i: raw.i, x: num(raw.x, W), y: num(raw.y, H) };
     return null;
   }
   /** A saved painting made safe: a known drawing and only well-formed strokes and fills. */
   function clean(raw) {
     const d = blank(raw?.drawing);
-    if (Array.isArray(raw?.items))
-      d.items = raw.items
-        .slice(0, MOST_ITEMS)
-        .map(i => cleanItem(i, d.drawing))
-        .filter(Boolean);
+    // Where each saved thing went. Something that makes no sense is left out, so the ones after it get a lower number.
+    const went = [];
+    // Clean the things in order, because a move points at something before it.
+    for (const old of Array.isArray(raw?.items) ? raw.items.slice(0, MOST_ITEMS) : []) {
+      const it = cleanItem(old?.t === "move" ? { ...old, i: went[old.i] } : old, d.drawing, d.items);
+      went.push(it ? d.items.push(it) - 1 : -1);
+    }
     return d;
   }
   /** Drops points that are close together, so a long line stays small. */
@@ -271,15 +300,53 @@ const paintKit = (() => {
   const open = doc => ({ doc: clean(doc), undone: [] });
   /** Adds a stroke or fill to the painting after cleaning it. Starting a new mark clears what could be redone. */
   function add(h, item) {
-    const it = cleanItem(item, h.doc.drawing);
-    if (!it || h.doc.items.length >= MOST_ITEMS) return h;
+    const it = cleanItem(item, h.doc.drawing, h.doc.items),
+      last = h.doc.items.at(-1);
+    if (!it) return h;
+    // Moving the same stamp again, one press after the other, is one move. So one Undo puts it back where it was.
+    const before = it.t === "move" && last?.t === "move" && last.i === it.i ? h.doc.items.slice(0, -1) : h.doc.items;
+    if (before.length >= MOST_ITEMS) return h;
     if (it.t === "line") it.p = thin(it.p);
-    return { doc: { ...h.doc, items: [...h.doc.items, it] }, undone: [] };
+    return { doc: { ...h.doc, items: [...before, it] }, undone: [] };
   }
   /** Undo: takes the last mark off and keeps it so Redo can bring it back. */
   const undo = h =>
     h.doc.items.length ? { doc: { ...h.doc, items: h.doc.items.slice(0, -1) }, undone: [...h.undone, h.doc.items.at(-1)] } : h;
   const redo = h => (h.undone.length ? { doc: { ...h.doc, items: [...h.doc.items, h.undone.at(-1)] }, undone: h.undone.slice(0, -1) } : h);
+  /** The things on the page with every move done. Each one keeps its place in the order, so what was drawn over it still is. */
+  function settled(items) {
+    const now = [...items];
+    // A later move of the same stamp counts, not the one before.
+    for (const it of items) if (it.t === "move" && now[it.i]) now[it.i] = { ...now[it.i], x: it.x, y: it.y };
+    return now;
+  }
+  /** Whether a mark lies right on its mirror line, so its twin would land on the same spot. */
+  function onMirror(it) {
+    const at = it.m === "side" ? W / 2 : H / 2,
+      side = it.m === "side" ? 0 : 1;
+    return it.t === "line" ? it.p.every((v, i) => i % 2 !== side || v === at) : (side ? it.y : it.x) === at;
+  }
+  const hasTwin = it => Boolean(it.m) && !onMirror(it);
+  /** A stencil's outline, large in the middle of the page. */
+  const outline = (id, look = "") => shapes[id][1]("none").replace("<path ", `<path transform="${STENCIL_AT}" ${look}`);
+  // Each drawing gets its own number, because two pictures on one screen can't share the name of a stencil.
+  let drawn = 0;
+  /** A mark with its mirror twin, cut to its stencil. `name` is what the stencil is called in this drawing. */
+  function mark(it, name) {
+    const one = item(it),
+      both = hasTwin(it) ? one + `<g transform="${mirrors[it.m][1]}">${one}</g>` : one;
+    return it.in && one ? `<g clip-path="url(#${name}-${it.in})">${both}</g>` : both;
+  }
+  /** The stencils these marks need, ready to cut with. */
+  const cutters = (items, name) => {
+    const used = [...new Set(items.map(it => it.in).filter(Boolean))];
+    return used.length ? `<defs>${used.map(id => `<clipPath id="${name}-${id}">${outline(id)}</clipPath>`).join("")}</defs>` : "";
+  };
+  /** One mark by itself, such as a line that is still being drawn. */
+  function alone(it) {
+    const name = "paint-" + ++drawn;
+    return cutters([it], name) + mark(it, name);
+  }
   /** One stroke or fill as SVG. A line of one point is drawn as a dot. */
   function item(it) {
     if (it.t === "line") {
@@ -290,9 +357,10 @@ const paintKit = (() => {
       return `<g transform="translate(${it.x} ${it.y}) scale(${it.s})">${(it.t === "shape" ? shapes : stamps)[it.id][1](it.c)}</g>`;
     return "";
   }
-  /** The picture as SVG markup for a 600 by 400 view box. A line drawing's own lines stay on top. */
-  function draw(raw) {
+  /** The picture as SVG markup for a 600 by 400 view box. A line drawing's own lines stay on top. `touch` marks each thing, to tap it. */
+  function draw(raw, touch = false) {
     const d = clean(raw),
+      name = "paint-" + ++drawn,
       paper = d.items.filter(i => i.t === "paper").at(-1)?.c || d.paper,
       fills = {};
     // Find the color of each part of the picture: the last fill on a part wins.
@@ -309,26 +377,83 @@ const paintKit = (() => {
       .join("");
     // A tap goes through the ink to the part under it.
     const top = ink ? `<g fill="none" stroke="#1f2d44" stroke-width="3" stroke-linecap="round" pointer-events="none">${ink}</g>` : "";
-    return `<rect width="${W}" height="${H}" fill="${paper}"/>` + lines + top + d.items.map(item).join("");
+    const marks = settled(d.items).map((it, i) => {
+      const art = mark(it, name);
+      return touch && art ? `<g data-mark="${i}">${art}</g>` : art;
+    });
+    return cutters(d.items, name) + `<rect width="${W}" height="${H}" fill="${paper}"/>` + lines + top + marks.join("");
   }
   /** What is on the page, in words. */
   function say(raw) {
     const d = clean(raw),
       n = {};
-    // Draw each line and stamp in order; fills were already applied to the parts.
+    // Count each line, shape, stamp and colored part. A mirror twin counts, too, because it can be seen.
     for (const i of d.items) {
       const k =
         i.t === "line"
           ? "line"
           : i.t === "fill"
             ? "colored part"
-            : i.t === "paper"
+            : i.t === "paper" || i.t === "move"
               ? ""
               : (i.t === "shape" ? shapes : stamps)[i.id][0].toLowerCase();
-      if (k) n[k] = (n[k] || 0) + 1;
+      if (k) n[k] = (n[k] || 0) + (hasTwin(i) ? 2 : 1);
     }
-    const list = Object.entries(n).map(([k, v]) => v + " " + k + (v > 1 ? "s" : ""));
-    return (d.drawing ? drawings[d.drawing][0] + ". " : "") + (list.length ? list.join(", ") + "." : "Nothing on the page yet.");
+    const list = Object.entries(n).map(([k, v]) => v + " " + k + (v > 1 ? "s" : "")),
+      paper = d.items.filter(i => i.t === "paper").at(-1)?.c,
+      inside = [...new Set(d.items.map(i => i.in).filter(Boolean))].map(id => "a " + shapes[id][0].toLowerCase());
+    return (
+      (d.drawing ? drawings[d.drawing][0] + ". " : "") +
+      (list.length ? list.join(", ") + "." : "Nothing on the page yet.") +
+      (inside.length ? " Some of it is inside " + inside.join(" and ") + "." : "") +
+      (paper && paper !== "#ffffff" ? " On " + colorName(paper) + " paper." : "")
+    );
+  }
+  const colorName = c => colors.find(x => x[0] === c)[1].toLowerCase();
+  /** The colors from the list that a mark shows. A stamp can have a few. */
+  const colorsIn = it =>
+    it.c
+      ? [it.c]
+      : it.t === "stamp"
+        ? [...new Set(stamps[it.id][1]().match(/#[0-9a-f]{6}/g))].filter(c => colors.some(x => x[0] === c))
+        : [];
+  /** What a thing on the page is called: "heart", "line", or the name of a part of the drawing. */
+  const callIt = (it, drawing) =>
+    it.t === "line"
+      ? "line"
+      : it.t === "fill"
+        ? part(drawing, it.r)[0].toLowerCase()
+        : it.t === "paper"
+          ? "paper"
+          : (it.t === "shape" ? shapes : stamps)[it.id][0].toLowerCase();
+  /** Each color in the picture once, as [color, where it is], newest first. A part that was colored over doesn't count. */
+  function colorsOf(raw) {
+    const d = clean(raw),
+      found = new Map(),
+      seen = new Set();
+    // Go from the newest thing to the oldest, and keep the first place where each color shows.
+    for (const it of [...d.items].reverse()) {
+      if (it.t === "move") continue;
+      const spot = it.t === "fill" ? "fill" + it.r : it.t === "paper" ? "paper" : "";
+      if (spot && seen.has(spot)) continue;
+      if (spot) seen.add(spot);
+      for (const c of colorsIn(it)) if (!found.has(c)) found.set(c, callIt(it, d.drawing));
+    }
+    return [...found];
+  }
+  /** The shapes and stamps that can be moved, newest first: their number in the picture, a name of their own and where they are. */
+  function movable(raw) {
+    const d = clean(raw),
+      count = {},
+      out = [];
+    // Two flowers are Flower 1 and Flower 2, in the order they were put down.
+    settled(d.items).forEach((it, i) => {
+      if (!canMove(it)) return;
+      const name = (it.t === "shape" ? shapes : stamps)[it.id][0];
+      count[name] = (count[name] || 0) + 1;
+      out.push({ i, name: name + " " + count[name], x: it.x, y: it.y, s: it.s });
+    });
+    return out.reverse();
   }
   /** Saved paintings made safe: only well-formed ones, and no more than the most allowed. */
   const cleanAll = raw =>
@@ -366,6 +491,14 @@ const paintKit = (() => {
     shapes,
     stamps,
     drawings,
+    stencils,
+    mirrors,
+    outline,
+    alone,
+    colorName,
+    colorsIn,
+    colorsOf,
+    movable,
     blank,
     clean,
     open,

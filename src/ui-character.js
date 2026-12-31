@@ -373,6 +373,7 @@ function sceneWithPeople(setting, cls, people = [], when, state) {
     group.dataset.character = figure.dataset.character;
     group.dataset.age = figure.dataset.age;
     group.dataset.mobility = figure.dataset.mobility;
+    if (figure.dataset.short) group.dataset.short = figure.dataset.short;
     if (figure.dataset.feeling) group.dataset.feeling = figure.dataset.feeling;
     if (figure.dataset.doing) group.dataset.doing = figure.dataset.doing;
     group.innerHTML = figure.innerHTML;

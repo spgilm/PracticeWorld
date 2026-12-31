@@ -1,6 +1,7 @@
 /**
  * mosaic.js — Make a mosaic: six designs with twelve tiles each, eight colors, and ideas to start from. Pure rules and drawing.
  * What someone makes stays on this device, with up to twelve mosaics in the gallery. The window is in ui-mosaic.js.
+ * A mosaic can also have tiles that stay as they are (`locks`) and stripes or dots over a color (`patterns`), items 766–770.
  */
 const mosaicKit = (() => {
   "use strict";
@@ -141,6 +142,69 @@ const mosaicKit = (() => {
       ["ccnrrrrrrgnn", "bbtgogogornn", "tttcccccconn"]
     ]
   });
+  /** The middle of each tile, for its number or its lock. */
+  const middles = Object.freeze({
+    squares: Array.from({ length: TILES }, (_, i) => [(i % 4) * 100 + 50, Math.floor(i / 4) * 100 + 50]),
+    sun: Array.from({ length: TILES }, (_, i) => {
+      const a = ((i * 30 + 15) * Math.PI) / 180;
+      return [round(W / 2 + 112 * Math.cos(a)), round(H / 2 + 112 * Math.sin(a))];
+    }),
+    // Four in the middle, four in the ring and four in the corners, in the same order as the shapes.
+    circles: [28, 62, 0].flatMap((far, n) =>
+      [
+        [1, 1],
+        [-1, 1],
+        [-1, -1],
+        [1, -1]
+      ].map(([x, y]) => (n === 2 ? [200 + x * 160, 150 + y * 118] : [200 + x * far, 150 + y * far]))
+    ),
+    triangles: triangles().map(d => {
+      const n = d.match(/-?[\d.]+/g).map(Number),
+        // A box is M x y H x V y: three corners, two of them sharing a side.
+        xs = d.includes("V" + n.at(-1) + "Z") ? [n[0], n[2], n[2]] : [n[0], n[0], n[3]],
+        ys = d.includes("V" + n.at(-1) + "Z") ? [n[1], n[1], n[3]] : [n[1], n[2], n[2]];
+      return [round((xs[0] + xs[1] + xs[2]) / 3), round((ys[0] + ys[1] + ys[2]) / 3)];
+    }),
+    boat: [
+      [250, 26],
+      [345, 128],
+      [326, 66],
+      [70, 58],
+      [52, 172],
+      [368, 178],
+      [40, 217],
+      [40, 250],
+      [40, 283],
+      [165, 140],
+      [238, 150],
+      [200, 226]
+    ],
+    flower: [
+      [40, 60],
+      [360, 60],
+      [60, 280],
+      ...[0, 60, 120, 180, 240, 300].map(turn => {
+        const a = ((turn - 90) * Math.PI) / 180;
+        return [round(200 + 70 * Math.cos(a)), round(112 + 70 * Math.sin(a))];
+      }),
+      [200, 112],
+      [140, 228],
+      [260, 228]
+    ]
+  });
+  /** The tiles that touch the outside of the picture, in the order of a walk around it, so two colors can take turns. */
+  const edges = Object.freeze({
+    squares: [0, 1, 2, 3, 7, 11, 10, 9, 8, 4],
+    sun: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+    circles: [8, 9, 10, 11],
+    triangles: [0, 2, 4, 5, 10, 11, 9, 7],
+    boat: [0, 1, 4, 6, 7, 8, 5],
+    flower: [0, 2, 1]
+  });
+  /** What can go over a color. Each has the word that goes before the color's name. */
+  const looks = Object.freeze({ stripes: ["Stripes", "striped"], dots: ["Dots", "dotted"] });
+  /** Dark marks on a light color, light marks on a dark one, so a pattern can always be seen. */
+  const inkOn = c => (["cream", "gold", "orange", "green"].includes(c) ? "#1d2433" : "#ffffff");
   const names = Object.keys(designs),
     letter = { c: "cream", g: "gold", o: "orange", r: "red", p: "plum", b: "blue", t: "teal", n: "green" };
   /** The parts of a design that are never a tile: the flower's stem and the boat's mast. */
@@ -175,13 +239,23 @@ const mosaicKit = (() => {
   })();
   const blank = () => Array(TILES).fill("cream");
   const fresh = () => ({ design: "squares", tiles: {}, kept: [] });
+  /** Only real colors with stripes or dots, or nothing at all. */
+  function cleanPatterns(raw) {
+    const list = colors.flatMap(([c]) =>
+      raw && typeof raw === "object" && Object.hasOwn(raw, c) && typeof raw[c] === "string" && Object.hasOwn(looks, raw[c])
+        ? [[c, raw[c]]]
+        : []
+    );
+    return list.length ? { patterns: Object.fromEntries(list) } : {};
+  }
   /** One mosaic from outside, or null. */
   function cleanOne(raw) {
     if (!raw || typeof raw !== "object" || typeof raw.design !== "string" || !Object.hasOwn(designs, raw.design)) return null;
     if (!Array.isArray(raw.tiles) || raw.tiles.length !== TILES) return null;
     if (raw.tiles.some(c => typeof c !== "string" || !Object.hasOwn(hex, c))) return null;
-    return { design: raw.design, tiles: [...raw.tiles] };
+    return { design: raw.design, tiles: [...raw.tiles], ...cleanPatterns(raw.patterns) };
   }
+  const isTile = i => Number.isInteger(i) && i >= 0 && i < TILES;
   /** Only what this file knows gets through. */
   function clean(raw) {
     const out = fresh();
@@ -193,15 +267,80 @@ const mosaicKit = (() => {
         raw.tiles && typeof raw.tiles === "object" && Object.hasOwn(raw.tiles, id) ? cleanOne({ design: id, tiles: raw.tiles[id] }) : null;
       if (one) out.tiles[id] = one.tiles;
     }
+    // The tiles that stay and the patterns belong to a design, too. They are only there when someone uses them.
+    for (const id of names) {
+      const own = part => (raw[part] && typeof raw[part] === "object" && Object.hasOwn(raw[part], id) ? raw[part][id] : null),
+        held = own("locks"),
+        locks = Array.isArray(held) ? [...new Set(held.filter(isTile))].sort((a, b) => a - b) : [],
+        { patterns } = cleanPatterns(own("patterns"));
+      if (locks.length) out.locks = { ...out.locks, [id]: locks };
+      if (patterns) out.patterns = { ...out.patterns, [id]: patterns };
+    }
     if (Array.isArray(raw.kept)) out.kept = raw.kept.slice(-MOST).map(cleanOne).filter(Boolean);
     return out;
   }
   /** The mosaic someone is working on. Each design remembers its own colors. */
-  const now = s => ({ design: s.design, tiles: s.tiles[s.design] || blank() });
+  const now = s => ({ design: s.design, tiles: s.tiles[s.design] || blank(), ...cleanPatterns(s.patterns?.[s.design]) });
   const put = (s, tiles) => ({ ...s, tiles: { ...s.tiles, [s.design]: tiles } });
+  /** The tiles that stay as they are, in the design on the table. */
+  const locked = s => s.locks?.[s.design] || [];
+  /** New colors for the design on the table. A tile that stays keeps its own. */
+  const paintOver = (s, tiles) => {
+    const { tiles: old } = now(s),
+      held = locked(s);
+    return put(
+      s,
+      tiles.map((c, i) => (held.includes(i) ? old[i] : c))
+    );
+  };
+  /** Keeps a tile as it is, or lets it change again. */
+  function lock(s, i) {
+    if (!isTile(i)) return s;
+    const held = locked(s),
+      next = held.includes(i) ? held.filter(n => n !== i) : [...held, i].sort((a, b) => a - b),
+      locks = { ...s.locks, [s.design]: next };
+    if (!next.length) delete locks[s.design];
+    const out = { ...s, locks };
+    if (!Object.keys(locks).length) delete out.locks;
+    return out;
+  }
+  /** Lets every tile of this design change again. */
+  const unlock = s => locked(s).reduce(lock, s);
+  /** Two tiles trade colors. Nothing happens when one of them stays as it is. */
+  function swap(s, a, b) {
+    const { tiles } = now(s),
+      held = locked(s);
+    if (!isTile(a) || !isTile(b) || a === b || held.includes(a) || held.includes(b)) return s;
+    return put(
+      s,
+      tiles.map((c, i) => (i === a ? tiles[b] : i === b ? tiles[a] : c))
+    );
+  }
+  /** Two colors take turns around the outside. The tiles inside stay the same. */
+  function border(s, one, two) {
+    if (!Object.hasOwn(hex, one) || !Object.hasOwn(hex, two)) return s;
+    const around = edges[s.design];
+    return paintOver(
+      s,
+      now(s).tiles.map((c, i) => (around.includes(i) ? (around.indexOf(i) % 2 ? two : one) : c))
+    );
+  }
+  /** Stripes or dots over every tile of a color in this design. Anything else makes the color plain again. */
+  function pattern(s, color, look) {
+    if (!Object.hasOwn(hex, color)) return s;
+    const mine = { ...s.patterns?.[s.design] },
+      patterns = { ...s.patterns };
+    if (typeof look === "string" && Object.hasOwn(looks, look)) mine[color] = look;
+    else delete mine[color];
+    if (Object.keys(mine).length) patterns[s.design] = mine;
+    else delete patterns[s.design];
+    const out = { ...s, patterns };
+    if (!Object.keys(patterns).length) delete out.patterns;
+    return out;
+  }
   /** Colors one tile. The same color again takes it off. */
   function color(s, i, id) {
-    if (!Number.isInteger(i) || i < 0 || i >= TILES || !Object.hasOwn(hex, id)) return s;
+    if (!isTile(i) || !Object.hasOwn(hex, id) || locked(s).includes(i)) return s;
     const { tiles } = now(s);
     return put(
       s,
@@ -209,32 +348,64 @@ const mosaicKit = (() => {
     );
   }
   const choose = (s, design) => (Object.hasOwn(designs, design) ? { ...s, design } : s);
-  /** Idea number `n` for the design on the table. After the last one comes the first again. */
+  /** Idea number `n` for the design on the table. After the last one comes the first again. Tiles that stay keep their color. */
   const idea = (s, n) => {
     const list = designs[s.design][2];
-    return put(
+    return paintOver(
       s,
       [...list[n % list.length]].map(x => letter[x])
     );
   };
+  /** Every tile of this design is cream, plain and free to change again. The other designs keep their colors. */
+  function restart(s) {
+    const out = put(unlock(s), blank());
+    if (!out.patterns?.[s.design]) return out;
+    const patterns = { ...out.patterns };
+    delete patterns[s.design];
+    return clean({ ...out, patterns });
+  }
   const isBlank = s => now(s).tiles.every(c => c === "cream");
-  /** Hangs a copy in the gallery. The oldest one makes room when the wall is full. */
-  const hang = s => ({ ...s, kept: [...s.kept, now(s)].slice(-MOST) });
+  const isFull = s => s.kept.length >= MOST;
+  /** Hangs a copy in the gallery, last or right after number `after`. A full wall stays as it is, so nothing is lost. */
+  const hang = (s, after = s.kept.length - 1) =>
+    isFull(s) ? s : { ...s, kept: [...s.kept.slice(0, after + 1), now(s), ...s.kept.slice(after + 1)] };
+  /** Puts this mosaic where number `i` hangs. */
+  const hangInstead = (s, i) => ({ ...s, kept: s.kept.map((m, n) => (n === i ? now(s) : m)) });
+  const same = (a, b) => JSON.stringify(cleanOne(a)) === JSON.stringify(cleanOne(b));
+  /** The newest one on the wall with the same design as the one on the table, or -1. */
+  const relative = s => s.kept.map(m => m.design).lastIndexOf(s.design);
   const takeDown = (s, i) => ({ ...s, kept: s.kept.filter((_, n) => n !== i) });
+  /** A color with its pattern: "blue", or "striped blue". */
+  const call = (c, patterns) => (patterns?.[c] ? looks[patterns[c]][1] + " " : "") + c;
   /** What a mosaic looks like, in words: "Boat, with blue, cream and gold." */
-  function say({ design, tiles }) {
-    const used = [...new Set(tiles)],
+  function say({ design, tiles, patterns }) {
+    const used = [...new Set(tiles)].map(c => call(c, patterns)),
       last = used.pop();
     return designs[design][0] + ", " + (used.length ? "with " + used.join(", ") + " and " + last : "all " + last) + ".";
   }
+  // Each drawing gets its own number, because two mosaics on one screen can't share the name of a pattern.
+  let drawn = 0;
+  /** The stripes and dots one drawing needs. */
+  const weave = (patterns, name) =>
+    Object.entries(patterns)
+      .map(
+        ([c, look]) =>
+          `<pattern id="${name}-${c}" width="24" height="24" patternUnits="userSpaceOnUse"${look === "stripes" ? ' patternTransform="rotate(45)"' : ""}>` +
+          (look === "stripes" ? `<path d="M0 0H9V24H0Z"` : `<circle cx="12" cy="12" r="6"`) +
+          ` fill="${inkOn(c)}" opacity=".72"/></pattern>`
+      )
+      .join("");
   /** The mosaic as SVG markup, 400 by 300. `data-part` is the number of each tile, counted from 0. A `small` one has no stones. */
-  function draw({ design, tiles }, small = false) {
+  function draw({ design, tiles, patterns = {} }, small = false) {
     const shapes = designs[design][1],
+      name = "mosaic-" + ++drawn,
       first = design === "flower" ? 3 : design === "boat" ? 9 : shapes.length,
       /** One tile of the design, colored with its chosen color. */
       tile = (d, i) =>
-        `<path data-part="${i}" d="${d}" fill="${hex[tiles[i]]}" stroke="#4b4238" stroke-width="3.5" stroke-linejoin="round"/>`;
+        `<path data-part="${i}" d="${d}" fill="${hex[tiles[i]]}" stroke="#4b4238" stroke-width="3.5" stroke-linejoin="round"/>` +
+        (patterns[tiles[i]] ? `<path d="${d}" fill="url(#${name}-${tiles[i]})" pointer-events="none"/>` : "");
     return (
+      (Object.keys(patterns).length ? `<defs>${weave(patterns, name)}</defs>` : "") +
       shapes.map((d, i) => (i === first ? fixed[design] : "") + tile(d, i)).join("") +
       (small ? "" : `<g class="mosaic-stones" pointer-events="none">${stones}</g>`)
     );
@@ -266,6 +437,9 @@ const mosaicKit = (() => {
     hex,
     designs,
     names,
+    middles,
+    edges,
+    looks,
     fresh,
     blank,
     clean,
@@ -275,8 +449,20 @@ const mosaicKit = (() => {
     idea,
     isBlank,
     put,
+    locked,
+    lock,
+    unlock,
+    swap,
+    border,
+    pattern,
+    restart,
+    isFull,
     hang,
+    hangInstead,
+    same,
+    relative,
     takeDown,
+    call,
     say,
     draw,
     load,

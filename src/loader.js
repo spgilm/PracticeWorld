@@ -336,6 +336,7 @@ const practiceLoader = (() => {
     phone: ["games", "talk"],
     jobTasks: ["games", "townArt"],
     movement: ["musicMaker"],
+    musicMaker: ["picks"],
     apartment: ["picks", "paint"],
     paintStudio: ["picks", "paint"],
     fishing: ["hobbyBase"],

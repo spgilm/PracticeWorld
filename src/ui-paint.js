@@ -1,5 +1,6 @@
 /** ui-paint.js — The paint studio: draw by hand, or place and color everything with buttons (roadmap item 172). The buttons are for a
- * keyboard, a switch or eye gaze. They are folded away for a finger or a mouse, which can touch the page itself. */
+ * keyboard, a switch or eye gaze. They are folded away for a finger or a mouse, which can touch the page itself. More ways to paint (items 761–765) open one at a time in
+ * place of the tools, right under the picture. */
 function openPaint() {
   const P = paintKit,
     NS = "http://www.w3.org/2000/svg",
@@ -84,15 +85,27 @@ function openPaint() {
       spot = { x: 300, y: 200 },
       from = null,
       line = null,
-      saved = true;
+      saved = true,
+      mirror = "",
+      stencil = "",
+      // One of the more ways to paint: what a tap does while it is open, and paper that is only being tried.
+      way = null,
+      tryPaper = "",
+      chosen = -1;
     const head = title(doc.drawing ? P.drawings[doc.drawing][0] : "My picture"),
       stage = el("div", undefined, "paint-stage"),
       art = picture(h.doc, "paint-page"),
       live = document.createElementNS(NS, "g"),
       mark = document.createElementNS(NS, "g"),
-      say = el("p", undefined, "vs-note");
+      say = el("p", undefined, "vs-note"),
+      helpers = el("div", undefined, "paint-helpers"),
+      panel = el("section", undefined, "paint-way"),
+      usual = el("div", undefined, "paint-usual");
     say.setAttribute("role", "status");
     mark.setAttribute("class", "paint-mark");
+    // The lines that help are on top of the picture, but a tap goes through them.
+    mark.setAttribute("pointer-events", "none");
+    panel.hidden = true;
     /** Where a finger or mouse is, in the painting's own units. */
     const point = e => {
       const r = art.getBoundingClientRect();
@@ -103,20 +116,39 @@ function openPaint() {
     };
     /** Draws the painting again. `from` marks where a line with two ends begins. */
     function show() {
-      art.innerHTML = P.draw(h.doc);
-      art.setAttribute("aria-label", P.say(h.doc));
-      mark.innerHTML = from ? `<circle cx="${from.x}" cy="${from.y}" r="7" fill="${color}" stroke="#fff" stroke-width="3"/>` : "";
+      const doc = tryPaper ? P.add(h, { t: "paper", c: tryPaper }).doc : h.doc;
+      art.innerHTML = P.draw(doc, true);
+      art.setAttribute("aria-label", P.say(doc));
+      mark.innerHTML = guides();
+      mark.innerHTML += from ? `<circle cx="${from.x}" cy="${from.y}" r="7" fill="${color}" stroke="#fff" stroke-width="3"/>` : "";
       mark.innerHTML +=
-        tool === "fill" || !keys.open
+        tool === "fill" || !keys.open || way
           ? ""
           : `<path d="M${spot.x - 22} ${spot.y}H${spot.x + 22}M${spot.x} ${spot.y - 22}V${spot.y + 22}" stroke="#fff" stroke-width="8"/><path d="M${spot.x - 20} ${spot.y}H${spot.x + 20}M${spot.x} ${spot.y - 20}V${spot.y + 20}" stroke="#1f2d44" stroke-width="3"/>`;
       art.append(live, mark);
       back.disabled = !h.doc.items.length;
       again.disabled = !h.undone.length;
     }
+    /** Dashed lines that help and aren't part of the picture: the mirror line, the stencil's edge and a ring around what is moved. */
+    function guides() {
+      const dashed = d =>
+          `<path d="${d}" fill="none" stroke="#fff" stroke-width="7"/><path d="${d}" fill="none" stroke="#1f2d44" stroke-width="3" stroke-dasharray="12 9"/>`,
+        it = P.movable(h.doc).find(x => x.i === chosen),
+        r = it ? 48 * it.s + 8 : 0;
+      return (
+        (mirror ? dashed(mirror === "side" ? "M300 0V400" : "M0 200H600") : "") +
+        (stencil
+          ? P.outline(stencil, 'stroke="#fff" stroke-width="1.6" ') +
+            P.outline(stencil, 'stroke="#1f2d44" stroke-width=".7" stroke-dasharray="2.6 2" ')
+          : "") +
+        (it ? dashed(`M${it.x} ${it.y - r}A${r} ${r} 0 1 0 ${it.x + 0.1} ${it.y - r}Z`) : "")
+      );
+    }
+    /** What a new line, shape or stamp gets while the mirror or a stencil is on. */
+    const helped = () => ({ ...(mirror ? { m: mirror } : {}), ...(stencil ? { in: stencil } : {}) });
     /** Adds one thing to the painting, unless the page is full. */
     function put(item, words) {
-      const next = P.add(h, item);
+      const next = P.add(h, ["line", "shape", "stamp"].includes(item.t) ? { ...item, ...helped() } : item);
       if (next === h) {
         say.textContent = "The page is full. Undo something first.";
         return;
@@ -138,6 +170,9 @@ function openPaint() {
       if (e.button) return;
       e.preventDefault();
       const [x, y] = point(e);
+      // Where a tap chooses something, it never paints. Elsewhere the first touch closes the choices and starts to paint.
+      if (way?.tap) return way.tap(e.target, Math.round(x), Math.round(y));
+      if (way) closeWay("", false);
       if (tool === "line") {
         art.setPointerCapture(e.pointerId);
         line = [x, y];
@@ -153,14 +188,7 @@ function openPaint() {
     art.addEventListener("pointermove", e => {
       if (!line) return;
       line.push(...point(e));
-      live.innerHTML =
-        '<path d="M' +
-        line.reduce((s, v, i) => s + (i % 2 ? " " : i ? "L" : "") + v.toFixed(0), "") +
-        '" fill="none" stroke="' +
-        color +
-        '" stroke-width="' +
-        width +
-        '" stroke-linecap="round" stroke-linejoin="round"/>';
+      live.innerHTML = P.alone({ t: "line", c: color, w: width, p: line.map(Math.round), ...helped() });
     });
     /** The finger came up: the line is done and joins the painting. */
     const lift = () => {
@@ -197,6 +225,21 @@ function openPaint() {
       show();
       say.textContent = "Across " + Math.round((spot.x / P.W) * 10) + " of 10, down " + Math.round((spot.y / P.H) * 10) + " of 10.";
     };
+    /** Four buttons that move something: the cross, or a stamp that is there already. */
+    function movePad(go, label = "Move it") {
+      const pad = el("div", undefined, "paint-pad");
+      pad.setAttribute("role", "group");
+      pad.setAttribute("aria-label", label);
+      // A button for each way.
+      for (const [words, cls, dx, dy] of [
+        ["Up", "is-up", 0, -40],
+        ["Left", "is-left", -40, 0],
+        ["Right", "is-right", 40, 0],
+        ["Down", "is-down", 0, 40]
+      ])
+        pad.append(button(words, () => go(dx, dy), cls));
+      return pad;
+    }
     /** Does at the marked spot what a tap would do. For keyboards and switches. */
     const here = () => {
       if (tool !== "line") return place(spot.x, spot.y);
@@ -211,29 +254,18 @@ function openPaint() {
       }
     };
     const keys = el("details", undefined, "setting-fold paint-keys"),
-      pad = el("div", undefined, "paint-pad");
+      pad = movePad(step, "Move the cross");
     keys.open = byButtons;
     keys.append(el("summary", "Paint with buttons"), pad);
-    pad.setAttribute("role", "group");
-    pad.setAttribute("aria-label", "Move the cross");
-    // A button for each way to move the cross.
-    for (const [words, cls, dx, dy] of [
-      ["Up", "is-up", 0, -40],
-      ["Left", "is-left", -40, 0],
-      ["Right", "is-right", 40, 0],
-      ["Down", "is-down", 0, 40]
-    ])
-      pad.append(button(words, () => step(dx, dy), cls));
     pad.append(button("Put it here", here, "vs-primary is-mid"));
     /** Arrow keys move the brush when painting with buttons; otherwise they scroll as usual. */
     dialog.onkeydown = e => {
       const d = { ArrowUp: [0, -20], ArrowDown: [0, 20], ArrowLeft: [-20, 0], ArrowRight: [20, 0] }[e.key];
-      // The arrows scroll the page, unless someone paints with buttons.
+      // The arrows scroll the page, unless someone paints with buttons or moves a stamp.
       if (
         !d ||
         !keys.isConnected ||
-        keys.hidden ||
-        !keys.open ||
+        !(way?.step || (!way && !keys.hidden && keys.open)) ||
         e.target.closest("input,select,textarea") ||
         e.altKey ||
         e.ctrlKey ||
@@ -241,23 +273,23 @@ function openPaint() {
       )
         return;
       e.preventDefault();
-      step(...d);
+      (way?.step || step)(...d);
     };
     const tools = el("div", undefined, "paint-tools"),
       choice = el("div");
     /** The colors, with names, so nobody has to tell them apart by eye. */
-    const swatches = () => {
-      const row = pickRow(
-        "Color",
-        P.colors.map(([c, n]) => [c, n]),
-        () => [color],
-        /** Picks this color and says its name. */
-        c => {
-          color = c;
-          say.textContent = P.colors.find(x => x[0] === c)[1] + ".";
-          show();
-        }
-      );
+    const swatches = (
+      label = "Color",
+      now = () => color,
+      /** Picks this color and says its name. */
+      pick = c => {
+        color = c;
+        say.textContent = P.colors.find(x => x[0] === c)[1] + ".";
+        show();
+      },
+      list = P.colors
+    ) => {
+      const row = pickRow(label, list, () => [now()], pick);
       row.classList.add("paint-colors");
       // A spot of the color on each color button.
       for (const b of row.children) {
@@ -339,8 +371,9 @@ function openPaint() {
       choice.replaceChildren(...list);
       show();
     }
-    tools.append(
-      pickRow(
+    /** The tools. They are drawn again when another part of the screen changes the tool. */
+    const toolRow = () => {
+      const row = pickRow(
         "Tool",
         [
           ...(doc.drawing ? [["fill", "Color a part", "🎨"]] : []),
@@ -354,8 +387,289 @@ function openPaint() {
           tool = t;
           options();
         }
-      ),
-      choice
+      );
+      tools.replaceChildren(row, choice);
+    };
+    toolRow();
+    // ---- More ways to paint (761–765) ----
+    /** What is switched on, each with a button that switches it off. Nothing is on without a line here that says so. */
+    function helpersOn() {
+      /** One line: what is on, and the button that ends it. */
+      const row = (words, off, end) => {
+        const p = el("p", undefined, "helper-line");
+        p.append(
+          el("span", words),
+          button(off, () => {
+            end();
+            helpersOn();
+            show();
+            toPicture();
+          })
+        );
+        return p;
+      };
+      helpers.replaceChildren(
+        ...(mirror
+          ? [
+              row(
+                "The mirror is on: " + P.mirrors[mirror][0].toLowerCase() + ".",
+                "Turn off the mirror",
+                /** No more twins. What is painted stays. */
+                () => {
+                  mirror = "";
+                  say.textContent = "The mirror is off. What you painted stays.";
+                }
+              )
+            ]
+          : []),
+        ...(stencil
+          ? [
+              row(
+                "You paint inside the " + P.shapes[stencil][0].toLowerCase() + ".",
+                "Lift the stencil",
+                /** The whole page can be painted again. What is painted stays. */
+                () => {
+                  stencil = "";
+                  say.textContent = "The stencil is gone. You can paint everywhere again.";
+                }
+              )
+            ]
+          : [])
+      );
+    }
+    const ways = el("details", undefined, "setting-fold paint-ways"),
+      wayList = el("div", undefined, "day-actions");
+    ways.append(el("summary", "More ways to paint"), wayList);
+    /** Back at the picture: its name gets the focus, so the picture is in view and the tools come next. */
+    const toPicture = () => {
+      head.focus({ preventScroll: true });
+      head.scrollIntoView({ block: "nearest" });
+    };
+    /**
+     * Opens one way in place of the tools. `tap` says what a tap on the picture does there and `step` what the arrow keys do.
+     * @param {string} words The heading.
+     * @param {Node[]} parts What is in it.
+     */
+    function openWay(words, parts, { tap, step: moves } = {}) {
+      const top = el("h4", words);
+      top.tabIndex = -1;
+      way = { tap, step: moves };
+      from = null;
+      ways.open = false;
+      usual.hidden = true;
+      panel.hidden = false;
+      panel.replaceChildren(top, ...parts);
+      show();
+      top.focus({ preventScroll: true });
+      stage.scrollIntoView({ block: "nearest" });
+    }
+    /** Back to the usual tools, with the picture in view. */
+    function closeWay(words, focus = true) {
+      way = null;
+      tryPaper = "";
+      chosen = -1;
+      panel.hidden = true;
+      panel.replaceChildren();
+      usual.hidden = false;
+      helpersOn();
+      options();
+      if (words) say.textContent = words;
+      if (focus) toPicture();
+    }
+    /** The mirror and the stencil are for marks, so someone who was coloring parts gets the brush. */
+    function needBrush() {
+      if (tool !== "fill") return;
+      tool = "line";
+      toolRow();
+    }
+    const done = (words = "Done") => button(words, () => closeWay(), "vs-primary");
+    /** The first four choices, and the rest under See more. */
+    const four = list => {
+      const row = el("div", undefined, "day-actions");
+      row.append(...list.slice(0, 4));
+      if (list.length <= 4) return [row];
+      const rest = el("details", undefined, "paint-parts"),
+        box = el("div", undefined, "day-actions");
+      box.append(...list.slice(4));
+      rest.append(el("summary", "See more"), box);
+      return [row, rest];
+    };
+    /** Paints on both sides of a line in the middle (761). */
+    function mirrorWay() {
+      openWay("Mirror my painting", [
+        el("p", "What you paint on one side shows on the other side, too."),
+        pickRow(
+          "Which mirror?",
+          [["", "No mirror"], ...Object.entries(P.mirrors).map(([id, [n]]) => [id, n])],
+          () => [mirror],
+          /** Turns the mirror on, off or the other way. */
+          v => {
+            mirror = v;
+            if (v) needBrush();
+            say.textContent = v ? "The dashed line is the mirror." : "No mirror.";
+            show();
+          }
+        ),
+        done("Start painting")
+      ]);
+    }
+    /** Paints only inside one large outline (763). */
+    function stencilWay() {
+      const row = pickRow(
+        "Which shape?",
+        [["", "No shape"], ...P.stencils.map(id => [id, P.shapes[id][0]])],
+        () => [stencil],
+        /** Lays this outline on the page, or lifts it. */
+        v => {
+          stencil = v;
+          if (v) needBrush();
+          say.textContent = v ? "Paint stays inside the " + P.shapes[v][0].toLowerCase() + "." : "You can paint everywhere.";
+          show();
+        }
+      );
+      // A small picture of each outline on its button.
+      for (const b of row.children) if (b.dataset.value) b.prepend(art2("shapes", b.dataset.value));
+      openWay("Paint inside a shape", [
+        el("p", "Paint can’t go over the edge. What is there already stays as it is."),
+        row,
+        done("Start painting")
+      ]);
+    }
+    /** The next mark gets a color that is in the picture already (764). */
+    function colorWay() {
+      const list = P.colorsOf(h.doc);
+      /** Takes this color. A stamp has its own colors, so the tool changes to drawing then. */
+      const take = c => {
+        color = c;
+        const drew = tool === "stamp";
+        if (drew) tool = "line";
+        toolRow();
+        closeWay("Your next color is " + P.colorName(c) + "." + (drew ? " You are drawing now." : ""));
+      };
+      /** A tap takes the color that was touched, or the first color of that thing. */
+      const tap = node => {
+        const touched = ["fill", "stroke"].map(a => node.getAttribute?.(a)).find(c => list.some(x => x[0] === c)),
+          i = node.closest?.("[data-mark]")?.dataset.mark,
+          c = touched || (i === undefined ? "" : P.colorsIn(h.doc.items[i])[0]);
+        if (c) take(c);
+        else say.textContent = "Tap something with a color.";
+      };
+      openWay(
+        "Use a color from my picture",
+        list.length
+          ? [
+              el("p", "Tap a color in the picture, or pick it here."),
+              swatches(
+                "Colors in my picture",
+                () => color,
+                take,
+                list.map(([c, where]) => [c, P.colors.find(x => x[0] === c)[1] + " (" + where + ")"])
+              ),
+              button("Go back", () => closeWay())
+            ]
+          : [el("p", "There is no color yet. Paint something first."), button("Go back", () => closeWay())],
+        { tap }
+      );
+    }
+    /** Moves a shape or a stamp that is there already. What was painted over it stays over it (762). */
+    function moveWay() {
+      const list = P.movable(h.doc);
+      /** Moves the chosen one. Presses in a row are one move, so Undo puts it back where it was. */
+      const step = (dx, dy) => {
+        const it = P.movable(h.doc).find(x => x.i === chosen);
+        if (it) {
+          const x = Math.max(0, Math.min(P.W, it.x + dx)),
+            y = Math.max(0, Math.min(P.H, it.y + dy));
+          put(
+            { t: "move", i: chosen, x, y },
+            "Across " + Math.round((x / P.W) * 10) + " of 10, down " + Math.round((y / P.H) * 10) + " of 10."
+          );
+        }
+      };
+      /** One is chosen: buttons to move it. */
+      const pick = it => {
+        chosen = it.i;
+        const before = h,
+          pad = movePad(step);
+        pad.append(button("Done", () => closeWay(it.name + " is in its new place."), "vs-primary is-mid"));
+        openWay(
+          "Move " + it.name,
+          [
+            pad,
+            /** Puts it back and stops moving. */
+            button("Put it back", () => {
+              h = before;
+              closeWay(it.name + " is back where it was.");
+            })
+          ],
+          {
+            step,
+            /** A tap on the page moves it there. */
+            tap: (node, x, y) => put({ t: "move", i: chosen, x, y }, it.name + " is here now.")
+          }
+        );
+      };
+      /** A tap on one chooses it. */
+      const tap = node => {
+        const it = list.find(x => String(x.i) === node.closest?.("[data-mark]")?.dataset.mark);
+        if (it) pick(it);
+        else say.textContent = "Tap a shape or a stamp.";
+      };
+      openWay(
+        "Move a stamp or a shape",
+        [
+          el("p", list.length ? "Which one? Tap it in the picture, or pick it here." : "There is no stamp or shape yet. Add one first."),
+          ...four(list.map(it => button(it.name, () => pick(it)))),
+          button("Go back", () => closeWay())
+        ],
+        { tap }
+      );
+    }
+    /** Tries other paper under the picture. It only changes when someone says so (765). */
+    function paperWay() {
+      const now = h.doc.items.filter(i => i.t === "paper").at(-1)?.c || "#ffffff";
+      openWay(
+        "Change the paper",
+        [
+          el("p", "Try a color. Your picture stays the same."),
+          swatches(
+            "Paper",
+            () => tryPaper || now,
+            /** Shows the picture on this paper. */
+            c => {
+              tryPaper = c;
+              say.textContent = "This is " + P.colorName(c) + " paper.";
+              show();
+            }
+          ),
+          /** The new paper joins the picture. One Undo takes it away. */
+          button(
+            "Use this paper",
+            () => {
+              const c = tryPaper;
+              tryPaper = "";
+              if (c && c !== now) put({ t: "paper", c });
+              closeWay("Your picture is on " + P.colorName(c || now) + " paper.");
+            },
+            "vs-primary"
+          ),
+          button("Go back to my paper", () => closeWay("Your paper is the same as before."))
+        ],
+        {
+          /** A tap on the picture says what to do first. */
+          tap: () => {
+            say.textContent = "Press Use this paper, or go back.";
+          }
+        }
+      );
+    }
+    wayList.append(
+      button("Mirror my painting", mirrorWay),
+      button("Paint inside a shape", stencilWay),
+      button("Use a color from my picture", colorWay),
+      button("Move a stamp or a shape", moveWay),
+      // A picture to color fills the whole page, so its paper can't be seen.
+      ...(doc.drawing ? [] : [button("Change the paper", paperWay)])
     );
     const keep = button(
       "Keep my picture",
@@ -392,7 +706,8 @@ function openPaint() {
     );
     stage.append(art);
     // Beside the picture for someone who needs them, out of the way for everyone else.
-    page.replaceChildren(head, stage, ...(byButtons ? [keys] : []), say, actions, tools, ...(byButtons ? [] : [keys]));
+    usual.append(...(byButtons ? [keys] : []), actions, tools, ...(byButtons ? [] : [keys]), ways);
+    page.replaceChildren(head, stage, helpers, say, panel, usual);
     options();
     // After the page is drawn once, so opening the buttons shows the cross and closing them takes it away.
     keys.addEventListener("toggle", () => {

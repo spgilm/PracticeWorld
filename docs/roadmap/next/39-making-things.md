@@ -8,6 +8,24 @@ Give creators more control over one part of a piece without losing the rest of t
 
 Open an old creation first. Edit a copy, undo a change and go back to the original. Keep media local and sounds off until requested.
 
+## What was built, December 30
+
+Claude built all twenty. They were looked at in the app before the push: on a phone at 390 and 320 wide, on a laptop, in dark, in high contrast and with Larger text.
+
+| Items | Before | What to try now |
+| --- | --- | --- |
+| 761–765 | Draw, shapes, stamps and coloring in. | On a blank page, open **More ways to paint**. *Mirror my painting* and *Paint inside a shape* stay on until you turn them off, and a line under the picture says so. *Use a color from my picture* and *Move a stamp or a shape* take a tap on the picture or a choice from a list. *Change the paper* is a try until you press Use this paper. |
+| 766–769 | Pick a color, tap a tile, or ask for an idea. | Open **More to try**. *Swap two tiles* puts numbers on them. *Keep some tiles* puts a lock on them, so an idea or a border leaves them alone. *Make a border* shows it first. *Add stripes or dots* goes with a color, so two colors can be told apart by their pattern. |
+| 770 | The thirteenth mosaic pushed out the oldest one without a word. | Hang a second version of the same design: both, or only the new one. A full gallery asks which one comes down, and *Keep them all* is the first choice. |
+| 771–774 | Everyone had a line to say, the left person first. | Open **More for this box**. *No words in this box*, who talks first (numbers show it), someone or something up close, and *Use this room again*. |
+| 775 | Another ending was made in the same place as the comic. | On a comic you kept, press **Try another ending**, then compare. Keep the first, the other or both. |
+| 776, 777, 779, 780 | Pads on or off. | Open **Change one sound**: hear only that one, make it softer or off, move it one beat, or copy beats 1 to 4 as the start of an answer. |
+| 778 | One part of eight beats. | **Part 1** and **Part 2** above the beats. While the song plays, the other part waits for the first beat. |
+
+**Decisions.** Only one of the new things is open at a time, and the usual buttons step aside while it is. Whatever stays switched on (the mirror, the stencil, a lock, one sound alone) has a line that says so, with the button that turns it off. No sound can be louder than it was before; the steps are Off, Soft, Medium and Full. A box without words keeps none, so a shared comic never carries words that nobody can see. A tile with a lock can't be painted by hand either, because a lock that opens by itself isn't one.
+
+**What is saved.** Old pictures, mosaics, comics and songs read and write as before. The new parts are only there when someone uses them: `m` and `in` on a mark and `{t: "move"}` in a painting, `locks` and `patterns` in a mosaic, `quiet`, `turn` and `close` in a box, `two` and `levels` in a song. An older version of the app leaves them out and still opens the rest.
+
 ## Paint studio
 
 [paint.js](../../../src/paint.js) · [ui-paint.js](../../../src/ui-paint.js)
@@ -50,9 +68,9 @@ Open an old creation first. Edit a copy, undo a change and go back to the origin
 
 ## Where to extend coverage
 
-[create-play.test.js](../../../tests/create-play.test.js) · [mosaic.test.js](../../../tests/mosaic.test.js) · [music-maker.test.js](../../../tests/music-maker.test.js) · [creative-world.test.js](../../../tests/creative-world.test.js)
+[making.test.js](../../../tests/making.test.js) · [create-play.test.js](../../../tests/create-play.test.js) · [mosaic.test.js](../../../tests/mosaic.test.js) · [music-maker.test.js](../../../tests/music-maker.test.js) · [creative-world.test.js](../../../tests/creative-world.test.js)
 
-[create-play.spec.js](../../../browser-tests/create-play.spec.js) · [games-and-making.spec.js](../../../browser-tests/games-and-making.spec.js) · [creative-world.spec.js](../../../browser-tests/creative-world.spec.js)
+[making.spec.js](../../../browser-tests/making.spec.js) · [create-play.spec.js](../../../browser-tests/create-play.spec.js) · [games-and-making.spec.js](../../../browser-tests/games-and-making.spec.js) · [creative-world.spec.js](../../../browser-tests/creative-world.spec.js)
 
 [Review and completion rules](../../ROADMAP-501-1000.md#how-an-upgrade-earns-a-check) · [Shared handoff](../../TOGETHER.md)
 

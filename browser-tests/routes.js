@@ -64,6 +64,17 @@ const DEEP={
   "day-tomorrow":[["openMyDay"],"Just for today",".vs-group summary","Plan tomorrow",'[aria-label="Leave out Lunch"]'],
   "step-help":[["openSteps","bus"],".step-help summary","What comes next?"], "step-ask":[["openSteps","laundry"],".step-help summary","Ask about this step"],
   "step-again":[["openSteps","bus"],".step-help summary","Do a part again","2. Walk to the bus stop"], "step-bus":[["openSteps","bus"],".step-help summary","Practice this"],
+  "paint-mirror":[["openPaint"],"A blank page","Stamps","Tree","Left","Left","Left",".paint-ways summary","Mirror my painting","Left and right","Start painting","Put it here"],
+  "paint-stencil":[["openPaint"],"A blank page","Stamps","Sun",".paint-ways summary","Paint inside a shape",'.paint-way [data-value="heart"]'],
+  "paint-color":[["openPaint"],"A blank page","Stamps","Put it here",".paint-ways summary","Use a color from my picture"],
+  "paint-move":[["openPaint"],"A blank page","Stamps","Put it here",".paint-ways summary","Move a stamp or a shape","Flower 1"],
+  "paint-paper":[["openPaint"],"A blank page","Stamps","Put it here",".paint-ways summary","Change the paper",'.paint-way [data-value="#f2b632"]'],
+  "mosaic-swap":[["openMosaic"],"Show me an idea",".mosaic-more summary","Swap two tiles",".mosaic-numbers button"], "mosaic-keep":[["openMosaic"],"Show me an idea",".mosaic-more summary","Keep some tiles",".mosaic-numbers button",".mosaic-numbers button:nth-child(6)","Done"],
+  "mosaic-border":[["openMosaic"],".mosaic-more summary","Make a border"], "mosaic-pattern":[["openMosaic"],"Show me an idea",".mosaic-more summary","Add stripes or dots","Dots"],
+  "mosaic-both":[["openMosaic"],"Show me an idea","Hang it in the gallery","Show me an idea","Hang it in the gallery"],
+  "comic-close":[["openComicMaker"],"How I’d like it to go",".comic-special summary","The box up close"], "comic-turn":[["openComicMaker"],"A joke",".comic-special summary",'.comic-special [data-value="turn"]'],
+  "comic-quiet":[["openComicMaker"],"A joke",".comic-special summary","No words in this box"], "comic-endings":[["openComicMaker"],"A joke","Keep my comic","Try another ending","Compare the endings"],
+  "beat-one":[["openMusicMaker"],".song-tuner summary","Hear only this sound","Soft"], "beat-part":[["openMusicMaker"],"Part 2"],
   "day-changed":[["openMyDay"],"Just for today","Leave open time","Get dressed","Change something else","Pick one of two","Free time","Read or listen to a book","Change something else","Not today","Do laundry","Change something else","Do something else","Take the bus","Go for a walk","Done"]
 };
 /** The Account window asks which ways to sign in are on. Answering here keeps it the same every time, with no wait. */

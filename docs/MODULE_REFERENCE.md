@@ -279,8 +279,8 @@ A file named `ui-….js` draws screens. The others hold rules, words or pictures
 
 | File | What it is |
 | --- | --- |
-| [music-maker.js](../src/music-maker.js) | A song is six sounds over eight beats (roadmap item 171). The tune uses one scale, so any mix sounds good. Sounds are made with Web Audio; nothing is downloaded. |
-| [ui-music-maker.js](../src/ui-music-maker.js) | Tap pads to build a song and play it (roadmap item 171). A light moves over the beats for people who don't hear it. |
+| [music-maker.js](../src/music-maker.js) | A song is six sounds over eight beats (roadmap item 171). The tune uses one scale, so any mix sounds good. Sounds are made with Web Audio; nothing is downloaded. A song can have a second part of eight beats (`two`) and softer sounds (`levels`), items 776–780. |
+| [ui-music-maker.js](../src/ui-music-maker.js) | Tap pads to build a song and play it (roadmap item 171). A light moves over the beats for people who don't hear it. A song can have two parts, and one sound can be heard alone, moved or made softer (items 776–780). |
 
 ### Health tools (`health`)
 
@@ -352,7 +352,7 @@ A file named `ui-….js` draws screens. The others hold rules, words or pictures
 
 | File | What it is |
 | --- | --- |
-| [ui-mosaic.js](../src/ui-mosaic.js) | Make a mosaic: pick a color, tap a tile. The designs, the ideas and what is kept are in mosaic.js. |
+| [ui-mosaic.js](../src/ui-mosaic.js) | Make a mosaic: pick a color, tap a tile. The designs, the ideas and what is kept are in mosaic.js. More to try (items 766–770) opens one thing at a time in place of the usual buttons, next to the picture. |
 
 ### `pottedPlants`
 

@@ -1,5 +1,6 @@
 /** comic.js — A comic of up to six boxes (roadmap item 178): a place, one or two people with a face and something to do,
- * what they say, and a line under the box. Kept on this device; a link holds the whole comic. */
+ * what they say, and a line under the box. Kept on this device; a link holds the whole comic.
+ * A box can also have no words (`quiet`), let the second person talk first (`turn`), or be a close-up (`close`), items 771–775. */
 const comicKit = (() => {
   "use strict";
   const KEY = "practiceworld.comics.v1",
@@ -85,6 +86,10 @@ const comicKit = (() => {
     ["guitar", "Play a guitar", "🎸"],
     ["umbrella", "Hold an umbrella", "☂️"]
   ]);
+  /** What a close-up can show. */
+  const closeUps = Object.freeze(["one", "two", "hands"]);
+  /** Whether something is in this person's hands. A wave or a shrug is a gesture, not a thing. */
+  const holds = p => Boolean(p?.d) && !["wave", "point", "shrug"].includes(p.d);
   /** A line of text made safe and cut to `max`; anything that isn't text becomes empty. */
   const line = (v, max) =>
     typeof v === "string"
@@ -98,18 +103,45 @@ const comicKit = (() => {
   const person = (n = "Player") => ({ n, m: "", d: "", say: "" });
   const box = (place = "home") => ({ place, who: [person()], text: "" });
   const blank = () => ({ id: "", title: "", boxes: [box()] });
+  /** Whether this close-up fits the box: the person is there, or someone holds something. */
+  const canClose = (b, close) => (close === "one" ? b.who.length > 0 : close === "two" ? b.who.length > 1 : b.who.some(holds));
+  /** The people who say something, in the order they say it. Where they stand stays the same. */
+  const talkers = b => {
+    const list = b.quiet ? [] : b.who.filter(p => p.say);
+    return b.turn ? list.reverse() : list;
+  };
+  /** The same place and people again, with nothing said yet. The new box is a copy, so changing it leaves the first one alone. */
+  const again = b => ({ place: b.place, who: b.who.map(p => ({ ...p, say: "" })), text: "" });
+  /** Puts the same room again right after box `at`. Nothing happens when there is no space for another. */
+  const reuse = (c, at) =>
+    c.boxes.length >= BOXES ? c : { ...c, boxes: [...c.boxes.slice(0, at + 1), again(c.boxes[at]), ...c.boxes.slice(at + 1)] };
+  /** The comic with one of its two endings: "first" is the last box, "other" is the new one. Anything else keeps both. */
+  function endWith(c, which) {
+    if (!c.other || !["first", "other"].includes(which)) return c;
+    const { other, ...rest } = c;
+    return which === "first" ? rest : { ...rest, boxes: [...c.boxes.slice(0, -1), other] };
+  }
   /** Any saved or shared value made safe, or null when there is no comic in it. */
   function clean(raw) {
     if (!raw || typeof raw !== "object" || !Array.isArray(raw.boxes) || !raw.boxes.length) return null;
-    /** One panel made safe: a known place, short text and known people. */
-    const tidy = b => ({
-      place: one(b?.place, places, "home"),
-      text: line(b?.text, LINE),
-      who: (Array.isArray(b?.who) ? b.who : [])
-        .filter(p => people.includes(p?.n))
-        .slice(0, 2)
-        .map(p => ({ n: p.n, m: one(p.m, moods, ""), d: one(p.d, doings, ""), say: line(p.say, SAY) }))
-    });
+    /** One panel made safe: a known place, short text and known people. What is special about it is only there when it is used. */
+    const tidy = b => {
+      const quiet = b?.quiet === true,
+        who = (Array.isArray(b?.who) ? b.who : [])
+          .filter(p => people.includes(p?.n))
+          .slice(0, 2)
+          // A box without words keeps none, so a shared comic never carries words that nobody can see.
+          .map(p => ({ n: p.n, m: one(p.m, moods, ""), d: one(p.d, doings, ""), say: quiet ? "" : line(p.say, SAY) })),
+        near = closeUps.includes(b?.close) && canClose({ who }, b.close);
+      return {
+        place: one(b?.place, places, "home"),
+        text: quiet ? "" : line(b?.text, LINE),
+        who,
+        ...(quiet ? { quiet } : {}),
+        ...(b?.turn === true && who.length === 2 ? { turn: true } : {}),
+        ...(near ? { close: b.close } : {})
+      };
+    };
     return {
       id: typeof raw.id === "string" && /^c\d{1,15}$/.test(raw.id) ? raw.id : "",
       title: line(raw.title, TITLE),
@@ -120,6 +152,13 @@ const comicKit = (() => {
   }
   const nameOf = n => (n === "Player" ? "Me" : n),
     wordFor = (list, v) => (list.find(x => x[0] === v) || ["", "", ""])[1];
+  /** What a close-up shows, in words. */
+  const closeWords = b =>
+    ({
+      one: () => "Close-up of " + nameOf(b.who[0].n),
+      two: () => "Close-up of " + nameOf(b.who[1].n),
+      hands: () => "Close-up of the " + b.who.find(holds).d
+    })[b.close]?.() || "";
   /** One box in words, for screen readers, reading aloud and printing. */
   function say(b, i) {
     const who = b.who
@@ -139,9 +178,10 @@ const comicKit = (() => {
       ". " +
       wordFor(places, b.place) +
       ". " +
+      (b.close ? closeWords(b) + ". " : "") +
       (who ? who + ". " : "Nobody is here. ") +
-      b.who
-        .filter(p => p.say)
+      (b.quiet ? "Nobody says a word. " : "") +
+      talkers(b)
         .map(p => (p.n === "Player" ? "I say" : p.n + " says") + ": “" + p.say + "” ")
         .join("") +
       (b.text ? b.text : "")
@@ -230,7 +270,7 @@ const comicKit = (() => {
       ending: c.boxes.at(-1).text || "",
       /** Each box becomes a part of the story: what happens and what each person says, with two choices that go on. */
       parts: boxes.map((b, i) => ({
-        text: [b.text, ...b.who.filter(x => x.say).map(x => (x.n === "Player" ? "You say" : x.n + " says") + ", “" + x.say + "”")]
+        text: [b.text, ...talkers(b).map(x => (x.n === "Player" ? "You say" : x.n + " says") + ", “" + x.say + "”")]
           .filter(Boolean)
           .join(" "),
         choices: [0, 1].map(way => ({ label: "", result: "", next: next(i, way) }))
@@ -249,6 +289,13 @@ const comicKit = (() => {
     moods,
     doings,
     ideas,
+    closeUps,
+    holds,
+    canClose,
+    talkers,
+    again,
+    reuse,
+    endWith,
     person,
     box,
     blank,

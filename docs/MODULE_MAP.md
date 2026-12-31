@@ -6,8 +6,8 @@ Sizes are what a visitor downloads: without comments, and after compression. The
 
 | At the start | Files | Size | Compressed |
 | --- | --- | --- | --- |
-| Scripts | 90 (joined into 4) | 613.9 KB | 197.5 KB |
-| Styles | 12 (joined into 1) | 298.0 KB | 56.9 KB |
+| Scripts | 90 (joined into 4) | 614.0 KB | 197.5 KB |
+| Styles | 12 (joined into 1) | 301.3 KB | 57.4 KB |
 
 | Group | Loads first | Files | Size | Compressed |
 | --- | --- | --- | --- | --- |
@@ -27,18 +27,18 @@ Sizes are what a visitor downloads: without comments, and after compression. The
 | **phone** | games, talk | [practice-phone.js](../src/practice-phone.js), [scam-check.js](../src/scam-check.js), [sign-in-practice.js](../src/sign-in-practice.js), [fix-it.js](../src/fix-it.js), [online-shop.js](../src/online-shop.js), [pay-list.js](../src/pay-list.js), [bank-app.js](../src/bank-app.js), [ai-smarts.js](../src/ai-smarts.js), [sharing-circles.js](../src/sharing-circles.js), [ui-phone-apps.js](../src/ui-phone-apps.js), [ui-practice-phone.js](../src/ui-practice-phone.js) | 58.5 KB | 20.0 KB |
 | **jobTasks** | games, townArt | [job-tasks.js](../src/job-tasks.js), [ui-job-tasks.js](../src/ui-job-tasks.js) | 23.9 KB | 8.6 KB |
 | **snacks** | – | [ui-cafe-play.js](../src/ui-cafe-play.js), [ui-market-play.js](../src/ui-market-play.js) | 14.3 KB | 4.6 KB |
-| **musicMaker** | – | [music-maker.js](../src/music-maker.js), [ui-music-maker.js](../src/ui-music-maker.js) | 11.2 KB | 4.3 KB |
+| **musicMaker** | picks | [music-maker.js](../src/music-maker.js), [ui-music-maker.js](../src/ui-music-maker.js) | 17.7 KB | 6.3 KB |
 | **health** | picks | [body-map.js](../src/body-map.js), [health-cards.js](../src/health-cards.js), [food-labels.js](../src/food-labels.js), [calm-plan.js](../src/calm-plan.js), [ui-health.js](../src/ui-health.js) | 37.7 KB | 12.7 KB |
 | **picks** | – | [ui-pick-row.js](../src/ui-pick-row.js) | 0.7 KB | 0.4 KB |
-| **paint** | – | [paint.js](../src/paint.js) | 12.8 KB | 5.3 KB |
+| **paint** | – | [paint.js](../src/paint.js) | 16.5 KB | 6.6 KB |
 | **hobbyBase** | – | [hobby-rules.js](../src/hobby-rules.js), [ui-hobby-play.js](../src/ui-hobby-play.js) | 31.1 KB | 11.5 KB |
 | **fishing** | hobbyBase | [ui-fishing.js](../src/ui-fishing.js) | 7.9 KB | 3.4 KB |
 | **miniGolf** | hobbyBase, picks | [ui-golf.js](../src/ui-golf.js) | 9.6 KB | 3.8 KB |
 | **bowling** | hobbyBase, picks | [ui-bowling.js](../src/ui-bowling.js) | 9.5 KB | 4.0 KB |
 | **photography** | hobbyBase | [photo-walk.js](../src/photo-walk.js), [ui-photo-walk.js](../src/ui-photo-walk.js) | 4.8 KB | 1.9 KB |
 | **myPet** | hobbyBase | [ui-my-pet.js](../src/ui-my-pet.js) | 6.0 KB | 2.3 KB |
-| **mosaic** | – | [mosaic.js](../src/mosaic.js) | 7.6 KB | 3.1 KB |
-| **mosaicTable** | hobbyBase, mosaic | [ui-mosaic.js](../src/ui-mosaic.js) | 3.9 KB | 1.7 KB |
+| **mosaic** | – | [mosaic.js](../src/mosaic.js) | 12.9 KB | 4.7 KB |
+| **mosaicTable** | hobbyBase, mosaic | [ui-mosaic.js](../src/ui-mosaic.js) | 12.5 KB | 4.3 KB |
 | **pottedPlants** | hobbyBase | [potted-plants.js](../src/potted-plants.js), [ui-potted-plants.js](../src/ui-potted-plants.js) | 11.2 KB | 4.6 KB |
 | **crossStreet** | hobbyBase | [cross-street.js](../src/cross-street.js), [ui-cross-street.js](../src/ui-cross-street.js) | 5.6 KB | 2.3 KB |
 | **rideBus** | hobbyBase, tripArt, townArt, travelRoutes | [ride-bus.js](../src/ride-bus.js), [ui-ride-bus.js](../src/ui-ride-bus.js) | 15.5 KB | 5.4 KB |
@@ -76,13 +76,13 @@ Sizes are what a visitor downloads: without comments, and after compression. The
 | **firstShift** | hobbyBase, townArt | [first-shift.js](../src/first-shift.js), [ui-first-shift.js](../src/ui-first-shift.js) | 12.3 KB | 4.8 KB |
 | **checkIn** | hobbyBase, tripArt | [check-in.js](../src/check-in.js), [ui-check-in.js](../src/ui-check-in.js) | 29.5 KB | 10.5 KB |
 | **payCheckout** | hobbyBase | [pay-checkout.js](../src/pay-checkout.js), [ui-pay-checkout.js](../src/ui-pay-checkout.js) | 23.9 KB | 8.1 KB |
-| **paintStudio** | picks, paint | [ui-paint.js](../src/ui-paint.js) | 9.8 KB | 3.6 KB |
+| **paintStudio** | picks, paint | [ui-paint.js](../src/ui-paint.js) | 17.1 KB | 5.8 KB |
 | **jigsaw** | picks, townArt | [jigsaw.js](../src/jigsaw.js), [ui-jigsaw.js](../src/ui-jigsaw.js) | 11.0 KB | 4.5 KB |
 | **words** | picks | [word-games.js](../src/word-games.js), [ui-word-games.js](../src/ui-word-games.js) | 14.7 KB | 5.3 KB |
 | **together** | picks | [together.js](../src/together.js), [ui-together-games.js](../src/ui-together-games.js), [ui-together.js](../src/ui-together.js) | 23.6 KB | 8.0 KB |
 | **cookAlong** | living | [cook-along.js](../src/cook-along.js), [ui-cook-along.js](../src/ui-cook-along.js) | 13.0 KB | 5.7 KB |
 | **garden** | picks | [garden.js](../src/garden.js), [ui-garden.js](../src/ui-garden.js) | 13.5 KB | 5.5 KB |
-| **comic** | picks, linkCode | [comic.js](../src/comic.js), [ui-comic.js](../src/ui-comic.js) | 16.4 KB | 5.9 KB |
+| **comic** | picks, linkCode | [comic.js](../src/comic.js), [ui-comic.js](../src/ui-comic.js) | 22.1 KB | 7.7 KB |
 | **sceneMaker** | picks, comic | [scene-maker.js](../src/scene-maker.js), [ui-scene-maker.js](../src/ui-scene-maker.js) | 12.6 KB | 4.8 KB |
 | **surprise** | – | [daily-surprise.js](../src/daily-surprise.js), [ui-surprise.js](../src/ui-surprise.js) | 10.6 KB | 4.5 KB |
 | **petSchool** | – | [pet-school.js](../src/pet-school.js), [ui-pet-school.js](../src/ui-pet-school.js) | 9.3 KB | 3.8 KB |

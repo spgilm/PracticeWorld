@@ -1,18 +1,19 @@
-/** ui-music-maker.js — Tap pads to build a song and play it (roadmap item 171). A light moves over the beats for people who don't hear it. */
+/** ui-music-maker.js — Tap pads to build a song and play it (roadmap item 171). A light moves over the beats for people who don't hear it.
+ * A song can have two parts, and one sound can be heard alone, moved or made softer (items 776–780). */
 const songPlayer = (() => {
   "use strict";
   let ctx = null,
     timer = null,
     noise = null,
     out = null;
-  /** Plays one sound of the song at time `when`, shaped for the chosen mood. Claps and shakers use noise; the drum, bass and notes use tones. */
-  function hit(id, step, when, mood) {
+  /** Plays one sound of the song at time `when`, shaped for the chosen mood. Claps and shakers use noise; the drum, bass and notes use tones. `loud` goes from 0 to 1. */
+  function hit(id, step, when, mood, loud) {
     const gain = ctx.createGain();
     gain.connect(out);
     /** Shapes how loud a sound is: quick to start, fading out over `length`. */
     const env = (peak, length) => {
       gain.gain.setValueAtTime(0, when);
-      gain.gain.linearRampToValueAtTime(peak, when + 0.008);
+      gain.gain.linearRampToValueAtTime(peak * loud, when + 0.008);
       gain.gain.exponentialRampToValueAtTime(0.0001, when + length);
     };
     /** One note that slides from one pitch to another and fades. */
@@ -53,11 +54,12 @@ const songPlayer = (() => {
         mood.wave === "sawtooth" || mood.wave === "square" ? 0.07 : 0.17
       );
   }
-  /** Loops the song until stop(). `get` returns the song as it is now, so changes are heard right away. */
-  function start(get, onStep) {
+  /** Loops the song until stop(). `get` returns the song as it is now, so changes are heard right away. `onRound` runs just before each new round, so another part can start on the first beat. */
+  function start(get, onStep, onRound) {
     stop();
     const Kind = globalThis.AudioContext || globalThis.webkitAudioContext;
     let step = 0,
+      rounds = 0,
       next = 0;
     if (Kind) {
       ctx ??= new Kind();
@@ -75,11 +77,15 @@ const songPlayer = (() => {
     }
     /** Plays one step of the song and plans the next one from the audio clock, so the beat stays even. */
     const tick = () => {
+      if (step === 0 && rounds++) onRound?.();
       const song = get(),
         mood = musicMaker.moods[song.mood],
         gap = 30 / mood.bpm;
-      /** Play each sound that is on at this step. */
-      if (ctx && out) for (const [id] of musicMaker.sounds) if (song.beats[id][step]) hit(id, step, Math.max(next, ctx.currentTime), mood);
+      // Play each sound that is on at this step, as loud as someone made it. One that is off makes no sound.
+      for (const [id] of ctx && out ? musicMaker.sounds : []) {
+        const loud = musicMaker.volumes[musicMaker.levelOf(song, id)][1];
+        if (song.beats[id][step] && loud) hit(id, step, Math.max(next, ctx.currentTime), mood, loud);
+      }
       onStep(step);
       step = (step + 1) % musicMaker.STEPS;
       next += gap;
@@ -113,13 +119,31 @@ function openMusicMaker() {
   dialog.classList.add("lessons", "music-maker");
   dialog.append(page);
   let song = M.idea(3),
-    beat = -1;
+    beat = -1,
+    // The part on the screen, the part that comes when this round ends (0 is none), and the one sound that is heard alone.
+    part = 1,
+    waiting = 0,
+    only = "",
+    sound = "drum";
+  /** The part on the screen, as a song. */
+  const here = () => M.part(song, part);
+  /** Changes the beats of the part on the screen. The other part stays the same. */
+  const change = next => {
+    song = M.setPart(song, part, next.beats);
+    marks();
+  };
+  /** The words for one part. */
+  const partName = n => "Part " + n;
   const say = el("p", "Tap the boxes to add or take away a sound. Press Play, and the beat goes round and round.", "vs-note");
   say.setAttribute("role", "status");
   const stage = el("div", undefined, "song-stage"),
     lights = el("div", undefined, "song-lights"),
     grid = el("div", undefined, "song-grid"),
     moodBar = el("div"),
+    partBar = el("div"),
+    helper = el("div"),
+    tuner = el("details", undefined, "setting-fold song-tuner"),
+    tunerBox = el("div"),
     saved = el("div", undefined, "song-saved");
   lights.setAttribute("aria-hidden", "true");
   // A light for each beat.
@@ -136,10 +160,12 @@ function openMusicMaker() {
   shake.setAttribute("aria-pressed", "false");
   shake.hidden = typeof navigator.vibrate !== "function" || !matchMedia("(pointer: coarse)").matches;
   const play = button("Play", () => (songPlayer.playing ? halt() : begin()), "vs-primary song-play");
-  /** Stops the song and turns the light off. */
+  /** Stops the song and turns the light off. A part that was still waiting doesn't come. */
   function halt() {
     songPlayer.stop();
     beat = -1;
+    waiting = 0;
+    parts();
     light();
     play.textContent = "Play";
     stage.classList.remove("is-playing");
@@ -148,18 +174,22 @@ function openMusicMaker() {
   function begin() {
     stopSpeech();
     songPlayer.start(
-      () => song,
+      () => M.heard(here(), only),
       /** At each step: light the beat, and shake if asked and there is a sound. */
       step => {
         beat = step;
         light();
         // A short shake on each beat that has a sound, on a phone that can (item 413).
-        if (feel && Object.values(song.beats).some(row => row[step])) navigator.vibrate(35);
+        if (feel && Object.values(M.heard(here(), only).beats).some(row => row[step])) navigator.vibrate(35);
+      },
+      /** A new round: the part that was waiting starts now. */
+      () => {
+        if (waiting) showPart(waiting);
       }
     );
     play.textContent = "Stop";
     stage.classList.add("is-playing");
-    say.textContent = M.count(song) ? "Playing. You can change it while it plays." : "It’s quiet. Tap some pads to add sounds.";
+    say.textContent = M.count(here()) ? "Playing. You can change it while it plays." : "It’s quiet. Tap some pads to add sounds.";
   }
   /** Lights this beat, and the pads of this beat. */
   function light() {
@@ -175,6 +205,7 @@ function openMusicMaker() {
         const row = el("div", undefined, "song-row pad-" + color);
         row.setAttribute("role", "group");
         row.setAttribute("aria-label", name);
+        row.dataset.sound = id;
         row.append(el("span", name, "song-name"));
         const pads = el("div", undefined, "song-pads");
         // A pad for each beat of this sound.
@@ -182,16 +213,11 @@ function openMusicMaker() {
           const b = button(
             "",
             /** Turns this pad on or off. */
-            () => {
-              song = M.toggle(song, id, i);
-              b.setAttribute("aria-pressed", String(song.beats[id][i]));
-              paint();
-            },
+            () => change(M.toggle(here(), id, i)),
             "song-pad"
           );
           b.dataset.step = i;
           b.setAttribute("aria-label", name + ", beat " + (i + 1));
-          b.setAttribute("aria-pressed", String(song.beats[id][i]));
           pads.append(b);
         }
         row.append(pads);
@@ -199,15 +225,172 @@ function openMusicMaker() {
       })
     );
     light();
+    marks();
+  }
+  /** Marks the pads that are on, and how loud each sound is. The pads stay the same buttons, so nobody loses their place. */
+  function marks() {
+    const { beats } = here();
+    // Each row: its pads, how loud it is, and whether it can be heard now.
+    for (const row of grid.children) {
+      const id = row.dataset.sound,
+        level = M.levelOf(song, id),
+        name = M.sounds.find(x => x[0] === id)[1],
+        words = [only === id ? "only this one" : "", level < M.FULL ? M.volumes[level][0].toLowerCase() : ""].filter(Boolean).join(", ");
+      row.classList.toggle("is-quiet", Boolean(only && only !== id) || level === 0);
+      row.setAttribute("aria-label", name + (words ? ", " + words : ""));
+      row
+        .querySelector(".song-name")
+        .replaceChildren(name, ...(words ? [el("span", words, "song-how")] : []), ...(level < M.FULL ? [bars(level)] : []));
+      // Pressed means this beat has the sound.
+      for (const b of row.querySelectorAll(".song-pad")) b.setAttribute("aria-pressed", String(beats[id][+b.dataset.step]));
+    }
+    // While one sound is heard alone, a line says so, with a button to hear them all.
+    helper.replaceChildren(...(only ? [aloneLine()] : []));
     paint();
+  }
+  /** Says which sound is heard alone, with a way back to all of them. */
+  function aloneLine() {
+    const p = el("p", undefined, "helper-line"),
+      name = M.sounds.find(x => x[0] === only)[1].toLowerCase();
+    p.append(
+      el("span", "You hear only the " + name + "."),
+      button("Hear all the sounds", () => {
+        only = "";
+        marks();
+        tune();
+        say.textContent = "You hear all the sounds again.";
+        play.focus();
+      })
+    );
+    return p;
+  }
+  /** Three bars that show how loud a sound is. */
+  function bars(level) {
+    const box = el("span", undefined, "song-bars");
+    box.setAttribute("aria-hidden", "true");
+    // One bar for each step up from off.
+    for (let i = 1; i <= M.FULL; i++) box.append(el("span", undefined, i <= level ? "is-on" : ""));
+    return box;
+  }
+  /** Shows part 1 or part 2, and plays it when the song is playing. */
+  function showPart(n) {
+    part = n;
+    waiting = 0;
+    parts();
+    marks();
+    say.textContent = M.count(here()) ? partName(n) + "." : partName(n) + " is empty. Tap some pads to add sounds.";
+  }
+  /** Part 1 and part 2. While the song plays, the other part waits for the first beat (778). */
+  function parts() {
+    const focus = partBar.contains(document.activeElement) && document.activeElement.dataset.part,
+      row = el("div", undefined, "day-actions song-parts");
+    row.setAttribute("role", "group");
+    row.setAttribute("aria-label", "Parts of the song");
+    // A button for each part. The one that waits says so.
+    for (const n of [1, 2]) {
+      const b = button(partName(n) + (waiting === n ? ", next" : ""), () => {
+        if (!songPlayer.playing) return showPart(n);
+        waiting = n === part ? 0 : n;
+        parts();
+        say.textContent = waiting ? partName(n) + " starts when this round ends." : partName(part) + " goes on.";
+      });
+      b.dataset.part = n;
+      b.setAttribute("aria-pressed", String(n === part));
+      b.classList.toggle("is-waiting", waiting === n);
+      row.append(b);
+    }
+    partBar.replaceChildren(row);
+    if (focus) row.querySelector('[data-part="' + focus + '"]').focus();
+  }
+  /** Tools for one sound: hear it alone, move it, make it softer (776, 777, 779). And an answer in the last four beats (780). */
+  function tune(focus) {
+    const name = M.sounds.find(x => x[0] === sound)[1].toLowerCase(),
+      row = el("div", undefined, "day-actions"),
+      move = el("div", undefined, "day-actions"),
+      /** Hears only this sound, or all of them. The beat goes on. */
+      alone = button("Hear only this sound", () => {
+        only = only === sound ? "" : sound;
+        marks();
+        tune("alone");
+        say.textContent = !only
+          ? "You hear all the sounds again."
+          : M.levelOf(song, only) === 0
+            ? "The " + name + " is off. Make it louder to hear it."
+            : "You hear only the " + name + ". The other sounds are still there.";
+      }),
+      /** Moves the whole row one beat. */
+      go = (words, by) =>
+        button(words, () => {
+          change(M.shift(here(), sound, by));
+          say.textContent = "The " + name + " is one beat " + (by > 0 ? "later." : "earlier.");
+        });
+    alone.dataset.focus = "alone";
+    alone.setAttribute("aria-pressed", String(only === sound));
+    row.append(alone);
+    move.append(go("One beat earlier", -1), go("One beat later", 1));
+    tunerBox.replaceChildren(
+      el("h4", "Which sound?"),
+      pickRow(
+        "Which sound?",
+        M.sounds.map(([id, n]) => [id, n]),
+        () => [sound],
+        /** Picks the sound to change. A sound that is heard alone stays alone until someone says so. */
+        v => {
+          sound = v;
+          tune(v);
+        }
+      ),
+      row,
+      el("h4", "How loud?"),
+      pickRow(
+        "How loud?",
+        M.volumes.map(([n], i) => [String(i), n]),
+        () => [String(M.levelOf(song, sound))],
+        /** Makes the sound softer, or as it was. Its pads stay on. */
+        v => {
+          song = M.setLevel(song, sound, Number(v));
+          marks();
+          say.textContent =
+            "The " + name + (v === "0" ? " is off. Its pads stay as they are." : " is " + M.volumes[v][0].toLowerCase() + " now.");
+        }
+      ),
+      el("h4", "Move it"),
+      move,
+      el("h4", "Make an answer"),
+      el("p", "Beats 5 to 8 can answer beats 1 to 4. Copy them, then change the answer."),
+      /** Copies the first half into the last half. Undo brings back only the last half. */
+      button("Copy beats 1 to 4", () => {
+        const old = here(),
+          n = part;
+        change(M.reply(old));
+        say.textContent = "Beats 5 to 8 are the same as 1 to 4 now. Change the answer any way you like.";
+        undoNote("Beats 5 to 8 were changed.", () => {
+          song = M.setPart(song, n, M.lastHalf(M.part(song, n), old).beats);
+          marks();
+        });
+      })
+    );
+    if (focus) tunerBox.querySelector('[data-focus="' + focus + '"],[data-value="' + focus + '"]')?.focus();
+  }
+  /** A whole other song: part 1 on the screen, and every sound heard. */
+  function open(next) {
+    song = next;
+    part = 1;
+    waiting = 0;
+    only = "";
+    parts();
+    marks();
+    moods();
+    tune();
   }
   /** The band on stage; the screen behind it shows the tune. */
   function paint() {
-    const notes = [];
+    const notes = [],
+      { beats } = here();
     // The notes the low and high parts play, for the screen behind the band.
     for (let i = 0; i < M.STEPS; i++) {
-      if (song.beats.low[i]) notes.push("CDEGAGED"[i]);
-      if (song.beats.high[i]) notes.push("GAECDEGA"[i]);
+      if (beats.low[i]) notes.push("CDEGAGED"[i]);
+      if (beats.high[i]) notes.push("GAECDEGA"[i]);
     }
     const people = [
       { name: "Nia", feeling: "happy" },
@@ -241,9 +424,7 @@ function openMusicMaker() {
             row.append(
               /** Opens this saved song. */
               button("Open " + s.name, () => {
-                song = M.clean(s);
-                draw();
-                moods();
+                open(M.clean(s));
                 say.textContent = s.name + " is open. Press Play.";
                 play.focus();
               }),
@@ -272,27 +453,21 @@ function openMusicMaker() {
     play,
     /** Makes up a song. */
     button("Surprise me", () => {
-      song = M.idea(Math.floor(Math.random() * 1e6));
-      draw();
-      moods();
+      open(M.idea(Math.floor(Math.random() * 1e6)));
       say.textContent = "A new song to start from. Change anything you like.";
     }),
     /** Clears the song, with Undo. */
     button("Clear all", () => {
       const old = song;
-      song = { ...M.empty(), mood: song.mood };
-      draw();
+      open({ ...M.empty(), mood: song.mood });
       say.textContent = "All clear.";
       /** Puts the song back. */
-      undoNote("The song was cleared.", () => {
-        song = old;
-        draw();
-      });
+      undoNote("The song was cleared.", () => open(old));
     }),
     /** Saves the song on this device. An empty song asks for a sound first. */
     button("Save this song", () => {
       const list = M.load(localStorage);
-      if (!M.count(song)) {
+      if (!M.count(song) && !M.count(M.part(song, 2))) {
         say.textContent = "Add a sound first.";
         return;
       }
@@ -303,7 +478,7 @@ function openMusicMaker() {
       let n = list.length + 1;
       // The next number that isn't a song's name yet.
       while (list.some(s => s.name === "Song " + n)) n++;
-      if (!M.save(localStorage, [{ ...song, name: "Song " + n }, ...list])) {
+      if (!M.save(localStorage, [{ ...M.clean(song), name: "Song " + n }, ...list])) {
         say.textContent = "This browser is not saving right now.";
         return;
       }
@@ -321,10 +496,13 @@ function openMusicMaker() {
   );
   const { scene, words } = storySpread(page);
   scene.append(stage, tools, say, moodBar);
-  words.append(lights, grid);
+  tuner.append(el("summary", "Change one sound"), tunerBox);
+  words.append(partBar, helper, lights, grid, tuner);
   page.append(saved);
   moods();
+  parts();
   draw();
+  tune();
   shelf();
   /** The song stops when reading aloud stops or Stop is pressed. */
   const quiet = () => {

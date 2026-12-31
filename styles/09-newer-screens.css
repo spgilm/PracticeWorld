@@ -326,6 +326,23 @@ body.no-play-motion .scene-person .avatar-mouth-open{animation:none}
 .pad-rose .song-pad[aria-pressed="true"]{background:#a83250}.pad-gold .song-pad[aria-pressed="true"]{background:#8a5a00}.pad-green .song-pad[aria-pressed="true"]{background:#1c6e43}.pad-blue .song-pad[aria-pressed="true"]{background:#1f5fa8}.pad-plum .song-pad[aria-pressed="true"]{background:#6b4296}.pad-slate .song-pad[aria-pressed="true"]{background:#44546b}
 .song-pad.is-now{outline:3px solid #142b50;outline-offset:1px}
 .song-pad:nth-child(4n+1):not([aria-pressed="true"]){background:#eef3fa}
+/* One sound alone, softer or off: its pads lose their color but keep their edges, its name says how, and three bars show how loud (776, 779). */
+.pw-workspace .song-row.is-quiet .song-pad[aria-pressed="true"]{background:var(--look-surface)}
+.pw-workspace .song-row.is-quiet .song-pad[aria-pressed="true"]::after{background:var(--look-line)}
+.song-how{margin-left:8px;font-weight:600}
+.song-bars{display:inline-flex;gap:3px;align-items:flex-end;margin-left:8px;height:1.1rem}
+.song-bars span{width:7px;border:2px solid var(--look-ink);border-radius:2px;box-sizing:border-box}
+.song-bars span:nth-child(1){height:45%}.song-bars span:nth-child(2){height:72%}.song-bars span:nth-child(3){height:100%}
+.song-bars .is-on{background:var(--look-ink)}
+.pw-workspace .song-parts button{flex:1 1 8rem;margin:0}
+.pw-workspace .song-parts [aria-pressed="true"]{background:var(--look-ink);color:var(--look-surface);border-color:var(--look-ink)}
+.pw-workspace .song-parts .is-waiting{border-style:dashed}
+.song-tuner{margin-top:14px}
+.song-tuner>div{padding:0 12px}
+/* A line that says what is switched on, with the button that switches it off. */
+.helper-line{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 14px;margin:10px auto;padding:10px 14px;max-width:46rem;border-radius:var(--look-radius);background:var(--look-main-soft);color:var(--look-ink);font-weight:700;box-sizing:border-box}
+.pw-workspace .helper-line button{margin:0}
+.helper-line:empty{display:none}
 
 /* Health and feeling well */
 .pick-row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:8px 0 14px}
@@ -640,6 +657,11 @@ body.large .chapter-words{grid-column:1/3}
 .paint-pad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;max-width:20rem;margin:12px auto}
 .paint-keys{max-width:46rem;margin-inline:auto}
 .paint-keys[hidden]{display:none}
+.paint-way,.paint-ways{max-width:46rem;margin-inline:auto}
+.paint-way{padding:4px 14px 12px;border:2px solid var(--look-line);border-radius:var(--look-radius);background:var(--look-surface);text-align:center;box-sizing:border-box}
+.paint-way>.vs-primary{margin-inline:auto}
+.paint-ways>.day-actions{padding:0 12px}
+:is(.paint-way,.paint-usual)[hidden]{display:none}
 /* Fishing, mini golf and bowling (ui-hobby-play.js): a picture to touch, a message under it, and what to do beside it. */
 .hobby-stage{max-width:34rem;margin:0 auto}
 .pw-workspace .hobby-stage>svg{display:block;width:100%;max-width:none;height:auto;border-radius:var(--look-radius);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
@@ -719,6 +741,16 @@ body:is(.no-play-motion,.reduce-motion) .is-biting .lake-float{animation:none}
 .paint-pad .is-up{grid-area:1/2}.paint-pad .is-left{grid-area:2/1}.paint-pad .is-mid{grid-area:2/2}.paint-pad .is-right{grid-area:2/3}.paint-pad .is-down{grid-area:3/2}
 .paint-pic{width:2rem;height:2rem}
 .paint-parts summary,.comic-part summary,.together-words summary,.surprise details summary{min-height:48px;padding:12px 0;font-weight:800;cursor:pointer;box-sizing:border-box}
+.mosaic-usual{display:contents}
+:is(.mosaic-usual,.mosaic-way)[hidden]{display:none}
+.mosaic-way h4{margin:12px 0 0}
+.pw-workspace .hobby-buttons.mosaic-numbers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.pw-workspace .hobby-buttons.mosaic-numbers>button{min-width:0;min-height:48px;padding:6px 4px;font-size:1.1rem}
+.mosaic-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.mosaic-card{margin:0;text-align:center;font-weight:700}
+.mosaic-card svg{display:block;width:100%;height:auto;margin-bottom:4px;border-radius:6px}
+.pw-workspace .hobby-buttons.mosaic-wall>button{flex:1 1 calc(50% - 8px);min-width:0;padding:8px}
+.mosaic-wall svg{display:block;width:100%;max-width:9rem;height:auto;margin:0 auto 6px;border-radius:6px}
 .paint-print{width:100%;height:auto}
 /* Jigsaw puzzles */
 .jigsaw-board{display:grid;grid-template-columns:repeat(var(--across),minmax(0,1fr));max-width:42rem;margin:10px auto;border:3px solid #142b50;background:#eaf0f3}
@@ -813,6 +845,20 @@ body:not(.high-contrast-play) .pw-workspace .checkers-board button{border-radius
 .comic-say.is-only{max-width:60%}
 .comic-say::after{content:"";position:absolute;bottom:-11px;width:14px;height:11px;background:#142b50;clip-path:polygon(0 0,100% 0,60% 100%)}
 .comic-say.is-first::after{right:18px}.comic-say.is-only::after{right:28px}.comic-say.is-second::after{left:18px}
+/* A close-up fills the frame, so what is said stands under it with its tail up. */
+.comic-art.is-close{display:flex;flex-direction:column;gap:12px}
+.comic-art.is-close .comic-say{position:relative;top:auto;left:auto;right:auto;align-self:flex-start;max-width:80%;margin:0 12px}
+.comic-art.is-close .comic-say.is-second{align-self:flex-end}
+.comic-art.is-close .comic-say:last-child{margin-bottom:12px}
+.comic-art.is-close .comic-say::after{top:-11px;bottom:auto;left:22px;right:auto;clip-path:polygon(0 100%,100% 100%,40% 0)}
+.comic-art.is-close .comic-say.is-second::after{left:auto;right:22px}
+.comic-turn{display:inline-grid;place-items:center;width:1.4rem;height:1.4rem;margin-right:6px;border-radius:50%;background:#142b50;color:#fff;font-size:.85rem}
+.comic-special{margin:12px 0;padding:0 12px;border:2px solid var(--look-line);border-radius:var(--look-radius);text-align:center}
+.comic-special[open]{padding-bottom:12px}
+.comic-special>summary{text-align:left}
+.comic-mini{max-width:17rem;margin:0 auto 12px;text-align:left}
+.comic-ending{text-align:center}
+.comic-ending h4{margin:0 0 8px}
 .comic-box figcaption{padding:8px 12px;border-top:3px solid #142b50;font-weight:700}
 .comic-steps{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 .pw-workspace .comic-steps button{margin:0}
