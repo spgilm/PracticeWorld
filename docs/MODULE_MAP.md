@@ -29,7 +29,7 @@ Sizes are what a visitor downloads: without comments, and after compression. The
 | **snacks** | – | [ui-cafe-play.js](../src/ui-cafe-play.js), [ui-market-play.js](../src/ui-market-play.js) | 14.3 KB | 4.6 KB |
 | **musicMaker** | picks | [music-maker.js](../src/music-maker.js), [ui-music-maker.js](../src/ui-music-maker.js) | 17.7 KB | 6.3 KB |
 | **health** | picks | [body-map.js](../src/body-map.js), [health-cards.js](../src/health-cards.js), [food-labels.js](../src/food-labels.js), [calm-plan.js](../src/calm-plan.js), [ui-health.js](../src/ui-health.js) | 37.7 KB | 12.7 KB |
-| **picks** | – | [ui-pick-row.js](../src/ui-pick-row.js) | 0.7 KB | 0.4 KB |
+| **picks** | – | [ui-pick-row.js](../src/ui-pick-row.js) | 0.8 KB | 0.4 KB |
 | **paint** | – | [paint.js](../src/paint.js) | 16.5 KB | 6.6 KB |
 | **hobbyBase** | – | [hobby-rules.js](../src/hobby-rules.js), [ui-hobby-play.js](../src/ui-hobby-play.js) | 31.1 KB | 11.5 KB |
 | **fishing** | hobbyBase | [ui-fishing.js](../src/ui-fishing.js) | 7.9 KB | 3.4 KB |

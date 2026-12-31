@@ -28,7 +28,12 @@ test("try a new look and put it back, see it in the evening and hear it in words
   // The evening is a dark blue layer over the room (#16213f). The wall under it keeps its color.
   const wall=await page.evaluate(()=>apartment.colors[apartment.load(localStorage).living.wall][1]);
   await expect(light).toHaveCount(1); await expect(light.getByRole("button",{name:"Daylight",exact:true})).toBeVisible();
-  await press(light,"Daylight"); const day=await art(); expect(day).not.toContain("#16213f"); await press(light,"Evening"); expect(await art()).toContain("#16213f"); for(const picture of [day,await art()]) expect(picture).toContain(wall);
+  await press(light,"Daylight");
+  const day=await art(); expect(day).not.toContain("#16213f");
+  await expect(light.getByRole("button",{name:"Daylight",exact:true})).toHaveAttribute("aria-pressed","true");
+  await press(light,"Evening"); expect(await art()).toContain("#16213f");
+  await expect(light.getByRole("button",{name:"Evening",exact:true})).toHaveAttribute("aria-pressed","true");
+  for(const picture of [day,await art()]) expect(picture).toContain(wall);
   expect(await saved()).toEqual({...before,layout:"right"});
   await press(d,"Tell me about my rooms"); await expect(d.locator(".room-tour")).toContainText("It’s on the right"); await press(d,"Next: Kitchen"); await expect(d.locator("h3")).toHaveText("Kitchen"); await expect(d.locator('.page-choices [aria-pressed="true"]')).toHaveText("Kitchen"); await expect(d.locator("h3")).toBeFocused();
   await press(d,"Back to the picture"); await expect(d.locator(".room-picture")).toBeVisible();

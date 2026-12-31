@@ -17,6 +17,8 @@ function pickRow(label, options, picked, change, many) {
       "pick-chip"
     );
     b.dataset.value = value;
+    // The check mark is decoration. A selected button keeps the same name and reports its state through aria-pressed.
+    if (text) b.setAttribute("aria-label", text);
     if (pic) {
       const p = el("span", pic, "pick-pic");
       p.setAttribute("aria-hidden", "true");
