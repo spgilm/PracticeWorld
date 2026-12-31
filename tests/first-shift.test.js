@@ -74,3 +74,33 @@ test("reporting first brings a sign, and posting a sign first still needs a repo
     assert.deepEqual(take(end, "next"), start());
   }
 });
+
+test("661 and 665: waiting preserves the list, and a handoff starts after the last section I actually filled",()=>{
+  const start4=start(3);
+  hint(start4,"fill",/Sofia’s list/);
+  assert.match(view(take(start4,"wait leave")).words,/stays/);
+  const shelves=take(start4,"check wait check accept swept");
+  hint(shelves,"pass",/Section 1 is empty/);
+  for(const n of [1,2]){
+    const end=take(shelves,"fill ".repeat(n)+"pass");
+    assert.match(view(end).words,new RegExp("Last filled section "+n+". Start with section "+(n+1)));
+    assert.match(view(end).message,new RegExp("Section "+(n+1)));
+  }
+  assert.match(view(take(shelves,"fill fill fill")).words,/All three/);
+});
+test("662–664: a different view, a repeated demonstration and an interruption never print a second label",()=>{
+  for(const size of ["large","picture"]){
+    const label=take(start(4),size);
+    assert.equal(label.format,size);
+    assert.match(view(label).words,/Soup · Shelf 3 · \$2/);
+    const demo=take(label,"silent repeat watch forward repeat watch back forward try");
+    assert.equal(demo.printed,undefined);
+    for(const reply of ["answer","later"]){
+      const ready=take(demo,"print "+reply+" resume");
+      hint(ready,"print",/already printed/);
+      const end=take(ready,"peel");
+      assert.equal(end.printed,1);assert.equal(end.format,size);
+      assert.deepEqual(take(end,"next"),start());
+    }
+  }
+});

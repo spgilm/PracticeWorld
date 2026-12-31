@@ -21,7 +21,7 @@ Sizes are what a visitor downloads: without comments, and after compression. The
 | **avatarStudio** | – | [ui-avatar-studio.js](../src/ui-avatar-studio.js) | 7.7 KB | 2.6 KB |
 | **comfort** | – | [ui-comfort.js](../src/ui-comfort.js) | 6.4 KB | 2.6 KB |
 | **way** | – | [way-finder.js](../src/way-finder.js), [ui-way-finder.js](../src/ui-way-finder.js) | 3.6 KB | 1.5 KB |
-| **search** | picks, way | [search-index.js](../src/search-index.js), [search-help.js](../src/search-help.js), [search-list.js](../src/search-list.js), [search-moments.js](../src/search-moments.js), [ui-search-help.js](../src/ui-search-help.js), [ui-search.js](../src/ui-search.js) | 112.0 KB | 33.8 KB |
+| **search** | picks, way | [search-index.js](../src/search-index.js), [search-help.js](../src/search-help.js), [search-list.js](../src/search-list.js), [search-moments.js](../src/search-moments.js), [ui-search-help.js](../src/ui-search-help.js), [ui-search.js](../src/ui-search.js) | 112.9 KB | 34.1 KB |
 | **searchPeople** | – | [search-people.js](../src/search-people.js) | 17.1 KB | 3.6 KB |
 | **pageHelp** | picks | [page-help.js](../src/page-help.js), [ui-page-help.js](../src/ui-page-help.js) | 10.8 KB | 4.1 KB |
 | **linkCode** | – | [link-code.js](../src/link-code.js) | 1.2 KB | 0.6 KB |
@@ -51,7 +51,7 @@ Sizes are what a visitor downloads: without comments, and after compression. The
 | **interviewDay** | hobbyBase, tripArt | [interview-day.js](../src/interview-day.js), [ui-interview-day.js](../src/ui-interview-day.js) | 13.6 KB | 5.1 KB |
 | **planMeeting** | hobbyBase, tripArt | [plan-meeting.js](../src/plan-meeting.js), [ui-plan-meeting.js](../src/ui-plan-meeting.js) | 20.0 KB | 7.0 KB |
 | **myRide** | hobbyBase, tripArt | [my-ride.js](../src/my-ride.js), [ui-my-ride.js](../src/ui-my-ride.js) | 16.2 KB | 5.8 KB |
-| **loudWork** | hobbyBase, tripArt, townArt | [loud-work.js](../src/loud-work.js), [ui-loud-work.js](../src/ui-loud-work.js) | 11.4 KB | 4.5 KB |
+| **loudWork** | hobbyBase, tripArt, townArt | [loud-work.js](../src/loud-work.js), [ui-loud-work.js](../src/ui-loud-work.js) | 14.6 KB | 5.5 KB |
 | **shouldAnswer** | hobbyBase, tripArt | [should-answer.js](../src/should-answer.js), [ui-should-answer.js](../src/ui-should-answer.js) | 14.1 KB | 5.1 KB |
 | **lostPhone** | hobbyBase, tripArt | [lost-phone.js](../src/lost-phone.js), [ui-lost-phone.js](../src/ui-lost-phone.js) | 23.0 KB | 8.0 KB |
 | **shareScreen** | hobbyBase, tripArt | [share-screen.js](../src/share-screen.js), [ui-share-screen.js](../src/ui-share-screen.js) | 18.1 KB | 6.4 KB |
@@ -74,9 +74,9 @@ Sizes are what a visitor downloads: without comments, and after compression. The
 | **haircut** | hobbyBase | [haircut.js](../src/haircut.js), [ui-haircut.js](../src/ui-haircut.js) | 19.4 KB | 7.0 KB |
 | **smokeAlarm** | hobbyBase | [smoke-alarm.js](../src/smoke-alarm.js), [ui-smoke-alarm.js](../src/ui-smoke-alarm.js) | 11.4 KB | 4.7 KB |
 | **orderCounter** | hobbyBase | [order-counter.js](../src/order-counter.js), [ui-order-counter.js](../src/ui-order-counter.js) | 21.3 KB | 7.7 KB |
-| **callWork** | hobbyBase, townArt | [call-work.js](../src/call-work.js), [ui-call-work.js](../src/ui-call-work.js) | 9.6 KB | 3.9 KB |
+| **callWork** | hobbyBase, townArt | [call-work.js](../src/call-work.js), [ui-call-work.js](../src/ui-call-work.js) | 12.8 KB | 4.9 KB |
 | **joinIn** | hobbyBase | [join-in.js](../src/join-in.js), [ui-join-in.js](../src/ui-join-in.js) | 18.4 KB | 6.7 KB |
-| **firstShift** | hobbyBase, townArt | [first-shift.js](../src/first-shift.js), [ui-first-shift.js](../src/ui-first-shift.js) | 12.3 KB | 4.8 KB |
+| **firstShift** | hobbyBase, townArt | [first-shift.js](../src/first-shift.js), [ui-first-shift.js](../src/ui-first-shift.js) | 18.9 KB | 7.0 KB |
 | **checkIn** | hobbyBase, tripArt | [check-in.js](../src/check-in.js), [ui-check-in.js](../src/ui-check-in.js) | 29.5 KB | 10.5 KB |
 | **payCheckout** | hobbyBase | [pay-checkout.js](../src/pay-checkout.js), [ui-pay-checkout.js](../src/ui-pay-checkout.js) | 23.9 KB | 8.1 KB |
 | **paintStudio** | picks, paint | [ui-paint.js](../src/ui-paint.js) | 17.1 KB | 5.8 KB |

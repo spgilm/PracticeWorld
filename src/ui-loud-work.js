@@ -121,12 +121,33 @@ function openLoudWork(round) {
       (ending === "talk" ? pat(130, 240) + says("Next time, easier.", 130) : "")
     );
   }
+  /** The quiet desk stays in view. A divider separates the two work areas only during a trial or an agreement. */
+  function support({ round, step, plan, ending }) {
+    if (round === 3) {
+      if (ending === "stop") return breakRoom + resting();
+      return (
+        corner +
+        person("Player", 319, 337, 225) +
+        pat(105, 236) +
+        says(step === "monday" ? "Monday" : ending === "adjust" ? "Huddle?" : "Tuesday", 105)
+      );
+    }
+    const separate = plan === "apart" && (step === "trial" || ending === "agree");
+    return (
+      room("warehouse", floorColor) +
+      radio(separate) +
+      person("Omar", 246, 338, 229) +
+      person("Player", 520, 338, 226) +
+      (separate ? rect(355, 32, 19, 310, ink, 5) : "") +
+      (step === "trial" && plan === "turns" ? says("Stop", 246) : "")
+    );
+  }
   hobbyPlay.conversation({
     id: "loud-work",
     title: "Too loud at work",
     round,
     trip: loudWorkTrip,
-    scene: state => [tooMuch, trying, pause][state.round](state),
+    scene: state => [tooMuch, trying, pause, support, support][state.round](state),
     /** In the first step, the things themselves are the answers. */
     inScene: ({ step }, v) =>
       step === "find" &&
@@ -140,6 +161,7 @@ function openLoudWork(round) {
           { x: 500, y: 126, w: 214, h: 304, ty: 388 }
         ][i]
       })),
+    storyRound: 2,
     story: ["The first idea didn’t help", "skill-wk-noise"],
     source: ["Ideas for noise at work, from the Job Accommodation Network", "https://askjan.org/limitations/Noise-Sensitivity.cfm"],
     /** The safety note beside the scene, which changes with the round and step. */
@@ -147,7 +169,9 @@ function openLoudWork(round) {
       [
         "Only you know what is too much for you.",
         "You can change your mind about an idea.",
-        "You can ask for a break before it’s too much."
+        "You can ask for a break before it’s too much.",
+        "You decide what helps.",
+        "Either person can say no."
       ][round]
   });
 }

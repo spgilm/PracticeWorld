@@ -1,5 +1,5 @@
 /** ui-call-work.js — I can’t come in today with the player's own character, touch targets and keyboard choices. */
-function openCallWork() {
+function openCallWork(round) {
   "use strict";
   const trip = callWorkTrip,
     { stage, side, keys, tell, dialog } = hobbyPlay.open("I can’t come in today", "call-work");
@@ -16,7 +16,7 @@ function openCallWork() {
   story.dataset.scan = "true";
   side.append(title);
   side.append(el("p", "Practice only. Nothing is sent."));
-  let state = trip.start(),
+  let state = trip.start(round),
     began = false;
   const tap = (id, name, tag, x, w, y = 128) => ({ id, name, tag, x, w, y, h: 428 - y, ty: 388 });
   const person = hobbyPlay.person,
@@ -32,6 +32,12 @@ function openCallWork() {
 
   /** The short labels in the picture stay paired with the full answer in the button list. */
   function targets(last) {
+    if (state.step === "done" && state.round === 2)
+      return hobbyPlay.answerRow([
+        ["next", "Again", "Start again"],
+        ["more", "More", "No answer"]
+      ]);
+    if (state.round >= 3 && state.step !== "done") return hobbyPlay.answerRow(trip.view(state).choices);
     switch (state.step) {
       case "wake":
         return [
@@ -94,15 +100,15 @@ function openCallWork() {
     text(0, 49, "IN", 37);
   const bubble = hobbyPlay.bubble;
   /** Sofia's picture is a contact on the practice phone. The player stays outside it. */
-  function phone(x, label) {
+  function phone(x, label, who = "Sofia") {
     return at(
       x,
       10,
       rect(-139, 0, 278, 327, ink, 35) +
         rect(-128, 10, 256, 307, "#d3fbf9", 25) +
         rect(-33, 19, 66, 9, ink) +
-        text(0, 72, "Sofia", 44) +
-        person("Sofia", 0, 251, 233) +
+        text(0, 72, who, 44) +
+        person(who, 0, 251, who === "Pat" ? 165 : 233) +
         rect(-119, 261, 238, 49, teal, 12) +
         text(0, 297, label, 32, white)
     );
@@ -132,6 +138,27 @@ function openCallWork() {
   /** Home, the same stop as Ride the bus, then the time clock from Start my shift. */
   function scene() {
     const { step, round, how, answer } = state;
+    if (round === 3) {
+      const spoke = step === "done" && !state.pending;
+      return (
+        home +
+        person("Player", 166, 337, 242, false, "phone") +
+        phone(477, spoke ? "Answered" : step === "ring" ? "No answer" : state.pending ? "Waiting" : "Voicemail", spoke ? "Pat" : "Sofia")
+      );
+    }
+    if (round === 4) {
+      const who = step === "coworker" ? "Omar" : "Sofia";
+      return (
+        work +
+        person("Player", 104, 335, 252) +
+        person(who, 601, 336, 251) +
+        rect(200, 86, 310, 199, ink, 14) +
+        rect(211, 97, 288, 177, white, 10) +
+        text(355, 142, "My shift", 33) +
+        text(355, 199, state.confirmed ? "Saturday" : "Friday", 46) +
+        text(355, 251, "10 AM", 38)
+      );
+    }
     if (step === "stop")
       return (
         outdoorArt.draw("stop") +

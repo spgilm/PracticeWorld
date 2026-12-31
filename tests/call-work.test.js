@@ -61,3 +61,15 @@ test("Friday morning is an offer. Asking again, alone or with help, gets the who
     assert.deepEqual(take(end,"next"),start());
   }
 });
+
+test("671–673: one message is not a conversation, and a coworker cannot confirm a swap",()=>{
+  assert.match(view(take(start(3),"record wait")).words,/Reply pending.*haven’t spoken/);
+  for(const path of ["pat","record pat"])assert.match(view(take(start(3),path)).words,/spoke with Pat/);
+  const peer=take(start(4),"private");
+  hint(peer,"yes",/Friday/);
+  for(const state of [peer,...["wait","keep","manager","manager keep","manager yes"].map(p=>take(peer,p))]){
+    const v=view(state);assert.doesNotMatch(v.words+v.message,/sick|reason|wedding|bus/);
+    assert.match(v.words,state.confirmed?/Saturday at 10/:/Friday at 10/);
+  }
+  assert.equal(take(peer,"manager yes").confirmed,true);
+});

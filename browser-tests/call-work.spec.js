@@ -79,3 +79,15 @@ test("I can’t come in today by keyboard with reduced motion",async({page})=>{
   await press("tell text");
   await expect(say).toContainText("text Sofia");
 });
+
+test("leave a voicemail pending and wait for Sofia before changing Friday to Saturday",async({page})=>{
+  const d=page.locator("dialog.call-work[open]");
+  const tap=async path=>{for(const id of path.split(" "))await d.locator('[data-tap="'+id+'"]').tap()};
+  await tap("tell call sick next text clock next ask help more record wait");
+  await expect(d.locator(".hobby-say")).toContainText("Reply pending");
+  await tap("next private manager");
+  await expect(d.locator(".hobby-stage")).toContainText("Friday");
+  await tap("yes");
+  await expect(d.locator(".hobby-stage")).toContainText("Saturday");
+  await expect(d.locator(".hobby-say")).not.toContainText("wedding");
+});

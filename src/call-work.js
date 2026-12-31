@@ -1,10 +1,73 @@
 /** call-work.js — Practice telling a supervisor about an absence, a delay or a day off. No message is sent. */
 const callWorkTrip = (() => {
   "use strict";
-  const rounds = ["I’m sick", "The bus is late", "A day off"];
-  const start = (round = 0) => ({ round, step: ["wake", "stop", "wedding"][round] });
+  const rounds = ["I’m sick", "The bus is late", "A day off", "No answer", "Can we swap?"];
+  const start = (round = 0) => ({ round, step: ["wake", "stop", "wedding", "ring", "swap"][round] });
   /** Choose how to communicate before choosing what to share. All three ways keep the same privacy. */
-  function view({ round, step, how, answer }) {
+  function view({ round, step, how, answer, confirmed, pending }) {
+    if (round >= 3) {
+      const shift = confirmed ? "Saturday at 10" : "Friday at 10";
+      const [words, choices, message] = {
+        ring: [
+          "Your bus broke down. You call Sofia at work. No answer. You hear the voicemail greeting.",
+          [
+            ["record", "Message", "Leave a voicemail"],
+            ["pat", "Call Pat", "Call Pat, the other supervisor"]
+          ],
+          "My bus broke down. I’ll be late."
+        ],
+        voicemail: [
+          "You left a voicemail for Sofia. You don’t know if she heard it.",
+          [
+            ["pat", "Call Pat", "Call Pat, the other supervisor"],
+            ["wait", "Wait", "Mark the reply pending"]
+          ],
+          "I left a message. Can you tell me you got it?"
+        ],
+        swap: [
+          "Your shift is " + shift + ". You want Saturday instead. You can keep the reason private.",
+          [
+            ["private", "Ask", "Ask to swap without saying why"],
+            ["keep", "Keep it", "Keep Friday"]
+          ],
+          "Can I swap Friday for Saturday?"
+        ],
+        coworker: [
+          "You ask Omar to swap. He says yes. Sofia has to change the schedule. It still says " + shift + ".",
+          [
+            ["manager", "Ask Sofia", "Ask Sofia to confirm the swap"],
+            ["wait", "Wait", "Leave the swap pending"],
+            ["keep", "Keep it", "Tell Omar I’ll keep Friday"]
+          ],
+          "Omar and I would like to swap. Can you check the schedule?"
+        ],
+        manager: [
+          "Sofia checks the schedule. “I can change it. Do you still want Saturday?” You’re still on for " + shift + ".",
+          [
+            ["yes", "Yes", "Yes, please change it"],
+            ["keep", "No", "No, keep Friday"]
+          ],
+          "Can you confirm my shift?"
+        ],
+        done: [
+          round === 3
+            ? pending
+              ? "Voicemail left. Reply pending. You haven’t spoken with a supervisor."
+              : "Pat answers. “I know you’ll be late. I’ll tell Sofia.” You spoke with Pat."
+            : (confirmed
+                ? "Sofia confirms the swap. Omar has Friday. "
+                : pending
+                  ? "Omar agreed. Sofia hasn’t confirmed the swap. "
+                  : "No swap. ") +
+              "Your shift is " +
+              shift +
+              ".",
+          [],
+          round === 4 ? "My shift is " + shift + "." : undefined
+        ]
+      }[step];
+      return { words, choices, message, last: round === 4 };
+    }
     const contact = { call: "You call Sofia.", text: "You text Sofia.", with: "Someone calls Sofia with you." }[how];
     const words = {
       wake: "You wake up sick. Work starts at 10. What do you do first?",
@@ -37,6 +100,17 @@ const callWorkTrip = (() => {
   function choose(state, id) {
     const go = (step, changes) => ({ state: { ...state, step, ...changes } }),
       stay = note => ({ state, note });
+    if (state.step === "done") {
+      if (state.round === 2 && id === "more") return { state: start(3) };
+      if (id === "next") return { state: start(state.round === 2 ? 0 : (state.round + 1) % rounds.length) };
+    }
+    if (state.round >= 3) {
+      if (!view(state).choices.some(([key]) => key === id)) return stay(view(state).words);
+      if (id === "record") return go("voicemail");
+      if (id === "private") return go("coworker");
+      if (id === "manager") return go("manager");
+      return go("done", { confirmed: id === "yes", pending: id === "wait" });
+    }
     switch (state.step) {
       case "wake":
         if (id === "go") return stay("Others could get sick, too. Tell work first.");
@@ -65,8 +139,6 @@ const callWorkTrip = (() => {
       case "morning":
         if (["yes", "again", "help"].includes(id)) return go("done", { answer: id });
         break;
-      case "done":
-        if (id === "next") return { state: start((state.round + 1) % rounds.length) };
     }
     return stay(view(state).words);
   }

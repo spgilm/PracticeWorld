@@ -1,8 +1,12 @@
 /** loud-work.js — Too loud at work: saying what is too much, trying ideas until one fits, and a break right now. */
 const loudWorkTrip = (() => {
   "use strict";
-  const rounds = ["What is too much?", "What could help?", "A break, now"];
-  const start = (round = 0) => ({ round, step: ["find", "ideas", "now"][round], ...(round === 1 ? { tried: [], kept: [] } : {}) });
+  const rounds = ["What is too much?", "What could help?", "A break, now", "Two days in a quieter spot", "Sharing a station"];
+  const start = (round = 0) => ({
+    round,
+    step: ["find", "ideas", "now", "monday", "station"][round],
+    ...(round === 1 ? { tried: [], kept: [] } : {})
+  });
   /** Three real things in the room. Each one is a good answer, because only the person knows what bothers them. */
   const things = { radio: "the radio", light: "the light", beeps: "the beeping" };
   const ideas = {
@@ -14,8 +18,68 @@ const loudWorkTrip = (() => {
   const big = text => text.charAt(0).toUpperCase() + text.slice(1);
 
   /** What happens at each step of the trip: the words, the choices and what someone asks or says. */
-  function view({ step, what, how, amount, tried, kept, idea, ending }) {
+  function view({ step, what, how, amount, tried, kept, idea, ending, plan }) {
     switch (step) {
+      case "monday":
+        return {
+          words: "Monday. You try the quieter spot. You can hear Pat clearly here.",
+          message: "Can I try this spot another day?",
+          choices: [
+            ["compare", "Tuesday", "See how Tuesday goes"],
+            ["stop", "Stop", "Stop the trial here"]
+          ]
+        };
+      case "compare":
+        return {
+          words: "Monday was quiet. Tuesday is quiet too, but you miss the team huddle. How does this spot work for you?",
+          message: "I want a quiet spot and a way to join the huddle.",
+          choices: [
+            ["same", "Keep it", "Keep the quieter spot"],
+            ["adjust", "Change", "Ask Pat to come get me for the huddle"],
+            ["stop", "Stop", "Stop using this spot"]
+          ]
+        };
+      case "station":
+        return {
+          words: "You need quiet. Omar likes the radio while he packs. You share a station.",
+          message: "Can we find a way that works for us both?",
+          choices: [
+            ["apart", "Two spots", "Try separate stations"],
+            ["turns", "Turns", "Take turns at this station"],
+            ["decline", "No", "Leave this open"]
+          ]
+        };
+      case "offer":
+        return {
+          words:
+            plan === "turns"
+              ? "Omar says, “I can take the second turn. Do you want the quiet turn first?”"
+              : "Omar says, “I can take the radio to the other room. Want to try that?”",
+          message: "We can both say no.",
+          choices: [
+            ["try", "Try it", "Try this plan together"],
+            ["decline", "No", "No, this doesn’t work for me"],
+            ["other", "Another", "Try the other plan"]
+          ]
+        };
+      case "trial":
+        return {
+          words:
+            plan === "turns"
+              ? "The turns overlap. Omar says, “I can’t do this. Can we use two rooms instead?”"
+              : "The radio is in the other room. Omar wants to keep packing there. Is it quiet enough here?",
+          message: "Let’s check before we decide.",
+          choices:
+            plan === "turns"
+              ? [
+                  ["apart", "Two spots", "Consider separate stations"],
+                  ["decline", "Stop", "Stop and ask for another idea"]
+                ]
+              : [
+                  ["agree", "Yes", "Keep separate stations"],
+                  ["decline", "No", "Ask for a different plan"]
+                ]
+        };
       case "find":
         return {
           words: "Something here makes it hard to work. What is it for you?",
@@ -121,6 +185,11 @@ const loudWorkTrip = (() => {
       case "done":
         return {
           words: {
+            stop: "The trial is over. You can look for another spot.",
+            same: "You keep the quieter spot. You can change your mind later.",
+            adjust: "Pat agrees to come get you for the huddle. You keep the quiet spot.",
+            agree: "You both agree. You work in the quiet room. Omar packs with the radio in the other room.",
+            decline: "No plan agreed. You can ask for another idea.",
             little: "Pat writes it down. “A little, all day long, is a lot, too,” she says.",
             lot: "Pat writes it down. “Then let’s find something that helps,” she says.",
             some: "“Then tell me on the days when it’s too much,” says Pat. She writes it down.",
@@ -143,6 +212,13 @@ const loudWorkTrip = (() => {
     if (step === "done" && id === "next") return { state: start((state.round + 1) % rounds.length) };
     if (!view(state).choices?.some(([key]) => key === id)) return { state, note: view(state).words };
     switch (step) {
+      case "monday":
+        return id === "compare" ? go("compare") : done(id);
+      case "station":
+      case "trial":
+        return id === "apart" || id === "turns" ? go("offer", { plan: id }) : done(id);
+      case "offer":
+        return id === "other" ? go("offer", { plan: state.plan === "turns" ? "apart" : "turns" }) : id === "try" ? go("trial") : done(id);
       case "find":
         return go("found", { what: id });
       case "found":

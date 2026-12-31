@@ -29,6 +29,14 @@ const INSIDE=[
 ];
 /** Screens with no door of their own: what to call, then which buttons to press, in order. A press is a label or a selector. */
 const DEEP={
+  "shift-priority":[["openFirstShift",3]],
+  "shift-section":[["openFirstShift",3],".hobby-keys summary","[data-action=check]","[data-action=accept]","[data-action=swept]","[data-action=fill]"],
+  "shift-label":[["openFirstShift",4]],
+  "shift-question":[["openFirstShift",4],".hobby-keys summary","[data-action=picture]","[data-action=silent]","[data-action=forward]","[data-action=try]","[data-action=print]"],
+  "work-voicemail":[["openCallWork",3],".hobby-keys summary","[data-action=record]"],
+  "work-swap":[["openCallWork",4],".hobby-keys summary","[data-action=private]"],
+  "noise-compare":[["openLoudWork",3],".hobby-keys summary","[data-action=compare]"],
+  "noise-station":[["openLoudWork",4],".hobby-keys summary","[data-action=turns]","[data-action=try]"],
   "shadow-workers":[["openJobShadow","stocker"],"Next","Next","Compare busy times"],
   "shadow-pair":[["openJobShadow","stocker"],"Next","Next","Compare busy times","Sam · Dishwasher"],
   "shadow-example":[["openJobShadow","stocker"],"Next",".setting-fold summary"],

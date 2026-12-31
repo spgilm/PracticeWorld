@@ -43,3 +43,13 @@ test("after trying all three, ask for help directly and keep only the ideas that
   assert.match(view(asked).words,/Headphones and short breaks can stay/);
   assert.match(view(take(last,"other")).words,/^Headphones\. /);
 });
+
+test("674 and 675: either person can stop, even after agreeing to a trial",()=>{
+  for(const choice of ["same","stop","adjust"])assert.equal(take(start(3),"compare "+choice).ending,choice);
+  const turns=take(start(4),"turns try");
+  assert.match(view(turns).words,/I can’t do this/);
+  assert.equal(trip.choose(turns,"agree").state,turns);
+  assert.equal(take(turns,"apart try agree").ending,"agree");
+  for(const path of ["decline","apart decline","turns other try decline","turns try decline"])
+    assert.match(view(take(start(4),path)).words,/No plan agreed/);
+});

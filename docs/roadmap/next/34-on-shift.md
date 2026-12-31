@@ -8,6 +8,16 @@ Carry interruptions and changed instructions through the shift without assuming 
 
 Use the fictional shift schedule. Reconcile actual minutes with pay examples. Keep support choices out of performance judgments.
 
+## December 31 work
+
+ChatGPT has the [claim](https://github.com/spgilm/PracticeWorld/commit/c7b682a). Checks and live reading pending.
+
+- **661–665.** The list used to end with the shelf first. Now in round four, wait or check with Sofia and accept a different order. Stop after one or two sections. The handoff follows the last filled section. Round five separates the two actions that were in one speech bubble. Ask for either view of the soup label. Repeat either demonstration, print once and answer Omar or ask him to wait.
+- **671–673.** The call used to reach Sofia. The fourth round lets the message stay pending or reach Pat. Friday stays on the schedule after Omar agrees to a swap in round five. Keep the reason private and ask Sofia before changing days.
+- **674–675.** The quiet corner had one outcome. Compare two days, then decide. Sharing a station lets either person stop. The story stays after the original third round in each trip. The new rounds open from there or through Choose a round.
+
+I inspected all three drawing sets. Pat’s name needed room on the phone. After the fix the drawing tool reported no warnings across seven views per trip. The three groups load on demand. Start my shift now uses 19,346 bytes, calling in uses 13,117 and Too loud at work uses 14,928. The limits allow the new choices and drawings. No new startup scripts.
+
 ## Start my shift
 
 [first-shift.js](../../../src/first-shift.js) · [ui-first-shift.js](../../../src/ui-first-shift.js)

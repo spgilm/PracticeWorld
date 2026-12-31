@@ -228,7 +228,12 @@ const TRIPS = {
       "light else beeps say little next corner other phones other breaks other next go water talk",
       "light say some next breaks more corner more ask next card back",
       "radio say lot next corner keep next go stay home",
-      "light say some next phones more corner other breaks ask"
+      "light say some next phones more corner other breaks ask",
+      "round 4: compare adjust next turns try apart try agree",
+      "round 4: compare same",
+      "round 4: stop",
+      "round 5: apart other decline",
+      "round 5: apart try decline"
     ]
   },
   myRide: {
@@ -340,7 +345,14 @@ const TRIPS = {
   callWork: {
     open: "openCallWork",
     presses: "tell call sick next text clock next ask yes",
-    also: ["tell text sick next text clock next ask again", "tell with sick next text clock next ask help"]
+    also: [
+      "tell text sick next text clock next ask again",
+      "tell with sick next text clock next ask help more record pat next private manager yes",
+      "round 4: pat",
+      "round 4: record wait",
+      "round 5: private wait",
+      "round 5: private manager keep"
+    ]
   },
   lendMoney: {
     open: "openLendMoney",
@@ -377,7 +389,13 @@ const TRIPS = {
   firstShift: {
     open: "openFirstShift",
     presses: "clock wear read ask start next ask again try retry next sign tell minute ready broom",
-    also: ["clock wear start next ask try show next tell ok broom"]
+    also: [
+      "clock wear start next ask try show next tell ok broom more wait leave",
+      "round 4: check wait check accept swept fill pass next picture switch large silent repeat watch forward repeat watch back forward try print answer resume peel",
+      "round 4: check accept swept fill fill pass",
+      "round 4: check accept swept fill fill fill",
+      "round 5: picture silent forward try print later resume peel"
+    ]
   },
   laundryTrip: {
     open: "openLaundryTrip",

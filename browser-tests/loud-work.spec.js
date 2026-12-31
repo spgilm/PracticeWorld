@@ -20,3 +20,13 @@ test("the same day by keyboard, with a call to people who know more",async({page
   await press("radio say lot next corner other ask next go water home");
   await expect(say).toContainText("See you tomorrow");
 });
+
+test("choose an adjustment, hear Omar decline and agree on a different arrangement by keyboard",async({page})=>{
+  const {keyboard,say}=await openTrip(page,"loud-work","openLoudWork"),press=await keyboard();
+  await press("radio say some next corner keep next go back next compare adjust");
+  await expect(say).toContainText("come get you for the huddle");
+  await press("next turns try");
+  await expect(say).toContainText("I can’t do this");
+  await press("apart try agree");
+  await expect(say).toContainText("You both agree");
+});

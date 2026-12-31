@@ -87,3 +87,17 @@ test("Start my shift by keyboard with reduced motion",async({page})=>{
   await press("ok hands broom next");
   await expect(keys.getByRole("button",{name:"Clock in"})).toBeFocused();
 });
+
+test("hand over section 3, then finish one label after a question",async({page})=>{
+  const d=page.locator("dialog.first-shift[open]");
+  const tap=async path=>{for(const id of path.split(" "))await d.locator('[data-tap="'+id+'"]').tap()};
+  await tap("clock wear start next ask try retry next tell ok broom more wait check accept swept fill fill pass");
+  await expect(d.locator(".hobby-say")).toContainText("Last filled section 2. Start with section 3");
+  await d.getByRole("button",{name:"Words I can use"}).tap();
+  await expect(page.locator(".trip-phrase")).toContainText("Section 3 is next");
+  await page.getByRole("button",{name:"Go back",exact:true}).tap();
+  await tap("next picture switch large silent repeat watch forward repeat watch try print later resume");
+  await expect(d.locator("[data-tap]")).toHaveCount(1);
+  await tap("peel");
+  await expect(d.locator(".hobby-say")).toContainText("peeled one label");
+});

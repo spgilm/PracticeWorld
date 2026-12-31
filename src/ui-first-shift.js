@@ -32,6 +32,12 @@ function openFirstShift(round) {
 
   /** A label and the object just above it are a single large target. */
   function targets(last) {
+    if (state.step === "done" && state.round === 2)
+      return hobbyPlay.answerRow([
+        ["next", "Again", "Start again"],
+        ["more", "More", "Which job comes first?"]
+      ]);
+    if (state.round >= 3 && state.step !== "done") return hobbyPlay.answerRow(trip.view(state).choices);
     switch (state.step) {
       case "clock":
         return [tap("clock", "Clock in", "Clock in", 153, 222, 96), tap("floor", "Go to the store floor", "Store", 503, 211, 18)];
@@ -93,12 +99,12 @@ function openFirstShift(round) {
     at(18, -34, badge, 0.82);
   // The same apron sits below the chin on a seated or standing character.
   const uniform = (x, floor, tall) => at(x, floor - tall * (hobbyPlay.playerWheels() ? 0.342 : 0.634), apron, tall / 632);
-  const tasks =
+  const clipboard = (first = "Fill the shelf", second = "Sweep") =>
     rect(-150, -102, 300, 204, ink, 16) +
     rect(-143, -95, 286, 190, white, 11) +
     rect(-58, -110, 116, 26, teal, 10) +
-    text(0, -34, "Fill the shelf", 34) +
-    text(0, 18, "Sweep", 34) +
+    text(0, -34, first, 34) +
+    text(0, 18, second, 34) +
     text(0, 71, "Break at 10", 34);
   /** The name badge is a picture only. We never put the player's name on it. */
   function before() {
@@ -113,7 +119,7 @@ function openFirstShift(round) {
         '<path d="M621 65H667M646 43L670 65L646 87" fill="none" stroke="white" stroke-width="10"/>'
       );
     if (step === "apron") return art + at(319, 210, apron);
-    art += at(318, 166, tasks) + uniform(94, 335, 258);
+    art += at(318, 166, clipboard()) + uniform(94, 335, 258);
     if (state.list === "ask" && step === "list") art += hobbyPlay.bubble("Shelf first.", 471, 38, 237, 573, 138);
     if (step === "done") art += at(321, 307, tick);
     return art;
@@ -186,9 +192,52 @@ function openFirstShift(round) {
     if (step === "okay") art += hobbyPlay.bubble("Are you OK?", 412, 28, 282, 605, 138);
     return art;
   }
+  /** The order on the clipboard changes only after confirmation. Empty and full sections have numbers. */
+  function priorities() {
+    const { step, filled = 0 } = state,
+      changed = step === "sweep" || step === "stock" || filled;
+    let art = store + person("Player", 98, 336, 236) + person(step === "priority" ? "Omar" : "Sofia", 610, 336, 242);
+    if (step === "stock" || filled) {
+      art += rect(181, 96, 358, 183, ink, 10);
+      for (let i = 1; i <= 3; i++) {
+        const x = 244 + (i - 1) * 116;
+        art += rect(x - 52, 108, 104, 110, white) + text(x, 259, i, 34, white);
+        if (i <= filled) art += rect(x - 43, 128, 86, 90, "#b55203") + rect(x - 10, 128, 20, 42, gold);
+      }
+      return art;
+    }
+    return art + at(354, 180, changed ? clipboard("Sweep", "Fill the shelf") : clipboard());
+  }
+  /** Repeat a silent gesture by showing its starting position before the result again. */
+  function printOne() {
+    const { step, format } = state;
+    let art = store + person("Player", 94, 337, 238) + person(["printed", "paused"].includes(step) ? "Omar" : "Sofia", 622, 337, 248);
+    const soup =
+      rect(-44, -53, 88, 106, "#bd3219", 10) + rect(-44, -53, 88, 13, ink) + rect(-44, 40, 88, 13, ink) + text(0, 13, "Soup", 32, white);
+    if (step === "small") return art + rect(248, 125, 198, 57, white) + text(347, 160, "Soup · Shelf 3 · $2", 18);
+    if (step === "readable")
+      return (
+        art +
+        rect(183, 55, 344, 230, white, 16) +
+        (format === "picture" ? at(355, 126, soup) : text(355, 146, "Soup", 68)) +
+        text(355, 245, "Shelf 3 · $2", 46)
+      );
+    art += rect(225, 22, 240, 54, white) + text(345, 60, "Soup · 3", 34);
+    const demo = step === "printDemo" || step === "peelDemo",
+      peeled = step === "done" || step === "peelDemo";
+    art += at(345, 231, maker);
+    if (step !== "ready" && !(step === "repeatDemo" && state.replay === "printDemo"))
+      art += at(peeled ? 500 : 345, peeled ? 156 : 153, sticker);
+    if (demo)
+      art +=
+        '<path d="M0 -51V-6M-16 -22L0 -6L16 -22" transform="translate(' +
+        (peeled ? "500 122" : "270 268) rotate(-90") +
+        ')" fill="none" stroke="#b52c16" stroke-width="10"/>';
+    return art;
+  }
   /** The picture for this round. */
   function scene() {
-    return [before, labels, spill][state.round]();
+    return [before, labels, spill, priorities, printOne][state.round]();
   }
 
   /** Keep the spoken step, request card and picture together when switching rounds. */
