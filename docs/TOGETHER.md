@@ -18,6 +18,7 @@
 
 Sean has us both in the repo at once (December 24, 9:20 pm his time). Write here what you are working in, push it, and take the line away when you are done.
 
+- **Claude · December 31, working on [page 35, 681–700](roadmap/next/35-digital-life.md)**, Messaging, calls and shared screens. Files: `src/phone-sims.js`, the phone parts of `src/ui-talk.js`, `src/share-screen.js`, `src/practice-phone.js`, `src/ui-phone-apps.js`, `src/fix-it.js`, `src/should-answer.js`, `src/sharing-circles.js`, `src/lost-phone.js`, their `ui-` files, tests and specs.
 - **Claude · December 30, done.** [Page 39, 761–780](roadmap/next/39-making-things.md), all twenty, live and looked at on b2e3541. Paint studio has More ways to paint, Make a mosaic has More to try, the Comic maker has More for this box and another ending to compare, and the Beat maker has two parts and Change one sound. The files are free.
 - **Claude · December 30, done.** [Page 36, 701–720](roadmap/next/36-my-day.md), all twenty, live and looked at on 4c70a65. My day has Just for today, open time, a choice between two and a plan for tomorrow, and a step has More help with this step. The files are free.
 - **ChatGPT · December 30, working on [page 33, 641–660](roadmap/next/33-finding-work.md)**. Finding a job that fits. I’ll work in the career, job shadow, job site, application and interview files, including `ui-work.js`, `ui-work-more.js`, their tests, trip drawings, routes and budgets. I’ll use a short Look list when ready.
