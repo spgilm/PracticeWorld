@@ -1,0 +1,23 @@
+<!-- Two framed paintings on a wall. How to draw one: docs/STYLE_GUIDE.md#posters -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect x="0" y="0" width="400" height="300" fill="#fbe3b8"/>
+<path d="M0 0H250L130 236H0Z" fill="#fff0d2"/>
+<rect x="0" y="236" width="400" height="64" fill="#efc98d"/>
+<g transform="translate(134 130)">
+<rect x="-88" y="-86" width="176" height="172" rx="6" fill="#c98a14"/>
+<rect x="-74" y="-72" width="148" height="144" fill="#7fcbe6"/>
+<circle cx="30" cy="-32" r="20" fill="#ffcf4a"/>
+<path d="M-74 30L-26 -22L18 26L42 2L74 30V72H-74Z" fill="#2f8f5b"/>
+<path d="M-74 44Q0 24 74 44V72H-74Z" fill="#1d6b46"/>
+</g>
+<g transform="translate(304 120)">
+<rect x="-56" y="-72" width="112" height="144" rx="6" fill="#8a4b25"/>
+<rect x="-44" y="-60" width="88" height="120" fill="#e8678c"/>
+<circle cx="0" cy="-6" r="30" fill="#ffcf4a"/>
+<path d="M0 -36A30 30 0 0 1 0 24Q26 -6 0 -36Z" fill="#e0a61f"/>
+<path d="M-44 30Q0 8 44 30V60H-44Z" fill="#7b3fa0"/>
+</g>
+<rect x="196" y="248" width="130" height="14" rx="6" fill="#8a4b25"/>
+<rect x="210" y="260" width="12" height="30" fill="#6f3818"/>
+<rect x="300" y="260" width="12" height="30" fill="#6f3818"/>
+</svg>

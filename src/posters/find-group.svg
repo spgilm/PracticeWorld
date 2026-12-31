@@ -1,0 +1,39 @@
+<!-- Someone looks for friends in a crowd. How to draw one: docs/STYLE_GUIDE.md#posters -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect x="0" y="0" width="400" height="300" fill="#ff9a52"/>
+<circle cx="120" cy="90" r="150" fill="#ffb879"/>
+<circle cx="60" cy="96" r="26" fill="#e0762c"/>
+<path d="M16 188Q16 130 60 128T104 188Z" fill="#e0762c"/>
+<circle cx="124" cy="70" r="26" fill="#e0762c"/>
+<path d="M80 162Q80 104 124 102T168 162Z" fill="#e0762c"/>
+<circle cx="196" cy="84" r="26" fill="#e0762c"/>
+<path d="M152 176Q152 118 196 116T240 176Z" fill="#e0762c"/>
+<circle cx="270" cy="66" r="26" fill="#e0762c"/>
+<path d="M226 158Q226 100 270 98T314 158Z" fill="#e0762c"/>
+<circle cx="340" cy="98" r="26" fill="#e0762c"/>
+<path d="M296 190Q296 132 340 130T384 190Z" fill="#e0762c"/>
+<g transform="translate(200 176) scale(1.2)">
+<circle cx="-34" cy="-20" r="24" fill="#4a1f3d"/>
+<circle cx="34" cy="-20" r="24" fill="#4a1f3d"/>
+<circle cx="-20" cy="-44" r="24" fill="#4a1f3d"/>
+<circle cx="20" cy="-44" r="24" fill="#4a1f3d"/>
+<circle cx="0" cy="-52" r="22" fill="#4a1f3d"/>
+<path d="M-80 130Q-80 64 -28 58H28Q80 64 80 130Z" fill="#1760a8"/>
+<path d="M28 58Q80 64 80 130H44Q58 92 28 58Z" fill="#0f4276"/>
+<path d="M-17 32H17V62Q0 78 -17 62Z" fill="#875435"/>
+<path d="M-36 -8Q-36 -44 0 -44T36 -8V8Q34 44 0 46Q-34 44 -36 8Z" fill="#a86f47"/>
+<path d="M12 -43Q36 -36 36 -8V8Q34 44 0 46Q22 30 22 -2Q22 -28 12 -43Z" fill="#875435"/>
+<path d="M-38 -4Q-40 -50 0 -50T38 -4Q34 -26 18 -30Q0 -24 -18 -30Q-34 -26 -38 -4Z" fill="#4a1f3d"/>
+<circle cx="-13" cy="-2" r="4.6" fill="#1b2150"/>
+<circle cx="13" cy="-2" r="4.6" fill="#1b2150"/>
+<path d="M-10 21H10" fill="none" stroke="#1b2150" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(298 64) scale(0.86)">
+<path d="M-20 -22Q-18 -46 2 -46Q26 -44 24 -20Q22 -6 4 0Q0 4 0 14" fill="none" stroke="#fff" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="0" cy="38" r="9.3" fill="#fff"/>
+</g>
+<g transform="translate(98 60) scale(0.7)">
+<path d="M-20 -22Q-18 -46 2 -46Q26 -44 24 -20Q22 -6 4 0Q0 4 0 14" fill="none" stroke="#fff" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="0" cy="38" r="9.3" fill="#fff"/>
+</g>
+</svg>

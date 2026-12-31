@@ -1,0 +1,55 @@
+<!-- A pill box for the week, with sun and moon. How to draw one: docs/STYLE_GUIDE.md#posters -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect x="0" y="0" width="400" height="300" fill="#8b4fc4"/>
+<circle cx="200" cy="150" r="140" fill="#a870da"/>
+<path d="M0 276Q200 250 400 276V300H0Z" fill="#6a35a3"/>
+<g transform="translate(200 166)">
+<rect x="-172" y="-74" width="344" height="164" rx="18" fill="#1c8578"/>
+<rect x="-172" y="-82" width="344" height="156" rx="18" fill="#5cc9bb"/>
+<rect x="-160" y="-68" width="40" height="60" rx="8" fill="#fff"/>
+<rect x="-160" y="2" width="40" height="60" rx="8" fill="#fff"/>
+<rect x="-113.5" y="-68" width="40" height="60" rx="8" fill="#fff"/>
+<rect x="-113.5" y="2" width="40" height="60" rx="8" fill="#fff"/>
+<rect x="-67" y="-68" width="40" height="60" rx="8" fill="#d9f4ea"/>
+<rect x="-67" y="2" width="40" height="60" rx="8" fill="#b9e6da"/>
+<rect x="-20.5" y="-68" width="40" height="60" rx="8" fill="#d9f4ea"/>
+<rect x="-20.5" y="2" width="40" height="60" rx="8" fill="#b9e6da"/>
+<rect x="26" y="-68" width="40" height="60" rx="8" fill="#d9f4ea"/>
+<rect x="26" y="2" width="40" height="60" rx="8" fill="#b9e6da"/>
+<rect x="72.5" y="-68" width="40" height="60" rx="8" fill="#d9f4ea"/>
+<rect x="72.5" y="2" width="40" height="60" rx="8" fill="#b9e6da"/>
+<rect x="119" y="-68" width="40" height="60" rx="8" fill="#d9f4ea"/>
+<rect x="119" y="2" width="40" height="60" rx="8" fill="#b9e6da"/>
+<circle cx="-47" cy="-44" r="9" fill="#e5432f"/>
+<rect x="-59" y="-28" width="24" height="12" rx="6" fill="#fff"/>
+<circle cx="-47" cy="32" r="10" fill="#7b3fa0"/>
+<circle cx="-0.5" cy="-44" r="9" fill="#ffcf4a"/>
+<rect x="-12.5" y="-28" width="24" height="12" rx="6" fill="#e5432f"/>
+<circle cx="-0.5" cy="32" r="10" fill="#e5432f"/>
+<circle cx="46" cy="-44" r="9" fill="#7b3fa0"/>
+<rect x="34" y="-28" width="24" height="12" rx="6" fill="#fff"/>
+<circle cx="46" cy="32" r="10" fill="#ffcf4a"/>
+<circle cx="92.5" cy="-44" r="9" fill="#f28b45"/>
+<rect x="80.5" y="-28" width="24" height="12" rx="6" fill="#1760a8"/>
+<circle cx="92.5" cy="32" r="10" fill="#fff"/>
+<circle cx="139" cy="-44" r="9" fill="#1760a8"/>
+<rect x="127" y="-28" width="24" height="12" rx="6" fill="#e5432f"/>
+<circle cx="139" cy="32" r="10" fill="#7b3fa0"/>
+<g transform="translate(-140 -38) scale(0.5)">
+<path d="M-26 2L-8 22L28 -22" fill="none" stroke="#1d6b46" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(-93.5 -38) scale(0.5)">
+<path d="M-26 2L-8 22L28 -22" fill="none" stroke="#1d6b46" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(-140 32) scale(0.5)">
+<path d="M-26 2L-8 22L28 -22" fill="none" stroke="#1d6b46" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</g>
+<g transform="translate(100 46) scale(0.72)">
+<circle cx="0" cy="0" r="28" fill="#ffcf4a"/>
+<path d="M0 38L0 49M27 27L35 35M38 0L49 0M27 -27L35 -35M0 -38L0 -49M-27 -27L-35 -35M-38 0L-49 0M-27 27L-35 35" fill="none" stroke="#ffcf4a" stroke-width="6.72" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(304 46) scale(0.72)">
+<path d="M14 -40A42 42 0 1 0 40 18A34 34 0 1 1 14 -40Z" fill="#fff0b8"/>
+</g>
+</svg>

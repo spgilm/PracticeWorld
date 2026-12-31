@@ -1,0 +1,53 @@
+<!-- A jar full of coins. How to draw one: docs/STYLE_GUIDE.md#posters -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect x="0" y="0" width="400" height="300" fill="#8b4fc4"/>
+<circle cx="200" cy="150" r="140" fill="#a870da"/>
+<path d="M0 276Q200 250 400 276V300H0Z" fill="#6a35a3"/>
+<rect x="136" y="34" width="128" height="28" rx="10" fill="#8a4b25"/>
+<rect x="212" y="34" width="52" height="28" rx="10" fill="#6f3818"/>
+<path d="M144 62H256Q292 84 292 118V246Q292 272 266 272H134Q108 272 108 246V118Q108 84 144 62Z" fill="#d9f4ea"/>
+<path d="M116 168H284V246Q284 264 266 264H134Q116 264 116 246Z" fill="#ffcf4a"/>
+<circle cx="142" cy="178" r="23" fill="#c98a14"/>
+<circle cx="140" cy="176" r="23" fill="#ffcf4a"/>
+<circle cx="140" cy="176" r="16" fill="#f4b52a"/>
+<circle cx="186" cy="170" r="23" fill="#c98a14"/>
+<circle cx="184" cy="168" r="23" fill="#ffcf4a"/>
+<circle cx="184" cy="168" r="16" fill="#f4b52a"/>
+<circle cx="230" cy="178" r="23" fill="#c98a14"/>
+<circle cx="228" cy="176" r="23" fill="#ffcf4a"/>
+<circle cx="228" cy="176" r="16" fill="#f4b52a"/>
+<circle cx="266" cy="172" r="23" fill="#c98a14"/>
+<circle cx="264" cy="170" r="23" fill="#ffcf4a"/>
+<circle cx="264" cy="170" r="16" fill="#f4b52a"/>
+<circle cx="162" cy="210" r="23" fill="#c98a14"/>
+<circle cx="160" cy="208" r="23" fill="#ffcf4a"/>
+<circle cx="160" cy="208" r="16" fill="#f4b52a"/>
+<circle cx="210" cy="206" r="23" fill="#c98a14"/>
+<circle cx="208" cy="204" r="23" fill="#ffcf4a"/>
+<circle cx="208" cy="204" r="16" fill="#f4b52a"/>
+<circle cx="252" cy="212" r="23" fill="#c98a14"/>
+<circle cx="250" cy="210" r="23" fill="#ffcf4a"/>
+<circle cx="250" cy="210" r="16" fill="#f4b52a"/>
+<circle cx="138" cy="242" r="23" fill="#c98a14"/>
+<circle cx="136" cy="240" r="23" fill="#ffcf4a"/>
+<circle cx="136" cy="240" r="16" fill="#f4b52a"/>
+<circle cx="184" cy="244" r="23" fill="#c98a14"/>
+<circle cx="182" cy="242" r="23" fill="#ffcf4a"/>
+<circle cx="182" cy="242" r="16" fill="#f4b52a"/>
+<circle cx="228" cy="242" r="23" fill="#c98a14"/>
+<circle cx="226" cy="240" r="23" fill="#ffcf4a"/>
+<circle cx="226" cy="240" r="16" fill="#f4b52a"/>
+<circle cx="266" cy="246" r="23" fill="#c98a14"/>
+<circle cx="264" cy="244" r="23" fill="#ffcf4a"/>
+<circle cx="264" cy="244" r="16" fill="#f4b52a"/>
+<path d="M244 62H256Q292 84 292 118V246Q292 272 266 272H244Q268 160 244 62Z" fill="#7b3fa0" opacity=".18"/>
+<path d="M130 104V152" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(290 44) scale(0.62)">
+<circle cx="4" cy="3" r="34" fill="#c98a14"/>
+<circle cx="0" cy="0" r="34" fill="#ffcf4a"/>
+<circle cx="0" cy="0" r="25.84" fill="#f4b52a"/>
+<g transform="translate(0 0)">
+<path d="M10 -11Q4 -17 -4 -15Q-13 -12 -9 -4Q-6 1 2 2Q11 4 9 11Q5 18 -4 16Q-10 15 -12 10M0 -22V22" fill="none" stroke="#8a5a05" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</g>
+</svg>

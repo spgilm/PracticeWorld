@@ -1,0 +1,27 @@
+<!-- A watering can waters tomatoes. How to draw one: docs/STYLE_GUIDE.md#posters -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect x="0" y="0" width="400" height="300" fill="#57b36f"/>
+<circle cx="96" cy="70" r="110" fill="#7cc98e"/>
+<path d="M0 212Q110 160 230 206T400 186V300H0Z" fill="#2f8f5b"/>
+<path d="M0 250Q200 226 400 250V300H0Z" fill="#6f3818"/>
+<path d="M288 252V120M288 220Q252 210 244 178M288 196Q326 190 336 156" fill="none" stroke="#1d6b46" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="244" cy="170" r="25" fill="#e5432f"/>
+<path d="M250 146A25 25 0 0 1 244 195Q264 170 250 146Z" fill="#b92c1b"/>
+<path d="M231 150L244 154L257 150L248 142L244 136L240 142Z" fill="#1d6b46"/>
+<circle cx="336" cy="146" r="25" fill="#e5432f"/>
+<path d="M342 122A25 25 0 0 1 336 171Q356 146 342 122Z" fill="#b92c1b"/>
+<path d="M323 126L336 130L349 126L340 118L336 112L332 118Z" fill="#1d6b46"/>
+<circle cx="288" cy="116" r="25" fill="#e5432f"/>
+<path d="M294 92A25 25 0 0 1 288 141Q308 116 294 92Z" fill="#b92c1b"/>
+<path d="M275 96L288 100L301 96L292 88L288 82L284 88Z" fill="#1d6b46"/>
+<ellipse cx="262" cy="214" rx="24" ry="11" fill="#37a06a"/>
+<ellipse cx="318" cy="226" rx="24" ry="11" fill="#1f7a4c"/>
+<g transform="translate(108 104) rotate(14)">
+<path d="M-44 -20Q-84 -64 -18 -66" fill="none" stroke="#1760a8" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-50 -34H34L42 52H-58Z" fill="#1760a8"/>
+<path d="M10 -34H34L42 52H-2Q18 10 10 -34Z" fill="#0f4276"/>
+<path d="M36 34L36 8L88 -30L98 -18Z" fill="#1760a8"/>
+<path d="M78 -44L112 -10L104 -4L70 -36Z" fill="#0f4276"/>
+</g>
+<path d="M206 122l10 22M222 116l12 24M192 132l8 20" fill="none" stroke="#d9f4ff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

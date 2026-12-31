@@ -3,7 +3,7 @@
 const test=require("node:test"), assert=require("node:assert/strict"), fs=require("node:fs"), path=require("node:path");
 const S=require("../src/search-index.js"), H=require("../src/search-help.js"), W=require("../src/way-finder.js"), P=require("../src/page-help.js"), M=require("../src/most-used.js"), T=require("../src/topics.js");
 const list=require("../src/search-list.js"), moments=require("../src/search-moments.js"), people=require("../src/search-people.js"), made=require("../scripts/search-more.js");
-const read=file=>fs.readFileSync(path.join(__dirname,"../src",file),"utf8"), doors=read("doors.js"), corner=doors+read("ui-play-corner.js"), scenes=read("ui-picture-tiles.js");
+const read=file=>fs.readFileSync(path.join(__dirname,"../src",file),"utf8"), doors=read("doors.js"), corner=doors+read("ui-play-corner.js"), posters=require("../src/posters.js");
 /** Every tile as [id, label], from the doors. */
 const tiles=[...corner.matchAll(/\[\s*"([a-z0-9-]+)",\s*"([^"]+)",\s*"[a-z]+",\s*"[a-z]+",/g)].map(m=>[m[1],m[2]]);
 /** What search has in the app: the saved list, the tiles and the rounds of the trips. */
@@ -48,7 +48,7 @@ test("“locked out” asks of what, and picking a door keeps every other match 
   for(const m of H.meanings){
     assert.ok(m.picks.length>1&&m.picks.length<=4,m.ask); assert.match(m.ask,/\?$/);
     for(const p of m.picks){
-      assert.ok(new RegExp('"?'+p.scene+'"?:').test(scenes),p.scene+" has a picture");
+      assert.ok(posters.has(p.scene),p.scene+" has a picture");
       for(const key of p.first) assert.ok(all.some(e=>H.keyOf(e)===key),key+" exists");
     }
   }

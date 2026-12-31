@@ -1,0 +1,17 @@
+<!-- A smoke alarm on the ceiling rings and blinks. How to draw one: docs/STYLE_GUIDE.md#posters -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect x="0" y="0" width="400" height="300" fill="#1f3277"/>
+<path d="M0 0H400V96Q200 170 0 96Z" fill="#33498f"/>
+<path d="M0 254Q200 222 400 254V300H0Z" fill="#141f52"/>
+<rect x="0" y="0" width="400" height="40" fill="#dfe6f3"/>
+<rect x="0" y="34" width="400" height="10" fill="#b7c3da"/>
+<rect x="116" y="42" width="168" height="30" rx="8" fill="#c3cde0"/>
+<path d="M104 66H296Q296 128 200 128T104 66Z" fill="#fff"/>
+<path d="M240 66H296Q296 128 200 128Q246 110 240 66Z" fill="#d5dcec"/>
+<circle cx="200" cy="96" r="13" fill="#e5432f"/>
+<circle cx="196" cy="92" r="4" fill="#fff"/>
+<path d="M140 82l14 16M166 86l8 18M260 82l-14 16M234 86l-8 18" fill="none" stroke="#9fb0cf" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M88 96Q62 74 68 40M60 124Q18 90 28 40M312 96Q338 74 332 40M340 124Q382 90 372 40" fill="none" stroke="#ff7a5c" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M84 300Q52 270 92 250Q90 206 138 214Q156 170 204 186Q252 168 266 210Q312 208 312 248Q348 272 314 300Z" fill="#8fa1c8"/>
+<path d="M266 210Q312 208 312 248Q348 272 314 300H232Q290 264 266 210Z" fill="#6f82b0"/>
+</svg>

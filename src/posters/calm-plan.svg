@@ -1,0 +1,31 @@
+<!-- Someone rests with headphones on and eyes closed. How to draw one: docs/STYLE_GUIDE.md#posters -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect x="0" y="0" width="400" height="300" fill="#57b36f"/>
+<circle cx="200" cy="136" r="142" fill="#7cc98e"/>
+<path d="M0 250Q200 214 400 250V300H0Z" fill="#2f8f5b"/>
+<g transform="translate(200 146) scale(1.3)">
+<path d="M-80 130Q-80 64 -28 58H28Q80 64 80 130Z" fill="#ffcf4a"/>
+<path d="M28 58Q80 64 80 130H44Q58 92 28 58Z" fill="#e0a61f"/>
+<path d="M-17 32H17V62Q0 78 -17 62Z" fill="#875435"/>
+<path d="M-36 -8Q-36 -44 0 -44T36 -8V8Q34 44 0 46Q-34 44 -36 8Z" fill="#a86f47"/>
+<path d="M12 -43Q36 -36 36 -8V8Q34 44 0 46Q22 30 22 -2Q22 -28 12 -43Z" fill="#875435"/>
+<path d="M-39 -2Q-46 -56 2 -58Q46 -54 39 -2L33 -12Q30 -30 10 -32Q-14 -22 -32 -30Q-34 -14 -39 -2Z" fill="#1b2150"/>
+<path d="M-20 -2q7 7 14 0M6 -2q7 7 14 0" fill="none" stroke="#1b2150" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-11 18Q0 27 11 18" fill="none" stroke="#1b2150" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(0 -6) scale(0.86)">
+<path d="M-52 10V-4Q-52 -56 0 -56T52 -4V10" fill="none" stroke="#1b2150" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="-68" y="-4" width="32" height="56" rx="14" fill="#7b3fa0"/>
+<rect x="36" y="-4" width="32" height="56" rx="14" fill="#5c2b7c"/>
+</g>
+</g>
+<g transform="translate(62 84) scale(0.7)">
+<path d="M-40 40Q-52 -40 44 -44Q48 44 -40 40Z" fill="#dff3e3"/>
+<path d="M44 -44Q48 44 -40 40Z" fill="#b9e0c3"/>
+<path d="M-52 52L22 -22" fill="none" stroke="#dff3e3" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(340 92) rotate(80) scale(0.7)">
+<path d="M-40 40Q-52 -40 44 -44Q48 44 -40 40Z" fill="#dff3e3"/>
+<path d="M44 -44Q48 44 -40 40Z" fill="#b9e0c3"/>
+<path d="M-52 52L22 -22" fill="none" stroke="#dff3e3" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</svg>

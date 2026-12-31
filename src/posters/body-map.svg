@@ -1,0 +1,13 @@
+<!-- A picture of a body with a sore knee marked. How to draw one: docs/STYLE_GUIDE.md#posters -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect x="0" y="0" width="400" height="300" fill="#2f86c9"/>
+<circle cx="200" cy="136" r="142" fill="#4a9ddb"/>
+<path d="M0 250Q200 214 400 250V300H0Z" fill="#1d5f99"/>
+<rect x="108" y="14" width="184" height="272" rx="18" fill="#fff"/>
+<path d="M250 14H274Q292 14 292 32V268Q292 286 274 286H214Q276 160 250 14Z" fill="#e1e8f4"/>
+<circle cx="200" cy="58" r="28" fill="#8fb6e0"/>
+<path d="M176 92H224Q246 92 250 112L264 176Q264 188 252 188Q242 188 240 178L232 142V190L226 262Q224 274 212 274Q202 274 202 262L200 202L198 262Q198 274 188 274Q176 274 174 262L168 190V142L160 178Q158 188 148 188Q136 188 136 176L150 112Q154 92 176 92Z" fill="#8fb6e0"/>
+<circle cx="214" cy="222" r="27" fill="#f0523d" opacity=".35"/>
+<circle cx="214" cy="222" r="15" fill="#e5432f"/>
+<path d="M214 178v-14M254 208l13 -6M254 238l13 6" fill="none" stroke="#e5432f" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

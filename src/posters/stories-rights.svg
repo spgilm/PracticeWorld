@@ -1,0 +1,25 @@
+<!-- A raised hand rises from an open book. How to draw one: docs/STYLE_GUIDE.md#posters -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect x="0" y="0" width="400" height="300" fill="#ec5a44"/>
+<circle cx="200" cy="136" r="142" fill="#f47c67"/>
+<path d="M0 250Q200 214 400 250V300H0Z" fill="#c93d2a"/>
+<g transform="translate(200 104) scale(1.06)">
+<rect x="-34" y="62" width="68" height="60" rx="8" fill="#ffcf4a"/>
+<rect x="10" y="62" width="24" height="60" rx="8" fill="#e0a61f"/>
+<rect x="-24" y="30" width="48" height="44" fill="#a86f47"/>
+<rect x="-40" y="-70" width="19" height="70" rx="9.5" fill="#a86f47"/>
+<rect x="-19" y="-84" width="19" height="84" rx="9.5" fill="#a86f47"/>
+<rect x="2" y="-80" width="19" height="80" rx="9.5" fill="#a86f47"/>
+<rect x="23" y="-64" width="18" height="64" rx="9" fill="#a86f47"/>
+<rect x="-40" y="-22" width="81" height="72" rx="26" fill="#a86f47"/>
+<path d="M36 8Q56 -20 66 -14Q76 -6 60 20L36 46Z" fill="#a86f47"/>
+<path d="M20 50Q41 48 41 20V-8Q30 26 0 50Z" fill="#875435"/>
+</g>
+<g transform="translate(200 238)">
+<path d="M-134 -34Q-66 -56 0 -28Q66 -56 134 -34V54Q66 34 0 60Q-66 34 -134 54Z" fill="#1760a8"/>
+<path d="M-120 -46Q-60 -64 0 -36V46Q-60 20 -120 38Z" fill="#fff"/>
+<path d="M120 -46Q60 -64 0 -36V46Q60 20 120 38Z" fill="#dde5f2"/>
+<path d="M-100 -26Q-60 -36 -22 -20M-100 -4Q-60 -14 -22 2M-100 18Q-68 8 -44 14" fill="none" stroke="#9fb0cf" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M100 -26Q60 -36 22 -20M100 -4Q60 -14 22 2M100 18Q68 8 44 14" fill="none" stroke="#9fb0cf" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</svg>

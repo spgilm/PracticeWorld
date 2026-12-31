@@ -52,11 +52,9 @@ test("people in a picture stand on the sidewalk, never in the road",()=>{
 
 test("an unknown hour falls back to daytime",()=>assert.equal(art.draw("street","noon","none"),art.draw("street","day","none")));
 
-test("every picture tile uses a scene and people that exist",()=>{
-  const tiles=read("src/ui-picture-tiles.js"), inside=read("src/places-art.js"), cast=read("src/ui-character.js");
-  const block=/const scenes=Object\.freeze\(\{([\s\S]*?)\}\);/.exec(tiles)[1];
-  const rows=[...block.matchAll(/\[("[^\]]+")\]/g)].map(m=>JSON.parse("["+m[1]+"]"));
-  assert.ok(rows.length>40);
+test("every job task shows a place and people that exist",()=>{
+  const inside=read("src/places-art.js"), cast=read("src/ui-character.js"), rows=require("../src/job-tasks.js").tasks.map(t=>t.scene);
+  assert.ok(rows.length>=10);
   for(const [setting,...people] of rows){
     assert.ok(art.kinds.includes(setting)||hobby.kinds.includes(setting)||setting==="home"||require("../src/town-art.js").kinds.includes(setting)||inside.includes('case "'+setting+'"'),setting);
     for(const person of people.filter(p=>!p.startsWith("pet:"))){

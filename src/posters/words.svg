@@ -1,0 +1,23 @@
+<!-- Letter blocks beside a picture of a sun. How to draw one: docs/STYLE_GUIDE.md#posters -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect x="0" y="0" width="400" height="300" fill="#37b3a4"/>
+<circle cx="200" cy="150" r="140" fill="#5cc9bb"/>
+<path d="M0 276Q200 250 400 276V300H0Z" fill="#1c8578"/>
+<g transform="translate(118 186) rotate(-6)">
+<rect x="-58" y="-58" width="116" height="116" rx="14" fill="#e5432f"/>
+<path d="M34 -58H44Q58 -58 58 -44V44Q58 58 44 58H6Q46 14 34 -58Z" fill="#b92c1b"/>
+<path d="M-26 32L0 -34L26 32M-16 10H16" fill="none" stroke="#fff" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(248 196) rotate(8)">
+<rect x="-54" y="-54" width="108" height="108" rx="14" fill="#ffcf4a"/>
+<path d="M32 -54H40Q54 -54 54 -40V40Q54 54 40 54H6Q42 12 32 -54Z" fill="#e0a61f"/>
+<path d="M-16 -30V30H4Q26 28 24 12Q22 0 4 0H-16M4 0Q20 -2 18 -16Q14 -30 -2 -30H-16" fill="none" stroke="#1b2150" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(188 74) rotate(-3)">
+<rect x="-54" y="-48" width="108" height="96" rx="12" fill="#fff"/>
+<g transform="translate(0 0) scale(0.76)">
+<circle cx="0" cy="0" r="26" fill="#f4b52a"/>
+<path d="M0 35L0 46M25 25L32 32M35 0L46 0M25 -25L32 -32M0 -35L0 -45M-25 -25L-32 -32M-35 0L-45 0M-25 25L-32 32" fill="none" stroke="#f4b52a" stroke-width="6.24" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</g>
+</svg>

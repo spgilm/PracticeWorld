@@ -1,0 +1,18 @@
+<!-- An egg in a frying pan over a flame. How to draw one: docs/STYLE_GUIDE.md#posters -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect x="0" y="0" width="400" height="300" fill="#ec5a44"/>
+<circle cx="200" cy="150" r="140" fill="#f47c67"/>
+<path d="M0 276Q200 250 400 276V300H0Z" fill="#c93d2a"/>
+<path d="M150 292Q120 262 150 236Q152 254 164 252Q160 222 190 206Q188 232 206 240Q214 224 210 210Q250 236 234 272Q250 268 252 250Q276 272 256 292Z" fill="#ffcf4a"/>
+<path d="M176 292Q164 270 186 254Q194 268 204 262Q222 274 218 292Z" fill="#fff0b8"/>
+<rect x="296" y="116" width="112" height="28" rx="12" fill="#6f3818"/>
+<rect x="296" y="132" width="112" height="12" rx="6" fill="#4d2510"/>
+<ellipse cx="188" cy="146" rx="126" ry="70" fill="#1b2150"/>
+<ellipse cx="188" cy="136" rx="122" ry="64" fill="#3a4178"/>
+<ellipse cx="188" cy="138" rx="104" ry="50" fill="#1b2150"/>
+<path d="M112 134Q104 104 142 106Q166 82 200 98Q244 88 252 118Q286 134 256 156Q236 182 196 170Q160 190 138 166Q100 164 112 134Z" fill="#fff"/>
+<path d="M252 118Q286 134 256 156Q236 182 196 170Q240 158 252 118Z" fill="#dde5f2"/>
+<circle cx="188" cy="132" r="30" fill="#ffb52e"/>
+<path d="M188 102A30 30 0 0 1 188 162Q212 134 188 102Z" fill="#f0932a"/>
+<path d="M172 122q4-8 12-9" fill="none" stroke="#fff0b8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

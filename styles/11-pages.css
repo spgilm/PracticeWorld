@@ -190,7 +190,7 @@ body.text-first #screen .page-tiles .launch-label{min-height:68px}
 @media(max-width:600px){
  /* On a phone the town goes from edge to edge, right under the tools, so the top of the screen is one picture. */
  main:has(.world-home[data-page=home]){padding-top:0}
- .world-home[data-page=home] .town-hero{min-height:0; margin:0 calc(50% - 50vw) 10px; border-radius:0}
+ .world-home[data-page=home] .town-hero{min-height:0; margin:0 calc(-1*var(--gutter)) 10px; border-radius:0}
  .world-home[data-page=home] .page-tiles{margin-bottom:10px}
  .world-home[data-page=home]>.page-more{margin-bottom:10px}
  .world-home[data-page=home] .page-more>summary{min-height:46px; padding-block:6px}

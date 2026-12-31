@@ -1,0 +1,29 @@
+<!-- A comic page with four boxes. How to draw one: docs/STYLE_GUIDE.md#posters -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect x="0" y="0" width="400" height="300" fill="#f4b52a"/>
+<circle cx="200" cy="150" r="140" fill="#ffcf5c"/>
+<path d="M0 276Q200 250 400 276V300H0Z" fill="#d6931a"/>
+<g transform="translate(200 150) rotate(-3)">
+<rect x="-126" y="-124" width="264" height="256" rx="8" fill="#d6931a"/>
+<rect x="-134" y="-130" width="264" height="256" rx="8" fill="#fff"/>
+<rect x="-122" y="-118" width="118" height="112" fill="#7fcbe6"/>
+<rect x="8" y="-118" width="110" height="112" fill="#e5432f"/>
+<rect x="-122" y="6" width="82" height="108" fill="#7b3fa0"/>
+<rect x="-28" y="6" width="146" height="108" fill="#1fa39a"/>
+<circle cx="-96" cy="-42" r="30" fill="#fff"/>
+<path d="M-122 -6V-30L-84 -58L-50 -30L-30 -48L-4 -26V-6Z" fill="#2f8f5b"/>
+<path d="M62 -112L74 -86L102 -96L92 -70L114 -56L90 -46L96 -18L70 -34L50 -12L46 -40L18 -46L38 -62L24 -88L52 -84Z" fill="#ffcf4a"/>
+<path d="M66 -78V-56" fill="none" stroke="#1b2150" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="66" cy="-40" r="5.5" fill="#1b2150"/>
+<circle cx="-80" cy="46" r="20" fill="#d69a68"/>
+<path d="M-116 114Q-114 74 -80 72T-46 114Z" fill="#ffcf4a"/>
+<path d="M-101 42Q-100 22 -80 22T-59 42Q-72 32 -80 34T-101 42Z" fill="#1b2150"/>
+<g transform="translate(44 50) scale(0.86)">
+<rect x="-58" y="-31" width="116" height="62" rx="22" fill="#fff"/>
+<path d="M-36 27L-44 57L-6 27Z" fill="#fff"/>
+<circle cx="-26" cy="0" r="9" fill="#1b2150"/>
+<circle cx="0" cy="0" r="9" fill="#1b2150"/>
+<circle cx="26" cy="0" r="9" fill="#1b2150"/>
+</g>
+</g>
+</svg>

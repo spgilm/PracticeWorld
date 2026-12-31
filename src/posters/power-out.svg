@@ -1,0 +1,16 @@
+<!-- A flashlight shines in a dark room. How to draw one: docs/STYLE_GUIDE.md#posters -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect x="0" y="0" width="400" height="300" fill="#141f52"/>
+<rect x="238" y="28" width="108" height="92" rx="8" fill="#1f3277"/>
+<rect x="288" y="28" width="8" height="92" fill="#141f52"/>
+<circle cx="268" cy="62" r="10" fill="#fff0b8"/>
+<path d="M0 252H400V300H0Z" fill="#0e1a45"/>
+<path d="M168 170L400 54V300H340L168 208Z" fill="#ffe38a" opacity=".92"/>
+<path d="M168 188L400 128V252Z" fill="#fff6d6"/>
+<path d="M126 158L172 138V240L126 220Z" fill="#e5432f"/>
+<path d="M126 190H172V240L126 220Z" fill="#b92c1b"/>
+<rect x="20" y="162" width="110" height="54" rx="10" fill="#f0523d"/>
+<rect x="20" y="190" width="110" height="26" rx="10" fill="#b92c1b"/>
+<rect x="66" y="152" width="34" height="14" rx="6" fill="#ffcf4a"/>
+<ellipse cx="172" cy="189" rx="11" ry="51" fill="#fff0b8"/>
+</svg>

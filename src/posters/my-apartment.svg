@@ -1,0 +1,28 @@
+<!-- A sofa, a lamp and a window at home. How to draw one: docs/STYLE_GUIDE.md#posters -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect x="0" y="0" width="400" height="300" fill="#ff9a52"/>
+<path d="M0 0H250L130 236H0Z" fill="#ffb879"/>
+<rect x="0" y="236" width="400" height="64" fill="#e0762c"/>
+<rect x="142" y="28" width="130" height="96" rx="8" fill="#fff"/>
+<rect x="152" y="38" width="110" height="76" fill="#7fcbe6"/>
+<path d="M152 94Q200 66 262 92V114H152Z" fill="#57b36f"/>
+<rect x="203" y="38" width="8" height="76" fill="#fff"/>
+<ellipse cx="200" cy="282" rx="176" ry="20" fill="#c9476d"/>
+<rect x="64" y="146" width="236" height="84" rx="24" fill="#1fa39a"/>
+<rect x="182" y="146" width="118" height="84" rx="24" fill="#17897f"/>
+<rect x="76" y="196" width="108" height="44" rx="12" fill="#37b3a4"/>
+<rect x="182" y="196" width="108" height="44" rx="12" fill="#1fa39a"/>
+<rect x="44" y="176" width="42" height="82" rx="18" fill="#137a72"/>
+<rect x="278" y="176" width="42" height="82" rx="18" fill="#0f625b"/>
+<rect x="62" y="246" width="240" height="18" rx="6" fill="#0f625b"/>
+<rect x="70" y="262" width="14" height="20" fill="#6f3818"/>
+<rect x="280" y="262" width="14" height="20" fill="#6f3818"/>
+<g transform="translate(130 190) rotate(-12)">
+<rect x="-24" y="-24" width="48" height="48" rx="9" fill="#ffcf4a"/>
+<path d="M8 -24H15Q24 -24 24 -15V15Q24 24 15 24H-2Q14 6 8 -24Z" fill="#e0a61f"/>
+</g>
+<rect x="346" y="110" width="10" height="154" fill="#1b2150"/>
+<rect x="330" y="258" width="42" height="10" rx="5" fill="#1b2150"/>
+<path d="M322 116L336 58H366L380 116Z" fill="#fff0b8"/>
+<path d="M356 58H366L380 116H362Z" fill="#ffd968"/>
+</svg>

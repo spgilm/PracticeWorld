@@ -1,0 +1,38 @@
+<!-- Someone who is sick in bed makes a phone call. How to draw one: docs/STYLE_GUIDE.md#posters -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect x="0" y="0" width="400" height="300" fill="#4a55b5"/>
+<path d="M0 0H250L130 236H0Z" fill="#6b76d0"/>
+<rect x="0" y="236" width="400" height="64" fill="#343d92"/>
+<rect x="20" y="60" width="34" height="200" rx="10" fill="#6f3818"/>
+<path d="M50 236V128Q50 108 72 108H196Q220 108 220 132V236Z" fill="#fff"/>
+<path d="M170 108H196Q220 108 220 132V236H140Q190 180 170 108Z" fill="#d5dcec"/>
+<g transform="translate(146 158) scale(1.1)">
+<path d="M-46 40Q-58 -58 0 -60T46 40Q50 52 30 52H-30Q-50 52 -46 40Z" fill="#8a3b1e"/>
+<path d="M-80 130Q-80 64 -28 58H28Q80 64 80 130Z" fill="#ffcf4a"/>
+<path d="M28 58Q80 64 80 130H44Q58 92 28 58Z" fill="#e0a61f"/>
+<path d="M-17 32H17V62Q0 78 -17 62Z" fill="#d9a075"/>
+<path d="M-36 -8Q-36 -44 0 -44T36 -8V8Q34 44 0 46Q-34 44 -36 8Z" fill="#f2c49c"/>
+<path d="M12 -43Q36 -36 36 -8V8Q34 44 0 46Q22 30 22 -2Q22 -28 12 -43Z" fill="#d9a075"/>
+<path d="M-38 0Q-44 -52 0 -54Q44 -52 38 0Q30 -26 -4 -30Q-24 -28 -38 0Z" fill="#8a3b1e"/>
+<circle cx="-13" cy="-2" r="4.6" fill="#1b2150"/>
+<circle cx="13" cy="-2" r="4.6" fill="#1b2150"/>
+<path d="M-10 21H10" fill="none" stroke="#1b2150" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="-22" cy="12" r="8" fill="#f0523d" opacity=".55"/>
+<circle cx="22" cy="12" r="8" fill="#f0523d" opacity=".55"/>
+<g transform="translate(26 18) rotate(14)">
+<rect x="-4" y="-4" width="46" height="9" rx="4" fill="#fff"/>
+<rect x="26" y="-4" width="16" height="9" rx="4" fill="#e5432f"/>
+</g>
+</g>
+<path d="M40 300V244Q90 212 160 236T300 222Q360 214 400 240V300Z" fill="#1fa39a"/>
+<path d="M220 236T300 222Q360 214 400 240V300H250Q290 262 220 236Z" fill="#137a72"/>
+<g transform="translate(302 118) rotate(10) scale(0.86)">
+<rect x="-49" y="-85" width="98" height="170" rx="18" fill="#1b2150"/>
+<path d="M31 -85H31Q49 -85 49 -67V67Q49 85 31 85H31Z" fill="#0e1433"/>
+<rect x="-40" y="-71" width="80" height="138" rx="8" fill="#fff"/>
+<g transform="translate(0 -8) scale(0.8)">
+<path d="M-34 -40Q-20 -50 -12 -36L-4 -20Q0 -10 -10 -4Q-6 10 8 14Q14 4 24 8L38 18Q50 26 40 38Q28 52 6 44Q-34 26 -44 -14Q-46 -32 -34 -40Z" fill="#1d8a4e"/>
+</g>
+<rect x="-14" y="72" width="28" height="6" rx="3" fill="#6b76a8"/>
+</g>
+</svg>

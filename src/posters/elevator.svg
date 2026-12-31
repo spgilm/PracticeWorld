@@ -1,0 +1,21 @@
+<!-- An open elevator with the buttons beside it. How to draw one: docs/STYLE_GUIDE.md#posters -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect x="0" y="0" width="400" height="300" fill="#8b4fc4"/>
+<path d="M0 0H250L130 236H0Z" fill="#a870da"/>
+<rect x="0" y="236" width="400" height="64" fill="#6a35a3"/>
+<rect x="66" y="24" width="196" height="228" rx="8" fill="#8fa1b8"/>
+<rect x="78" y="36" width="172" height="216" fill="#fff0d2"/>
+<path d="M182 36H250V252H206Q228 140 182 36Z" fill="#f0d6a6"/>
+<rect x="78" y="36" width="48" height="216" fill="#c3cde0"/>
+<rect x="120" y="36" width="6" height="216" fill="#8fa1b8"/>
+<rect x="202" y="36" width="48" height="216" fill="#b7c3da"/>
+<rect x="202" y="36" width="6" height="216" fill="#8fa1b8"/>
+<rect x="132" y="196" width="64" height="10" rx="5" fill="#8a4b25"/>
+<rect x="296" y="92" width="64" height="112" rx="12" fill="#fff"/>
+<rect x="338" y="92" width="22" height="112" rx="12" fill="#d5dcec"/>
+<circle cx="328" cy="122" r="20" fill="#ffcf4a"/>
+<circle cx="328" cy="174" r="20" fill="#c3cde0"/>
+<path d="M319 127l9 -11l9 11" fill="none" stroke="#1b2150" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M319 169l9 11l9 -11" fill="none" stroke="#1b2150" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M164 4L180 18H148Z" fill="#ffcf4a"/>
+</svg>

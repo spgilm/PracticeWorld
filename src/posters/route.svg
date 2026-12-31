@@ -1,0 +1,26 @@
+<!-- A bus and a road that bends to a flag. How to draw one: docs/STYLE_GUIDE.md#posters -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect x="0" y="0" width="400" height="300" fill="#4a55b5"/>
+<circle cx="120" cy="90" r="150" fill="#6b76d0"/>
+<path d="M40 246H170Q214 246 214 204T258 160H330V84" fill="none" stroke="#33375e" stroke-width="50" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M40 246H170Q214 246 214 204T258 160H330V104" fill="none" stroke="#ffcf4a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="16 18"/>
+<g transform="translate(104 226) scale(0.74)">
+<rect x="-104" y="-52" width="208" height="96" rx="16" fill="#e5432f"/>
+<rect x="-104" y="14" width="208" height="30" rx="10" fill="#b92c1b"/>
+<rect x="-90" y="-38" width="36" height="36" rx="5" fill="#cdeef8"/>
+<rect x="-46" y="-38" width="36" height="36" rx="5" fill="#cdeef8"/>
+<rect x="-2" y="-38" width="36" height="36" rx="5" fill="#cdeef8"/>
+<rect x="46" y="-38" width="46" height="74" rx="5" fill="#cdeef8"/>
+<rect x="67" y="-38" width="4" height="74" fill="#b92c1b"/>
+<circle cx="-58" cy="46" r="20" fill="#1b2150"/>
+<circle cx="-58" cy="46" r="8" fill="#c3cde0"/>
+<circle cx="56" cy="46" r="20" fill="#1b2150"/>
+<circle cx="56" cy="46" r="8" fill="#c3cde0"/>
+</g>
+<path d="M330 92V26" fill="none" stroke="#1b2150" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M334 26L386 44L334 64Z" fill="#e5432f"/>
+<circle cx="330" cy="96" r="13" fill="#fff"/>
+<rect x="52" y="60" width="64" height="60" rx="8" fill="#6b76d0"/>
+<rect x="130" y="36" width="54" height="84" rx="8" fill="#6b76d0"/>
+<rect x="242" y="212" width="70" height="54" rx="8" fill="#343d92"/>
+</svg>

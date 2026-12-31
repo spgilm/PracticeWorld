@@ -434,11 +434,13 @@ for (const width of [320,768,1280]) test("fewer pictures keeps activity names an
 test("the long list shows places as pictures, drawn only as they come near the screen",async({page})=>{
   await page.setViewportSize({width:1280,height:800});
   await page.goto(url+"#go=page:all");
-  const pictures=page.locator("#screen .picture-tile .picture-scene");
+  // A drawn scene is built when its box comes near the screen. A poster is a file, and the browser fetches it then.
+  const pictures=page.locator("#screen .picture-tile svg.picture-scene");
   await page.waitForTimeout(400);
   const early=await pictures.count(), all=await page.locator("#screen .picture-tile .picture-figure").count();
   expect(all).toBeGreaterThan(40);
   expect(early).toBeLessThan(12);
+  expect(await page.locator("#screen .picture-tile img.poster").evaluateAll(list=>list.length>20&&list.every(img=>img.loading==="lazy"))).toBe(true);
   await page.locator(".picture-row-lead").scrollIntoViewIfNeeded();
   await expect(page.locator(".picture-row-lead .picture-scene")).toHaveCount(2);
   await page.locator(".world-quick-grid").scrollIntoViewIfNeeded();

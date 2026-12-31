@@ -1,0 +1,19 @@
+<!-- The walk sign over a crosswalk. How to draw one: docs/STYLE_GUIDE.md#posters -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect x="0" y="0" width="400" height="300" fill="#4a55b5"/>
+<circle cx="120" cy="90" r="150" fill="#6b76d0"/>
+<path d="M0 220H400V300H0Z" fill="#33375e"/>
+<path d="M52 220h38l-14 80h-52Z" fill="#fff"/>
+<path d="M116 220h38l-7 80h-52Z" fill="#fff"/>
+<path d="M180 220h38l0 80h-52Z" fill="#fff"/>
+<path d="M244 220h38l7 80h-52Z" fill="#fff"/>
+<path d="M308 220h38l14 80h-52Z" fill="#fff"/>
+<rect x="190" y="196" width="20" height="40" fill="#0e1433"/>
+<rect x="118" y="16" width="164" height="186" rx="22" fill="#1b2150"/>
+<g transform="translate(200 109)">
+<path d="M60 -93H60Q82 -93 82 -71V71Q82 93 60 93H60Z" fill="#0e1433"/>
+</g>
+<rect x="134" y="32" width="132" height="154" rx="12" fill="#0e1433"/>
+<circle cx="206" cy="58" r="15" fill="#fff"/>
+<path d="M192 78Q208 72 220 84L234 108Q236 118 226 118L212 104L208 126L226 146L232 170Q230 180 218 176L210 154L192 138L182 158L164 176Q152 178 154 166L170 148L180 118L182 100L172 110L168 126Q160 132 156 124L160 102Z" fill="#fff"/>
+</svg>

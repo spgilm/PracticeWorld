@@ -1,0 +1,24 @@
+<!-- A laptop that talks with you. How to draw one: docs/STYLE_GUIDE.md#posters -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect x="0" y="0" width="400" height="300" fill="#7fcbe6"/>
+<circle cx="200" cy="150" r="140" fill="#a6dcf0"/>
+<path d="M0 276Q200 250 400 276V300H0Z" fill="#4aa3c7"/>
+<rect x="70" y="60" width="260" height="166" rx="16" fill="#1b2150"/>
+<rect x="82" y="72" width="236" height="142" rx="8" fill="#2e459a"/>
+<path d="M250 72H310Q318 72 318 80V206Q318 214 310 214H200Q280 160 250 72Z" fill="#243780"/>
+<path d="M40 226H360L344 256Q340 262 330 262H70Q60 262 56 256Z" fill="#dfe6f3"/>
+<path d="M250 226H360L344 256Q340 262 330 262H230Z" fill="#b7c3da"/>
+<rect x="160" y="226" width="80" height="10" rx="5" fill="#9fb0cf"/>
+<g transform="translate(152 128)">
+<rect x="-54" y="-33" width="108" height="66" rx="22" fill="#fff"/>
+<path d="M-32 29L-40 59L-2 29Z" fill="#fff"/>
+<circle cx="-26" cy="0" r="9" fill="#1b2150"/>
+<circle cx="0" cy="0" r="9" fill="#1b2150"/>
+<circle cx="26" cy="0" r="9" fill="#1b2150"/>
+</g>
+<g transform="translate(246 164)">
+<rect x="-52" y="-29" width="104" height="58" rx="22" fill="#ffcf4a"/>
+<path d="M30 25L38 55L0 25Z" fill="#ffcf4a"/>
+<path d="M-28 -6H28M-28 10H8" fill="none" stroke="#1b2150" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</svg>

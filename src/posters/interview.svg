@@ -1,0 +1,49 @@
+<!-- Two people talk across a table. How to draw one: docs/STYLE_GUIDE.md#posters -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect x="0" y="0" width="400" height="300" fill="#8b4fc4"/>
+<path d="M0 0H250L130 236H0Z" fill="#a870da"/>
+<rect x="0" y="236" width="400" height="64" fill="#6a35a3"/>
+<g transform="translate(96 138) scale(1.06)">
+<path d="M-80 130Q-80 64 -28 58H28Q80 64 80 130Z" fill="#ffcf4a"/>
+<path d="M28 58Q80 64 80 130H44Q58 92 28 58Z" fill="#e0a61f"/>
+<path d="M-17 32H17V62Q0 78 -17 62Z" fill="#5c3422"/>
+<path d="M-36 -8Q-36 -44 0 -44T36 -8V8Q34 44 0 46Q-34 44 -36 8Z" fill="#7a4a30"/>
+<path d="M12 -43Q36 -36 36 -8V8Q34 44 0 46Q22 30 22 -2Q22 -28 12 -43Z" fill="#5c3422"/>
+<path d="M-39 -2Q-46 -56 2 -58Q46 -54 39 -2L33 -12Q30 -30 10 -32Q-14 -22 -32 -30Q-34 -14 -39 -2Z" fill="#1b2150"/>
+<circle cx="-13" cy="-2" r="4.6" fill="#1b2150"/>
+<circle cx="13" cy="-2" r="4.6" fill="#1b2150"/>
+<path d="M-15 15H15Q12 31 0 31T-15 15Z" fill="#fff"/>
+</g>
+<g transform="translate(304 138) scale(1.06)">
+<circle cx="0" cy="-62" r="18" fill="#8a3b1e"/>
+<path d="M-80 130Q-80 64 -28 58H28Q80 64 80 130Z" fill="#1760a8"/>
+<path d="M28 58Q80 64 80 130H44Q58 92 28 58Z" fill="#0f4276"/>
+<path d="M-17 32H17V62Q0 78 -17 62Z" fill="#d9a075"/>
+<path d="M-36 -8Q-36 -44 0 -44T36 -8V8Q34 44 0 46Q-34 44 -36 8Z" fill="#f2c49c"/>
+<path d="M12 -43Q36 -36 36 -8V8Q34 44 0 46Q22 30 22 -2Q22 -28 12 -43Z" fill="#d9a075"/>
+<path d="M-38 -4Q-42 -52 0 -52T38 -4Q26 -30 0 -32T-38 -4Z" fill="#8a3b1e"/>
+<circle cx="-13" cy="-2" r="4.6" fill="#1b2150"/>
+<circle cx="13" cy="-2" r="4.6" fill="#1b2150"/>
+<path d="M-15 15H15Q12 31 0 31T-15 15Z" fill="#fff"/>
+<g fill="none" stroke="#1b2150" stroke-width="4">
+<circle cx="-14" cy="-2" r="11"/>
+<circle cx="14" cy="-2" r="11"/>
+<path d="M-3 -2h6"/>
+</g>
+</g>
+<g transform="translate(200 60) scale(0.66)">
+<rect x="-60" y="-38" width="120" height="76" rx="22" fill="#fff"/>
+<path d="M-38 34L-46 64L-8 34Z" fill="#fff"/>
+<circle cx="-26" cy="0" r="9" fill="#1b2150"/>
+<circle cx="0" cy="0" r="9" fill="#1b2150"/>
+<circle cx="26" cy="0" r="9" fill="#1b2150"/>
+</g>
+<rect x="30" y="244" width="340" height="56" rx="8" fill="#8a4b25"/>
+<rect x="30" y="244" width="340" height="16" rx="8" fill="#b8733f"/>
+<g transform="translate(200 238) scale(0.6)">
+<rect x="-35" y="-25" width="70" height="50" rx="10" fill="#fff"/>
+<path d="M9 -25H25Q35 -25 35 -15V15Q35 25 25 25H-25Q25 8.333333333333334 9 -25Z" fill="#dde5f2"/>
+<rect x="-22" y="-12" width="44" height="8" rx="4" fill="#9fb0cf"/>
+<rect x="-22" y="2" width="26.4" height="8" rx="4" fill="#9fb0cf"/>
+</g>
+</svg>

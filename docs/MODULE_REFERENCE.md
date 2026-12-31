@@ -94,7 +94,7 @@ A file named `ui-….js` draws screens. The others hold rules, words or pictures
 | [ui-guide.js](../src/ui-guide.js) | Gus on Home: one tip at a time, read aloud, next tip, hide. |
 | [ui-interests.js](../src/ui-interests.js) | The interests picker and the "Try this today" card on Home. |
 | [ui-photo-picker.js](../src/ui-photo-picker.js) | "Use my own photo" for a My day step: take one with the camera or pick a file. |
-| [ui-picture-tiles.js](../src/ui-picture-tiles.js) | Big buttons that show the place they lead to. Used on every page of the main menu. Scenes are drawn only when a tile comes near the screen, so a page of thirty pictures still opens fast. The picture is decoration: the button's own words stay its name. |
+| [ui-picture-tiles.js](../src/ui-picture-tiles.js) | Big buttons with a picture of what they open. An activity has its poster (src/posters.js). A story, a course or a job task shows the place where it happens and who is there. "Riley/cup" is Riley holding a cup. |
 | [ui-play-corner.js](../src/ui-play-corner.js) | The list of games and tools. Features register a tile here. topics.js says which page each one is on, and the long list ("See everything") shows them all with section(). |
 | [ui-stickers.js](../src/ui-stickers.js) | Earns stickers from practice events, shows a calm card when one is new, and opens the sticker book. Celebrations: Calm (default), Full (gentle confetti) or Off. |
 | [ui-profiles.js](../src/ui-profiles.js) | The "Who's playing?" screen. Big picture buttons, no passwords. Switching is blocked while the supporter setup lock is on or the demo is running. |

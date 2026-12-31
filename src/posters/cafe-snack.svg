@@ -1,0 +1,23 @@
+<!-- A cup of coffee and a croissant. How to draw one: docs/STYLE_GUIDE.md#posters -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect x="0" y="0" width="400" height="300" fill="#ec5a44"/>
+<circle cx="200" cy="150" r="140" fill="#f47c67"/>
+<path d="M0 276Q200 250 400 276V300H0Z" fill="#c93d2a"/>
+<ellipse cx="138" cy="250" rx="118" ry="20" fill="#fff"/>
+<ellipse cx="138" cy="246" rx="96" ry="13" fill="#d5dcec"/>
+<g transform="translate(130 176) scale(1.6)">
+<path d="M38 -8Q72 -12 66 18Q60 42 32 38V26Q50 28 52 12Q52 2 38 6Z" fill="#d5dcec"/>
+<path d="M-44 -20H44L36 38Q32 50 18 50H-18Q-32 50 -36 38Z" fill="#fff"/>
+<path d="M14 -20H44L36 38Q32 50 18 50H0Q20 20 14 -20Z" fill="#d5dcec"/>
+<ellipse cx="0" cy="-20" rx="44" ry="10" fill="#d5dcec"/>
+<ellipse cx="0" cy="-19" rx="36" ry="7" fill="#8a4b25"/>
+</g>
+<g transform="translate(130 116) scale(1.12)">
+<path d="M-16 0q-10 -12 0 -24t0 -24M14 0q-10 -12 0 -24t0 -24" fill="none" stroke="#ffd9cf" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(300 214)">
+<path d="M-76 34Q-92 -30 -34 -52Q0 -62 34 -52Q92 -30 76 34Q58 44 48 26Q30 2 0 4Q-30 2 -48 26Q-58 44 -76 34Z" fill="#e0a45c"/>
+<path d="M34 -52Q92 -30 76 34Q58 44 48 26Q42 12 30 8Z" fill="#bf7f3a"/>
+<path d="M-52 -40L-40 14M-18 -54L-14 4M18 -54L14 4M52 -40L40 14" fill="none" stroke="#a8692b" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</svg>

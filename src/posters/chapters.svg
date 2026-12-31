@@ -1,0 +1,35 @@
+<!-- A stack of books with bookmarks. How to draw one: docs/STYLE_GUIDE.md#posters -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect x="0" y="0" width="400" height="300" fill="#ec5a44"/>
+<circle cx="200" cy="150" r="140" fill="#f47c67"/>
+<path d="M0 276Q200 250 400 276V300H0Z" fill="#c93d2a"/>
+<g transform="translate(200 238)">
+<rect x="-122" y="-26" width="244" height="54" rx="8" fill="#1760a8"/>
+<rect x="70" y="-26" width="52" height="54" rx="8" fill="#0f4276"/>
+<rect x="-110" y="-14" width="226" height="30" rx="4" fill="#fff"/>
+<rect x="-122" y="-26" width="40" height="54" rx="8" fill="#1760a8"/>
+<path d="M48 -26H76V44L62 32L48 44Z" fill="#ffcf4a"/>
+</g>
+<g transform="translate(190 184)">
+<rect x="-106" y="-26" width="222" height="52" rx="8" fill="#ffcf4a"/>
+<rect x="70" y="-26" width="46" height="52" rx="8" fill="#e0a61f"/>
+<rect x="-94" y="-14" width="204" height="28" rx="4" fill="#fff"/>
+<rect x="-106" y="-26" width="40" height="52" rx="8" fill="#ffcf4a"/>
+</g>
+<g transform="translate(206 132)">
+<rect x="-112" y="-26" width="226" height="52" rx="8" fill="#1fa39a"/>
+<rect x="66" y="-26" width="48" height="52" rx="8" fill="#137a72"/>
+<rect x="-100" y="-14" width="208" height="28" rx="4" fill="#fff"/>
+<rect x="-112" y="-26" width="40" height="52" rx="8" fill="#1fa39a"/>
+<path d="M20 -26H48V44L34 32L20 44Z" fill="#7b3fa0"/>
+</g>
+<g transform="translate(200 70) scale(0.92)">
+<path d="M0 -44L13 -15L45 -12L21 9L28 40L0 23L-28 40L-21 9L-45 -12L-13 -15Z" fill="#ffcf4a"/>
+</g>
+<g transform="translate(108 62) scale(0.42)">
+<path d="M0 -44L13 -15L45 -12L21 9L28 40L0 23L-28 40L-21 9L-45 -12L-13 -15Z" fill="#fff"/>
+</g>
+<g transform="translate(292 62) scale(0.42)">
+<path d="M0 -44L13 -15L45 -12L21 9L28 40L0 23L-28 40L-21 9L-45 -12L-13 -15Z" fill="#fff"/>
+</g>
+</svg>

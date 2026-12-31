@@ -1,0 +1,15 @@
+<!-- A work apron with a name tag, ready to put on. How to draw one: docs/STYLE_GUIDE.md#posters -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect x="0" y="0" width="400" height="300" fill="#e8678c"/>
+<circle cx="200" cy="136" r="142" fill="#f291ac"/>
+<path d="M0 250Q200 214 400 250V300H0Z" fill="#c9476d"/>
+<path d="M200 44Q200 22 218 24T224 48L200 58L112 84M200 58L288 84" fill="none" stroke="#4a1f3d" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M156 78Q150 130 200 130T244 78" fill="none" stroke="#137a72" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M150 104H250L262 160Q300 170 304 196L296 288H104L96 196Q100 170 138 160Z" fill="#1fa39a"/>
+<path d="M226 104H250L262 160Q300 170 304 196L296 288H216Q250 200 226 104Z" fill="#137a72"/>
+<rect x="146" y="210" width="108" height="56" rx="8" fill="#137a72"/>
+<rect x="200" y="210" width="54" height="56" rx="8" fill="#0f625b"/>
+<rect x="166" y="138" width="72" height="40" rx="7" fill="#fff"/>
+<rect x="166" y="138" width="72" height="13" rx="6" fill="#e5432f"/>
+<path d="M178 165H226" fill="none" stroke="#1b2150" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,40 @@
+<!-- Three homes to choose from. How to draw one: docs/STYLE_GUIDE.md#posters -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect x="0" y="0" width="400" height="300" fill="#e8678c"/>
+<circle cx="96" cy="70" r="110" fill="#f291ac"/>
+<path d="M0 212Q110 160 230 206T400 186V300H0Z" fill="#c9476d"/>
+<g transform="translate(72 192)">
+<path d="M-46 -4H46V50H-46Z" fill="#fff0d2"/>
+<path d="M18 -4H46V50H18Z" fill="#e8cfa0"/>
+<rect x="26" y="-50" width="14" height="30" fill="#0f4276"/>
+<path d="M0 -56L62 2H-62Z" fill="#1760a8"/>
+<path d="M0 -56L62 2H22Z" fill="#0f4276"/>
+<rect x="-32" y="12" width="24" height="22" rx="3" fill="#ffcf4a"/>
+<rect x="4" y="12" width="24" height="38" rx="4" fill="#e5432f"/>
+</g>
+<rect x="144" y="70" width="112" height="172" rx="6" fill="#fff"/>
+<rect x="226" y="70" width="30" height="172" rx="6" fill="#d5dcec"/>
+<rect x="136" y="58" width="128" height="18" rx="5" fill="#7b3fa0"/>
+<rect x="156" y="90" width="22" height="24" rx="3" fill="#ffcf4a"/>
+<rect x="188" y="90" width="22" height="24" rx="3" fill="#7fcbe6"/>
+<rect x="220" y="90" width="22" height="24" rx="3" fill="#7fcbe6"/>
+<rect x="156" y="126" width="22" height="24" rx="3" fill="#7fcbe6"/>
+<rect x="188" y="126" width="22" height="24" rx="3" fill="#7fcbe6"/>
+<rect x="220" y="126" width="22" height="24" rx="3" fill="#ffcf4a"/>
+<rect x="156" y="162" width="22" height="24" rx="3" fill="#7fcbe6"/>
+<rect x="188" y="162" width="22" height="24" rx="3" fill="#ffcf4a"/>
+<rect x="220" y="162" width="22" height="24" rx="3" fill="#7fcbe6"/>
+<rect x="184" y="202" width="32" height="40" rx="4" fill="#1c8578"/>
+<g transform="translate(326 190) scale(1.06)">
+<path d="M-46 -4H46V50H-46Z" fill="#ffe3b0"/>
+<path d="M18 -4H46V50H18Z" fill="#e0b878"/>
+<rect x="26" y="-50" width="14" height="30" fill="#136b3b"/>
+<path d="M0 -56L62 2H-62Z" fill="#1d8a4e"/>
+<path d="M0 -56L62 2H22Z" fill="#136b3b"/>
+<rect x="-32" y="12" width="24" height="22" rx="3" fill="#ffcf4a"/>
+<rect x="4" y="12" width="24" height="38" rx="4" fill="#7b3fa0"/>
+</g>
+<g transform="translate(200 28) scale(0.34)">
+<path d="M0 -44L13 -15L45 -12L21 9L28 40L0 23L-28 40L-21 9L-45 -12L-13 -15Z" fill="#ffcf4a"/>
+</g>
+</svg>

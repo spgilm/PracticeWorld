@@ -1,0 +1,27 @@
+<!-- A phone between the pillows of a sofa. How to draw one: docs/STYLE_GUIDE.md#posters -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect x="0" y="0" width="400" height="300" fill="#37b3a4"/>
+<path d="M0 0H250L130 236H0Z" fill="#5cc9bb"/>
+<rect x="0" y="236" width="400" height="64" fill="#1c8578"/>
+<rect x="38" y="92" width="324" height="120" rx="26" fill="#ffcf4a"/>
+<rect x="196" y="92" width="166" height="120" rx="26" fill="#f0b429"/>
+<rect x="194" y="100" width="6" height="104" fill="#c98a14"/>
+<g transform="translate(214 150) rotate(16) scale(0.72)">
+<rect x="-56" y="-98" width="112" height="196" rx="18" fill="#1b2150"/>
+<path d="M38 -98H38Q56 -98 56 -80V80Q56 98 38 98H38Z" fill="#0e1433"/>
+<rect x="-47" y="-84" width="94" height="164" rx="8" fill="#cdeef8"/>
+<g transform="translate(0 -4) scale(0.62)">
+<circle cx="0" cy="36" r="10" fill="#b92c1b"/>
+<path d="M-44 30Q-32 14 -32 -10Q-32 -44 0 -44T32 -10Q32 14 44 30Z" fill="#e5432f"/>
+<path d="M8 -43Q32 -38 32 -10Q32 14 44 30H12Q22 -8 8 -43Z" fill="#b92c1b"/>
+<circle cx="0" cy="-46" r="8" fill="#b92c1b"/>
+</g>
+<rect x="-14" y="85" width="28" height="6" rx="3" fill="#6b76a8"/>
+</g>
+<rect x="56" y="176" width="146" height="62" rx="18" fill="#ffdf85"/>
+<rect x="198" y="176" width="146" height="62" rx="18" fill="#ffcf4a"/>
+<rect x="14" y="142" width="56" height="120" rx="24" fill="#e0a61f"/>
+<rect x="330" y="142" width="56" height="120" rx="24" fill="#c98a14"/>
+<rect x="48" y="232" width="304" height="34" rx="10" fill="#c98a14"/>
+<path d="M262 92Q276 78 270 60M284 104Q308 86 302 58" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

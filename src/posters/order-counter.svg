@@ -1,0 +1,26 @@
+<!-- A tray with a burger, fries and a drink. How to draw one: docs/STYLE_GUIDE.md#posters -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect x="0" y="0" width="400" height="300" fill="#f4b52a"/>
+<circle cx="200" cy="150" r="140" fill="#ffcf5c"/>
+<path d="M0 276Q200 250 400 276V300H0Z" fill="#d6931a"/>
+<rect x="34" y="234" width="332" height="22" rx="11" fill="#b92c1b"/>
+<rect x="34" y="226" width="332" height="18" rx="9" fill="#e5432f"/>
+<g transform="translate(128 176) scale(0.72)">
+<rect x="-112" y="34" width="224" height="36" rx="16" fill="#e0a45c"/>
+<rect x="-116" y="18" width="232" height="20" rx="10" fill="#8a3b2e"/>
+<path d="M-118 14Q-90 32 -62 14Q-34 32 -6 14Q22 32 50 14Q80 32 118 14V4H-118Z" fill="#8fd36a"/>
+<path d="M-112 6Q-112 -70 0 -70T112 6Z" fill="#f0bd74"/>
+<path d="M30 -68Q112 -58 112 6H60Q72 -34 30 -68Z" fill="#d1954b"/>
+<path d="M-60 -36l8 -4M-14 -50l9 -2M26 -40l8 3" fill="none" stroke="#fff0d2" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<rect x="222" y="124" width="11" height="70" rx="3" fill="#fff0b8"/>
+<rect x="235" y="134" width="11" height="70" rx="3" fill="#ffe08a"/>
+<rect x="248" y="124" width="11" height="70" rx="3" fill="#fff0b8"/>
+<rect x="261" y="134" width="11" height="70" rx="3" fill="#ffe08a"/>
+<path d="M212 168H284L276 228H220Z" fill="#e5432f"/>
+<path d="M262 168H284L276 228H248Z" fill="#b92c1b"/>
+<path d="M330 74L322 120" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M296 122H352L344 228H304Z" fill="#6fd6cd"/>
+<path d="M330 122H352L344 228H322Z" fill="#3fb3a8"/>
+<rect x="290" y="112" width="68" height="14" rx="6" fill="#fff"/>
+</svg>

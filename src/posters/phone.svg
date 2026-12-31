@@ -1,0 +1,12 @@
+<!-- A phone call with someone. How to draw one: docs/STYLE_GUIDE.md#posters -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect x="0" y="0" width="400" height="300" fill="#ff9a52"/>
+<circle cx="200" cy="136" r="142" fill="#ffb879"/>
+<path d="M0 250Q200 214 400 250V300H0Z" fill="#e0762c"/>
+<g transform="translate(180 160) scale(2.1)">
+<path d="M-34 -40Q-20 -50 -12 -36L-4 -20Q0 -10 -10 -4Q-6 10 8 14Q14 4 24 8L38 18Q50 26 40 38Q28 52 6 44Q-34 26 -44 -14Q-46 -32 -34 -40Z" fill="#fff"/>
+</g>
+<g transform="translate(262 88) scale(1.5)">
+<path d="M-6 -10Q14 -6 18 14M-2 -34Q38 -28 42 12" fill="none" stroke="#1b2150" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</svg>

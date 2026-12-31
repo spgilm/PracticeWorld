@@ -1,0 +1,35 @@
+<!-- A calendar with a new time, and a car. How to draw one: docs/STYLE_GUIDE.md#posters -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect x="0" y="0" width="400" height="300" fill="#e8678c"/>
+<circle cx="200" cy="150" r="140" fill="#f291ac"/>
+<path d="M0 276Q200 250 400 276V300H0Z" fill="#c9476d"/>
+<g transform="translate(136 122) rotate(-5) scale(1.36)">
+<rect x="-66" y="-58" width="132" height="120" rx="12" fill="#fff"/>
+<path d="M36 -58H54Q66 -58 66 -46V50Q66 62 54 62H0Q48 20 36 -58Z" fill="#dde5f2"/>
+<path d="M-66 -26V-46Q-66 -58 -54 -58H54Q66 -58 66 -46V-26Z" fill="#1760a8"/>
+<rect x="-40" y="-72" width="12" height="28" rx="6" fill="#1b2150"/>
+<rect x="28" y="-72" width="12" height="28" rx="6" fill="#1b2150"/>
+<g transform="translate(0 18) scale(0.62)">
+<circle cx="0" cy="0" r="60" fill="#e5432f"/>
+<circle cx="0" cy="0" r="49.199999999999996" fill="#fff"/>
+<path d="M0 -49.199999999999996A49.199999999999996 49.199999999999996 0 0 1 0 49.199999999999996Q30 0 0 -49.199999999999996Z" fill="#dde5f2"/>
+<circle cx="0" cy="-41" r="3.5999999999999996" fill="#1b2150"/>
+<circle cx="41" cy="0" r="3.5999999999999996" fill="#1b2150"/>
+<circle cx="0" cy="41" r="3.5999999999999996" fill="#1b2150"/>
+<circle cx="-41" cy="0" r="3.5999999999999996" fill="#1b2150"/>
+<path d="M0 0L0 -37" fill="none" stroke="#e5432f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M0 0L25 0" fill="none" stroke="#1b2150" stroke-width="8.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="0" cy="0" r="6" fill="#1b2150"/>
+</g>
+</g>
+<g transform="translate(286 216) scale(0.92)">
+<path d="M-62 -6L-40 -44Q-36 -50 -26 -50H26Q36 -50 42 -44L66 -8Q92 -4 92 16V34H-92V14Q-92 -4 -62 -6Z" fill="#ffcf4a"/>
+<path d="M-92 18H92V34H-92Z" fill="#e0a61f"/>
+<path d="M-46 -8L-30 -38H-4V-8ZM6 -8V-38H26L46 -8Z" fill="#dff4fb"/>
+<circle cx="-50" cy="34" r="19" fill="#1b2150"/>
+<circle cx="-50" cy="34" r="8" fill="#c3cde0"/>
+<circle cx="50" cy="34" r="19" fill="#1b2150"/>
+<circle cx="50" cy="34" r="8" fill="#c3cde0"/>
+</g>
+<path d="M258 60Q318 58 324 112M324 112l-18 -14M324 112l16 -16" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

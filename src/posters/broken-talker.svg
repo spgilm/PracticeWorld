@@ -1,0 +1,22 @@
+<!-- A talker with a cracked screen. How to draw one: docs/STYLE_GUIDE.md#posters -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect x="0" y="0" width="400" height="300" fill="#ec5a44"/>
+<circle cx="200" cy="150" r="140" fill="#f47c67"/>
+<path d="M0 276Q200 250 400 276V300H0Z" fill="#c93d2a"/>
+<g transform="translate(200 146) rotate(-4)">
+<rect x="-130" y="-100" width="260" height="200" rx="20" fill="#1b2150"/>
+<path d="M110 -100H110Q130 -100 130 -80V80Q130 100 110 100H110Z" fill="#0e1433"/>
+<rect x="-114" y="-84" width="228" height="150" rx="8" fill="#dbe8fb"/>
+<rect x="-104" y="-74" width="46" height="56" rx="7" fill="#ffcf4a"/>
+<rect x="-104" y="-8" width="46" height="56" rx="7" fill="#7cc98e"/>
+<rect x="-50" y="-74" width="46" height="56" rx="7" fill="#6fd6cd"/>
+<rect x="-50" y="-8" width="46" height="56" rx="7" fill="#f28b45"/>
+<rect x="4" y="-74" width="46" height="56" rx="7" fill="#ff8a7a"/>
+<rect x="4" y="-8" width="46" height="56" rx="7" fill="#7fb4ec"/>
+<rect x="58" y="-74" width="46" height="56" rx="7" fill="#a870da"/>
+<rect x="58" y="-8" width="46" height="56" rx="7" fill="#ffcf4a"/>
+<path d="M40 -92L14 -40L44 -18L-6 26L18 74M14 -40L-40 -56M44 -18L96 -6M-6 26L-58 38" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M40 -92L14 -40L44 -18L-6 26L18 74M14 -40L-40 -56M44 -18L96 -6M-6 26L-58 38" fill="none" stroke="#1b2150" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="-22" y="78" width="44" height="9" rx="4" fill="#6b76a8"/>
+</g>
+</svg>

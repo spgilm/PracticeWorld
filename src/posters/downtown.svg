@@ -1,0 +1,60 @@
+<!-- Tall buildings downtown. How to draw one: docs/STYLE_GUIDE.md#posters -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect x="0" y="0" width="400" height="300" fill="#2f86c9"/>
+<circle cx="120" cy="90" r="150" fill="#4a9ddb"/>
+<circle cx="318" cy="66" r="32" fill="#ffe38a"/>
+<rect x="20" y="120" width="70" height="180" fill="#4a9ddb"/>
+<rect x="310" y="136" width="74" height="164" fill="#4a9ddb"/>
+<rect x="74" y="76" width="84" height="224" rx="5" fill="#fff"/>
+<rect x="130" y="76" width="28" height="224" rx="5" fill="#d5dcec"/>
+<rect x="242" y="96" width="88" height="204" rx="5" fill="#ffcf4a"/>
+<rect x="300" y="96" width="30" height="204" rx="5" fill="#e0a61f"/>
+<path d="M150 300V54L200 18L250 54V300Z" fill="#1b2150"/>
+<path d="M200 18L250 54V300H216Z" fill="#0e1433"/>
+<rect x="164" y="66" width="17" height="20" rx="3" fill="#ffe38a"/>
+<rect x="190" y="66" width="17" height="20" rx="3" fill="#4a5590"/>
+<rect x="218" y="66" width="17" height="20" rx="3" fill="#ffe38a"/>
+<rect x="164" y="100" width="17" height="20" rx="3" fill="#ffe38a"/>
+<rect x="190" y="100" width="17" height="20" rx="3" fill="#ffe38a"/>
+<rect x="218" y="100" width="17" height="20" rx="3" fill="#ffe38a"/>
+<rect x="164" y="134" width="17" height="20" rx="3" fill="#ffe38a"/>
+<rect x="190" y="134" width="17" height="20" rx="3" fill="#ffe38a"/>
+<rect x="218" y="134" width="17" height="20" rx="3" fill="#4a5590"/>
+<rect x="164" y="168" width="17" height="20" rx="3" fill="#4a5590"/>
+<rect x="190" y="168" width="17" height="20" rx="3" fill="#ffe38a"/>
+<rect x="218" y="168" width="17" height="20" rx="3" fill="#ffe38a"/>
+<rect x="164" y="202" width="17" height="20" rx="3" fill="#ffe38a"/>
+<rect x="190" y="202" width="17" height="20" rx="3" fill="#ffe38a"/>
+<rect x="218" y="202" width="17" height="20" rx="3" fill="#ffe38a"/>
+<rect x="164" y="236" width="17" height="20" rx="3" fill="#ffe38a"/>
+<rect x="190" y="236" width="17" height="20" rx="3" fill="#4a5590"/>
+<rect x="218" y="236" width="17" height="20" rx="3" fill="#ffe38a"/>
+<rect x="86" y="94" width="14" height="20" rx="2" fill="#9fd8f0"/>
+<rect x="108" y="94" width="14" height="20" rx="2" fill="#2f86c9"/>
+<rect x="130" y="94" width="14" height="20" rx="2" fill="#2f86c9"/>
+<rect x="86" y="130" width="14" height="20" rx="2" fill="#2f86c9"/>
+<rect x="108" y="130" width="14" height="20" rx="2" fill="#2f86c9"/>
+<rect x="130" y="130" width="14" height="20" rx="2" fill="#9fd8f0"/>
+<rect x="86" y="166" width="14" height="20" rx="2" fill="#2f86c9"/>
+<rect x="108" y="166" width="14" height="20" rx="2" fill="#9fd8f0"/>
+<rect x="130" y="166" width="14" height="20" rx="2" fill="#2f86c9"/>
+<rect x="86" y="202" width="14" height="20" rx="2" fill="#9fd8f0"/>
+<rect x="108" y="202" width="14" height="20" rx="2" fill="#2f86c9"/>
+<rect x="130" y="202" width="14" height="20" rx="2" fill="#2f86c9"/>
+<rect x="86" y="238" width="14" height="20" rx="2" fill="#2f86c9"/>
+<rect x="108" y="238" width="14" height="20" rx="2" fill="#2f86c9"/>
+<rect x="130" y="238" width="14" height="20" rx="2" fill="#9fd8f0"/>
+<rect x="256" y="114" width="15" height="20" rx="2" fill="#fff0b8"/>
+<rect x="280" y="114" width="15" height="20" rx="2" fill="#8a4b25"/>
+<rect x="304" y="114" width="15" height="20" rx="2" fill="#8a4b25"/>
+<rect x="256" y="150" width="15" height="20" rx="2" fill="#8a4b25"/>
+<rect x="280" y="150" width="15" height="20" rx="2" fill="#8a4b25"/>
+<rect x="304" y="150" width="15" height="20" rx="2" fill="#fff0b8"/>
+<rect x="256" y="186" width="15" height="20" rx="2" fill="#8a4b25"/>
+<rect x="280" y="186" width="15" height="20" rx="2" fill="#fff0b8"/>
+<rect x="304" y="186" width="15" height="20" rx="2" fill="#8a4b25"/>
+<rect x="256" y="222" width="15" height="20" rx="2" fill="#fff0b8"/>
+<rect x="280" y="222" width="15" height="20" rx="2" fill="#8a4b25"/>
+<rect x="304" y="222" width="15" height="20" rx="2" fill="#8a4b25"/>
+<rect x="0" y="282" width="400" height="18" fill="#33375e"/>
+</svg>

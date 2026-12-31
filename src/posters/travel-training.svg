@@ -1,0 +1,26 @@
+<!-- A way with stops from a house to a flag. How to draw one: docs/STYLE_GUIDE.md#posters -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect x="0" y="0" width="400" height="300" fill="#57b36f"/>
+<circle cx="120" cy="90" r="150" fill="#7cc98e"/>
+<path d="M36 60L138 32L262 60L364 32V240L262 268L138 240L36 268Z" fill="#fff"/>
+<path d="M138 32L262 60V268L138 240Z" fill="#e4f4e9"/>
+<path d="M262 60L364 32V240L262 268Z" fill="#cfe8d7"/>
+<path d="M36 180Q100 150 138 172V240L36 268Z" fill="#9fd8f0"/>
+<path d="M92 196Q92 128 158 140T216 196Q262 230 300 130" fill="none" stroke="#1b2150" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 20"/>
+<circle cx="158" cy="140" r="13" fill="#ffcf4a"/>
+<circle cx="216" cy="196" r="13" fill="#ffcf4a"/>
+<g transform="translate(92 208) scale(0.62)">
+<path d="M-46 -4H46V50H-46Z" fill="#fff0d2"/>
+<path d="M18 -4H46V50H18Z" fill="#e8cfa0"/>
+<rect x="26" y="-50" width="14" height="30" fill="#b92c1b"/>
+<path d="M0 -56L62 2H-62Z" fill="#e5432f"/>
+<path d="M0 -56L62 2H22Z" fill="#b92c1b"/>
+<rect x="-32" y="12" width="24" height="22" rx="3" fill="#ffcf4a"/>
+<rect x="4" y="12" width="24" height="38" rx="4" fill="#12786f"/>
+</g>
+<g transform="translate(304 92) scale(0.86)">
+<path d="M0 58Q-42 4 -42 -22A42 42 0 0 1 42 -22Q42 4 0 58Z" fill="#e5432f"/>
+<path d="M0 58Q42 4 42 -22A42 42 0 0 0 14 -62Q34 -20 0 58Z" fill="#b92c1b"/>
+<circle cx="0" cy="-22" r="16" fill="#fff"/>
+</g>
+</svg>

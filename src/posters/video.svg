@@ -1,0 +1,38 @@
+<!-- A video call with a friend. How to draw one: docs/STYLE_GUIDE.md#posters -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect x="0" y="0" width="400" height="300" fill="#ec5a44"/>
+<circle cx="200" cy="150" r="140" fill="#f47c67"/>
+<path d="M0 276Q200 250 400 276V300H0Z" fill="#c93d2a"/>
+<rect x="50" y="40" width="300" height="196" rx="18" fill="#1b2150"/>
+<rect x="64" y="54" width="272" height="168" rx="8" fill="#9fd8f0"/>
+<g transform="translate(184 128) scale(1.02)">
+<circle cx="-42" cy="-34" r="24" fill="#1b2150"/>
+<circle cx="42" cy="-34" r="24" fill="#1b2150"/>
+<path d="M-80 92Q-80 64 -28 58H28Q80 64 80 92Z" fill="#ffcf4a"/>
+<path d="M28 58Q80 64 80 92H44Q58 92 28 58Z" fill="#e0a61f"/>
+<path d="M-17 32H17V62Q0 78 -17 62Z" fill="#875435"/>
+<path d="M-36 -8Q-36 -44 0 -44T36 -8V8Q34 44 0 46Q-34 44 -36 8Z" fill="#a86f47"/>
+<path d="M12 -43Q36 -36 36 -8V8Q34 44 0 46Q22 30 22 -2Q22 -28 12 -43Z" fill="#875435"/>
+<path d="M-38 -8Q-38 -52 0 -52T38 -8Q22 -34 0 -34T-38 -8Z" fill="#1b2150"/>
+<circle cx="-13" cy="-2" r="4.6" fill="#1b2150"/>
+<circle cx="13" cy="-2" r="4.6" fill="#1b2150"/>
+<path d="M-15 15H15Q12 31 0 31T-15 15Z" fill="#fff"/>
+</g>
+<rect x="262" y="66" width="62" height="56" rx="8" fill="#d9f4ea"/>
+<g transform="translate(293 92) scale(0.32)">
+<path d="M-80 92Q-80 64 -28 58H28Q80 64 80 92Z" fill="#1760a8"/>
+<path d="M28 58Q80 64 80 92H44Q58 92 28 58Z" fill="#0f4276"/>
+<path d="M-17 32H17V62Q0 78 -17 62Z" fill="#d9a075"/>
+<path d="M-36 -8Q-36 -44 0 -44T36 -8V8Q34 44 0 46Q-34 44 -36 8Z" fill="#f2c49c"/>
+<path d="M12 -43Q36 -36 36 -8V8Q34 44 0 46Q22 30 22 -2Q22 -28 12 -43Z" fill="#d9a075"/>
+<path d="M-39 -2Q-46 -56 2 -58Q46 -54 39 -2L33 -12Q30 -30 10 -32Q-14 -22 -32 -30Q-34 -14 -39 -2Z" fill="#8a3b1e"/>
+<circle cx="-13" cy="-2" r="4.6" fill="#1b2150"/>
+<circle cx="13" cy="-2" r="4.6" fill="#1b2150"/>
+<path d="M-15 15H15Q12 31 0 31T-15 15Z" fill="#fff"/>
+</g>
+<rect x="176" y="236" width="48" height="26" fill="#8fa1b8"/>
+<rect x="140" y="258" width="120" height="14" rx="7" fill="#1b2150"/>
+<circle cx="200" cy="47" r="4" fill="#6fd6cd"/>
+<circle cx="92" cy="198" r="14" fill="#1d8a4e"/>
+<circle cx="126" cy="198" r="14" fill="#e5432f"/>
+</svg>

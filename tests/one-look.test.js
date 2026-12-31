@@ -90,7 +90,7 @@ test("one main button look, one chosen look, and Calm keeps its own main color",
   assert.match(main[0][0],/\.picture-tile/,"a picture tile never turns into a main button");
   const chosen=rules.find(([s])=>/\[aria-pressed="true"\]/.test(s));
   assert.match(chosen[1],/border:\s*3px solid/,"chosen shows a thick edge, not only a color");
-  assert.match(look,/html\.theme-calm\{[^}]*--look-main:#4f6f73/);
+  assert.match(look,/html\.theme-calm\{[^}]*--look-main:#41616a/);
 });
 
 test("one focus ring, and switch scanning keeps its own",()=>{

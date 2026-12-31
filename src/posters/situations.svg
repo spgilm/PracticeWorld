@@ -1,0 +1,17 @@
+<!-- Two people shake hands. How to draw one: docs/STYLE_GUIDE.md#posters -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect x="0" y="0" width="400" height="300" fill="#37b3a4"/>
+<circle cx="200" cy="136" r="142" fill="#5cc9bb"/>
+<path d="M0 250Q200 214 400 250V300H0Z" fill="#1c8578"/>
+<path d="M0 108L104 128L112 204L0 236Z" fill="#e5432f"/>
+<path d="M0 176L112 180V204L0 236Z" fill="#b92c1b"/>
+<rect x="92" y="116" width="30" height="96" rx="6" fill="#fff"/>
+<path d="M400 108L296 128L288 204L400 236Z" fill="#ffcf4a"/>
+<path d="M400 176L288 180V204L400 236Z" fill="#d6931a"/>
+<rect x="278" y="116" width="30" height="96" rx="6" fill="#fff"/>
+<path d="M118 128H164L214 112Q240 108 256 124L286 130V196H262L214 226Q196 236 180 222L140 194H118Z" fill="#a86f47"/>
+<path d="M286 128V196H262L238 210L192 168Q176 178 160 170Q152 160 166 150L206 120Q226 108 250 122Z" fill="#7a4a30"/>
+<path d="M196 176L232 210M180 190L212 222M168 202L190 226" fill="none" stroke="#875435" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M250 122L286 130V196H262Q272 160 250 122Z" fill="#5c3422"/>
+<path d="M200 44V74M148 56L162 82M252 56L238 82" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

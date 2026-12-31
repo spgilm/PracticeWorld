@@ -1,0 +1,32 @@
+<!-- A finger taps a picture of a shop. How to draw one: docs/STYLE_GUIDE.md#posters -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect x="0" y="0" width="400" height="300" fill="#f4b52a"/>
+<circle cx="120" cy="90" r="150" fill="#ffcf5c"/>
+<g transform="translate(172 138) rotate(-5)">
+<rect x="-104" y="-100" width="216" height="206" rx="24" fill="#d6931a"/>
+<rect x="-112" y="-110" width="216" height="206" rx="24" fill="#fff"/>
+<path d="M64 -110H80Q104 -110 104 -86V72Q104 96 80 96H0Q84 30 64 -110Z" fill="#e4eaf5"/>
+</g>
+<g transform="translate(160 120) rotate(-5) scale(1.1)">
+<rect x="-62" y="-10" width="124" height="72" fill="#fff0d2"/>
+<rect x="20" y="-10" width="42" height="72" fill="#e8cfa0"/>
+<rect x="-50" y="12" width="50" height="34" rx="4" fill="#7fcbe6"/>
+<rect x="14" y="12" width="30" height="50" rx="4" fill="#1760a8"/>
+<circle cx="37" cy="40" r="3.5" fill="#ffcf4a"/>
+<path d="M-66 -50H66L76 -14H-76Z" fill="#fff"/>
+<path d="M-66 -50H-40L-45 -14H-76ZM-13 -50H13L15 -14H-15ZM40 -50H66L76 -14H45Z" fill="#e5432f"/>
+<path d="M-76 -15h30.500v4a15 13 0 0 1 -30.5 0Z" fill="#b92c1b"/>
+<path d="M-46 -15h30.500v4a15 13 0 0 1 -30.5 0Z" fill="#d5dcec"/>
+<path d="M-15 -15h30.500v4a15 13 0 0 1 -30.5 0Z" fill="#b92c1b"/>
+<path d="M15 -15h30.500v4a15 13 0 0 1 -30.5 0Z" fill="#d5dcec"/>
+<path d="M45 -15h30.500v4a15 13 0 0 1 -30.5 0Z" fill="#b92c1b"/>
+</g>
+<path d="M234 182Q236 160 258 152M216 172Q222 138 256 130" fill="none" stroke="#1b2150" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(262 190)">
+<path d="M34 142L98 124L130 214L62 232Z" fill="#7b3fa0"/>
+<path d="M74 131L98 124L130 214L104 221Z" fill="#5c2b7c"/>
+<path d="M-9 6Q-9 -9 4 -9Q14 -8 17 4L32 54Q42 46 54 53Q66 50 74 61Q88 62 91 76L101 116Q102 138 82 146L46 154Q24 148 10 124L-16 96Q-24 82 -11 76Q0 74 10 86L14 90Z" fill="#f2c49c"/>
+<path d="M74 61Q88 62 91 76L101 116Q102 138 82 146L58 151Q84 128 78 96Z" fill="#d9a075"/>
+<path d="M54 54L60 84M74 62L79 88" fill="none" stroke="#d9a075" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</svg>

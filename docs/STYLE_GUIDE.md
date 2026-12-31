@@ -50,7 +50,9 @@ A picture to choose is a poster: one clear thing in a few bold colors, on a bloc
 - **Adults do these things.** Hands and faces have real and different skin tones. No cartoon animals that talk, no toys unless the activity is about them.
 - **The first line of the file says what is on it.** One shape per line after that, so a change is easy to read.
 - **The bar** has a dark color taken from the picture (or gold with dark words). Give the first four on a page four different colors, because people learn to find an activity by its color. `posters.bar()` picks white or dark words, and a test wants 7 to 1.
-- `node scripts/posters.js` lists the activities that don't have one yet. `node scripts/posters.js sheet.html` makes a page with all of them, to look at side by side.
+- **Two that repeat.** Stories is an open book with the subject of the page rising from it. Try it yourself is a finger that taps a card. They look the same on every page, so someone can find them without reading.
+- **The same activity has the same picture everywhere:** on its page, in Find, in Start playing and in Do it again. Another name for it goes in `also` in `src/posters.js`.
+- `node scripts/posters.js` lists the activities that don't have one yet, and a test wants none. `node scripts/posters.js sheet.html` makes a page with all of them, to look at side by side.
 - **Look at it small.** In Find it is 80 pixels wide. If you can't tell what it is there, take something out.
 
 Simplify scenery and Plain game boards show the small icon instead, and Fewer pictures shows only the names.

@@ -1,0 +1,20 @@
+<!-- A picnic basket on a red and white blanket. How to draw one: docs/STYLE_GUIDE.md#posters -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect x="0" y="0" width="400" height="300" fill="#57b36f"/>
+<circle cx="96" cy="70" r="110" fill="#7cc98e"/>
+<path d="M0 212Q110 160 230 206T400 186V300H0Z" fill="#2f8f5b"/>
+<path d="M40 300L108 214H292L360 300Z" fill="#fff"/>
+<path d="M108 214h30.600L93.3 300h-53.300Z" fill="#e5432f"/>
+<path d="M169.2 214h30.600L199.89999999999998 300h-53.300Z" fill="#e5432f"/>
+<path d="M230.4 214h30.600L306.5 300h-53.300Z" fill="#e5432f"/>
+<path d="M81 248H319L334 268H65Z" fill="#e5432f" opacity=".5"/>
+<path d="M120 150Q124 54 200 54T280 150" fill="none" stroke="#8a4b25" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M94 142H306L290 238Q288 246 280 246H120Q112 246 110 238Z" fill="#d9a05e"/>
+<path d="M252 142H306L290 238Q288 246 280 246H216Q260 200 252 142Z" fill="#b57d3e"/>
+<rect x="84" y="128" width="232" height="24" rx="8" fill="#8a4b25"/>
+<path d="M104 176H296M108 204H292M142 156l6 86M182 156l2 86M220 156l-2 86M260 156l-6 86" fill="none" stroke="#a86c33" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M144 128Q150 92 176 104L190 128Z" fill="#fff"/>
+<rect x="206" y="72" width="28" height="58" rx="7" fill="#1d8a4e"/>
+<rect x="212" y="58" width="16" height="18" rx="4" fill="#ffcf4a"/>
+<circle cx="262" cy="112" r="21" fill="#e5432f"/>
+</svg>

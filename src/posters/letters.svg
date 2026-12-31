@@ -1,0 +1,25 @@
+<!-- A letter and an envelope with a stamp. How to draw one: docs/STYLE_GUIDE.md#posters -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect x="0" y="0" width="400" height="300" fill="#57b36f"/>
+<circle cx="200" cy="150" r="140" fill="#7cc98e"/>
+<path d="M0 276Q200 250 400 276V300H0Z" fill="#2f8f5b"/>
+<g transform="translate(196 104) rotate(-4)">
+<rect x="-107" y="-86" width="214" height="172" rx="10" fill="#fff"/>
+<path d="M81 -86H97Q107 -86 107 -76V76Q107 86 97 86H47Q97 28.666666666666668 81 -86Z" fill="#dde5f2"/>
+<rect x="-84" y="-62" width="70" height="13" rx="6" fill="#1b2150"/>
+<rect x="-84" y="-34" width="160" height="8" rx="4" fill="#9fb0cf"/>
+<rect x="-84" y="-12" width="160" height="8" rx="4" fill="#9fb0cf"/>
+<rect x="-84" y="10" width="160" height="8" rx="4" fill="#9fb0cf"/>
+<rect x="-84" y="32" width="96" height="8" rx="4" fill="#9fb0cf"/>
+</g>
+<path d="M64 150H336V262Q336 276 322 276H78Q64 276 64 262Z" fill="#fff0d2"/>
+<path d="M280 150H336V262Q336 276 322 276H236Q296 220 280 150Z" fill="#e8cfa0"/>
+<path d="M64 150L200 236L336 150V168L200 254L64 168Z" fill="#d6b478"/>
+<rect x="280" y="186" width="40" height="46" rx="4" fill="#fff"/>
+<rect x="285" y="191" width="30" height="36" rx="2" fill="#e5432f"/>
+<g transform="translate(300 209) scale(0.26)">
+<path d="M0 46L-46 0Q-60 -26 -40 -42Q-16 -54 0 -28Q16 -54 40 -42Q60 -26 46 0Z" fill="#fff"/>
+<path d="M0 46L46 0Q60 -26 40 -42Q34 -46 28 -46Q46 -20 26 6T0 46Z" fill="#fff"/>
+<path d="M-36 -18Q-34 -30 -22 -30" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/>
+</g>
+</svg>

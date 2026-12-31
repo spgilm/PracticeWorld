@@ -1,0 +1,25 @@
+<!-- A finger taps a lock. How to draw one: docs/STYLE_GUIDE.md#posters -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect x="0" y="0" width="400" height="300" fill="#f4b52a"/>
+<circle cx="120" cy="90" r="150" fill="#ffcf5c"/>
+<g transform="translate(172 138) rotate(-5)">
+<rect x="-104" y="-100" width="216" height="206" rx="24" fill="#d6931a"/>
+<rect x="-112" y="-110" width="216" height="206" rx="24" fill="#fff"/>
+<path d="M64 -110H80Q104 -110 104 -86V72Q104 96 80 96H0Q84 30 64 -110Z" fill="#e4eaf5"/>
+</g>
+<g transform="translate(160 120) rotate(-5) scale(1.2)">
+<path d="M-24 -10V-30Q-24 -56 0 -56T24 -30V-10" fill="none" stroke="#8fa1b8" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="-44" y="-14" width="88" height="70" rx="12" fill="#1760a8"/>
+<path d="M20 -14H32Q44 -14 44 -2V44Q44 56 32 56H-4Q28 26 20 -14Z" fill="#0f4276"/>
+<circle cx="0" cy="14" r="10" fill="#1b2150"/>
+<rect x="-4" y="16" width="8" height="22" rx="4" fill="#1b2150"/>
+</g>
+<path d="M234 182Q236 160 258 152M216 172Q222 138 256 130" fill="none" stroke="#1b2150" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(262 190)">
+<path d="M34 142L98 124L130 214L62 232Z" fill="#e5432f"/>
+<path d="M74 131L98 124L130 214L104 221Z" fill="#b92c1b"/>
+<path d="M-9 6Q-9 -9 4 -9Q14 -8 17 4L32 54Q42 46 54 53Q66 50 74 61Q88 62 91 76L101 116Q102 138 82 146L46 154Q24 148 10 124L-16 96Q-24 82 -11 76Q0 74 10 86L14 90Z" fill="#7a4a30"/>
+<path d="M74 61Q88 62 91 76L101 116Q102 138 82 146L58 151Q84 128 78 96Z" fill="#5c3422"/>
+<path d="M54 54L60 84M74 62L79 88" fill="none" stroke="#5c3422" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</svg>

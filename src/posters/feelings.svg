@@ -1,0 +1,22 @@
+<!-- Three faces: happy, sad and surprised. How to draw one: docs/STYLE_GUIDE.md#posters -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect x="0" y="0" width="400" height="300" fill="#8b4fc4"/>
+<circle cx="200" cy="136" r="142" fill="#a870da"/>
+<path d="M0 250Q200 214 400 250V300H0Z" fill="#6a35a3"/>
+<circle cx="98" cy="176" r="62" fill="#ffcf4a"/>
+<path d="M98 114A62 62 0 0 1 98 238Q153.8 176 98 114Z" fill="#f0b429"/>
+<circle cx="75.68" cy="168.56" r="6.82" fill="#1b2150"/>
+<circle cx="120.32" cy="168.56" r="6.82" fill="#1b2150"/>
+<path d="M68.24000000000001 188.4H127.75999999999999Q122.8 218.16 98 218.16T68.24000000000001 188.4Z" fill="#fff"/>
+<circle cx="302" cy="176" r="62" fill="#6fd6cd"/>
+<path d="M302 114A62 62 0 0 1 302 238Q357.8 176 302 114Z" fill="#3fb3a8"/>
+<circle cx="279.68" cy="168.56" r="6.82" fill="#1b2150"/>
+<circle cx="324.32" cy="168.56" r="6.82" fill="#1b2150"/>
+<ellipse cx="302" cy="202.04" rx="10.540000000000001" ry="14.26" fill="#1b2150"/>
+<circle cx="200" cy="122" r="74" fill="#7fb4ec"/>
+<path d="M200 48A74 74 0 0 1 200 196Q266.6 122 200 48Z" fill="#5a90cf"/>
+<circle cx="173.36" cy="113.12" r="8.14" fill="#1b2150"/>
+<circle cx="226.64" cy="113.12" r="8.14" fill="#1b2150"/>
+<path d="M226 126q-15 22 0 30q15 -8 0 -30Z" fill="#fff"/>
+<path d="M174.84 163.44Q200 132.36 225.16 163.44" fill="none" stroke="#1b2150" stroke-width="9.620000000000001" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

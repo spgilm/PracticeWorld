@@ -1,0 +1,33 @@
+<!-- A card with a face and a red cross. How to draw one: docs/STYLE_GUIDE.md#posters -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect x="0" y="0" width="400" height="300" fill="#f4b52a"/>
+<circle cx="200" cy="136" r="142" fill="#ffcf5c"/>
+<path d="M0 250Q200 214 400 250V300H0Z" fill="#d6931a"/>
+<g transform="translate(200 150) rotate(-6)">
+<rect x="-140" y="-90" width="280" height="180" rx="20" fill="#fff"/>
+<path d="M86 -90H120Q140 -90 140 -70V70Q140 90 120 90H10Q100 40 86 -90Z" fill="#e4eaf5"/>
+<rect x="-140" y="-90" width="280" height="42" rx="20" fill="#e5432f"/>
+<rect x="-140" y="-66" width="280" height="20" fill="#e5432f"/>
+<g transform="translate(108 -68) scale(0.42)">
+<path d="M-12 -36H12V-12H36V12H12V36H-12V12H-36V-12H-12Z" fill="#fff"/>
+</g>
+<rect x="-120" y="-34" width="92" height="104" rx="12" fill="#9fd8f0"/>
+<g transform="translate(-74 14) scale(.56)">
+<circle cx="-42" cy="-34" r="24" fill="#1b2150"/>
+<circle cx="42" cy="-34" r="24" fill="#1b2150"/>
+<path d="M-80 100Q-80 64 -28 58H28Q80 64 80 100Z" fill="#1fa39a"/>
+<path d="M28 58Q80 64 80 100H44Q58 92 28 58Z" fill="#137a72"/>
+<path d="M-17 32H17V62Q0 78 -17 62Z" fill="#5c3422"/>
+<path d="M-36 -8Q-36 -44 0 -44T36 -8V8Q34 44 0 46Q-34 44 -36 8Z" fill="#7a4a30"/>
+<path d="M12 -43Q36 -36 36 -8V8Q34 44 0 46Q22 30 22 -2Q22 -28 12 -43Z" fill="#5c3422"/>
+<path d="M-38 -8Q-38 -52 0 -52T38 -8Q22 -34 0 -34T-38 -8Z" fill="#1b2150"/>
+<circle cx="-13" cy="-2" r="4.6" fill="#1b2150"/>
+<circle cx="13" cy="-2" r="4.6" fill="#1b2150"/>
+<path d="M-15 15H15Q12 31 0 31T-15 15Z" fill="#fff"/>
+</g>
+<rect x="-8" y="-26" width="120" height="13" rx="6" fill="#1b2150"/>
+<rect x="-8" y="0" width="84" height="11" rx="5" fill="#9fb0cf"/>
+<rect x="-8" y="24" width="104" height="11" rx="5" fill="#9fb0cf"/>
+<rect x="-8" y="48" width="64" height="11" rx="5" fill="#9fb0cf"/>
+</g>
+</svg>

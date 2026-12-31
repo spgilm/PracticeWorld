@@ -1,0 +1,36 @@
+<!-- Two people side by side rise from an open book. How to draw one: docs/STYLE_GUIDE.md#posters -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect x="0" y="0" width="400" height="300" fill="#8b4fc4"/>
+<circle cx="200" cy="136" r="142" fill="#a870da"/>
+<path d="M0 250Q200 214 400 250V300H0Z" fill="#6a35a3"/>
+<g transform="translate(156 96) scale(0.86)">
+<path d="M-80 130Q-80 64 -28 58H28Q80 64 80 130Z" fill="#ffcf4a"/>
+<path d="M28 58Q80 64 80 130H44Q58 92 28 58Z" fill="#e0a61f"/>
+<path d="M-17 32H17V62Q0 78 -17 62Z" fill="#5c3422"/>
+<path d="M-36 -8Q-36 -44 0 -44T36 -8V8Q34 44 0 46Q-34 44 -36 8Z" fill="#7a4a30"/>
+<path d="M12 -43Q36 -36 36 -8V8Q34 44 0 46Q22 30 22 -2Q22 -28 12 -43Z" fill="#5c3422"/>
+<path d="M-39 -2Q-46 -56 2 -58Q46 -54 39 -2L33 -12Q30 -30 10 -32Q-14 -22 -32 -30Q-34 -14 -39 -2Z" fill="#1b2150"/>
+<circle cx="-13" cy="-2" r="4.6" fill="#1b2150"/>
+<circle cx="13" cy="-2" r="4.6" fill="#1b2150"/>
+<path d="M-15 15H15Q12 31 0 31T-15 15Z" fill="#fff"/>
+</g>
+<g transform="translate(246 96) scale(0.86)">
+<circle cx="0" cy="-62" r="18" fill="#6f3818"/>
+<path d="M-80 130Q-80 64 -28 58H28Q80 64 80 130Z" fill="#1fa39a"/>
+<path d="M28 58Q80 64 80 130H44Q58 92 28 58Z" fill="#137a72"/>
+<path d="M-17 32H17V62Q0 78 -17 62Z" fill="#b67a4c"/>
+<path d="M-36 -8Q-36 -44 0 -44T36 -8V8Q34 44 0 46Q-34 44 -36 8Z" fill="#d69a68"/>
+<path d="M12 -43Q36 -36 36 -8V8Q34 44 0 46Q22 30 22 -2Q22 -28 12 -43Z" fill="#b67a4c"/>
+<path d="M-38 -4Q-42 -52 0 -52T38 -4Q26 -30 0 -32T-38 -4Z" fill="#6f3818"/>
+<circle cx="-13" cy="-2" r="4.6" fill="#1b2150"/>
+<circle cx="13" cy="-2" r="4.6" fill="#1b2150"/>
+<path d="M-15 15H15Q12 31 0 31T-15 15Z" fill="#fff"/>
+</g>
+<g transform="translate(200 238)">
+<path d="M-134 -34Q-66 -56 0 -28Q66 -56 134 -34V54Q66 34 0 60Q-66 34 -134 54Z" fill="#e5432f"/>
+<path d="M-120 -46Q-60 -64 0 -36V46Q-60 20 -120 38Z" fill="#fff"/>
+<path d="M120 -46Q60 -64 0 -36V46Q60 20 120 38Z" fill="#dde5f2"/>
+<path d="M-100 -26Q-60 -36 -22 -20M-100 -4Q-60 -14 -22 2M-100 18Q-68 8 -44 14" fill="none" stroke="#9fb0cf" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M100 -26Q60 -36 22 -20M100 -4Q60 -14 22 2M100 18Q68 8 44 14" fill="none" stroke="#9fb0cf" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</svg>

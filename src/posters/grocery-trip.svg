@@ -1,0 +1,20 @@
+<!-- A shopping cart with food. How to draw one: docs/STYLE_GUIDE.md#posters -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect x="0" y="0" width="400" height="300" fill="#7fcbe6"/>
+<circle cx="200" cy="150" r="140" fill="#a6dcf0"/>
+<path d="M0 276Q200 250 400 276V300H0Z" fill="#4aa3c7"/>
+<rect x="150" y="68" width="36" height="80" rx="5" fill="#e5432f"/>
+<rect x="156" y="92" width="24" height="30" rx="3" fill="#fff"/>
+<path d="M196 148Q188 88 222 58Q240 88 236 148Z" fill="#ffb879"/>
+<path d="M214 74q16 -22 30 -10q-2 16 -22 20Z" fill="#37a06a"/>
+<circle cx="274" cy="116" r="32" fill="#57b36f"/>
+<circle cx="262" cy="106" r="14" fill="#7cc98e"/>
+<path d="M52 78H92L132 214H308" fill="none" stroke="#1b2150" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M106 128H340L314 202H128Z" fill="#fff"/>
+<path d="M276 128H340L314 202H258Z" fill="#d5dcec"/>
+<path d="M150 130L160 200M196 130L198 200M242 130L238 200M288 130L278 200M112 152H332M118 176H324" fill="none" stroke="#8fa1b8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="152" cy="246" r="20" fill="#1b2150"/>
+<circle cx="152" cy="246" r="8" fill="#c3cde0"/>
+<circle cx="288" cy="246" r="20" fill="#1b2150"/>
+<circle cx="288" cy="246" r="8" fill="#c3cde0"/>
+</svg>

@@ -68,7 +68,7 @@ body:not(.high-contrast-play) button:is(.primary,.vs-primary,[aria-current],[ari
 :is(.panel,dialog) p{max-width:60ch}
 
 /* ---- Calm keeps its quieter colors by changing the values, not the rules ---- */
-html.theme-calm{--look-main:#4f6f73;--look-main-hover:#3f5b5e}
+html.theme-calm{--look-main:#41616a;--look-main-hover:#34505a;--look-warm:#ead9a6}
 
 /* ---- Buttons: one look for each of four jobs ----
    Plain game boards (.high-contrast-play) keeps its black and white, so these rules stay out of it.

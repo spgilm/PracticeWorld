@@ -1,0 +1,27 @@
+<!-- An ambulance rises from an open book. How to draw one: docs/STYLE_GUIDE.md#posters -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect x="0" y="0" width="400" height="300" fill="#e8678c"/>
+<circle cx="200" cy="136" r="142" fill="#f291ac"/>
+<path d="M0 250Q200 214 400 250V300H0Z" fill="#c9476d"/>
+<g transform="translate(200 120) scale(1.12)">
+<rect x="-100" y="-52" width="140" height="96" rx="10" fill="#fff"/>
+<path d="M40 -28H74Q82 -28 88 -20L106 8V44H40Z" fill="#fff"/>
+<path d="M50 -18H72L90 10H50Z" fill="#7fcbe6"/>
+<rect x="-100" y="10" width="206" height="14" fill="#e5432f"/>
+<g transform="translate(-34 -20) scale(0.62)">
+<path d="M-12 -36H12V-12H36V12H12V36H-12V12H-36V-12H-12Z" fill="#e5432f"/>
+</g>
+<rect x="-6" y="-66" width="34" height="14" rx="5" fill="#e5432f"/>
+<circle cx="-58" cy="46" r="20" fill="#1b2150"/>
+<circle cx="-58" cy="46" r="8" fill="#c3cde0"/>
+<circle cx="60" cy="46" r="20" fill="#1b2150"/>
+<circle cx="60" cy="46" r="8" fill="#c3cde0"/>
+</g>
+<g transform="translate(200 238)">
+<path d="M-134 -34Q-66 -56 0 -28Q66 -56 134 -34V54Q66 34 0 60Q-66 34 -134 54Z" fill="#1760a8"/>
+<path d="M-120 -46Q-60 -64 0 -36V46Q-60 20 -120 38Z" fill="#fff"/>
+<path d="M120 -46Q60 -64 0 -36V46Q60 20 120 38Z" fill="#dde5f2"/>
+<path d="M-100 -26Q-60 -36 -22 -20M-100 -4Q-60 -14 -22 2M-100 18Q-68 8 -44 14" fill="none" stroke="#9fb0cf" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M100 -26Q60 -36 22 -20M100 -4Q60 -14 22 2M100 18Q68 8 44 14" fill="none" stroke="#9fb0cf" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</svg>

@@ -1,0 +1,25 @@
+<!-- A large clock with the sun and the moon. How to draw one: docs/STYLE_GUIDE.md#posters -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect x="0" y="0" width="400" height="300" fill="#2f86c9"/>
+<circle cx="200" cy="136" r="142" fill="#4a9ddb"/>
+<path d="M0 250Q200 214 400 250V300H0Z" fill="#1d5f99"/>
+<g transform="translate(200 158) scale(1.75)">
+<circle cx="0" cy="0" r="60" fill="#1b2150"/>
+<circle cx="0" cy="0" r="49.199999999999996" fill="#fff"/>
+<path d="M0 -49.199999999999996A49.199999999999996 49.199999999999996 0 0 1 0 49.199999999999996Q30 0 0 -49.199999999999996Z" fill="#dde5f2"/>
+<circle cx="0" cy="-41" r="3.5999999999999996" fill="#1b2150"/>
+<circle cx="41" cy="0" r="3.5999999999999996" fill="#1b2150"/>
+<circle cx="0" cy="41" r="3.5999999999999996" fill="#1b2150"/>
+<circle cx="-41" cy="0" r="3.5999999999999996" fill="#1b2150"/>
+<path d="M0 0L0 -37" fill="none" stroke="#e5432f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M0 0L-25 0" fill="none" stroke="#1b2150" stroke-width="8.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="0" cy="0" r="6" fill="#1b2150"/>
+</g>
+<g transform="translate(66 72) scale(0.86)">
+<circle cx="0" cy="0" r="28" fill="#ffcf4a"/>
+<path d="M0 38L0 49M27 27L35 35M38 0L49 0M27 -27L35 -35M0 -38L0 -49M-27 -27L-35 -35M-38 0L-49 0M-27 27L-35 35" fill="none" stroke="#ffcf4a" stroke-width="6.72" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(340 76) scale(0.72)">
+<path d="M14 -40A42 42 0 1 0 40 18A34 34 0 1 1 14 -40Z" fill="#fff0b8"/>
+</g>
+</svg>

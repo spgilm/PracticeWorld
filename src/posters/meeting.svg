@@ -1,0 +1,36 @@
+<!-- People around a table, seen from above, with my chair marked by a star. How to draw one: docs/STYLE_GUIDE.md#posters -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect x="0" y="0" width="400" height="300" fill="#37b3a4"/>
+<circle cx="120" cy="90" r="150" fill="#5cc9bb"/>
+<circle cx="200" cy="52" r="34" fill="#1760a8"/>
+<circle cx="200" cy="52" r="20" fill="#1b2150"/>
+<circle cx="318" cy="104" r="34" fill="#f28b45"/>
+<circle cx="318" cy="104" r="20" fill="#8a3b1e"/>
+<circle cx="318" cy="206" r="34" fill="#7b3fa0"/>
+<circle cx="318" cy="206" r="20" fill="#1b2150"/>
+<circle cx="82" cy="104" r="34" fill="#e5432f"/>
+<circle cx="82" cy="104" r="20" fill="#dfe3ec"/>
+<circle cx="82" cy="206" r="34" fill="#fff"/>
+<circle cx="82" cy="206" r="20" fill="#6f3818"/>
+<ellipse cx="200" cy="160" rx="104" ry="74" fill="#6f3818"/>
+<ellipse cx="200" cy="152" rx="104" ry="74" fill="#b8733f"/>
+<ellipse cx="192" cy="146" rx="84" ry="56" fill="#c98a4b"/>
+<g transform="translate(150 142) rotate(-14) scale(0.6)">
+<rect x="-30" y="-38" width="60" height="76" rx="10" fill="#fff"/>
+<path d="M4 -38H20Q30 -38 30 -28V28Q30 38 20 38H-30Q20 12.666666666666666 4 -38Z" fill="#dde5f2"/>
+<rect x="-18" y="-22" width="36" height="8" rx="4" fill="#9fb0cf"/>
+<rect x="-18" y="-6" width="36" height="8" rx="4" fill="#9fb0cf"/>
+<rect x="-18" y="10" width="21.599999999999998" height="8" rx="4" fill="#9fb0cf"/>
+</g>
+<g transform="translate(250 148) rotate(12) scale(0.6)">
+<rect x="-30" y="-38" width="60" height="76" rx="10" fill="#fff"/>
+<path d="M4 -38H20Q30 -38 30 -28V28Q30 38 20 38H-30Q20 12.666666666666666 4 -38Z" fill="#dde5f2"/>
+<rect x="-18" y="-22" width="36" height="8" rx="4" fill="#9fb0cf"/>
+<rect x="-18" y="-6" width="36" height="8" rx="4" fill="#9fb0cf"/>
+<rect x="-18" y="10" width="21.599999999999998" height="8" rx="4" fill="#9fb0cf"/>
+</g>
+<circle cx="200" cy="254" r="40" fill="#ffcf4a"/>
+<g transform="translate(200 254) scale(0.62)">
+<path d="M0 -44L13 -15L45 -12L21 9L28 40L0 23L-28 40L-21 9L-45 -12L-13 -15Z" fill="#fff"/>
+</g>
+</svg>

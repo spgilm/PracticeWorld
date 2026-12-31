@@ -1,0 +1,29 @@
+<!-- Two cards that match, and one face down. How to draw one: docs/STYLE_GUIDE.md#posters -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect x="0" y="0" width="400" height="300" fill="#2f86c9"/>
+<circle cx="200" cy="150" r="140" fill="#4a9ddb"/>
+<path d="M0 276Q200 250 400 276V300H0Z" fill="#1d5f99"/>
+<g transform="translate(112 152) rotate(-10)">
+<rect x="-56" y="-84" width="120" height="176" rx="14" fill="#1d5f99"/>
+<rect x="-60" y="-88" width="120" height="176" rx="14" fill="#fff"/>
+<g transform="translate(0 0) scale(1.02)">
+<path d="M0 -44L13 -15L45 -12L21 9L28 40L0 23L-28 40L-21 9L-45 -12L-13 -15Z" fill="#f4b52a"/>
+</g>
+</g>
+<g transform="translate(288 152) rotate(10)">
+<rect x="-56" y="-84" width="120" height="176" rx="14" fill="#1d5f99"/>
+<rect x="-60" y="-88" width="120" height="176" rx="14" fill="#fff"/>
+<g transform="translate(0 0) scale(1.02)">
+<path d="M0 -44L13 -15L45 -12L21 9L28 40L0 23L-28 40L-21 9L-45 -12L-13 -15Z" fill="#f4b52a"/>
+</g>
+</g>
+<g transform="translate(200 140)">
+<rect x="-56" y="-84" width="120" height="176" rx="14" fill="#1d5f99"/>
+<rect x="-60" y="-88" width="120" height="176" rx="14" fill="#e5432f"/>
+<rect x="-46" y="-74" width="92" height="148" rx="8" fill="#f47c67"/>
+<g transform="translate(0 -2) scale(0.86)">
+<path d="M-20 -22Q-18 -46 2 -46Q26 -44 24 -20Q22 -6 4 0Q0 4 0 14" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="0" cy="38" r="9.92" fill="#fff"/>
+</g>
+</g>
+</svg>

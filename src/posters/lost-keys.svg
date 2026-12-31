@@ -1,0 +1,28 @@
+<!-- A bunch of keys and a question mark. How to draw one: docs/STYLE_GUIDE.md#posters -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect x="0" y="0" width="400" height="300" fill="#37b3a4"/>
+<circle cx="200" cy="136" r="142" fill="#5cc9bb"/>
+<path d="M0 250Q200 214 400 250V300H0Z" fill="#1c8578"/>
+<circle cx="150" cy="86" r="42" fill="none" stroke="#dfe6f3" stroke-width="13"/>
+<g transform="translate(126 186) rotate(74) scale(1.02)">
+<path d="M-40 -30A30 30 0 1 0 -40 30A30 30 0 0 0 -13 12H40V34H56V12H66V-10H-13A30 30 0 0 0 -40 -30ZM-42 -12A12 12 0 1 1 -42 12A12 12 0 0 1 -42 -12Z" fill="#ffcf4a" fill-rule="evenodd"/>
+<path d="M-13 4H66V12H56V34H48V12H-13Z" fill="#d6931a"/>
+</g>
+<g transform="translate(196 182) rotate(104) scale(1.02)">
+<path d="M-40 -30A30 30 0 1 0 -40 30A30 30 0 0 0 -13 12H40V34H56V12H66V-10H-13A30 30 0 0 0 -40 -30ZM-42 -12A12 12 0 1 1 -42 12A12 12 0 0 1 -42 -12Z" fill="#dfe6f3" fill-rule="evenodd"/>
+<path d="M-13 4H66V12H56V34H48V12H-13Z" fill="#b7c3da"/>
+</g>
+<g transform="translate(150 42) scale(0.6)">
+<path d="M-46 -4H46V50H-46Z" fill="#fff"/>
+<path d="M18 -4H46V50H18Z" fill="#d5dcec"/>
+<rect x="26" y="-50" width="14" height="30" fill="#b92c1b"/>
+<path d="M0 -56L62 2H-62Z" fill="#e5432f"/>
+<path d="M0 -56L62 2H22Z" fill="#b92c1b"/>
+<rect x="-32" y="12" width="24" height="22" rx="3" fill="#ffcf4a"/>
+<rect x="4" y="12" width="24" height="38" rx="4" fill="#12786f"/>
+</g>
+<g transform="translate(312 130) scale(1.7)">
+<path d="M-20 -22Q-18 -46 2 -46Q26 -44 24 -20Q22 -6 4 0Q0 4 0 14" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="0" cy="38" r="7.4399999999999995" fill="#fff"/>
+</g>
+</svg>

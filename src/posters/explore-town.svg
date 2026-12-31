@@ -1,0 +1,26 @@
+<!-- A compass. How to draw one: docs/STYLE_GUIDE.md#posters -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect x="0" y="0" width="400" height="300" fill="#37b3a4"/>
+<circle cx="200" cy="136" r="142" fill="#5cc9bb"/>
+<path d="M0 250Q200 214 400 250V300H0Z" fill="#1c8578"/>
+<rect x="182" y="14" width="36" height="28" rx="8" fill="#e0a61f"/>
+<circle cx="200" cy="158" r="122" fill="#0c4a44"/>
+<circle cx="200" cy="154" r="120" fill="#ffcf4a"/>
+<circle cx="200" cy="154" r="98" fill="#fff"/>
+<path d="M236 63A98 98 0 0 1 200 252Q286 160 236 63Z" fill="#dde5f2"/>
+<circle cx="200" cy="72" r="7" fill="#1b2150"/>
+<circle cx="282" cy="154" r="7" fill="#1b2150"/>
+<circle cx="200" cy="236" r="7" fill="#1b2150"/>
+<circle cx="118" cy="154" r="7" fill="#1b2150"/>
+<circle cx="258" cy="96" r="4" fill="#9fb0cf"/>
+<circle cx="258" cy="212" r="4" fill="#9fb0cf"/>
+<circle cx="142" cy="212" r="4" fill="#9fb0cf"/>
+<circle cx="142" cy="96" r="4" fill="#9fb0cf"/>
+<g transform="translate(200 154) rotate(32)">
+<path d="M0 -74L20 0H-20Z" fill="#e5432f"/>
+<path d="M0 -74L20 0H0Z" fill="#b92c1b"/>
+<path d="M0 74L20 0H-20Z" fill="#1b2150"/>
+<path d="M0 74L20 0H0Z" fill="#0e1433"/>
+<circle cx="0" cy="0" r="11" fill="#ffcf4a"/>
+</g>
+</svg>

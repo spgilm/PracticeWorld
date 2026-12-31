@@ -1,0 +1,34 @@
+<!-- A finger taps a payslip with a coin. How to draw one: docs/STYLE_GUIDE.md#posters -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect x="0" y="0" width="400" height="300" fill="#57b36f"/>
+<circle cx="120" cy="90" r="150" fill="#7cc98e"/>
+<g transform="translate(172 138) rotate(-5)">
+<rect x="-104" y="-100" width="216" height="206" rx="24" fill="#2f8f5b"/>
+<rect x="-112" y="-110" width="216" height="206" rx="24" fill="#fff"/>
+<path d="M64 -110H80Q104 -110 104 -86V72Q104 96 80 96H0Q84 30 64 -110Z" fill="#e4eaf5"/>
+</g>
+<g transform="translate(158 118) rotate(-5)">
+<rect x="-68" y="-66" width="112" height="140" rx="8" fill="#ffcf4a"/>
+<rect x="-54" y="-48" width="78" height="8" rx="4" fill="#8a5a05"/>
+<rect x="-54" y="-28" width="78" height="8" rx="4" fill="#8a5a05"/>
+<rect x="-54" y="-8" width="46.8" height="8" rx="4" fill="#8a5a05"/>
+<rect x="-54" y="30" width="84" height="4" fill="#8a5a05"/>
+<rect x="-54" y="44" width="46" height="12" rx="5" fill="#8a5a05"/>
+<g transform="translate(40 34) scale(0.95)">
+<circle cx="4" cy="3" r="34" fill="#c98a14"/>
+<circle cx="0" cy="0" r="34" fill="#ffcf4a"/>
+<circle cx="0" cy="0" r="25.84" fill="#f4b52a"/>
+<g transform="translate(0 0)">
+<path d="M10 -11Q4 -17 -4 -15Q-13 -12 -9 -4Q-6 1 2 2Q11 4 9 11Q5 18 -4 16Q-10 15 -12 10M0 -22V22" fill="none" stroke="#8a5a05" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</g>
+</g>
+<path d="M234 182Q236 160 258 152M216 172Q222 138 256 130" fill="none" stroke="#1b2150" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(262 190)">
+<path d="M34 142L98 124L130 214L62 232Z" fill="#e5432f"/>
+<path d="M74 131L98 124L130 214L104 221Z" fill="#b92c1b"/>
+<path d="M-9 6Q-9 -9 4 -9Q14 -8 17 4L32 54Q42 46 54 53Q66 50 74 61Q88 62 91 76L101 116Q102 138 82 146L46 154Q24 148 10 124L-16 96Q-24 82 -11 76Q0 74 10 86L14 90Z" fill="#d69a68"/>
+<path d="M74 61Q88 62 91 76L101 116Q102 138 82 146L58 151Q84 128 78 96Z" fill="#b67a4c"/>
+<path d="M54 54L60 84M74 62L79 88" fill="none" stroke="#b67a4c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</svg>

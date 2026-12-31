@@ -362,8 +362,10 @@ body.big-buttons button,body.big-buttons select{min-height:60px;font-size:1.1em;
 /* Calm theme: softer colors and no movement. */
 html.theme-calm body{background:#f1f0ec}
 html.theme-calm body *{animation:none!important;transition:none!important;box-shadow:none!important}
-html.theme-calm #screen svg,html.theme-calm dialog svg{filter:saturate(.55) brightness(1.03)}
-html.theme-calm button.primary,html.theme-calm .vs-primary{background:#4f6f73;border-color:#4f6f73}
+html.theme-calm :is(#screen,dialog) svg:not(.picture-tile *),html.theme-calm :is(.picture-tile,.poster:not(.picture-tile *),.main-menu){filter:saturate(.55) brightness(1.03)}
+/* One quiet color for the bar at the top and the names of the pages, in every part of the app. */
+html.theme-calm body,html.theme-calm body[data-area]{--area:#b4c8cd;--area-deep:#2f4a52}
+html.theme-calm button.primary,html.theme-calm .vs-primary{background:var(--look-main);border-color:var(--look-main)}
 /* The dark theme's colors are in dark.css, made by scripts/dark-theme.js. This hides the page for a moment while it loads. */
 html.theme-wait body{visibility:hidden}
 

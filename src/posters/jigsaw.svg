@@ -1,0 +1,14 @@
+<!-- Two puzzle pieces that fit together. How to draw one: docs/STYLE_GUIDE.md#posters -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect x="0" y="0" width="400" height="300" fill="#ff9a52"/>
+<circle cx="200" cy="136" r="142" fill="#ffb879"/>
+<path d="M0 250Q200 214 400 250V300H0Z" fill="#e0762c"/>
+<g transform="translate(140 166) rotate(-6) scale(1.12)">
+<path d="M-52 -52H-14Q-22 -82 0 -84Q22 -82 14 -52H52V-14Q82 -22 84 0Q82 22 52 14V52H14Q22 24 0 22Q-22 24 -14 52H-52V14Q-24 22 -22 0Q-24 -22 -52 -14Z" fill="#1760a8"/>
+<path d="M52 -14Q82 -22 84 0Q82 22 52 14V52H14Q46 20 30 -52H52Z" fill="#0f4276"/>
+</g>
+<g transform="translate(280 132) rotate(14) scale(1.12)">
+<path d="M-52 -52H-14Q-22 -82 0 -84Q22 -82 14 -52H52V-14Q82 -22 84 0Q82 22 52 14V52H14Q22 24 0 22Q-22 24 -14 52H-52V14Q-24 22 -22 0Q-24 -22 -52 -14Z" fill="#ffcf4a"/>
+<path d="M52 -14Q82 -22 84 0Q82 22 52 14V52H14Q46 20 30 -52H52Z" fill="#e0a61f"/>
+</g>
+</svg>

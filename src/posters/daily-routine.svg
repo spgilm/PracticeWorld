@@ -1,0 +1,28 @@
+<!-- A toothbrush in a cup, with the sun in the window. How to draw one: docs/STYLE_GUIDE.md#posters -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect x="0" y="0" width="400" height="300" fill="#7fcbe6"/>
+<path d="M0 0H250L130 236H0Z" fill="#a6dcf0"/>
+<rect x="0" y="236" width="400" height="64" fill="#4aa3c7"/>
+<rect x="220" y="28" width="140" height="130" rx="12" fill="#fff"/>
+<rect x="232" y="40" width="116" height="106" rx="6" fill="#ffd9a0"/>
+<path d="M252 122A38 38 0 0 1 328 122Z" fill="#ffb52e"/>
+<rect x="232" y="118" width="116" height="28" fill="#57b36f"/>
+<rect x="286" y="40" width="8" height="106" fill="#fff"/>
+<g transform="translate(128 120) rotate(-14)">
+<rect x="-9" y="-100" width="18" height="190" rx="9" fill="#e5432f"/>
+<rect x="1" y="-100" width="8" height="190" rx="4" fill="#b92c1b"/>
+<rect x="-34" y="-108" width="40" height="48" rx="7" fill="#fff"/>
+<path d="M-28 -96h28M-28 -84h28M-28 -72h28" fill="none" stroke="#9fd3e6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-40 -112Q-52 -86 -36 -62L-28 -62V-108Z" fill="#6fd6cd"/>
+</g>
+<g transform="translate(186 112) rotate(12)">
+<rect x="-8" y="-70" width="16" height="150" rx="8" fill="#ffcf4a"/>
+<rect x="0" y="-70" width="8" height="150" rx="4" fill="#d6931a"/>
+<rect x="6" y="-78" width="30" height="42" rx="6" fill="#fff"/>
+<path d="M12 -68h20M12 -56h20M12 -46h20" fill="none" stroke="#9fd3e6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<path d="M94 160H226L214 276Q212 286 202 286H118Q108 286 106 276Z" fill="#1f7fa8"/>
+<path d="M180 160H226L214 276Q212 286 202 286H160Q190 230 180 160Z" fill="#125f82"/>
+<ellipse cx="160" cy="160" rx="66" ry="12" fill="#0c4a63"/>
+<path d="M102 204H220L217 226H105Z" fill="#fff"/>
+</svg>

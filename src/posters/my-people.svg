@@ -1,0 +1,35 @@
+<!-- Two friends side by side, with a heart. How to draw one: docs/STYLE_GUIDE.md#posters -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect x="0" y="0" width="400" height="300" fill="#ec5a44"/>
+<circle cx="200" cy="136" r="142" fill="#f47c67"/>
+<path d="M0 250Q200 214 400 250V300H0Z" fill="#c93d2a"/>
+<g transform="translate(118 158) scale(1.15)">
+<path d="M-46 70Q-60 -60 0 -62T46 70Q40 82 22 76H-22Q-40 82 -46 70Z" fill="#6f3818"/>
+<path d="M-80 130Q-80 64 -28 58H28Q80 64 80 130Z" fill="#1fa39a"/>
+<path d="M28 58Q80 64 80 130H44Q58 92 28 58Z" fill="#137a72"/>
+<path d="M-17 32H17V62Q0 78 -17 62Z" fill="#b67a4c"/>
+<path d="M-36 -8Q-36 -44 0 -44T36 -8V8Q34 44 0 46Q-34 44 -36 8Z" fill="#d69a68"/>
+<path d="M12 -43Q36 -36 36 -8V8Q34 44 0 46Q22 30 22 -2Q22 -28 12 -43Z" fill="#b67a4c"/>
+<path d="M-38 2Q-44 -54 0 -56T38 2Q26 -14 6 -36Q-16 -16 -38 2Z" fill="#6f3818"/>
+<circle cx="-13" cy="-2" r="4.6" fill="#1b2150"/>
+<circle cx="13" cy="-2" r="4.6" fill="#1b2150"/>
+<path d="M-15 15H15Q12 31 0 31T-15 15Z" fill="#fff"/>
+</g>
+<g transform="translate(284 158) scale(1.15)">
+<path d="M-80 130Q-80 64 -28 58H28Q80 64 80 130Z" fill="#1760a8"/>
+<path d="M28 58Q80 64 80 130H44Q58 92 28 58Z" fill="#0f4276"/>
+<path d="M-17 32H17V62Q0 78 -17 62Z" fill="#5c3422"/>
+<path d="M-36 -8Q-36 -44 0 -44T36 -8V8Q34 44 0 46Q-34 44 -36 8Z" fill="#7a4a30"/>
+<path d="M12 -43Q36 -36 36 -8V8Q34 44 0 46Q22 30 22 -2Q22 -28 12 -43Z" fill="#5c3422"/>
+<path d="M-36 4Q-32 18 -18 10Q0 4 18 10Q32 18 36 4V10Q34 48 0 50Q-34 48 -36 10Z" fill="#1b2150"/>
+<path d="M-13 19H13Q10 31 0 31T-13 19Z" fill="#fff"/>
+<path d="M-39 -2Q-46 -56 2 -58Q46 -54 39 -2L33 -12Q30 -30 10 -32Q-14 -22 -32 -30Q-34 -14 -39 -2Z" fill="#1b2150"/>
+<circle cx="-13" cy="-2" r="4.6" fill="#1b2150"/>
+<circle cx="13" cy="-2" r="4.6" fill="#1b2150"/>
+</g>
+<g transform="translate(200 62) scale(0.8)">
+<path d="M0 46L-46 0Q-60 -26 -40 -42Q-16 -54 0 -28Q16 -54 40 -42Q60 -26 46 0Z" fill="#fff"/>
+<path d="M0 46L46 0Q60 -26 40 -42Q34 -46 28 -46Q46 -20 26 6T0 46Z" fill="#ffd9cf"/>
+<path d="M-36 -18Q-34 -30 -22 -30" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/>
+</g>
+</svg>

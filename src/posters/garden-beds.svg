@@ -1,0 +1,41 @@
+<!-- Three plants in pots. How to draw one: docs/STYLE_GUIDE.md#posters -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect x="0" y="0" width="400" height="300" fill="#ff9a52"/>
+<path d="M0 0H250L130 236H0Z" fill="#ffb879"/>
+<rect x="0" y="236" width="400" height="64" fill="#e0762c"/>
+<rect x="20" y="240" width="360" height="16" rx="5" fill="#8a4b25"/>
+<g transform="translate(86 184)">
+<path d="M0 -10Q-52 -34 -44 -92Q-6 -76 0 -10Q6 -76 44 -92Q52 -34 0 -10Z" fill="#37a06a"/>
+<path d="M0 -10Q-14 -70 0 -118Q14 -70 0 -10Z" fill="#57b36f"/>
+<path d="M-38 0H38L28 60H-28Z" fill="#1760a8"/>
+<path d="M12 0H38L28 60H4Z" fill="#0f4276"/>
+<rect x="-44" y="-14" width="88" height="20" rx="5" fill="#1760a8"/>
+<rect x="12" y="-14" width="32" height="20" rx="5" fill="#0f4276"/>
+</g>
+<g transform="translate(204 184) scale(1.05)">
+<path d="M0 -8V-84" fill="none" stroke="#1d6b46" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="-20" cy="-34" rx="20" ry="10" fill="#37a06a"/>
+<ellipse cx="20" cy="-46" rx="20" ry="10" fill="#1f7a4c"/>
+<circle cx="0" cy="-128" r="16" fill="#e8678c"/>
+<circle cx="21" cy="-116" r="16" fill="#f291ac"/>
+<circle cx="21" cy="-92" r="16" fill="#e8678c"/>
+<circle cx="0" cy="-80" r="16" fill="#f291ac"/>
+<circle cx="-21" cy="-92" r="16" fill="#e8678c"/>
+<circle cx="-21" cy="-116" r="16" fill="#f291ac"/>
+<circle cx="0" cy="-104" r="15" fill="#ffcf4a"/>
+<path d="M-38 0H38L28 60H-28Z" fill="#fff"/>
+<path d="M12 0H38L28 60H4Z" fill="#d5dcec"/>
+<rect x="-44" y="-14" width="88" height="20" rx="5" fill="#fff"/>
+<rect x="12" y="-14" width="32" height="20" rx="5" fill="#d5dcec"/>
+</g>
+<g transform="translate(320 184)">
+<rect x="-24" y="-108" width="48" height="102" rx="24" fill="#2f8f5b"/>
+<rect x="2" y="-108" width="22" height="102" rx="20" fill="#1d6b46"/>
+<path d="M-24 -50H-42V-78M24 -38H42V-64" fill="none" stroke="#2f8f5b" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-10 -84v8M8 -70v8M-10 -48v8M8 -34v8" fill="none" stroke="#dff3e3" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-38 0H38L28 60H-28Z" fill="#ffcf4a"/>
+<path d="M12 0H38L28 60H4Z" fill="#e0a61f"/>
+<rect x="-44" y="-14" width="88" height="20" rx="5" fill="#ffcf4a"/>
+<rect x="12" y="-14" width="32" height="20" rx="5" fill="#e0a61f"/>
+</g>
+</svg>

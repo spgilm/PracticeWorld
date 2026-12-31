@@ -1,0 +1,30 @@
+<!-- A picture that friends like and talk about. How to draw one: docs/STYLE_GUIDE.md#posters -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect x="0" y="0" width="400" height="300" fill="#e8678c"/>
+<circle cx="200" cy="150" r="140" fill="#f291ac"/>
+<path d="M0 276Q200 250 400 276V300H0Z" fill="#c9476d"/>
+<g transform="translate(196 146) rotate(-3)">
+<rect x="-112" y="-118" width="224" height="236" rx="16" fill="#fff"/>
+<path d="M80 -118H96Q112 -118 112 -102V102Q112 118 96 118H20Q92 20 80 -118Z" fill="#e4eaf5"/>
+<circle cx="-84" cy="-92" r="14" fill="#7b3fa0"/>
+<rect x="-60" y="-98" width="80" height="12" rx="6" fill="#9fb0cf"/>
+<rect x="-96" y="-66" width="192" height="120" rx="8" fill="#7fcbe6"/>
+<circle cx="56" cy="-34" r="18" fill="#ffcf4a"/>
+<path d="M-96 22L-40 -30L4 18L38 -10L96 34V46Q96 54 88 54H-88Q-96 54 -96 46Z" fill="#2f8f5b"/>
+<g transform="translate(-72 86) scale(0.36)">
+<path d="M0 46L-46 0Q-60 -26 -40 -42Q-16 -54 0 -28Q16 -54 40 -42Q60 -26 46 0Z" fill="#e5432f"/>
+<path d="M0 46L46 0Q60 -26 40 -42Q34 -46 28 -46Q46 -20 26 6T0 46Z" fill="#b92c1b"/>
+<path d="M-36 -18Q-34 -30 -22 -30" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/>
+</g>
+<g transform="translate(-28 84) scale(0.3)">
+<rect x="-50" y="-36" width="100" height="72" rx="22" fill="#1760a8"/>
+<path d="M-28 32L-36 62L2 32Z" fill="#1760a8"/>
+</g>
+<rect x="12" y="78" width="72" height="11" rx="5" fill="#9fb0cf"/>
+</g>
+<g transform="translate(322 88) scale(0.82)">
+<path d="M0 46L-46 0Q-60 -26 -40 -42Q-16 -54 0 -28Q16 -54 40 -42Q60 -26 46 0Z" fill="#fff"/>
+<path d="M0 46L46 0Q60 -26 40 -42Q34 -46 28 -46Q46 -20 26 6T0 46Z" fill="#ffd9e2"/>
+<path d="M-36 -18Q-34 -30 -22 -30" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/>
+</g>
+</svg>

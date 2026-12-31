@@ -1,0 +1,25 @@
+<!-- Someone rings the bell beside a front door. How to draw one: docs/STYLE_GUIDE.md#posters -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect x="0" y="0" width="400" height="300" fill="#4a55b5"/>
+<path d="M0 0H250L130 236H0Z" fill="#6b76d0"/>
+<rect x="0" y="236" width="400" height="64" fill="#343d92"/>
+<rect x="84" y="16" width="164" height="262" rx="6" fill="#fff0d2"/>
+<rect x="96" y="28" width="140" height="250" rx="4" fill="#e5432f"/>
+<path d="M190 28H236V278H200Q222 160 190 28Z" fill="#b92c1b"/>
+<rect x="114" y="48" width="104" height="82" rx="5" fill="#c93426"/>
+<rect x="114" y="168" width="104" height="84" rx="5" fill="#c93426"/>
+<circle cx="166" cy="88" r="14" fill="#ffcf4a"/>
+<circle cx="166" cy="88" r="7" fill="#1b2150"/>
+<circle cx="118" cy="150" r="10" fill="#ffcf4a"/>
+<rect x="284" y="108" width="42" height="66" rx="8" fill="#dfe6f3"/>
+<circle cx="305" cy="142" r="13" fill="#ffcf4a"/>
+<circle cx="305" cy="142" r="6" fill="#fff"/>
+<g transform="translate(311 146) scale(0.72)">
+<path d="M34 142L98 124L130 214L62 232Z" fill="#1fa39a"/>
+<path d="M74 131L98 124L130 214L104 221Z" fill="#137a72"/>
+<path d="M-9 6Q-9 -9 4 -9Q14 -8 17 4L32 54Q42 46 54 53Q66 50 74 61Q88 62 91 76L101 116Q102 138 82 146L46 154Q24 148 10 124L-16 96Q-24 82 -11 76Q0 74 10 86L14 90Z" fill="#a86f47"/>
+<path d="M74 61Q88 62 91 76L101 116Q102 138 82 146L58 151Q84 128 78 96Z" fill="#875435"/>
+<path d="M54 54L60 84M74 62L79 88" fill="none" stroke="#875435" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<path d="M280 88q-12 -14 -6 -30M330 88q12 -14 6 -30" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

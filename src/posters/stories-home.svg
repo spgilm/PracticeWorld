@@ -1,0 +1,22 @@
+<!-- A house rises from an open book. How to draw one: docs/STYLE_GUIDE.md#posters -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect x="0" y="0" width="400" height="300" fill="#ff9a52"/>
+<circle cx="200" cy="136" r="142" fill="#ffb879"/>
+<path d="M0 250Q200 214 400 250V300H0Z" fill="#e0762c"/>
+<g transform="translate(200 112) scale(1.55)">
+<path d="M-46 -4H46V50H-46Z" fill="#fff"/>
+<path d="M18 -4H46V50H18Z" fill="#d5dcec"/>
+<rect x="26" y="-50" width="14" height="30" fill="#b92c1b"/>
+<path d="M0 -56L62 2H-62Z" fill="#e5432f"/>
+<path d="M0 -56L62 2H22Z" fill="#b92c1b"/>
+<rect x="-32" y="12" width="24" height="22" rx="3" fill="#ffcf4a"/>
+<rect x="4" y="12" width="24" height="38" rx="4" fill="#12786f"/>
+</g>
+<g transform="translate(200 238)">
+<path d="M-134 -34Q-66 -56 0 -28Q66 -56 134 -34V54Q66 34 0 60Q-66 34 -134 54Z" fill="#8f2c17"/>
+<path d="M-120 -46Q-60 -64 0 -36V46Q-60 20 -120 38Z" fill="#fff"/>
+<path d="M120 -46Q60 -64 0 -36V46Q60 20 120 38Z" fill="#dde5f2"/>
+<path d="M-100 -26Q-60 -36 -22 -20M-100 -4Q-60 -14 -22 2M-100 18Q-68 8 -44 14" fill="none" stroke="#9fb0cf" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M100 -26Q60 -36 22 -20M100 -4Q60 -14 22 2M100 18Q68 8 44 14" fill="none" stroke="#9fb0cf" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</svg>

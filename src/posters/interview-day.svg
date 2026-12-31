@@ -1,0 +1,15 @@
+<!-- A shirt and tie on a hanger. How to draw one: docs/STYLE_GUIDE.md#posters -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect x="0" y="0" width="400" height="300" fill="#4a55b5"/>
+<circle cx="200" cy="136" r="142" fill="#6b76d0"/>
+<path d="M0 250Q200 214 400 250V300H0Z" fill="#343d92"/>
+<path d="M200 48Q198 22 216 24T222 48L200 60L104 92M200 60L296 92" fill="none" stroke="#c98a4b" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M156 70L200 92L244 70L306 98L344 190L300 208L286 172V286H114V172L100 208L56 190L94 98Z" fill="#fff"/>
+<path d="M244 70L306 98L344 190L300 208L286 172V286H234Q268 170 244 70Z" fill="#d5dcec"/>
+<path d="M156 70L200 92L176 118L146 80ZM244 70L200 92L224 118L254 80Z" fill="#c3cde0"/>
+<g transform="translate(200 150) scale(1.35)">
+<path d="M-11 -44H11L6 -28L16 24L0 46L-16 24L-6 -28Z" fill="#e5432f"/>
+<path d="M0 -44H11L6 -28L16 24L0 46Z" fill="#b92c1b"/>
+</g>
+<rect x="232" y="150" width="36" height="8" rx="4" fill="#9fb0cf"/>
+</svg>

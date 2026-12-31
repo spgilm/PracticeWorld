@@ -1,0 +1,32 @@
+<!-- A campfire and a marshmallow at night. How to draw one: docs/STYLE_GUIDE.md#posters -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect x="0" y="0" width="400" height="300" fill="#1f3277"/>
+<circle cx="300" cy="86" r="110" fill="#2e459a"/>
+<path d="M0 212Q110 160 230 206T400 186V300H0Z" fill="#141f52"/>
+<path d="M0 236L46 120L92 236ZM56 236L96 144L136 236ZM300 236L346 112L392 236Z" fill="#12215c"/>
+<g transform="translate(312 74) scale(0.86)">
+<path d="M14 -40A42 42 0 1 0 40 18A34 34 0 1 1 14 -40Z" fill="#fff0b8"/>
+</g>
+<g transform="translate(60 50) scale(0.2)">
+<path d="M0 -44L13 -15L45 -12L21 9L28 40L0 23L-28 40L-21 9L-45 -12L-13 -15Z" fill="#fff0b8"/>
+</g>
+<g transform="translate(130 84) scale(0.2)">
+<path d="M0 -44L13 -15L45 -12L21 9L28 40L0 23L-28 40L-21 9L-45 -12L-13 -15Z" fill="#fff0b8"/>
+</g>
+<g transform="translate(196 40) scale(0.2)">
+<path d="M0 -44L13 -15L45 -12L21 9L28 40L0 23L-28 40L-21 9L-45 -12L-13 -15Z" fill="#fff0b8"/>
+</g>
+<g transform="translate(236 104) scale(0.2)">
+<path d="M0 -44L13 -15L45 -12L21 9L28 40L0 23L-28 40L-21 9L-45 -12L-13 -15Z" fill="#fff0b8"/>
+</g>
+<path d="M0 234H400V300H0Z" fill="#0e1a45"/>
+<path d="M150 264Q108 214 160 172Q164 194 178 190Q172 136 212 112Q210 152 234 166Q244 146 238 124Q296 180 252 264Z" fill="#f0523d"/>
+<path d="M168 264Q144 228 176 204Q184 220 196 212Q196 180 218 166Q222 200 236 210Q258 236 234 264Z" fill="#ffcf4a"/>
+<path d="M186 264Q178 244 198 228Q206 244 216 240Q228 254 218 264Z" fill="#fff6d6"/>
+<path d="M132 280L268 252M132 252L268 280" fill="none" stroke="#8a4b25" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M400 228L292 178" fill="none" stroke="#c98a4b" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(286 174) rotate(25)">
+<rect x="-20" y="-13" width="40" height="26" rx="8" fill="#fff"/>
+<rect x="4" y="-13" width="16" height="26" rx="8" fill="#f0d6a6"/>
+</g>
+</svg>

@@ -1,0 +1,32 @@
+<!-- Two speech bubbles, one with a coffee cup and one with a pizza. How to draw one: docs/STYLE_GUIDE.md#posters -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect x="0" y="0" width="400" height="300" fill="#2f86c9"/>
+<circle cx="200" cy="150" r="140" fill="#4a9ddb"/>
+<path d="M0 276Q200 250 400 276V300H0Z" fill="#1d5f99"/>
+<g transform="translate(140 104)">
+<rect x="-98" y="-70" width="196" height="140" rx="22" fill="#fff"/>
+<path d="M-76 66L-84 96L-46 66Z" fill="#fff"/>
+<g transform="translate(2 8)">
+<path d="M38 -8Q72 -12 66 18Q60 42 32 38V26Q50 28 52 12Q52 2 38 6Z" fill="#b92c1b"/>
+<path d="M-44 -20H44L36 38Q32 50 18 50H-18Q-32 50 -36 38Z" fill="#e5432f"/>
+<path d="M14 -20H44L36 38Q32 50 18 50H0Q20 20 14 -20Z" fill="#b92c1b"/>
+<ellipse cx="0" cy="-20" rx="44" ry="10" fill="#b92c1b"/>
+<ellipse cx="0" cy="-19" rx="36" ry="7" fill="#8a4b25"/>
+</g>
+<g transform="translate(0 -30) scale(0.7)">
+<path d="M-16 0q-10 -12 0 -24t0 -24M14 0q-10 -12 0 -24t0 -24" fill="none" stroke="#9fb0cf" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</g>
+<g transform="translate(262 196)">
+<rect x="-94" y="-64" width="188" height="128" rx="22" fill="#ffcf4a"/>
+<path d="M72 60L80 90L42 60Z" fill="#ffcf4a"/>
+<g transform="translate(0 4)">
+<path d="M-52 -30Q0 -58 52 -30L0 52Z" fill="#f28b45"/>
+<path d="M-42 -24Q0 -46 42 -24L0 42Z" fill="#fff0b8"/>
+<path d="M16 -34Q30 -31 42 -24L0 42Z" fill="#ffe08a"/>
+<circle cx="-14" cy="-14" r="9" fill="#e5432f"/>
+<circle cx="14" cy="-12" r="9" fill="#c93426"/>
+<circle cx="0" cy="12" r="9" fill="#e5432f"/>
+</g>
+</g>
+</svg>

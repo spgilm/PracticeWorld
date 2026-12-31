@@ -1,0 +1,31 @@
+<!-- A microphone with stars and music notes. How to draw one: docs/STYLE_GUIDE.md#posters -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect x="0" y="0" width="400" height="300" fill="#e8678c"/>
+<circle cx="200" cy="136" r="142" fill="#f291ac"/>
+<path d="M0 250Q200 214 400 250V300H0Z" fill="#c9476d"/>
+<g transform="translate(188 130) rotate(32) scale(1.62)">
+<path d="M-14 6H14L8 92H-8Z" fill="#1b2150"/>
+<circle cx="0" cy="-22" r="34" fill="#c3cde0"/>
+<path d="M0 -56A34 34 0 0 1 0 12Q24 -22 0 -56Z" fill="#8fa1b8"/>
+<path d="M-26 -34L18 -2M-30 -14L2 10M-12 -52L30 -20" fill="none" stroke="#1b2150" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="-24" y="4" width="48" height="14" rx="6" fill="#e5432f"/>
+</g>
+<g transform="translate(74 84) scale(0.72)">
+<path d="M0 -44L13 -15L45 -12L21 9L28 40L0 23L-28 40L-21 9L-45 -12L-13 -15Z" fill="#ffcf4a"/>
+</g>
+<g transform="translate(326 214) scale(0.62)">
+<path d="M0 -44L13 -15L45 -12L21 9L28 40L0 23L-28 40L-21 9L-45 -12L-13 -15Z" fill="#ffcf4a"/>
+</g>
+<g transform="translate(322 74)">
+<ellipse cx="-22" cy="34" rx="16" ry="12" fill="#fff"/>
+<ellipse cx="20" cy="26" rx="16" ry="12" fill="#fff"/>
+<rect x="-12" y="-24" width="8" height="58" rx="3" fill="#fff"/>
+<rect x="30" y="-32" width="8" height="58" rx="3" fill="#fff"/>
+<path d="M-12 -24L38 -34V-18L-12 -8Z" fill="#fff"/>
+</g>
+<g transform="translate(72 204) scale(0.86)">
+<ellipse cx="0" cy="28" rx="17" ry="13" fill="#fff"/>
+<rect x="9" y="-36" width="8" height="64" rx="3" fill="#fff"/>
+<path d="M17 -36Q44 -22 38 6Q32 -10 17 -14Z" fill="#fff"/>
+</g>
+</svg>

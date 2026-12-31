@@ -1,0 +1,45 @@
+<!-- Two friends play a board game. How to draw one: docs/STYLE_GUIDE.md#posters -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect x="0" y="0" width="400" height="300" fill="#e8678c"/>
+<circle cx="200" cy="150" r="140" fill="#f291ac"/>
+<path d="M0 276Q200 250 400 276V300H0Z" fill="#c9476d"/>
+<g transform="translate(104 116) scale(0.98)">
+<path d="M-80 130Q-80 64 -28 58H28Q80 64 80 130Z" fill="#1fa39a"/>
+<path d="M28 58Q80 64 80 130H44Q58 92 28 58Z" fill="#137a72"/>
+<path d="M-17 32H17V62Q0 78 -17 62Z" fill="#875435"/>
+<path d="M-36 -8Q-36 -44 0 -44T36 -8V8Q34 44 0 46Q-34 44 -36 8Z" fill="#a86f47"/>
+<path d="M12 -43Q36 -36 36 -8V8Q34 44 0 46Q22 30 22 -2Q22 -28 12 -43Z" fill="#875435"/>
+<path d="M-39 -2Q-46 -56 2 -58Q46 -54 39 -2L33 -12Q30 -30 10 -32Q-14 -22 -32 -30Q-34 -14 -39 -2Z" fill="#1b2150"/>
+<circle cx="-13" cy="-2" r="4.6" fill="#1b2150"/>
+<circle cx="13" cy="-2" r="4.6" fill="#1b2150"/>
+<path d="M-15 15H15Q12 31 0 31T-15 15Z" fill="#fff"/>
+</g>
+<g transform="translate(296 116) scale(0.98)">
+<circle cx="-42" cy="-34" r="24" fill="#6f3818"/>
+<circle cx="42" cy="-34" r="24" fill="#6f3818"/>
+<path d="M-80 130Q-80 64 -28 58H28Q80 64 80 130Z" fill="#ffcf4a"/>
+<path d="M28 58Q80 64 80 130H44Q58 92 28 58Z" fill="#e0a61f"/>
+<path d="M-17 32H17V62Q0 78 -17 62Z" fill="#b67a4c"/>
+<path d="M-36 -8Q-36 -44 0 -44T36 -8V8Q34 44 0 46Q-34 44 -36 8Z" fill="#d69a68"/>
+<path d="M12 -43Q36 -36 36 -8V8Q34 44 0 46Q22 30 22 -2Q22 -28 12 -43Z" fill="#b67a4c"/>
+<path d="M-38 -8Q-38 -52 0 -52T38 -8Q22 -34 0 -34T-38 -8Z" fill="#6f3818"/>
+<circle cx="-13" cy="-2" r="4.6" fill="#1b2150"/>
+<circle cx="13" cy="-2" r="4.6" fill="#1b2150"/>
+<path d="M-15 15H15Q12 31 0 31T-15 15Z" fill="#fff"/>
+</g>
+<path d="M92 212H308L352 286H48Z" fill="#fff"/>
+<path d="M308 212L352 286H48L50 292H354Z" fill="#d5dcec"/>
+<path d="M92 212h36L118.2 236.6h-40.8Z" fill="#7a1f3d"/>
+<path d="M164 212h36L200 236.6h-40.8Z" fill="#7a1f3d"/>
+<path d="M236 212h36L281.7 236.6h-40.8Z" fill="#7a1f3d"/>
+<path d="M118.2 236.6h40.8L154.2 261.2h-45.7Z" fill="#7a1f3d"/>
+<path d="M200 236.6h40.8L245.7 261.2h-45.7Z" fill="#7a1f3d"/>
+<path d="M281.7 236.6h40.8L337.2 261.2h-45.7Z" fill="#7a1f3d"/>
+<path d="M62.7 261.2h45.7L98.7 285.8h-50.6Z" fill="#7a1f3d"/>
+<path d="M154.2 261.2h45.7L200 285.8h-50.6Z" fill="#7a1f3d"/>
+<path d="M245.7 261.2h45.7L301.2 285.8h-50.6Z" fill="#7a1f3d"/>
+<ellipse cx="150" cy="246" rx="18" ry="9" fill="#b92c1b"/>
+<ellipse cx="150" cy="240" rx="18" ry="9" fill="#e5432f"/>
+<ellipse cx="256" cy="264" rx="20" ry="10" fill="#1b2150"/>
+<ellipse cx="256" cy="257" rx="20" ry="10" fill="#4a55b5"/>
+</svg>

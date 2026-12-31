@@ -1,0 +1,34 @@
+<!-- A car, and a phone that shows the same car. How to draw one: docs/STYLE_GUIDE.md#posters -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect x="0" y="0" width="400" height="300" fill="#ff9a52"/>
+<circle cx="96" cy="70" r="110" fill="#ffb879"/>
+<path d="M0 212Q110 160 230 206T400 186V300H0Z" fill="#e0762c"/>
+<rect x="0" y="232" width="400" height="68" fill="#33375e"/>
+<g transform="translate(142 190) scale(1.36)">
+<path d="M-62 -6L-40 -44Q-36 -50 -26 -50H26Q36 -50 42 -44L66 -8Q92 -4 92 16V34H-92V14Q-92 -4 -62 -6Z" fill="#1fa39a"/>
+<path d="M-92 18H92V34H-92Z" fill="#137a72"/>
+<path d="M-46 -8L-30 -38H-4V-8ZM6 -8V-38H26L46 -8Z" fill="#dff4fb"/>
+<circle cx="-50" cy="34" r="19" fill="#1b2150"/>
+<circle cx="-50" cy="34" r="8" fill="#c3cde0"/>
+<circle cx="50" cy="34" r="19" fill="#1b2150"/>
+<circle cx="50" cy="34" r="8" fill="#c3cde0"/>
+</g>
+<g transform="translate(318 118) rotate(7) scale(0.98)">
+<rect x="-58" y="-95" width="116" height="190" rx="18" fill="#1b2150"/>
+<path d="M40 -95H40Q58 -95 58 -77V77Q58 95 40 95H40Z" fill="#0e1433"/>
+<rect x="-49" y="-81" width="98" height="158" rx="8" fill="#fff"/>
+<g transform="translate(0 -22) scale(0.42)">
+<path d="M-62 -6L-40 -44Q-36 -50 -26 -50H26Q36 -50 42 -44L66 -8Q92 -4 92 16V34H-92V14Q-92 -4 -62 -6Z" fill="#1fa39a"/>
+<path d="M-92 18H92V34H-92Z" fill="#137a72"/>
+<path d="M-46 -8L-30 -38H-4V-8ZM6 -8V-38H26L46 -8Z" fill="#dff4fb"/>
+<circle cx="-50" cy="34" r="19" fill="#1b2150"/>
+<circle cx="-50" cy="34" r="8" fill="#c3cde0"/>
+<circle cx="50" cy="34" r="19" fill="#1b2150"/>
+<circle cx="50" cy="34" r="8" fill="#c3cde0"/>
+</g>
+<g transform="translate(0 46) scale(0.62)">
+<path d="M-26 2L-8 22L28 -22" fill="none" stroke="#1d6b46" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<rect x="-14" y="82" width="28" height="6" rx="3" fill="#6b76a8"/>
+</g>
+</svg>

@@ -1,0 +1,20 @@
+<!-- A camera, ready to take a picture. How to draw one: docs/STYLE_GUIDE.md#posters -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect x="0" y="0" width="400" height="300" fill="#ec5a44"/>
+<circle cx="200" cy="150" r="140" fill="#f47c67"/>
+<path d="M0 276Q200 250 400 276V300H0Z" fill="#c93d2a"/>
+<rect x="146" y="62" width="108" height="42" rx="12" fill="#0e1433"/>
+<rect x="52" y="92" width="296" height="166" rx="24" fill="#1b2150"/>
+<g transform="translate(200 175)">
+<path d="M96 -83H124Q148 -83 148 -59V59Q148 83 124 83H96Z" fill="#0e1433"/>
+</g>
+<rect x="52" y="128" width="296" height="18" fill="#ffcf4a"/>
+<rect x="74" y="76" width="48" height="22" rx="8" fill="#8fa1b8"/>
+<circle cx="200" cy="176" r="74" fill="#c3cde0"/>
+<circle cx="200" cy="176" r="60" fill="#0e1433"/>
+<circle cx="200" cy="176" r="44" fill="#1760a8"/>
+<circle cx="200" cy="176" r="24" fill="#0e1a45"/>
+<circle cx="184" cy="158" r="12" fill="#fff"/>
+<rect x="288" y="104" width="36" height="18" rx="6" fill="#fff0b8"/>
+<circle cx="92" cy="112" r="8" fill="#e5432f"/>
+</svg>

@@ -1,0 +1,20 @@
+<!-- A pitcher of lemonade and a lemon. How to draw one: docs/STYLE_GUIDE.md#posters -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect x="0" y="0" width="400" height="300" fill="#f4b52a"/>
+<circle cx="200" cy="150" r="140" fill="#ffdf85"/>
+<path d="M0 276Q200 250 400 276V300H0Z" fill="#d6931a"/>
+<path d="M252 118Q316 104 312 168T246 220V200Q290 196 290 164T252 140Z" fill="#d5dcec"/>
+<path d="M108 62H258L246 258Q244 272 230 272H136Q122 272 120 258Z" fill="#fff"/>
+<path d="M116 112H254L246 258Q244 268 230 268H136Q124 268 122 258Z" fill="#fff07a"/>
+<path d="M214 112H254L246 258Q244 268 230 268H186Q226 200 214 112Z" fill="#f0d94a"/>
+<path d="M112 62H140L114 104L92 54Z" fill="#fff"/>
+<rect x="140" y="128" width="40" height="36" rx="7" fill="#fff" opacity=".75"/>
+<rect x="184" y="168" width="36" height="34" rx="7" fill="#fff" opacity=".6"/>
+<g transform="translate(320 232)">
+<ellipse cx="0" cy="0" rx="50" ry="38" fill="#fff07a"/>
+<ellipse cx="0" cy="0" rx="40" ry="29" fill="#fffbe0"/>
+<path d="M0 -24V24M-32 0H32M-22 -16L22 16M22 -16L-22 16" fill="none" stroke="#f0d94a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="0" cy="0" rx="47" ry="35" fill="none" stroke="#e0b91f" stroke-width="7"/>
+</g>
+<path d="M196 20L176 120" fill="none" stroke="#e5432f" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

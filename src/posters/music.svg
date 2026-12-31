@@ -1,0 +1,19 @@
+<!-- Music notes on five lines. How to draw one: docs/STYLE_GUIDE.md#posters -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect x="0" y="0" width="400" height="300" fill="#8b4fc4"/>
+<circle cx="200" cy="136" r="142" fill="#a870da"/>
+<path d="M0 250Q200 214 400 250V300H0Z" fill="#6a35a3"/>
+<rect x="30" y="86" width="340" height="7" rx="3" fill="#fff"/>
+<rect x="30" y="118" width="340" height="7" rx="3" fill="#fff"/>
+<rect x="30" y="150" width="340" height="7" rx="3" fill="#fff"/>
+<rect x="30" y="182" width="340" height="7" rx="3" fill="#fff"/>
+<rect x="30" y="214" width="340" height="7" rx="3" fill="#fff"/>
+<ellipse cx="104" cy="214" rx="25" ry="19" fill="#ffcf4a"/>
+<rect x="118" y="116" width="11" height="98" rx="4" fill="#ffcf4a"/>
+<ellipse cx="186" cy="182" rx="25" ry="19" fill="#ff8a7a"/>
+<rect x="200" y="84" width="11" height="98" rx="4" fill="#ff8a7a"/>
+<path d="M118 116L211 84V110L118 142Z" fill="#ffcf4a"/>
+<ellipse cx="290" cy="150" rx="25" ry="19" fill="#6fd6cd"/>
+<rect x="304" y="50" width="11" height="100" rx="4" fill="#6fd6cd"/>
+<path d="M314 50Q350 66 344 108Q336 84 314 82Z" fill="#6fd6cd"/>
+</svg>

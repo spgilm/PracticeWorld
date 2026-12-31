@@ -1,0 +1,24 @@
+<!-- A phone rings, with a question mark. How to draw one: docs/STYLE_GUIDE.md#posters -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect x="0" y="0" width="400" height="300" fill="#4a55b5"/>
+<circle cx="200" cy="136" r="142" fill="#6b76d0"/>
+<path d="M0 250Q200 214 400 250V300H0Z" fill="#343d92"/>
+<g transform="translate(152 152) rotate(-6) scale(1.24)">
+<rect x="-58" y="-98" width="116" height="196" rx="18" fill="#1b2150"/>
+<path d="M40 -98H40Q58 -98 58 -80V80Q58 98 40 98H40Z" fill="#0e1433"/>
+<rect x="-49" y="-84" width="98" height="164" rx="8" fill="#fff"/>
+<g transform="translate(0 -22) scale(0.62)">
+<circle cx="0" cy="-14" r="24" fill="#5f72a6"/>
+<path d="M-44 50Q-40 14 0 14T44 50Z" fill="#5f72a6"/>
+</g>
+<circle cx="-24" cy="54" r="15" fill="#1d8a4e"/>
+<circle cx="24" cy="54" r="15" fill="#e5432f"/>
+<rect x="-14" y="85" width="28" height="6" rx="3" fill="#6b76a8"/>
+</g>
+<circle cx="292" cy="130" r="58" fill="#ffcf4a"/>
+<path d="M300 72A58 58 0 0 1 300 188Q340 130 300 72Z" fill="#e0a61f"/>
+<g transform="translate(292 132) scale(0.92)">
+<path d="M-20 -22Q-18 -46 2 -46Q26 -44 24 -20Q22 -6 4 0Q0 4 0 14" fill="none" stroke="#1b2150" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="0" cy="38" r="9.3" fill="#1b2150"/>
+</g>
+</svg>

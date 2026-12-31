@@ -1,0 +1,25 @@
+<!-- A ribbon with a star. How to draw one: docs/STYLE_GUIDE.md#posters -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect x="0" y="0" width="400" height="300" fill="#f4b52a"/>
+<circle cx="200" cy="136" r="142" fill="#ffcf5c"/>
+<path d="M0 250Q200 214 400 250V300H0Z" fill="#d6931a"/>
+<path d="M150 172L118 284L160 262L182 294L206 190ZM250 172L282 284L240 262L218 294L194 190Z" fill="#b92c1b"/>
+<path d="M250 172L282 284L240 262L218 294L194 190Z" fill="#8f1f12"/>
+<circle cx="200" cy="46" r="24" fill="#e5432f"/>
+<circle cx="239" cy="56" r="24" fill="#c93426"/>
+<circle cx="268" cy="85" r="24" fill="#e5432f"/>
+<circle cx="278" cy="124" r="24" fill="#c93426"/>
+<circle cx="268" cy="163" r="24" fill="#e5432f"/>
+<circle cx="239" cy="192" r="24" fill="#c93426"/>
+<circle cx="200" cy="202" r="24" fill="#e5432f"/>
+<circle cx="161" cy="192" r="24" fill="#c93426"/>
+<circle cx="132" cy="163" r="24" fill="#e5432f"/>
+<circle cx="122" cy="124" r="24" fill="#c93426"/>
+<circle cx="132" cy="85" r="24" fill="#e5432f"/>
+<circle cx="161" cy="56" r="24" fill="#c93426"/>
+<circle cx="200" cy="124" r="76" fill="#fff"/>
+<path d="M224 52A76 76 0 0 1 200 200Q262 124 224 52Z" fill="#dde5f2"/>
+<g transform="translate(200 126) scale(1.18)">
+<path d="M0 -44L13 -15L45 -12L21 9L28 40L0 23L-28 40L-21 9L-45 -12L-13 -15Z" fill="#f4b52a"/>
+</g>
+</svg>

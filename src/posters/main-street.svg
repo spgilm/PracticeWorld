@@ -1,0 +1,44 @@
+<!-- A café, a library and a clinic side by side. How to draw one: docs/STYLE_GUIDE.md#posters -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect x="0" y="0" width="400" height="300" fill="#7fcbe6"/>
+<circle cx="200" cy="150" r="140" fill="#a6dcf0"/>
+<path d="M0 276Q200 250 400 276V300H0Z" fill="#4aa3c7"/>
+<rect x="16" y="104" width="116" height="150" rx="5" fill="#e5432f"/>
+<rect x="100" y="104" width="32" height="150" rx="5" fill="#b92c1b"/>
+<rect x="268" y="104" width="116" height="150" rx="5" fill="#fff"/>
+<rect x="352" y="104" width="32" height="150" rx="5" fill="#d5dcec"/>
+<rect x="136" y="74" width="128" height="180" rx="5" fill="#ffcf4a"/>
+<rect x="230" y="74" width="34" height="180" rx="5" fill="#e0a61f"/>
+<path d="M126 78L200 30L274 78Z" fill="#8a4b25"/>
+<path d="M200 30L274 78H222Z" fill="#6f3818"/>
+<circle cx="74" cy="136" r="27" fill="#fff"/>
+<g transform="translate(72 140) scale(0.34)">
+<path d="M38 -8Q72 -12 66 18Q60 42 32 38V26Q50 28 52 12Q52 2 38 6Z" fill="#6f3818"/>
+<path d="M-44 -20H44L36 38Q32 50 18 50H-18Q-32 50 -36 38Z" fill="#8a4b25"/>
+<path d="M14 -20H44L36 38Q32 50 18 50H0Q20 20 14 -20Z" fill="#6f3818"/>
+<ellipse cx="0" cy="-20" rx="44" ry="10" fill="#6f3818"/>
+<ellipse cx="0" cy="-19" rx="36" ry="7" fill="#8a4b25"/>
+</g>
+<circle cx="200" cy="112" r="27" fill="#fff"/>
+<g transform="translate(200 114) scale(0.17)">
+<path d="M-134 -34Q-66 -56 0 -28Q66 -56 134 -34V54Q66 34 0 60Q-66 34 -134 54Z" fill="#1760a8"/>
+<path d="M-120 -46Q-60 -64 0 -36V46Q-60 20 -120 38Z" fill="#fff"/>
+<path d="M120 -46Q60 -64 0 -36V46Q60 20 120 38Z" fill="#dde5f2"/>
+<path d="M-100 -26Q-60 -36 -22 -20M-100 -4Q-60 -14 -22 2M-100 18Q-68 8 -44 14" fill="none" stroke="#9fb0cf" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M100 -26Q60 -36 22 -20M100 -4Q60 -14 22 2M100 18Q68 8 44 14" fill="none" stroke="#9fb0cf" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<circle cx="326" cy="136" r="27" fill="#e5432f"/>
+<g transform="translate(326 136) scale(0.44)">
+<path d="M-12 -36H12V-12H36V12H12V36H-12V12H-36V-12H-12Z" fill="#fff"/>
+</g>
+<rect x="34" y="184" width="40" height="70" rx="4" fill="#7fcbe6"/>
+<rect x="82" y="184" width="34" height="70" rx="4" fill="#1b2150"/>
+<rect x="152" y="150" width="26" height="40" rx="3" fill="#fff0d2"/>
+<rect x="186" y="150" width="26" height="40" rx="3" fill="#fff0d2"/>
+<rect x="220" y="150" width="26" height="40" rx="3" fill="#fff0d2"/>
+<rect x="182" y="204" width="36" height="50" rx="4" fill="#1760a8"/>
+<rect x="286" y="184" width="34" height="70" rx="4" fill="#1fa39a"/>
+<rect x="328" y="184" width="40" height="38" rx="4" fill="#7fcbe6"/>
+<rect x="0" y="254" width="400" height="46" fill="#33375e"/>
+<rect x="0" y="254" width="400" height="8" fill="#c3cde0"/>
+</svg>

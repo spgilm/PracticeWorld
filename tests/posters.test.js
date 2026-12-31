@@ -11,9 +11,16 @@ test("each poster has a file, and each file has a color for its bar",()=>{
   assert.deepEqual(fs.readdirSync(folder).sort(),names.map(n=>n+".svg").sort());
 });
 
-test("each poster is for an activity or a page that exists, and every page has one",()=>{
-  const known=new Set([...sheet.activities(),...topics.all.map(t=>"page-"+t.id),"page-practice","page-play","page-town","pick-for-me","academy","staff-practice","staff-lessons","supporter-corner"]);
+test("every activity and every page has a poster, and no poster is left over",()=>{
+  assert.deepEqual(sheet.missing(),[],"draw one: docs/STYLE_GUIDE.md#posters");
+  const known=new Set([...sheet.activities(),...topics.all.map(t=>"page-"+t.id),"page-practice","page-play","page-town","pick-for-me","talk-board","academy","staff-practice","staff-lessons","supporter-corner"]);
   assert.deepEqual(names.filter(n=>!known.has(n)),[]);
+  for(const [other,name] of Object.entries(posters.also)){
+    assert.ok(names.includes(name),other+" shows "+name);
+    assert.ok(!names.includes(other),other+" has a poster of its own, so it doesn't need another name");
+  }
+  // A name nobody knows has no poster, also when an object happens to have something with that name.
+  assert.equal(posters.find("constructor"),null);
   for(const topic of topics.all) if(topic.id!=="staff") assert.ok(posters.has("page-"+topic.id),topic.id);
 });
 

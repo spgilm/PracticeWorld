@@ -1,0 +1,18 @@
+<!-- A heart rises from an open book. How to draw one: docs/STYLE_GUIDE.md#posters -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect x="0" y="0" width="400" height="300" fill="#e8678c"/>
+<circle cx="200" cy="136" r="142" fill="#f291ac"/>
+<path d="M0 250Q200 214 400 250V300H0Z" fill="#c9476d"/>
+<g transform="translate(200 112) scale(1.45)">
+<path d="M0 46L-46 0Q-60 -26 -40 -42Q-16 -54 0 -28Q16 -54 40 -42Q60 -26 46 0Z" fill="#e5432f"/>
+<path d="M0 46L46 0Q60 -26 40 -42Q34 -46 28 -46Q46 -20 26 6T0 46Z" fill="#b92c1b"/>
+<path d="M-36 -18Q-34 -30 -22 -30" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/>
+</g>
+<g transform="translate(200 238)">
+<path d="M-134 -34Q-66 -56 0 -28Q66 -56 134 -34V54Q66 34 0 60Q-66 34 -134 54Z" fill="#4a1f7a"/>
+<path d="M-120 -46Q-60 -64 0 -36V46Q-60 20 -120 38Z" fill="#fff"/>
+<path d="M120 -46Q60 -64 0 -36V46Q60 20 120 38Z" fill="#dde5f2"/>
+<path d="M-100 -26Q-60 -36 -22 -20M-100 -4Q-60 -14 -22 2M-100 18Q-68 8 -44 14" fill="none" stroke="#9fb0cf" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M100 -26Q60 -36 22 -20M100 -4Q60 -14 22 2M100 18Q68 8 44 14" fill="none" stroke="#9fb0cf" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</svg>

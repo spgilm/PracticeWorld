@@ -1,0 +1,14 @@
+<!-- A basketball goes into a hoop. How to draw one: docs/STYLE_GUIDE.md#posters -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect x="0" y="0" width="400" height="300" fill="#ec5a44"/>
+<circle cx="200" cy="150" r="140" fill="#f47c67"/>
+<path d="M0 276Q200 250 400 276V300H0Z" fill="#c93d2a"/>
+<rect x="116" y="18" width="190" height="126" rx="10" fill="#fff"/>
+<path d="M270 18H296Q306 18 306 28V134Q306 144 296 144H240Q286 90 270 18Z" fill="#d5dcec"/>
+<rect x="176" y="62" width="70" height="54" fill="none" stroke="#e5432f" stroke-width="8"/>
+<path d="M160 142H262" fill="none" stroke="#ffcf4a" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M166 150L182 214M190 150L198 214M212 150V214M236 150L228 214M258 150L242 214M174 180H250M180 206H244" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="118" cy="216" r="58" fill="#f28b45"/>
+<path d="M130 159A58 58 0 0 1 118 274Q166 218 130 159Z" fill="#d06a26"/>
+<path d="M118 158V274M60 216H176M76 176Q112 214 78 256M160 176Q124 214 158 256" fill="none" stroke="#1b2150" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

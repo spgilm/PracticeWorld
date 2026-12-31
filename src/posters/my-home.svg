@@ -1,0 +1,27 @@
+<!-- A finger taps a picture of a house. How to draw one: docs/STYLE_GUIDE.md#posters -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect x="0" y="0" width="400" height="300" fill="#37b3a4"/>
+<circle cx="120" cy="90" r="150" fill="#5cc9bb"/>
+<g transform="translate(172 138) rotate(-5)">
+<rect x="-104" y="-100" width="216" height="206" rx="24" fill="#1c8578"/>
+<rect x="-112" y="-110" width="216" height="206" rx="24" fill="#fff"/>
+<path d="M64 -110H80Q104 -110 104 -86V72Q104 96 80 96H0Q84 30 64 -110Z" fill="#e4eaf5"/>
+</g>
+<g transform="translate(160 128) rotate(-5) scale(1.35)">
+<path d="M-46 -4H46V50H-46Z" fill="#fff0d2"/>
+<path d="M18 -4H46V50H18Z" fill="#e8cfa0"/>
+<rect x="26" y="-50" width="14" height="30" fill="#c93426"/>
+<path d="M0 -56L62 2H-62Z" fill="#f0523d"/>
+<path d="M0 -56L62 2H22Z" fill="#c93426"/>
+<rect x="-32" y="12" width="24" height="22" rx="3" fill="#ffcf4a"/>
+<rect x="4" y="12" width="24" height="38" rx="4" fill="#1760a8"/>
+</g>
+<path d="M234 182Q236 160 258 152M216 172Q222 138 256 130" fill="none" stroke="#1b2150" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(262 190)">
+<path d="M34 142L98 124L130 214L62 232Z" fill="#f4b52a"/>
+<path d="M74 131L98 124L130 214L104 221Z" fill="#d6931a"/>
+<path d="M-9 6Q-9 -9 4 -9Q14 -8 17 4L32 54Q42 46 54 53Q66 50 74 61Q88 62 91 76L101 116Q102 138 82 146L46 154Q24 148 10 124L-16 96Q-24 82 -11 76Q0 74 10 86L14 90Z" fill="#a86f47"/>
+<path d="M74 61Q88 62 91 76L101 116Q102 138 82 146L58 151Q84 128 78 96Z" fill="#875435"/>
+<path d="M54 54L60 84M74 62L79 88" fill="none" stroke="#875435" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</svg>

@@ -1216,7 +1216,7 @@ audio.interview-video{background:none;border:0}
 .kit-rows li>:first-child{flex:1 1 9rem}
 .kits .kit-rows button{margin:0;min-width:6rem}
 .kit-compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:14px;margin:12px 0}
-.kit-option{padding:14px 18px;border:2px solid transparent;border-bottom:4px solid var(--look-line);border-radius:var(--look-radius);background:var(--key-fill);color:var(--look-ink)}
+.kit-option{padding:14px 18px;border:2px solid var(--look-seam);border-radius:var(--look-radius);background:var(--look-surface);color:var(--look-ink)}
 .kit-option h4{margin:0 0 .3rem;font-size:1.15rem}
 .kit-option .shop-facts{grid-template-columns:1fr;gap:0}.kit-option dd{margin-bottom:8px}
 .kit-phone{width:min(100%,21rem);margin:0 auto 14px;padding:22px 20px;border:10px solid #1c2a3f;border-radius:34px;font-size:1.05rem;line-height:1.45}

@@ -103,7 +103,7 @@ const mainPages = (() => {
     const b = button("", open, "page-tile");
     b.textContent = label;
     b.dataset.tile = id;
-    return pictureTiles.dress(b, typeof scene === "string" && !pictureTiles.has(scene) ? ["street"] : scene, {
+    return pictureTiles.dress(b, scene, {
       icon: toolIcon(icon),
       poster: T.find(id) || id === "practice" || id === "play" ? "page-" + id : id,
       // Home has more on it than pictures, so its pictures are lower.

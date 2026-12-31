@@ -1,0 +1,35 @@
+<!-- An ear hears a bus and a cup. How to draw one: docs/STYLE_GUIDE.md#posters -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect x="0" y="0" width="400" height="300" fill="#37b3a4"/>
+<circle cx="200" cy="136" r="142" fill="#5cc9bb"/>
+<path d="M0 250Q200 214 400 250V300H0Z" fill="#1c8578"/>
+<g transform="translate(124 150) scale(1.35)">
+<path d="M-44 -10Q-46 -72 10 -72Q58 -68 56 -14Q54 16 32 32Q18 44 14 62Q4 86 -20 80Q-42 72 -40 48Z" fill="#a86f47"/>
+<path d="M10 -72Q58 -68 56 -14Q54 16 32 32Q18 44 14 62Q4 86 -20 80Q0 66 8 40Q40 16 40 -14Q40 -56 10 -72Z" fill="#875435"/>
+<path d="M-20 -10Q-20 -46 10 -46Q34 -42 30 -14Q26 4 6 14Q-6 24 -8 44M-12 0Q0 -12 10 0" fill="none" stroke="#5c3422" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(300 82) scale(0.62)">
+<rect x="-104" y="-52" width="208" height="96" rx="16" fill="#e5432f"/>
+<rect x="-104" y="14" width="208" height="30" rx="10" fill="#b92c1b"/>
+<rect x="-90" y="-38" width="36" height="36" rx="5" fill="#cdeef8"/>
+<rect x="-46" y="-38" width="36" height="36" rx="5" fill="#cdeef8"/>
+<rect x="-2" y="-38" width="36" height="36" rx="5" fill="#cdeef8"/>
+<rect x="46" y="-38" width="46" height="74" rx="5" fill="#cdeef8"/>
+<rect x="67" y="-38" width="4" height="74" fill="#b92c1b"/>
+<circle cx="-58" cy="46" r="20" fill="#1b2150"/>
+<circle cx="-58" cy="46" r="8" fill="#c3cde0"/>
+<circle cx="56" cy="46" r="20" fill="#1b2150"/>
+<circle cx="56" cy="46" r="8" fill="#c3cde0"/>
+</g>
+<g transform="translate(304 208) scale(0.86)">
+<path d="M38 -8Q72 -12 66 18Q60 42 32 38V26Q50 28 52 12Q52 2 38 6Z" fill="#e0a61f"/>
+<path d="M-44 -20H44L36 38Q32 50 18 50H-18Q-32 50 -36 38Z" fill="#ffcf4a"/>
+<path d="M14 -20H44L36 38Q32 50 18 50H0Q20 20 14 -20Z" fill="#e0a61f"/>
+<ellipse cx="0" cy="-20" rx="44" ry="10" fill="#e0a61f"/>
+<ellipse cx="0" cy="-19" rx="36" ry="7" fill="#8a4b25"/>
+</g>
+<g transform="translate(300 168) scale(0.62)">
+<path d="M-16 0q-10 -12 0 -24t0 -24M14 0q-10 -12 0 -24t0 -24" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<path d="M218 100Q206 114 218 128M222 184Q208 200 222 216" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

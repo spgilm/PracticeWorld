@@ -1,0 +1,19 @@
+<!-- A hard hat rises from an open book. How to draw one: docs/STYLE_GUIDE.md#posters -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect x="0" y="0" width="400" height="300" fill="#2f86c9"/>
+<circle cx="200" cy="136" r="142" fill="#4a9ddb"/>
+<path d="M0 250Q200 214 400 250V300H0Z" fill="#1d5f99"/>
+<g transform="translate(200 124) scale(1.5)">
+<path d="M-58 22Q-58 -46 0 -46T58 22Z" fill="#ffcf4a"/>
+<path d="M16 -44Q58 -36 58 22H20Q34 -10 16 -44Z" fill="#e0a61f"/>
+<rect x="-11" y="-56" width="22" height="60" rx="8" fill="#fff0b8"/>
+<rect x="-74" y="18" width="148" height="18" rx="9" fill="#e0a61f"/>
+</g>
+<g transform="translate(200 238)">
+<path d="M-134 -34Q-66 -56 0 -28Q66 -56 134 -34V54Q66 34 0 60Q-66 34 -134 54Z" fill="#e5432f"/>
+<path d="M-120 -46Q-60 -64 0 -36V46Q-60 20 -120 38Z" fill="#fff"/>
+<path d="M120 -46Q60 -64 0 -36V46Q60 20 120 38Z" fill="#dde5f2"/>
+<path d="M-100 -26Q-60 -36 -22 -20M-100 -4Q-60 -14 -22 2M-100 18Q-68 8 -44 14" fill="none" stroke="#9fb0cf" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M100 -26Q60 -36 22 -20M100 -4Q60 -14 22 2M100 18Q68 8 44 14" fill="none" stroke="#9fb0cf" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</svg>

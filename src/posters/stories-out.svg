@@ -1,0 +1,18 @@
+<!-- A map pin rises from an open book. How to draw one: docs/STYLE_GUIDE.md#posters -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect x="0" y="0" width="400" height="300" fill="#7fcbe6"/>
+<circle cx="200" cy="136" r="142" fill="#a6dcf0"/>
+<path d="M0 250Q200 214 400 250V300H0Z" fill="#4aa3c7"/>
+<g transform="translate(200 116) scale(1.5)">
+<path d="M0 58Q-42 4 -42 -22A42 42 0 0 1 42 -22Q42 4 0 58Z" fill="#e5432f"/>
+<path d="M0 58Q42 4 42 -22A42 42 0 0 0 14 -62Q34 -20 0 58Z" fill="#b92c1b"/>
+<circle cx="0" cy="-22" r="16" fill="#fff"/>
+</g>
+<g transform="translate(200 238)">
+<path d="M-134 -34Q-66 -56 0 -28Q66 -56 134 -34V54Q66 34 0 60Q-66 34 -134 54Z" fill="#1d5a34"/>
+<path d="M-120 -46Q-60 -64 0 -36V46Q-60 20 -120 38Z" fill="#fff"/>
+<path d="M120 -46Q60 -64 0 -36V46Q60 20 120 38Z" fill="#dde5f2"/>
+<path d="M-100 -26Q-60 -36 -22 -20M-100 -4Q-60 -14 -22 2M-100 18Q-68 8 -44 14" fill="none" stroke="#9fb0cf" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M100 -26Q60 -36 22 -20M100 -4Q60 -14 22 2M100 18Q68 8 44 14" fill="none" stroke="#9fb0cf" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</svg>

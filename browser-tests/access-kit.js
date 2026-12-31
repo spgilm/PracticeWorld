@@ -6,6 +6,8 @@
 /** Things that stick out past the edge of the open dialog or the page. Runs in the page. */
 const overflow=()=>{
   const dialog=[...document.querySelectorAll("dialog[open]")].pop(), root=dialog||document.documentElement;
+  // Safari's engine can keep the old width for a moment after a window gets a scroll bar. Laying it out once more settles that.
+  if(dialog){ dialog.style.display="none"; void dialog.offsetWidth; dialog.style.display=""; void dialog.offsetWidth; }
   if(root.scrollWidth<=root.clientWidth+1) return [];
   const edge=dialog?dialog.getBoundingClientRect().left+dialog.clientLeft+dialog.clientWidth:innerWidth, out=[];
   // A box that scrolls on its own, such as a wide table, may be wider inside.

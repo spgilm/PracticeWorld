@@ -1,0 +1,20 @@
+<!-- A painting on an easel, with a brush. How to draw one: docs/STYLE_GUIDE.md#posters -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect x="0" y="0" width="400" height="300" fill="#2f86c9"/>
+<circle cx="200" cy="150" r="140" fill="#4a9ddb"/>
+<path d="M0 276Q200 250 400 276V300H0Z" fill="#1d5f99"/>
+<path d="M136 30L78 292M264 30L322 292M200 20V60" fill="none" stroke="#8a4b25" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="84" y="46" width="232" height="176" rx="6" fill="#6f3818"/>
+<rect x="76" y="40" width="232" height="176" rx="6" fill="#fff"/>
+<rect x="88" y="52" width="208" height="152" fill="#ffd9a0"/>
+<circle cx="236" cy="100" r="28" fill="#f0523d"/>
+<path d="M88 152Q150 108 210 150T296 142V204H88Z" fill="#7b3fa0"/>
+<path d="M88 176Q160 146 296 178V204H88Z" fill="#1fa39a"/>
+<rect x="66" y="216" width="268" height="16" rx="5" fill="#8a4b25"/>
+<g transform="translate(272 160) rotate(-32) scale(1.05)">
+<rect x="-9" y="-14" width="18" height="110" rx="7" fill="#ffcf4a"/>
+<rect x="1" y="-14" width="8" height="110" rx="4" fill="#e0a61f"/>
+<rect x="-13" y="-36" width="26" height="26" rx="4" fill="#c3cde0"/>
+<path d="M-13 -34Q-18 -62 0 -82Q18 -62 13 -34Z" fill="#e5432f"/>
+</g>
+</svg>

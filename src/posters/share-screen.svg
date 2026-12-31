@@ -1,0 +1,22 @@
+<!-- An eye on a computer screen. How to draw one: docs/STYLE_GUIDE.md#posters -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect x="0" y="0" width="400" height="300" fill="#1f3277"/>
+<circle cx="200" cy="150" r="140" fill="#2e459a"/>
+<path d="M0 276Q200 250 400 276V300H0Z" fill="#141f52"/>
+<g transform="translate(200 128)">
+<rect x="-146" y="-94" width="292" height="188" rx="14" fill="#1b2150"/>
+<rect x="-136" y="-84" width="272" height="168" rx="6" fill="#4a9ddb"/>
+<g transform="translate(0 0) scale(1.15)">
+<path d="M-62 0Q0 -60 62 0Q0 60 -62 0Z" fill="#fff"/>
+<circle cx="0" cy="0" r="25" fill="#1fa39a"/>
+<circle cx="0" cy="0" r="12" fill="#1b2150"/>
+<circle cx="-7" cy="-8" r="5" fill="#fff"/>
+</g>
+</g>
+<rect x="174" y="222" width="52" height="30" fill="#8fa1b8"/>
+<rect x="132" y="248" width="136" height="16" rx="8" fill="#c3cde0"/>
+<circle cx="316" cy="58" r="24" fill="#e5432f"/>
+<g transform="translate(316 58) scale(0.4)">
+<path d="M-16 -16L16 16M16 -16L-16 16" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</svg>

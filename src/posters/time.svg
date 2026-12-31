@@ -1,0 +1,24 @@
+<!-- An alarm clock with two bells. How to draw one: docs/STYLE_GUIDE.md#posters -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect x="0" y="0" width="400" height="300" fill="#e8678c"/>
+<circle cx="200" cy="150" r="140" fill="#f291ac"/>
+<path d="M0 276Q200 250 400 276V300H0Z" fill="#c9476d"/>
+<path d="M144 246L126 276M256 246L274 276" fill="none" stroke="#1b2150" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M92 96Q78 48 122 36Q150 34 160 52Z" fill="#ffcf4a"/>
+<path d="M308 96Q322 48 278 36Q250 34 240 52Z" fill="#e0a61f"/>
+<rect x="192" y="28" width="16" height="34" rx="6" fill="#1b2150"/>
+<rect x="176" y="20" width="48" height="14" rx="7" fill="#1b2150"/>
+<g transform="translate(200 164) scale(1.75)">
+<circle cx="0" cy="0" r="60" fill="#e5432f"/>
+<circle cx="0" cy="0" r="49.199999999999996" fill="#fff"/>
+<path d="M0 -49.199999999999996A49.199999999999996 49.199999999999996 0 0 1 0 49.199999999999996Q30 0 0 -49.199999999999996Z" fill="#dde5f2"/>
+<circle cx="0" cy="-41" r="3.5999999999999996" fill="#1b2150"/>
+<circle cx="41" cy="0" r="3.5999999999999996" fill="#1b2150"/>
+<circle cx="0" cy="41" r="3.5999999999999996" fill="#1b2150"/>
+<circle cx="-41" cy="0" r="3.5999999999999996" fill="#1b2150"/>
+<path d="M0 0L37 0" fill="none" stroke="#e5432f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M0 0L-23 10" fill="none" stroke="#1b2150" stroke-width="8.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="0" cy="0" r="6" fill="#1b2150"/>
+</g>
+<path d="M56 60Q40 84 48 112M344 60Q360 84 352 112" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

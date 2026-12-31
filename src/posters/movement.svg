@@ -1,0 +1,32 @@
+<!-- Two people dance, one of them in a wheelchair. How to draw one: docs/STYLE_GUIDE.md#posters -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect x="0" y="0" width="400" height="300" fill="#37b3a4"/>
+<circle cx="200" cy="150" r="140" fill="#5cc9bb"/>
+<path d="M0 276Q200 250 400 276V300H0Z" fill="#1c8578"/>
+<circle cx="122" cy="66" r="27" fill="#7a4a30"/>
+<path d="M95 62Q94 34 122 36T149 60Q136 48 122 50T95 62Z" fill="#1b2150"/>
+<path d="M104 100H142Q152 100 158 92L190 50Q200 42 206 52L176 112Q166 128 150 132L152 180L180 258H152L126 196L104 258H76L96 178V138L56 156Q44 158 44 146L84 116Q94 102 104 100Z" fill="#ffcf4a"/>
+<path d="M152 180L180 258H152L126 196V180Z" fill="#e0a61f"/>
+<circle cx="196" cy="46" r="11" fill="#7a4a30"/>
+<circle cx="48" cy="152" r="11" fill="#7a4a30"/>
+<circle cx="114" cy="64" r="3.4" fill="#1b2150"/>
+<circle cx="130" cy="62" r="3.4" fill="#1b2150"/>
+<path d="M113 76q10 7 19 -2" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M76 258H104V270H66ZM152 258H180L190 270H152Z" fill="#1b2150"/>
+<circle cx="290" cy="104" r="27" fill="#d69a68"/>
+<path d="M262 100Q260 72 290 72T318 100Q318 126 326 132H254Q264 122 262 100Z" fill="#8a3b1e"/>
+<circle cx="290" cy="108" r="22" fill="#d69a68"/>
+<path d="M268 98Q274 82 292 82T312 98Q296 92 268 98Z" fill="#8a3b1e"/>
+<path d="M270 138H312Q320 138 322 148L330 200H262V170L236 126Q234 114 246 114L276 142Z" fill="#e5432f"/>
+<circle cx="242" cy="116" r="11" fill="#d69a68"/>
+<path d="M262 192H332L352 234H330L316 214H262Z" fill="#1b2150"/>
+<circle cx="284" cy="228" r="38" fill="none" stroke="#1b2150" stroke-width="10"/>
+<path d="M284 198V258M254 228H314" fill="none" stroke="#8fa1b8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="284" cy="228" r="7" fill="#ffcf4a"/>
+<circle cx="282" cy="106" r="3.2" fill="#1b2150"/>
+<circle cx="297" cy="106" r="3.2" fill="#1b2150"/>
+<path d="M281 116q8 7 16 0" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="346" cy="256" r="12" fill="#1b2150"/>
+<path d="M322 214L346 250" fill="none" stroke="#1b2150" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M200 96l10 -18M222 88l4 -20" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

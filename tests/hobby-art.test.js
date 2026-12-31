@@ -27,9 +27,6 @@ test("people stand inside the scene",()=>{
     assert.ok(x>=0&&x+240*size<=720,kind+" x"); assert.ok(y>=0&&y+660*size<=360,kind+" y");
   }
   assert.equal(hobby.spots("gallery"),null);
-  // Every hobby picture tile uses a scene that exists.
-  const tiles=require("node:fs").readFileSync(require("node:path").join(__dirname,"../src/ui-picture-tiles.js"),"utf8");
-  for(const kind of ["lake","golf","music","gallery","studio","alley","square"]) assert.ok(tiles.includes('["'+kind+'"'),kind);
 });
 test("a golfer who sits in a wheelchair gets a shorter club",()=>{
   assert.match(props.held("putter",true),/398/); assert.doesNotMatch(props.held("putter",true,true),/398|388/);

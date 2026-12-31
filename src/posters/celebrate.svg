@@ -1,0 +1,27 @@
+<!-- A birthday cake with candles. How to draw one: docs/STYLE_GUIDE.md#posters -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect x="0" y="0" width="400" height="300" fill="#8b4fc4"/>
+<circle cx="200" cy="150" r="140" fill="#a870da"/>
+<path d="M0 276Q200 250 400 276V300H0Z" fill="#6a35a3"/>
+<rect x="53" y="53" width="14" height="14" rx="2" fill="#ffcf4a"/>
+<rect x="89" y="113" width="14" height="14" rx="7" fill="#6fd6cd"/>
+<rect x="333" y="49" width="14" height="14" rx="2" fill="#ff8a7a"/>
+<rect x="311" y="119" width="14" height="14" rx="7" fill="#ffcf4a"/>
+<rect x="33" y="143" width="14" height="14" rx="2" fill="#ff8a7a"/>
+<rect x="357" y="157" width="14" height="14" rx="7" fill="#6fd6cd"/>
+<rect x="119" y="27" width="14" height="14" rx="2" fill="#fff"/>
+<rect x="271" y="23" width="14" height="14" rx="7" fill="#fff"/>
+<ellipse cx="200" cy="270" rx="142" ry="18" fill="#fff"/>
+<rect x="82" y="176" width="236" height="88" rx="12" fill="#f291ac"/>
+<rect x="254" y="176" width="64" height="88" rx="12" fill="#d96a8b"/>
+<path d="M82 186Q82 168 100 168H300Q318 168 318 186V204Q302 222 286 204Q270 188 254 204Q238 222 222 204Q206 188 190 204Q174 222 158 204Q142 188 126 204Q102 222 82 200Z" fill="#fff"/>
+<rect x="122" y="116" width="156" height="56" rx="10" fill="#ffcf4a"/>
+<rect x="230" y="116" width="48" height="56" rx="10" fill="#e0a61f"/>
+<rect x="122" y="112" width="156" height="16" rx="8" fill="#fff"/>
+<rect x="144" y="70" width="12" height="44" rx="4" fill="#e5432f"/>
+<path d="M150 34Q163 52 150 66Q137 52 150 34Z" fill="#ffe38a"/>
+<rect x="194" y="70" width="12" height="44" rx="4" fill="#1fa39a"/>
+<path d="M200 34Q213 52 200 66Q187 52 200 34Z" fill="#ffe38a"/>
+<rect x="244" y="70" width="12" height="44" rx="4" fill="#1760a8"/>
+<path d="M250 34Q263 52 250 66Q237 52 250 34Z" fill="#ffe38a"/>
+</svg>

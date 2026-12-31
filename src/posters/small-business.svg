@@ -1,0 +1,45 @@
+<!-- A market stall with a striped roof and fruit. How to draw one: docs/STYLE_GUIDE.md#posters -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect x="0" y="0" width="400" height="300" fill="#7fcbe6"/>
+<circle cx="96" cy="70" r="110" fill="#a6dcf0"/>
+<path d="M0 212Q110 160 230 206T400 186V300H0Z" fill="#4aa3c7"/>
+<rect x="62" y="92" width="14" height="180" fill="#8a4b25"/>
+<rect x="324" y="92" width="14" height="180" fill="#6f3818"/>
+<path d="M44 44H356L376 108H24Z" fill="#fff"/>
+<path d="M24 108L44 44H88.6L74.3 108Z" fill="#e5432f"/>
+<path d="M124.6 108L133.2 44H177.8L174.89999999999998 108Z" fill="#e5432f"/>
+<path d="M225.2 108L222.4 44H267L275.5 108Z" fill="#e5432f"/>
+<path d="M325.79999999999995 108L311.6 44H356.2L376.09999999999997 108Z" fill="#e5432f"/>
+<path d="M24 106h50.3v6a25.1 20 0 0 1 -50.3 0Z" fill="#c93426"/>
+<path d="M74.3 106h50.3v6a25.1 20 0 0 1 -50.3 0Z" fill="#e4eaf5"/>
+<path d="M124.6 106h50.3v6a25.1 20 0 0 1 -50.3 0Z" fill="#c93426"/>
+<path d="M174.89999999999998 106h50.3v6a25.1 20 0 0 1 -50.3 0Z" fill="#e4eaf5"/>
+<path d="M225.2 106h50.3v6a25.1 20 0 0 1 -50.3 0Z" fill="#c93426"/>
+<path d="M275.5 106h50.3v6a25.1 20 0 0 1 -50.3 0Z" fill="#e4eaf5"/>
+<path d="M325.79999999999995 106h50.3v6a25.1 20 0 0 1 -50.3 0Z" fill="#c93426"/>
+<rect x="40" y="204" width="320" height="74" rx="6" fill="#c98a4b"/>
+<rect x="250" y="204" width="110" height="74" rx="6" fill="#a86c33"/>
+<circle cx="74" cy="196" r="17" fill="#f0523d"/>
+<circle cx="104" cy="196" r="17" fill="#f0523d"/>
+<circle cx="134" cy="196" r="17" fill="#f0523d"/>
+<circle cx="164" cy="196" r="17" fill="#f0523d"/>
+<circle cx="88" cy="174" r="17" fill="#e5432f"/>
+<circle cx="118" cy="174" r="17" fill="#e5432f"/>
+<circle cx="148" cy="174" r="17" fill="#e5432f"/>
+<circle cx="222" cy="196" r="17" fill="#f28b45"/>
+<circle cx="254" cy="196" r="17" fill="#f28b45"/>
+<circle cx="286" cy="196" r="17" fill="#f28b45"/>
+<circle cx="318" cy="196" r="17" fill="#f28b45"/>
+<circle cx="238" cy="174" r="17" fill="#ffa95c"/>
+<circle cx="270" cy="174" r="17" fill="#ffa95c"/>
+<circle cx="302" cy="174" r="17" fill="#ffa95c"/>
+<rect x="144" y="222" width="112" height="36" rx="8" fill="#fff"/>
+<g transform="translate(200 240) scale(0.5)">
+<circle cx="4" cy="3" r="34" fill="#c98a14"/>
+<circle cx="0" cy="0" r="34" fill="#ffcf4a"/>
+<circle cx="0" cy="0" r="25.84" fill="#f4b52a"/>
+<g transform="translate(0 0)">
+<path d="M10 -11Q4 -17 -4 -15Q-13 -12 -9 -4Q-6 1 2 2Q11 4 9 11Q5 18 -4 16Q-10 15 -12 10M0 -22V22" fill="none" stroke="#8a5a05" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</g>
+</svg>

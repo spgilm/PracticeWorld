@@ -1,0 +1,24 @@
+<!-- A bed by the window, with the moon and stars. How to draw one: docs/STYLE_GUIDE.md#posters -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect x="0" y="0" width="400" height="300" fill="#343d92"/>
+<rect x="0" y="0" width="400" height="232" fill="#4a55b5"/>
+<rect x="178" y="24" width="176" height="134" rx="10" fill="#fff0d2"/>
+<rect x="190" y="36" width="152" height="110" rx="5" fill="#141f52"/>
+<g transform="translate(290 86) scale(0.86)">
+<path d="M14 -40A42 42 0 1 0 40 18A34 34 0 1 1 14 -40Z" fill="#fff0b8"/>
+</g>
+<g transform="translate(222 66) scale(0.28)">
+<path d="M0 -44L13 -15L45 -12L21 9L28 40L0 23L-28 40L-21 9L-45 -12L-13 -15Z" fill="#fff0b8"/>
+</g>
+<g transform="translate(238 112) scale(0.22)">
+<path d="M0 -44L13 -15L45 -12L21 9L28 40L0 23L-28 40L-21 9L-45 -12L-13 -15Z" fill="#fff0b8"/>
+</g>
+<rect x="262" y="36" width="7" height="110" fill="#fff0d2"/>
+<rect x="26" y="116" width="28" height="162" rx="10" fill="#6f3818"/>
+<rect x="40" y="214" width="332" height="62" rx="10" fill="#8a4b25"/>
+<path d="M50 214V176Q50 160 66 160H132Q150 160 150 178V214Z" fill="#fff"/>
+<path d="M112 160H132Q150 160 150 178V214H96Q124 200 112 160Z" fill="#d5dcec"/>
+<path d="M122 222Q126 178 180 178H344Q372 178 372 206V252H122Z" fill="#f0523d"/>
+<path d="M280 178H344Q372 178 372 206V252H252Q300 226 280 178Z" fill="#c93426"/>
+<path d="M122 222Q126 178 180 178H210Q168 190 164 252H122Z" fill="#ffcf4a"/>
+</svg>

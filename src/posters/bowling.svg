@@ -1,0 +1,31 @@
+<!-- A bowling ball and three pins. How to draw one: docs/STYLE_GUIDE.md#posters -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect x="0" y="0" width="400" height="300" fill="#ff9a52"/>
+<path d="M0 0H250L130 236H0Z" fill="#ffb879"/>
+<rect x="0" y="236" width="400" height="64" fill="#e0762c"/>
+<path d="M100 236H300L400 300H0Z" fill="#ffcf5c"/>
+<g transform="translate(236 130) scale(1.1)">
+<path d="M-13 -76Q0 -92 13 -76Q17 -58 9 -42Q26 -10 22 26Q18 56 10 66H-10Q-18 56 -22 26Q-26 -10 -9 -42Q-17 -58 -13 -76Z" fill="#fff"/>
+<path d="M4 -84Q14 -80 14 -66Q15 -54 9 -42Q26 -10 22 26Q18 56 10 66H0Q14 10 2 -42Q8 -60 4 -84Z" fill="#d5dcec"/>
+<rect x="-11" y="-52" width="22" height="7" rx="3" fill="#e5432f"/>
+<rect x="-10" y="-41" width="20" height="6" rx="3" fill="#e5432f"/>
+</g>
+<g transform="translate(296 130) scale(1.1)">
+<path d="M-13 -76Q0 -92 13 -76Q17 -58 9 -42Q26 -10 22 26Q18 56 10 66H-10Q-18 56 -22 26Q-26 -10 -9 -42Q-17 -58 -13 -76Z" fill="#fff"/>
+<path d="M4 -84Q14 -80 14 -66Q15 -54 9 -42Q26 -10 22 26Q18 56 10 66H0Q14 10 2 -42Q8 -60 4 -84Z" fill="#d5dcec"/>
+<rect x="-11" y="-52" width="22" height="7" rx="3" fill="#e5432f"/>
+<rect x="-10" y="-41" width="20" height="6" rx="3" fill="#e5432f"/>
+</g>
+<g transform="translate(266 146) scale(1.1)">
+<path d="M-13 -76Q0 -92 13 -76Q17 -58 9 -42Q26 -10 22 26Q18 56 10 66H-10Q-18 56 -22 26Q-26 -10 -9 -42Q-17 -58 -13 -76Z" fill="#fff"/>
+<path d="M4 -84Q14 -80 14 -66Q15 -54 9 -42Q26 -10 22 26Q18 56 10 66H0Q14 10 2 -42Q8 -60 4 -84Z" fill="#d5dcec"/>
+<rect x="-11" y="-52" width="22" height="7" rx="3" fill="#e5432f"/>
+<rect x="-10" y="-41" width="20" height="6" rx="3" fill="#e5432f"/>
+</g>
+<circle cx="126" cy="190" r="72" fill="#4a1f7a"/>
+<circle cx="120" cy="184" r="68" fill="#7b3fa0"/>
+<circle cx="98" cy="156" r="22" fill="#a870da"/>
+<circle cx="130" cy="160" r="9" fill="#1b2150"/>
+<circle cx="154" cy="170" r="9" fill="#1b2150"/>
+<circle cx="136" cy="186" r="9" fill="#1b2150"/>
+</svg>

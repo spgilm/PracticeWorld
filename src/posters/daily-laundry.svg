@@ -1,0 +1,19 @@
+<!-- A basket of folded clothes. How to draw one: docs/STYLE_GUIDE.md#posters -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect x="0" y="0" width="400" height="300" fill="#2f86c9"/>
+<circle cx="200" cy="150" r="140" fill="#4a9ddb"/>
+<path d="M0 276Q200 250 400 276V300H0Z" fill="#1d5f99"/>
+<g transform="translate(200 150)">
+<rect x="-92" y="-96" width="184" height="34" rx="12" fill="#ffcf4a"/>
+<rect x="20" y="-96" width="72" height="34" rx="12" fill="#e0a61f"/>
+<rect x="-98" y="-66" width="196" height="34" rx="12" fill="#f0523d"/>
+<rect x="24" y="-66" width="74" height="34" rx="12" fill="#c93426"/>
+<rect x="-94" y="-36" width="188" height="34" rx="12" fill="#fff"/>
+<rect x="24" y="-36" width="70" height="34" rx="12" fill="#d5dcec"/>
+<path d="M-62 -80H-20M-68 -50H-26M-64 -20H-22" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<path d="M70 146H330L306 270Q304 280 294 280H106Q96 280 94 270Z" fill="#e8cfa0"/>
+<path d="M262 146H330L306 270Q304 280 294 280H232Q270 214 262 146Z" fill="#cda976"/>
+<rect x="60" y="136" width="280" height="26" rx="13" fill="#fff0d2"/>
+<path d="M104 184l8 74M146 184l5 74M188 184v74M230 184l-4 74M272 184l-8 74" fill="none" stroke="#a87f4a" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

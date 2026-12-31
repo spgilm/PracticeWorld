@@ -1,0 +1,27 @@
+<!-- A finger taps one of two doors. How to draw one: docs/STYLE_GUIDE.md#posters -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect x="0" y="0" width="400" height="300" fill="#2f86c9"/>
+<circle cx="120" cy="90" r="150" fill="#4a9ddb"/>
+<g transform="translate(172 138) rotate(-5)">
+<rect x="-104" y="-100" width="216" height="206" rx="24" fill="#1d5f99"/>
+<rect x="-112" y="-110" width="216" height="206" rx="24" fill="#fff"/>
+<path d="M64 -110H80Q104 -110 104 -86V72Q104 96 80 96H0Q84 30 64 -110Z" fill="#e4eaf5"/>
+</g>
+<g transform="translate(158 118) rotate(-5)">
+<rect x="-78" y="-60" width="62" height="118" rx="6" fill="#e5432f"/>
+<rect x="-34" y="-60" width="18" height="118" rx="6" fill="#b92c1b"/>
+<circle cx="-26" cy="2" r="5" fill="#ffcf4a"/>
+<rect x="4" y="-60" width="62" height="118" rx="6" fill="#ffcf4a"/>
+<rect x="48" y="-60" width="18" height="118" rx="6" fill="#e0a61f"/>
+<circle cx="56" cy="2" r="5" fill="#1b2150"/>
+<rect x="-88" y="58" width="164" height="8" rx="4" fill="#5f72a6"/>
+</g>
+<path d="M234 182Q236 160 258 152M216 172Q222 138 256 130" fill="none" stroke="#1b2150" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(262 190)">
+<path d="M34 142L98 124L130 214L62 232Z" fill="#1fa39a"/>
+<path d="M74 131L98 124L130 214L104 221Z" fill="#137a72"/>
+<path d="M-9 6Q-9 -9 4 -9Q14 -8 17 4L32 54Q42 46 54 53Q66 50 74 61Q88 62 91 76L101 116Q102 138 82 146L46 154Q24 148 10 124L-16 96Q-24 82 -11 76Q0 74 10 86L14 90Z" fill="#a86f47"/>
+<path d="M74 61Q88 62 91 76L101 116Q102 138 82 146L58 151Q84 128 78 96Z" fill="#875435"/>
+<path d="M54 54L60 84M74 62L79 88" fill="none" stroke="#875435" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</svg>

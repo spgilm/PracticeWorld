@@ -1,0 +1,25 @@
+<!-- A phone rings, and a warning sign shows. How to draw one: docs/STYLE_GUIDE.md#posters -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect x="0" y="0" width="400" height="300" fill="#1f3277"/>
+<circle cx="200" cy="136" r="142" fill="#2e459a"/>
+<path d="M0 250Q200 214 400 250V300H0Z" fill="#141f52"/>
+<g transform="translate(158 152) rotate(-8) scale(1.24)">
+<rect x="-58" y="-98" width="116" height="196" rx="18" fill="#1b2150"/>
+<path d="M40 -98H40Q58 -98 58 -80V80Q58 98 40 98H40Z" fill="#0e1433"/>
+<rect x="-49" y="-84" width="98" height="164" rx="8" fill="#fff"/>
+<g transform="translate(0 -20) scale(0.62)">
+<circle cx="0" cy="-14" r="24" fill="#1b2150"/>
+<path d="M-44 50Q-40 14 0 14T44 50Z" fill="#1b2150"/>
+</g>
+<circle cx="-24" cy="54" r="15" fill="#1d8a4e"/>
+<circle cx="24" cy="54" r="15" fill="#e5432f"/>
+<rect x="-14" y="85" width="28" height="6" rx="3" fill="#6b76a8"/>
+</g>
+<g transform="translate(296 120) scale(1.12)">
+<path d="M0 -56L62 50H-62Z" fill="#ffcf4a"/>
+<path d="M0 -56L62 50H18Z" fill="#e0a61f"/>
+<rect x="-7" y="-22" width="14" height="40" rx="7" fill="#1b2150"/>
+<circle cx="0" cy="34" r="8" fill="#1b2150"/>
+</g>
+<path d="M62 78Q44 110 52 142M258 214Q274 236 268 262" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

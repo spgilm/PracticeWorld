@@ -1,0 +1,21 @@
+<!-- A box to pack, with things to put in. How to draw one: docs/STYLE_GUIDE.md#posters -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect x="0" y="0" width="400" height="300" fill="#ff9a52"/>
+<circle cx="200" cy="150" r="140" fill="#ffb879"/>
+<path d="M0 276Q200 250 400 276V300H0Z" fill="#e0762c"/>
+<rect x="150" y="40" width="50" height="110" rx="10" fill="#1fa39a"/>
+<rect x="182" y="40" width="18" height="110" rx="9" fill="#137a72"/>
+<rect x="162" y="26" width="26" height="20" rx="5" fill="#fff"/>
+<rect x="150" y="82" width="50" height="30" fill="#fff"/>
+<g transform="translate(248 92)">
+<circle cx="0" cy="0" r="38" fill="#ffcf4a"/>
+<path d="M0 -38A38 38 0 0 1 0 38Q34 0 0 -38Z" fill="#e0a61f"/>
+</g>
+<rect x="196" y="66" width="18" height="84" rx="4" fill="#7b3fa0"/>
+<path d="M84 146H316V268Q316 276 308 276H92Q84 276 84 268Z" fill="#c98a4b"/>
+<path d="M236 146H316V268Q316 276 308 276H216Q256 214 236 146Z" fill="#a86c33"/>
+<path d="M84 146L42 186L128 198L152 146Z" fill="#e0a45c"/>
+<path d="M316 146L358 186L272 198L248 146Z" fill="#c98a4b"/>
+<rect x="178" y="196" width="44" height="80" fill="#f0d6a6"/>
+<path d="M118 256v-28m-10 10l10 -10l10 10M284 256v-28m-10 10l10 -10l10 10" fill="none" stroke="#6f3818" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
