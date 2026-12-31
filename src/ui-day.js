@@ -463,6 +463,8 @@ const dayWorkspace = (() => {
     dots.setAttribute("aria-hidden", "true");
     row.steps.forEach((_, i) => dots.append(el("span", undefined, i < at.index ? "is-past" : i === at.index ? "is-current" : "")));
     const stage = el("div", undefined, "vs-step-card");
+    // Each step has a color of its own behind its picture, so a new step looks new.
+    stage.style.setProperty("--tint", "var(--tint-" + ["sky", "gold", "coral", "teal", "lilac", "green"][real % 6] + ")");
     stage.append(stepPicture(step, "vs-pic-xxl"), el("p", words, "vs-step-label"));
     // A real photo of the place on a routine's first step, when that setting is on (item 85). `plain` hides all photos (718).
     if (real === 0 && !stepping.plain && globalThis.photoPack) stage.append(photoPack.figure(row.id));

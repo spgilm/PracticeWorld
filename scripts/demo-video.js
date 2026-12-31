@@ -48,8 +48,11 @@ iframe{display:block;border:0;width:${WIDTH}px;height:${HEIGHT - BAND}px;backgro
   /** The app, which runs in a frame above the band of words. */
   const app = () => page.frames().find(f => f !== page.mainFrame());
   await app().locator("#home").waitFor({ state: "attached" });
-  /** Hides the note that this is a demo. The band says it. */
-  const style = () => app().addStyleTag({ content: ".demo-banner{display:none!important}" });
+  /** Hides the note that this is a demo, which the band says, and the line around what has the keyboard. Switch scanning keeps its own. */
+  const style = () =>
+    app().addStyleTag({
+      content: ".demo-banner{display:none!important}:focus-visible:not([class*=scan]){outline-color:transparent!important}"
+    });
   await style();
 
   /** Puts the words of this scene in the band. */
@@ -132,7 +135,9 @@ iframe{display:block;border:0;width:${WIDTH}px;height:${HEIGHT - BAND}px;backgro
       await run(() => openSkillsPractice("skill-first-day"));
       await wait(1500);
       const pick = app().locator("dialog[open] .lesson-answer, dialog[open] .choices button, dialog[open] .story-choice").first();
-      if (await pick.count()) await press(pick, 1800);
+      if (await pick.count()) await press(pick, 900);
+      // Back to the picture at the top, after the answer at the bottom.
+      await scroll(0, 900);
     },
     /** Main street. */
     town: async () => {

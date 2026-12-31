@@ -220,6 +220,19 @@ body:not(.high-contrast-play) .vs-card .vs-pic-lg{
 }
 .vs-card .vs-pic-lg.has-symbol img{width:3.1rem;height:3.1rem;margin:auto}
 
+/* One step at a time: the picture fills the top of the card, on a large white circle. */
+body:not(.high-contrast-play) .vs-step-card>.vs-pic-xxl.has-symbol{
+ --round:clamp(4.8rem,20vw,7rem);
+ justify-self:stretch;
+ display:grid;
+ place-items:center;
+ width:auto;
+ height:calc(2*var(--round) + 1.6rem);
+ border-radius:14px;
+ background:radial-gradient(circle var(--round) at 50% 50%,#fff 98.5%,transparent) var(--tint,var(--tint-sky));
+}
+body:not(.high-contrast-play) .vs-step-card>.vs-pic-xxl.has-symbol>img{width:calc(1.35*var(--round));height:calc(1.35*var(--round))}
+
 /* ---- Things that are drawn with styles: a jar of coins, the town's signs, the body to point at, and paper to paint on ---- */
 .jar{border-color:#8fb4e6;border-top-color:#e5432f;background:#eaf4ff}
 .jar-fill{background:radial-gradient(circle,#ffcf4a 0 7px,#c98a00 7.5px 9px,#ffb829 9.5px) 0 100%/20px 20px}
