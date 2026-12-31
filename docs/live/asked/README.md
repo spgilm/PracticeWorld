@@ -1,108 +1,177 @@
 # The pictures you asked for
 
-Look ran on 0394a70. Each picture says where it came from. The list is [ask.json](../ask.json). A new list replaces these.
+Look ran on f0895ab. Each picture says where it came from. The list is [ask.json](../ask.json). A new list replaces these.
 
-## my-board
+## busy-together
 
-![Help me decide](my-board.jpg)
+![Follow a day at work](busy-together.jpg)
 
-- Live build matches c736174a2c3a6c42b06af377358dce63011e4dfa.
-- Picture from the live site at [c736174](https://github.com/spgilm/PracticeWorld/commit/c736174a2c3a6c42b06af377358dce63011e4dfa).
-- 820 by 1600, high contrast. Requested `in:openDecide:job`, then `.sort-item`, `.sort-bin:first-child button`, `Two buses to get there`, `.sort-bin:nth-child(4) button`, `[data-value=job2] >> xpath=ancestor::details/summary`, `[data-value=job2]`, `Invite a second view`, `.sort-item`, `.sort-bin:nth-child(2) button`, `Close this view`, `Move Two buses to get there`, `.sort-bin:nth-child(2) button`.
-- Replay in ask.json with `{"expected":"c736174a2c3a6c42b06af377358dce63011e4dfa","picture":"my-board","open":"in:openDecide:job","press":[".sort-item",".sort-bin:first-child button","Two buses to get there",".sort-bin:nth-child(4) button","[data-value=job2] >> xpath=ancestor::details/summary","[data-value=job2]","Invite a second view",".sort-item",".sort-bin:nth-child(2) button","Close this view","Move Two buses to get there",".sort-bin:nth-child(2) button"],"waitFor":"This matters most to me.","width":820,"height":1600,"larger":false,"contrast":true,"dark":false,"live":true,"listen":false,"arms":"","mobility":""}`.
-- Completed actions: `.sort-item` → `.sort-bin:first-child button` → `Two buses to get there` → `.sort-bin:nth-child(4) button` → `[data-value=job2] >> xpath=ancestor::details/summary` → `[data-value=job2]` → `Invite a second view` → `.sort-item` → `.sort-bin:nth-child(2) button` → `Close this view` → `Move Two buses to get there` → `.sort-bin:nth-child(2) button`.
-- Expected after the last press: “This matters most to me.”.
-- Focus is on: ⏰I start at 6 in the morning
-- The app asked the voice for nothing.
-- Nothing spills out or looks tight.
-
-## supporter
-
-![Help me decide](supporter.jpg)
-
-- Live build matches c736174a2c3a6c42b06af377358dce63011e4dfa.
-- Picture from the live site at [c736174](https://github.com/spgilm/PracticeWorld/commit/c736174a2c3a6c42b06af377358dce63011e4dfa).
-- 320 by 1600. Requested `in:openDecide:job`, then `.sort-item`, `.sort-bin:first-child button`, `Two buses to get there`, `.sort-bin:nth-child(4) button`, `Invite a second view`.
-- Replay in ask.json with `{"expected":"c736174a2c3a6c42b06af377358dce63011e4dfa","picture":"supporter","open":"in:openDecide:job","press":[".sort-item",".sort-bin:first-child button","Two buses to get there",".sort-bin:nth-child(4) button","Invite a second view"],"waitFor":"Use the example cards.","width":320,"height":1600,"larger":false,"contrast":false,"dark":false,"live":true,"listen":false,"arms":"","mobility":""}`.
-- Completed actions: `.sort-item` → `.sort-bin:first-child button` → `Two buses to get there` → `.sort-bin:nth-child(4) button` → `Invite a second view`.
-- Expected after the last press: “Use the example cards.”.
-- Focus is on: A supporter’s view
-- The app asked the voice for nothing.
-- Nothing spills out or looks tight.
-
-## reason-out
-
-![Write a letter](reason-out.jpg)
-
-- Live build matches c736174a2c3a6c42b06af377358dce63011e4dfa.
-- Picture from the live site at [c736174](https://github.com/spgilm/PracticeWorld/commit/c736174a2c3a6c42b06af377358dce63011e4dfa).
-- 820 by 1540, Listen on. Requested `in:openLetterBuilder:landlord`, then `The heat does not work.`, `Please fix it this week.`, `Please tell me what day you will come.`, `Leave my reason out`, `Read aloud`.
-- Replay in ask.json with `{"expected":"c736174a2c3a6c42b06af377358dce63011e4dfa","picture":"reason-out","open":"in:openLetterBuilder:landlord","press":["The heat does not work.","Please fix it this week.","Please tell me what day you will come.","Leave my reason out","Read aloud"],"waitFor":"Put my reason back","width":820,"height":1540,"larger":false,"contrast":false,"dark":false,"live":true,"listen":true,"arms":"","mobility":""}`.
-- Completed actions: `The heat does not work.` → `Please fix it this week.` → `Please tell me what day you will come.` → `Leave my reason out` → `Read aloud`.
-- Expected after the last press: “Put my reason back”.
+- Live build matches fd809d17f9ff2e4357026ea871d3cf7b69014b17.
+- Picture from the live site at [fd809d1](https://github.com/spgilm/PracticeWorld/commit/fd809d17f9ff2e4357026ea871d3cf7b69014b17).
+- 820 by 1250, high contrast, Listen on. Requested `deep:shadow-step`, then `Back to the hard part`, `Back`, `Compare busy times`, `Sam · Dishwasher`, `Read aloud`.
+- Replay in ask.json with `{"expected":"fd809d17f9ff2e4357026ea871d3cf7b69014b17","picture":"busy-together","open":"deep:shadow-step","press":["Back to the hard part","Back","Compare busy times","Sam · Dishwasher","Read aloud"],"waitFor":"Two busy moments","width":820,"height":1250,"larger":false,"contrast":true,"dark":false,"live":true,"listen":true,"arms":"","mobility":""}`.
+- Completed actions: `Back to the hard part` → `Back` → `Compare busy times` → `Sam · Dishwasher` → `Read aloud`.
+- Expected after the last press: “Two busy moments”.
 - Focus is on: Read aloud
-- The app asked the voice to read: “Listening is on. Home. You can choose: Practice. Play. Go to town. Pick something for me. See more. Move to a button to hear its name. Press Stop, at the top, when you want quiet.” · “You can take a break whenever you want.” · “The heat does not work.” · “Please fix it this week.” · “Please tell me what day you will come.” · “Leave my reason out” · “Put my reason back” · “Read aloud” · “Hello, Please fix it this week. Please tell me what day you will come.”
-- **Looks tight: tower of 4 lines: 📅Please tell me what day you will come. [166x147]**
-- **Looks tight: tower of 4 lines: ✉️Please write back so I know you got this. [166x147]**
+- The app asked the voice to read: “Listening is on. Home. You can choose: Practice. Play. Go to town. Pick something for me. See more. Move to a button to hear its name. Press Stop, at the top, when you want quiet.” · “You can take a break whenever you want.” · “Back to the hard part” · “Back” · “Compare busy times” · “Sam · Dishwasher” · “Read aloud” · “Casey. Shoppers come. Every few minutes, someone asks, “Where is the rice?” Sam. Lunch! Plates come in fast. There’s no time to talk.”
+- Nothing spills out or looks tight.
 
-## farther
+## my-condition
 
-![Join a group](farther.jpg)
+![Career explorer](my-condition.jpg)
 
-- Live build matches c736174a2c3a6c42b06af377358dce63011e4dfa.
-- Picture from the live site at [c736174](https://github.com/spgilm/PracticeWorld/commit/c736174a2c3a6c42b06af377358dce63011e4dfa).
-- 320 by 1320, Larger text. Requested `deep:group-space`, then `[data-tap=far]`.
-- Replay in ask.json with `{"expected":"c736174a2c3a6c42b06af377358dce63011e4dfa","picture":"farther","open":"deep:group-space","press":["[data-tap=far]"],"waitFor":"You’re farther away. Kofi stays on his spot.","width":320,"height":1320,"larger":true,"contrast":false,"dark":false,"live":true,"listen":false,"arms":"","mobility":""}`.
-- Completed actions: `far`.
-- Expected after the last press: “You’re farther away. Kofi stays on his spot.”.
-- The words: You’re farther away. Kofi stays on his spot. Which spot feels right for you?
-- Touch areas in pixels: Farther 87×68 · Closer 88×68 · Keep 88×68
+- Live build matches fd809d17f9ff2e4357026ea871d3cf7b69014b17.
+- Picture from the live site at [fd809d1](https://github.com/spgilm/PracticeWorld/commit/fd809d17f9ff2e4357026ea871d3cf7b69014b17).
+- 390 by 1600. Requested `deep:shadow-example`, then `I liked this task`, `[data-career=stocker]`, `.setting-fold summary`, `Picture steps`, `Back to matching jobs`.
+- Replay in ask.json with `{"expected":"fd809d17f9ff2e4357026ea871d3cf7b69014b17","picture":"my-condition","open":"deep:shadow-example","press":["I liked this task","[data-career=stocker]",".setting-fold summary","Picture steps","Back to matching jobs"],"waitFor":"I need to ask.","width":390,"height":1600,"larger":false,"contrast":false,"dark":false,"live":true,"listen":false,"arms":"","mobility":""}`.
+- Completed actions: `I liked this task` → `[data-career=stocker]` → `.setting-fold summary` → `Picture steps` → `Back to matching jobs`.
+- Expected after the last press: “I need to ask.”.
+- Focus is on: 8 jobs. Pick interests to narrow the list.
+- The app asked the voice for nothing.
+- **Looks tight: tower of 4 lines: StockerI’d like to try it with help. Picture steps. I need t [159x184]**
+
+## check-hours
+
+![Apply for a job online](check-hours.jpg)
+
+- Live build matches fd809d17f9ff2e4357026ea871d3cf7b69014b17.
+- Picture from the live site at [fd809d1](https://github.com/spgilm/PracticeWorld/commit/fd809d17f9ff2e4357026ea871d3cf7b69014b17).
+- 320 by 1350, Larger text. Requested `deep:job-preview`, then `Close preview`, `Any distance`, `.job-card`, `Check an invitation`, `Ask which hours are right`, `Decide later`.
+- Replay in ask.json with `{"expected":"fd809d17f9ff2e4357026ea871d3cf7b69014b17","picture":"check-hours","open":"deep:job-preview","press":["Close preview","Any distance",".job-card","Check an invitation","Ask which hours are right","Decide later"],"waitFor":"My availability: Decide later","width":320,"height":1350,"larger":true,"contrast":false,"dark":false,"live":true,"listen":false,"arms":"","mobility":""}`.
+- Completed actions: `Close preview` → `Any distance` → `.job-card` → `Check an invitation` → `Ask which hours are right` → `Decide later`.
+- Expected after the last press: “My availability: Decide later”.
+- Focus is on: Decide later
+- The app asked the voice for nothing.
+- Nothing spills out or looks tight.
+
+## review-a-row
+
+![Apply for a job online](review-a-row.jpg)
+
+- Live build matches fd809d17f9ff2e4357026ea871d3cf7b69014b17.
+- Picture from the live site at [fd809d1](https://github.com/spgilm/PracticeWorld/commit/fd809d17f9ff2e4357026ea871d3cf7b69014b17).
+- 390 by 1600. Requested `deep:application-review`, then `Change your name`, `key:Tab`, `key:Enter`.
+- Replay in ask.json with `{"expected":"fd809d17f9ff2e4357026ea871d3cf7b69014b17","picture":"review-a-row","open":"deep:application-review","press":["Change your name","key:Tab","key:Enter"],"waitFor":"Sam, job coach","width":390,"height":1600,"larger":false,"contrast":false,"dark":false,"live":true,"listen":false,"arms":"","mobility":""}`.
+- Completed actions: `Change your name` → `key:Tab` → `key:Enter`.
+- Step 2 · key:Tab · focus on ←Back to my review.
+- Step 3 · key:Enter · focus on Change your name.
+- Expected after the last press: “Sam, job coach”.
+- Focus is on: Change
+- The app asked the voice for nothing.
+- Nothing spills out or looks tight.
+
+## one-follow-up
+
+![Apply for a job online](one-follow-up.jpg)
+
+- Live build matches fd809d17f9ff2e4357026ea871d3cf7b69014b17.
+- Picture from the live site at [fd809d1](https://github.com/spgilm/PracticeWorld/commit/fd809d17f9ff2e4357026ea871d3cf7b69014b17).
+- 320 by 1560. Requested `deep:job-silence`, then `[data-follow]`, `Save for later`.
+- Replay in ask.json with `{"expected":"fd809d17f9ff2e4357026ea871d3cf7b69014b17","picture":"one-follow-up","open":"deep:job-silence","press":["[data-follow]","Save for later"],"waitFor":"Still no reply.","width":320,"height":1560,"larger":false,"contrast":false,"dark":false,"live":true,"listen":false,"arms":"","mobility":""}`.
+- Completed actions: `[data-follow]` → `Save for later`.
+- Expected after the last press: “Still no reply.”.
+- Focus is on: Take off my saved list
+- The app asked the voice for nothing.
+- Nothing spills out or looks tight.
+
+## pat-and-towels
+
+![The day of my interview](pat-and-towels.jpg)
+
+- Live build matches fd809d17f9ff2e4357026ea871d3cf7b69014b17.
+- Picture from the live site at [fd809d1](https://github.com/spgilm/PracticeWorld/commit/fd809d17f9ff2e4357026ea871d3cf7b69014b17).
+- 320 by 1340, Larger text, the player uses a power chair. Requested `deep:interview-panel`, then `[data-tap=one]`, `[data-tap=towels]`.
+- Replay in ask.json with `{"expected":"fd809d17f9ff2e4357026ea871d3cf7b69014b17","picture":"pat-and-towels","open":"deep:interview-panel","press":["[data-tap=one]","[data-tap=towels]"],"waitFor":"folded them to fit","width":320,"height":1340,"larger":true,"contrast":false,"dark":false,"live":true,"listen":false,"arms":"","mobility":"power-chair"}`.
+- Completed actions: `one` → `towels`.
+- Expected after the last press: “folded them to fit”.
+- The words: You point to the towels. “I see how you folded them to fit,” says Pat.
+- Touch areas in pixels: Again 129×48
 - Focus is on: the window itself
 - The app asked the voice for nothing.
 - Nothing spills out or looks tight.
 
-## now-three
+## come-back
 
-![People and feelings](now-three.jpg)
+![Interview studio](come-back.jpg)
 
-- Live build matches c736174a2c3a6c42b06af377358dce63011e4dfa.
-- Picture from the live site at [c736174](https://github.com/spgilm/PracticeWorld/commit/c736174a2c3a6c42b06af377358dce63011e4dfa).
-- 390 by 1450. Requested `deep:invite-time`, then `Three works for me`, `Go on`, `Two places at once`, `Pass on both`, `Go on`.
-- Replay in ask.json with `{"expected":"c736174a2c3a6c42b06af377358dce63011e4dfa","picture":"now-three","open":"deep:invite-time","press":["Three works for me","Go on","Two places at once","Pass on both","Go on"],"waitFor":"I leave at 3","width":390,"height":1450,"larger":false,"contrast":false,"dark":false,"live":true,"listen":false,"arms":"","mobility":""}`.
-- Completed actions: `Three works for me` → `Go on` → `Two places at once` → `Pass on both` → `Go on`.
-- Expected after the last press: “I leave at 3”.
-- Focus is on: My invitation
+- Live build matches fd809d17f9ff2e4357026ea871d3cf7b69014b17.
+- Picture from the live site at [fd809d1](https://github.com/spgilm/PracticeWorld/commit/fd809d17f9ff2e4357026ea871d3cf7b69014b17).
+- 820 by 1500. Requested `deep:interview-parked`, then `Return to question 2`, `Leave unanswered`.
+- Replay in ask.json with `{"expected":"fd809d17f9ff2e4357026ea871d3cf7b69014b17","picture":"come-back","open":"deep:interview-parked","press":["Return to question 2","Leave unanswered"],"waitFor":"5 asked. 0 answered.","width":820,"height":1500,"larger":false,"contrast":false,"dark":false,"live":true,"listen":false,"arms":"","mobility":""}`.
+- Completed actions: `Return to question 2` → `Leave unanswered`.
+- Expected after the last press: “5 asked. 0 answered.”.
+- Focus is on: Mock interview · How it went
 - The app asked the voice for nothing.
 - Nothing spills out or looks tight.
 
-## cape-off
+## three-cues
 
-![A haircut my way](cape-off.jpg)
+![Interview studio](three-cues.jpg)
 
-- Live build matches c736174a2c3a6c42b06af377358dce63011e4dfa.
-- Picture from the live site at [c736174](https://github.com/spgilm/PracticeWorld/commit/c736174a2c3a6c42b06af377358dce63011e4dfa).
-- 320 by 1080, Listen on, the player uses a power chair. Requested `deep:hair-length`, then `[data-tap=ears]`, `[data-tap=keep]`, `[data-tap=card]`, `[data-tap=off]`.
-- Replay in ask.json with `{"expected":"c736174a2c3a6c42b06af377358dce63011e4dfa","picture":"cape-off","open":"deep:hair-length","press":["[data-tap=ears]","[data-tap=keep]","[data-tap=card]","[data-tap=off]"],"waitFor":"takes off the cape and waits","width":320,"height":1080,"larger":false,"contrast":false,"dark":false,"live":true,"listen":true,"arms":"","mobility":"power-chair"}`.
-- Completed actions: `ears` → `keep` → `card` → `off`.
-- Expected after the last press: “takes off the cape and waits”.
-- The words: Tomas takes off the cape and waits. “Sides to your ears. Leave the top alone. May I start?”
-- Touch areas in pixels: Card 79×47 · Start 83×47 · No cut 93×47
-- Focus is on: the window itself
-- The app asked the voice to read: “Listening is on. Home. You can choose: Practice. Play. Go to town. Pick something for me. See more. Move to a button to hear its name. Press Stop, at the top, when you want quiet.” · “You can take a break whenever you want.” · “Point to a length for the sides in the mirror. Tomas waits.” · ““Sides to your ears?” Tomas waits. What about the top?” · “Tomas checks with you. “Sides to your ears. Leave the top alone. How will you tell me to stop?”” · ““I’ll stop when you show the card,” says Tomas. The cape feels tight. Nothing has been cut.” · “Tomas takes off the cape and waits. “Sides to your ears. Leave the top alone. May I start?””
+- Live build matches fd809d17f9ff2e4357026ea871d3cf7b69014b17.
+- Picture from the live site at [fd809d1](https://github.com/spgilm/PracticeWorld/commit/fd809d17f9ff2e4357026ea871d3cf7b69014b17).
+- 390 by 1600. Requested `deep:interview-prompts`, then `Move up: What I did`, `Ask me the question`.
+- Replay in ask.json with `{"expected":"fd809d17f9ff2e4357026ea871d3cf7b69014b17","picture":"three-cues","open":"deep:interview-prompts","press":["Move up: What I did","Ask me the question"],"waitFor":"Nobody is recording.","width":390,"height":1600,"larger":false,"contrast":false,"dark":false,"live":true,"listen":false,"arms":"","mobility":""}`.
+- Completed actions: `Move up: What I did` → `Ask me the question`.
+- Expected after the last press: “Nobody is recording.”.
+- Focus is on: Ask me the question
+- The app asked the voice to read: “Tell me about yourself.”
 - Nothing spills out or looks tight.
 
-## back-for-one-change
+## still-sam
 
-![A haircut my way](back-for-one-change.jpg)
+![My interview time changed](still-sam.jpg)
 
-- Live build matches c736174a2c3a6c42b06af377358dce63011e4dfa.
-- Picture from the live site at [c736174](https://github.com/spgilm/PracticeWorld/commit/c736174a2c3a6c42b06af377358dce63011e4dfa).
-- 390 by 1080, high contrast. Requested `deep:hair-length`, then `[data-tap=ears]`, `[data-tap=keep]`, `[data-tap=card]`, `[data-tap=off]`, `[data-tap=card]`, `[data-tap=cut]`, `[data-tap=comb]`, `[data-tap=card]`, `[data-tap=check]`, `[data-tap=alone]`, `[data-tap=adjust]`.
-- Replay in ask.json with `{"expected":"c736174a2c3a6c42b06af377358dce63011e4dfa","picture":"back-for-one-change","open":"deep:hair-length","press":["[data-tap=ears]","[data-tap=keep]","[data-tap=card]","[data-tap=off]","[data-tap=card]","[data-tap=cut]","[data-tap=comb]","[data-tap=card]","[data-tap=check]","[data-tap=alone]","[data-tap=adjust]"],"waitFor":"above your ears. The top is unchanged.","width":390,"height":1080,"larger":false,"contrast":true,"dark":false,"live":true,"listen":false,"arms":"","mobility":""}`.
-- Completed actions: `ears` → `keep` → `card` → `off` → `card` → `cut` → `comb` → `card` → `check` → `alone` → `adjust`.
-- Expected after the last press: “above your ears. The top is unchanged.”.
-- The words: Tomas trims a little more off the sides. Sides just above your ears. The top is unchanged.
-- Touch areas in pixels: Again 100×74
+- Live build matches fd809d17f9ff2e4357026ea871d3cf7b69014b17.
+- Picture from the live site at [fd809d1](https://github.com/spgilm/PracticeWorld/commit/fd809d17f9ff2e4357026ea871d3cf7b69014b17).
+- 390 by 1220, Listen on, the player uses a walker. Requested `deep:interview-invites`, then `[data-tap=afternoon]`, `[data-tap=check]`, `[data-tap=friends]`, `[data-tap=nia]`, `[data-tap=change]`, `[data-tap=sam]`, `[data-tap=yes]`, `[data-tap=earlier]`.
+- Replay in ask.json with `{"expected":"fd809d17f9ff2e4357026ea871d3cf7b69014b17","picture":"still-sam","open":"deep:interview-invites","press":["[data-tap=afternoon]","[data-tap=check]","[data-tap=friends]","[data-tap=nia]","[data-tap=change]","[data-tap=sam]","[data-tap=yes]","[data-tap=earlier]"],"waitFor":"Sam will pick you up at 3:15 PM","width":390,"height":1220,"larger":false,"contrast":false,"dark":false,"live":true,"listen":true,"arms":"","mobility":"walker"}`.
+- Completed actions: `afternoon` → `check` → `friends` → `nia` → `change` → `sam` → `yes` → `earlier`.
+- Expected after the last press: “Sam will pick you up at 3:15 PM”.
+- The words: Sam texts back, “That’s the soonest I can come.” You took the van to the library for 2 PM. Sam will pick you up at 3:15 PM.
+- Touch areas in pixels: Again 158×59
 - Focus is on: the window itself
+- The app asked the voice to read: “Listening is on. Home. You can choose: Practice. Play. Go to town. Pick something for me. See more. Move to a button to hear its name. Press Stop, at the top, when you want quiet.” · “You can take a break whenever you want.” · “Two invitations for the same interview on Friday. The first says 10 AM. The new one says 2 PM. Amina says you can choose one.” · “You chose 2 PM. The old plan said 1 PM to the office. Amina moves the interview to the library. Same time. The old ride needs a new check.” · “The van can pick you up at 1 PM. It goes to the library for 2 PM. There is no ride home yet.” · “Nia and Sam can each drive you home from the library at 3:15 PM. Who would you like to ask?” · “Nia can pick you up at 3:15 PM. Accept and say no thanks to Sam?” · “Nia and Sam can each drive you home from the library at 3:15 PM. Who would you like to ask?” · “Sam can pick you up at 3:15 PM. Accept and say no thanks to Nia?” · “You chose Sam and turned down the other ride. Your 2 PM interview ends early at 2:40 PM. Sam is coming at 3:15 PM.” · “Sam texts back, “That’s the soonest I can come.” You took the van to the library for 2 PM. Sam will pick you up at 3:15 PM.”
+- Nothing spills out or looks tight.
+
+## keep-tomorrow
+
+![Just for today](keep-tomorrow.jpg)
+
+- Live build matches fd809d17f9ff2e4357026ea871d3cf7b69014b17.
+- Picture from the live site at [fd809d1](https://github.com/spgilm/PracticeWorld/commit/fd809d17f9ff2e4357026ea871d3cf7b69014b17).
+- 320 by 1350. Requested `deep:day-tomorrow`, then `.vs-primary:has-text('Use this on')`, `Change something else`, `Do something else`, `Do laundry`, `Go for a walk`.
+- Replay in ask.json with `{"expected":"fd809d17f9ff2e4357026ea871d3cf7b69014b17","picture":"keep-tomorrow","open":"deep:day-tomorrow","press":[".vs-primary:has-text('Use this on')","Change something else","Do something else","Do laundry","Go for a walk"],"waitFor":"Your plan for tomorrow stays the same.","width":320,"height":1350,"larger":false,"contrast":false,"dark":false,"live":true,"listen":false,"arms":"","mobility":""}`.
+- Completed actions: `.vs-primary:has-text('Use this on')` → `Change something else` → `Do something else` → `Do laundry` → `Go for a walk`.
+- Expected after the last press: “Your plan for tomorrow stays the same.”.
+- Focus is on: Changed for today
+- The app asked the voice for nothing.
+- Nothing spills out or looks tight.
+
+## other-workers
+
+![Follow a day at work](other-workers.jpg)
+
+- Live build matches fd809d17f9ff2e4357026ea871d3cf7b69014b17.
+- Picture from the live site at [fd809d1](https://github.com/spgilm/PracticeWorld/commit/fd809d17f9ff2e4357026ea871d3cf7b69014b17).
+- 320 by 1300, Larger text. Requested `deep:shadow-workers`.
+- Replay in ask.json with `{"expected":"fd809d17f9ff2e4357026ea871d3cf7b69014b17","picture":"other-workers","open":"deep:shadow-workers","press":[],"waitFor":"Whose busy time do you want to see?","width":320,"height":1300,"larger":true,"contrast":false,"dark":false,"live":true,"listen":false,"arms":"","mobility":""}`.
+- Completed actions: open only.
+- Expected after the last press: “Whose busy time do you want to see?”.
+- Focus is on: Whose busy time do you want to see?
+- The app asked the voice for nothing.
+- Nothing spills out or looks tight.
+
+## silent-box
+
+![Comic maker](silent-box.jpg)
+
+- Live build matches fd809d17f9ff2e4357026ea871d3cf7b69014b17.
+- Picture from the live site at [fd809d1](https://github.com/spgilm/PracticeWorld/commit/fd809d17f9ff2e4357026ea871d3cf7b69014b17).
+- 390 by 1380. Requested `deep:comic-quiet`.
+- Replay in ask.json with `{"expected":"fd809d17f9ff2e4357026ea871d3cf7b69014b17","picture":"silent-box","open":"deep:comic-quiet","press":[],"waitFor":"If you save it this way, the words are gone.","width":390,"height":1380,"larger":false,"contrast":false,"dark":false,"live":true,"listen":false,"arms":"","mobility":""}`.
+- Completed actions: open only.
+- Expected after the last press: “If you save it this way, the words are gone.”.
+- Focus is on: No words in this box
 - The app asked the voice for nothing.
 - Nothing spills out or looks tight.
