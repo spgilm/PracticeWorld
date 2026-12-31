@@ -250,22 +250,31 @@ const TRIPS = {
   },
   interviewRide: {
     open: "openInterviewRide",
-    presses: "write check wait next together pickup arrive soon change later book next help van short meet",
+    presses:
+      "write check wait next together pickup arrive soon change later book next help van short meet next morning check friends nia yes earlier",
     also: [
       "check day think next alone arrive soon book next call van switch",
       "write pass next together arrive later hold next text short reschedule cancel",
       "day pass next alone day think next text reschedule keep van switch",
-      "check wait next alone arrive soon hold"
+      "check wait next alone arrive soon hold",
+      "round 4: afternoon check friends nia change sam yes keep",
+      "round 4: morning check video",
+      "round 4: afternoon defer"
     ]
   },
   interviewDay: {
     open: "openInterviewDay",
-    presses: "outside desk breathe next minute again say hours next can show",
+    presses: "outside desk breathe next minute again say hours next can show next names shelf",
     also: [
       "home day next pictures help next why need",
-      "desk notes next again later none next tell show",
+      "desk notes next again later none leave next tell show",
       "desk time next again pictures hours",
-      "outside home left"
+      "outside home left",
+      "round 2: again later hours showWork",
+      "round 2: again later help answer",
+      "round 4: one towels",
+      "round 4: names skip",
+      "round 4: pause"
     ]
   },
   myDoor: {

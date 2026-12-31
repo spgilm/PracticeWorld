@@ -13,3 +13,18 @@ test("size limits say what to do, in words",()=>{
 test("recordings are not in sync, backups, sharing or the supporter view",()=>{
   for(const file of ["sync.js","backup.js","share-setup.js","ui-supporter.js","ui-account.js"]) assert.doesNotMatch(src(file),/interview-studio|practiceworld-interview|interviewClips/,file);
 });
+
+test("moving a cue only changes its order, never the prompts or a recording (654)",()=>{
+  const order=[0,1,2], changed=V.movePrompt(order,2,0);
+  assert.equal(V.prompts.length,3); assert.deepEqual(changed,[2,0,1]); assert.deepEqual(order,[0,1,2]);
+  assert.deepEqual(V.movePrompt(changed,0,2),order);
+  assert.deepEqual(V.movePrompt(order,0,-1),order);
+  assert.deepEqual(V.movePrompt(order,2,3),order);
+});
+test("each player has a separate recording shelf and looking does not create one (655)",()=>{
+  const data=new Map(),storage={getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,v)};
+  assert.equal(V.shelf(storage),null); assert.equal(data.size,0);
+  const a=V.shelf(storage,true); assert.equal(V.shelf(storage),a);
+  data.clear(); assert.notEqual(V.shelf(storage,true),a);
+  assert.throws(()=>V.shelf({getItem:()=>null,setItem:()=>{throw Error("Full");}},true),/Full/);
+});

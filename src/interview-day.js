@@ -1,11 +1,16 @@
-/** interview-day.js — The day of an interview: arriving, a question that is too long, and one that nobody has to answer. */
+/** interview-day.js — The day of an interview: arriving, a question that is too long, and one that nobody has to answer, and two interviewers. */
 const interviewTrip = (() => {
   "use strict";
-  const rounds = ["I’m here", "A long question", "Do I have to say?"];
-  const start = (round = 0) => ({ round, step: ["early", "long", "asked"][round] });
+  const rounds = ["I’m here", "A long question", "Do I have to say?", "Two interviewers"];
+  const start = (round = 0) => ({ round, step: ["early", "long", "asked", "panel"][round] });
 
+  const replies = {
+    hours: "“Four mornings a week,” says Pat. You write it down.",
+    help: "“I’ll show you, and you can use pictures,” says Pat.",
+    none: "“That’s fine. You can write to me later,” says Pat."
+  };
   /** Every choice is a fair one, going home included. Nothing here says what will get someone the job. */
-  function view({ step, ending, how, waited }) {
+  function view({ step, ending, how, waited, speaker, asked }) {
     switch (step) {
       case "early":
         return {
@@ -83,6 +88,16 @@ const interviewTrip = (() => {
           ],
           message: "What are the hours? Who can help me when I’m new?"
         };
+      case "return":
+        return {
+          words: replies[asked] + " “We left one question. What work do you like? You can skip it.”",
+          choices: [
+            ["showWork", "Pictures", "Show Pat my work"],
+            ["answer", "Answer", "Say what I like"],
+            ["leave", "Skip it", "Leave it unanswered"]
+          ],
+          message: "I’d like to leave that question out."
+        };
       case "asked":
         return {
           words: "Another interview. “Do you have a disability?” asks Gus. You can keep that private.",
@@ -107,17 +122,48 @@ const interviewTrip = (() => {
           ],
           message: "Yes, with a cart. Do you have one?"
         };
+      case "panel":
+        return {
+          words: "You expected Pat. Amina joins the interview too. What would help?",
+          choices: [
+            ["names", "Names", "Ask them to introduce themselves"],
+            ["one", "One person", "Ask for just one person to ask questions"],
+            ["pause", "Pause", "Ask for a break first"]
+          ],
+          message: "Could one person ask the questions, please?"
+        };
+      case "sample":
+        return {
+          words:
+            (speaker === "Pat"
+              ? "“I’ll ask the questions,” says Pat. Amina listens."
+              : "“I’m Pat, the manager. This is Amina from the store. She’ll ask you a question.”") +
+            " “What have you put in order?” asks " +
+            speaker +
+            ". You can point to a picture.",
+          choices: [
+            ["shelf", "Cans", "Show the shelf of cans"],
+            ["towels", "Towels", "Show the folded towels"],
+            ["skip", "Pass", "Leave this question open"]
+          ],
+          message: "I’d like to show you a picture."
+        };
       case "done":
         return {
           words: {
+            pause: "You take a break. Pat and Amina wait for you.",
+            shelf: "You point to the shelf. “I see the cans in straight rows,” says " + speaker + ".",
+            towels: "You point to the towels. “I see how you folded them to fit,” says " + speaker + ".",
+            skip: "“We can leave that one out,” says " + speaker + ". You put the pictures away.",
             day: "“That’s fine,” says Amina. “How about Thursday?”",
             left: "You go home. You can still call and ask for another day.",
             breathe: "You breathe in, and slowly out. Pat comes to get you.",
             notes: "You read what you want to say. Pat comes to get you.",
             time: "“About five minutes,” says Amina. Now you know.",
-            hours: "“Four mornings a week,” says Pat. You write it down.",
-            help: "“I’ll show you, and you can use pictures,” says Pat.",
-            none: "“That’s fine. You can write to me later,” says Pat.",
+            ...replies,
+            leave: "You leave that question open. Pat thanks you for coming.",
+            answer: "You tell Pat what you like to do. Pat writes it down.",
+            showWork: "You point to the towels. “You like folding,” says Pat.",
             show: "You show how you would do it, with the cart. “Thanks. We’ll call you this week.”",
             need: "“I’d need the cart,” you say. “Sure. We’ll call you this week,” says Gus."
           }[ending]
@@ -140,6 +186,10 @@ const interviewTrip = (() => {
       case "one":
         if (id === "minute") return go("long", { waited: true });
         return id === "again" ? go("one") : go("turn", { how: id });
+      case "turn":
+        return state.how === "later" ? go("return", { asked: id }) : done(id);
+      case "panel":
+        return id === "pause" ? done(id) : go("sample", { speaker: id === "one" ? "Pat" : "Amina" });
       case "asked":
         return go("boxes", { how: id });
       default:

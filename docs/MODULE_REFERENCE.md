@@ -399,7 +399,7 @@ A file named `ui-….js` draws screens. The others hold rules, words or pictures
 
 | File | What it is |
 | --- | --- |
-| [interview-day.js](../src/interview-day.js) | The day of an interview: arriving, a question that is too long, and one that nobody has to answer. |
+| [interview-day.js](../src/interview-day.js) | The day of an interview: arriving, a question that is too long, and one that nobody has to answer, and two interviewers. |
 | [ui-interview-day.js](../src/ui-interview-day.js) | The front desk, Pat's office and a storeroom, with the player's own character in each. |
 
 ### `planMeeting`

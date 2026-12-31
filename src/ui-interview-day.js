@@ -13,10 +13,12 @@ function openInterviewDay(round) {
   const clock = (x, y, time) => rect(x, y, 146, 70, ink, 15) + rect(x + 7, y + 7, 132, 56, "#d9f0f2", 10) + words(x + 73, y + 50, time, 40);
   /** A chair to wait or to sit in. Someone who uses a wheelchair keeps their own. */
   const seated = (x, doing) =>
-    (playerWheels()
-      ? ""
-      : rect(x - 46, 206, 92, 92, "#7b5237", 12) + rect(x - 38, 214, 76, 50, "#a3704a", 8) + rect(x - 48, 292, 96, 15, "#5f3d28", 5)) +
-    person("Player", x, playerWheels() ? 339 : 322, 246, true, doing);
+    hobbyPlay.playerHas("guide-dog") || ["walker", "crutches"].includes(avatarKit.sanitize(globalThis.practiceAvatarProfile)?.mobility)
+      ? person("Player", x, 327, 232, false, doing === "point" ? undefined : doing, "right")
+      : (playerWheels()
+          ? ""
+          : rect(x - 46, 206, 92, 92, "#7b5237", 12) + rect(x - 38, 214, 76, 50, "#a3704a", 8) + rect(x - 48, 292, 96, 15, "#5f3d28", 5)) +
+        person("Player", x, playerWheels() ? 339 : 322, 246, true, doing);
   /** Three photos of finished work: a full shelf, folded towels and a clean table. */
   const photos =
     rect(268, 176, 186, 128, ink, 14) +
@@ -88,6 +90,9 @@ function openInterviewDay(round) {
     if (step === "long" && !waited) return office + bubble("…? …? …?", 392, 8, 238, 618, 103) + photos;
     if (step === "long") return office + says("Take your time.") + photos;
     if (step === "one") return office + says("Work you like?") + photos;
+    if (step === "return") return office + says("Work you like?") + photos;
+    if (ending === "leave" || ending === "answer" || ending === "showWork")
+      return office + says("Thank you.") + (ending === "showWork" ? photos : "");
     if (step === "turn") return office + says("Your turn!") + (how === "pictures" ? photos : notes(292));
     return (
       office + says({ hours: "4 mornings", help: "I’ll show you.", none: "That’s fine." }[ending]) + (ending === "hours" ? notes(292) : "")
@@ -114,12 +119,59 @@ function openInterviewDay(round) {
         : bubble({ can: "I can do it.", why: "Why?", tell: "I’ll tell you." }[how], 12, 6, how === "why" ? 130 : 236, 130, 92))
     );
   }
+  /** One work sample fills the card. The shelf and the towels match the two pictures on the desk. */
+  function sample(which) {
+    return sheetCard(
+      which === "shelf"
+        ? [157, 210, 263]
+            .map(
+              y =>
+                rect(238, y, 208, 8, "#8a5a3c", 3) +
+                [0, 1, 2, 3, 4]
+                  .map(
+                    i => rect(250 + i * 39, y - 39, 28, 38, [teal, gold, "#c23b45"][i % 3], 5) + rect(250 + i * 39, y - 36, 28, 5, paper)
+                  )
+                  .join("")
+            )
+            .join("")
+        : [0, 1, 2, 3]
+            .map(
+              i =>
+                rect(254, 120 + i * 37, 176, 36, ink, 12) +
+                rect(257, 123 + i * 37, 170, 30, [teal, paper, "#85476d", gold][i], 10) +
+                line("M391 " + (125 + i * 37) + "v25", ink, 4)
+            )
+            .join("")
+    );
+  }
+  const sheetCard = art => rect(220, 90, 244, 206, ink, 14) + rect(227, 97, 230, 192, paper, 10) + art;
+  /** Pat stays behind the desk. Amina comes in beside it and the bubble follows the agreed speaker. */
+  function panel({ step, speaker, ending }) {
+    const pat = speaker === "Pat",
+      showing = ["shelf", "towels"].includes(ending);
+    return (
+      room("office", "#b7a08a") +
+      behindDesk("Pat", pat ? "wave" : undefined) +
+      person("Amina", 524, 331, 220, false, step === "panel" ? "wave" : undefined) +
+      seated(108, showing ? "point" : undefined) +
+      (step === "sample" ? photos : showing ? sample(ending) : "") +
+      bubble(
+        step === "panel" ? "Hi, I’m Amina." : step === "sample" ? "Your work?" : showing ? "I see!" : "Of course.",
+        pat ? 435 : 280,
+        9,
+        258,
+        pat ? 646 : 524,
+        101
+      )
+    );
+  }
   hobbyPlay.conversation({
     id: "interview-day",
     title: "The day of my interview",
     round,
     trip: interviewTrip,
-    scene: state => [arriving, talking, storeroom][state.round](state),
+    scene: state => [arriving, talking, storeroom, panel][state.round](state),
+    storyRound: 2,
     story: ["Answer interview questions", "skill-interview"],
     source: ["What an employer can’t ask, from the EEOC", "https://www.eeoc.gov/employers/small-business/4-what-cant-i-ask-when-hiring"],
     /** The note beside the scene: what the law says, or a tip, for the step. */

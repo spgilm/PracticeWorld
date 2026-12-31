@@ -8,6 +8,19 @@ Connect what someone liked during a job shadow to questions they can ask before 
 
 Run a route with no camera, microphone, saved résumé or account. No employer receives anything and no practice result ranks job readiness.
 
+## December 31 work
+
+ChatGPT has the [page 33 claim](https://github.com/spgilm/PracticeWorld/commit/74b8948). All changes use the existing activities.
+
+| Items | Before | Try now |
+| --- | --- | --- |
+| 651–652 | Pat interviewed alone. Pictures got one reply. | Round four lets Amina introduce herself or Pat ask alone. Show cans or towels. The agreed speaker responds to that picture. Pass or take a break. |
+| 653 | Pat promised to come back to a question and never did. Empty mock answers got advice. | In round two try One by one, Later and Hours. Pat answers, then offers the question again. In Mock interview return to any skipped question. Drafts stay off the summary and printout. No score. |
+| 654–655 | Record again removed the first take. There were no prompts. | See myself has three movable prompts even without recording. Two unsaved takes share one question. Keep either or neither, or discard one and return to the other. A late stream is stopped after any change of mind. New clips have a separate [local label per player](../../PRIVACY_ACCESSIBILITY.md#the-camera-the-microphone-and-the-computer-partner). |
+| 656–660 | One new time and a choice of van rides. | Two invitations shows the original and revised times. The move to the library reopens the ride check at either time. With only an outbound ride, ask for video, wait or ask friends. Change your mind before confirming. Nia or Sam alone has the return. Asking to leave early keeps the confirmed pickup. |
+
+**Drawing review.** Both trips still start the same three rounds and offer the same story after round three. A fourth opens directly or through Next. I inspected the scene sheets. A seated crop hid a guide dog, so the player with a walking aid stays standing. The last reply comes by text. Check the times in [the ride rules](../../../tests/interview-ride.test.js) and the speakers in [the interview](../../../tests/interview-day.test.js). The [studio checks](../../../browser-tests/interview-studio.spec.js) use simulated devices. Only the three on-demand interview limits grew for additional drawing, recording and return paths. Actions and live reading pending.
+
 ## Career explorer and job shadow
 
 [careers.js](../../../src/careers.js) · [job-shadow.js](../../../src/job-shadow.js) · [ui-work-more.js](../../../src/ui-work-more.js)

@@ -9,7 +9,12 @@ function openInterviewStudio() {
   // The camera and the clock, used by "See myself". They are set up before the tabs, which open a page right away.
   let live = null,
     clock = null;
+  let cameraRun = 0;
   const urls = [];
+  /** Drop every playback link when leaving its screen, even while the studio stays open. */
+  function release() {
+    for (const url of urls.splice(0)) URL.revokeObjectURL(url);
+  }
   let profile = K.cleanProfile(null);
   try {
     profile = K.cleanProfile(JSON.parse(localStorage.getItem(KEY) || "null"));
@@ -34,6 +39,7 @@ function openInterviewStudio() {
     /** Turns the camera off and shows the part chosen. */
     key => {
       stopCamera();
+      release();
       ({ practice, mock, record, strengths })[key]();
     }
   );
@@ -42,6 +48,7 @@ function openInterviewStudio() {
   // ── See myself: record an answer, watch it, and pick one thing you liked and one to try. ──
   /** Turns the camera and microphone off. The light on the device goes out. */
   function stopCamera() {
+    cameraRun++;
     clearInterval(clock);
     live?.getTracks().forEach(track => track.stop());
     live = null;
@@ -52,21 +59,31 @@ function openInterviewStudio() {
     () => {
       stopCamera();
       stopSpeech();
-      // Each recording file shown.
-      for (const u of urls) URL.revokeObjectURL(u);
+      release();
     },
     { once: true }
   );
 
+  /** A blocked browser store cannot stop practice without a recording. */
+  function currentPlayer() {
+    try {
+      return playerProfiles.active(localStorage).id;
+    } catch {
+      return null;
+    }
+  }
   /** @param {string} [id] The question to answer. */
-  function record(id = "about") {
+  function record(id = "about", first = null, mode = "video", order = [0, 1, 2]) {
+    stopCamera();
+    release();
     const V = interviewClips,
+      player = currentPlayer(),
       question = K.find(id),
       heading = el("h3", "See myself answer"),
       note = status(),
       stage = el("div", undefined, "interview-stage"),
       say = el("p", "Pat asks: “" + question.q + "”", "lesson-prompt");
-    let how = "video";
+    let how = mode;
     heading.tabIndex = -1;
     const pick = el("select"),
       label = el("label", "Question", "vs-field"),
@@ -82,6 +99,9 @@ function openInterviewStudio() {
         value => {
           how = value;
           stopCamera();
+          main.disabled = false;
+          main.hidden = false;
+          note.textContent = "";
           stage.replaceChildren(sceneWithPeople("office", "role-scene", ["Pat"], practiceSky.at()));
           main.textContent = words();
         }
@@ -90,10 +110,10 @@ function openInterviewStudio() {
     for (const q of K.questions) pick.append(new Option(q.q, q.id));
     pick.value = id;
     /** Practices another question. */
+    pick.disabled = !!first;
     pick.onchange = () => {
-      stopCamera();
-      record(pick.value);
-      heading.focus();
+      record(pick.value, null, how, order);
+      body.querySelector("h3").focus();
     };
     label.append(pick);
     stage.append(sceneWithPeople("office", "role-scene", ["Pat"], practiceSky.at()));
@@ -102,10 +122,41 @@ function openInterviewStudio() {
       how === "none" ? "Ask me the question" : how === "sound" ? "Start recording sound" : "Turn on the camera and record";
     const main = button(words(), () => (how === "none" ? listen() : start()), "vs-primary");
     const clips = el("section", undefined, "interview-clips");
+    const cues = el("details", undefined, "setting-fold"),
+      promptList = el("ol", undefined, "job-prompts");
+    cues.append(el("summary", "Three picture notes"), el("p", "Only on this screen. The pictures stay out of the recording."), promptList);
+    /** Keep the same note in focus as it moves. A single press can move it back. */
+    function prompts(focus) {
+      promptList.replaceChildren();
+      order.forEach((index, i) => {
+        const [pic, text] = V.prompts[index],
+          row = el("li"),
+          words = pictured(el("strong"), pic, text),
+          tools = el("div", undefined, "day-actions");
+        // Keep the first and last boundaries visible, with no wrap.
+        for (const [label, to] of [
+          ["Move up", i - 1],
+          ["Move down", i + 1]
+        ]) {
+          const move = button(label, () => {
+            order = V.movePrompt(order, i, to);
+            prompts(index);
+            announce(text + " is number " + (to + 1) + " of 3.");
+          });
+          move.setAttribute("aria-label", label + ": " + text);
+          move.disabled = to < 0 || to >= order.length;
+          tools.append(move);
+        }
+        row.append(words, tools);
+        promptList.append(row);
+        if (focus === index) tools.querySelector("button:enabled").focus();
+      });
+    }
+    prompts();
     /** Asks the question aloud. Nothing is recorded. */
     function listen() {
       practiceAudio.readAuthored(question.q);
-      note.textContent = "Say your answer out loud. Nobody is recording. " + question.tip;
+      note.textContent = "Answer your way. Nobody is recording. " + question.tip;
     }
     /** Starts recording an answer after the browser asks for permission. Saying no is fine; practice out loud still works. */
     async function start() {
@@ -113,13 +164,21 @@ function openInterviewStudio() {
         note.textContent = "This browser can’t record. You can still practice out loud.";
         return;
       }
+      const run = ++cameraRun;
       main.disabled = true;
       note.textContent = "Your browser will ask first. You can say no.";
       try {
-        live = await navigator.mediaDevices.getUserMedia(
+        const stream = await navigator.mediaDevices.getUserMedia(
           how === "sound" ? { audio: true } : { audio: true, video: { facingMode: "user", width: { ideal: 640 } } }
         );
+        // Permission can arrive after closing, switching questions or choosing No recording.
+        if (run !== cameraRun || !dialog.open || !body.contains(stage)) {
+          stream.getTracks().forEach(track => track.stop());
+          return;
+        }
+        live = stream;
       } catch {
+        if (run !== cameraRun) return;
         main.disabled = false;
         note.textContent = "The camera or microphone is off. That’s fine. You can still practice out loud.";
         how = "none";
@@ -129,9 +188,24 @@ function openInterviewStudio() {
         return;
       }
       main.disabled = false;
-      const type = V.kind(how === "sound"),
-        recorder = new MediaRecorder(live, { ...(type ? { mimeType: type } : {}), videoBitsPerSecond: 600000, audioBitsPerSecond: 64000 }),
-        parts = [],
+      const type = V.kind(how === "sound");
+      let recorder;
+      /** A failed recording leaves the first take available for another try. */
+      function failed() {
+        if (run !== cameraRun) return;
+        stopCamera();
+        stage.replaceChildren(sceneWithPeople("office", "role-scene", ["Pat"], practiceSky.at()));
+        main.hidden = false;
+        note.textContent = "Nothing was recorded. Try again or choose No recording.";
+        main.focus();
+      }
+      try {
+        recorder = new MediaRecorder(live, { ...(type ? { mimeType: type } : {}), videoBitsPerSecond: 600000, audioBitsPerSecond: 64000 });
+      } catch {
+        return failed();
+      }
+      recorder.onerror = failed;
+      const parts = [],
         sound = how === "sound",
         began = Date.now();
       if (!sound) {
@@ -164,42 +238,96 @@ function openInterviewStudio() {
       };
       /** The recording is done: puts the pieces together and shows it to watch back. */
       recorder.onstop = () => {
+        if (run !== cameraRun) return;
         const seconds = Math.round((Date.now() - began) / 1000),
           blob = new Blob(parts, { type: recorder.mimeType || type });
+        if (!blob.size) return failed();
         stopCamera();
-        if (dialog.open && body.contains(stage)) watch({ blob, seconds, sound, question: id });
+        if (dialog.open && body.contains(stage)) {
+          const take = { blob, seconds, sound, question: id, liked: "", trying: "" };
+          if (first) compare(first, take);
+          else watch(take);
+        }
       };
-      recorder.start(1000);
+      try {
+        recorder.start(1000);
+      } catch {
+        failed();
+      }
+    }
+    /** Save just the chosen recording with its notes in one transaction. Leave both on screen on failure. */
+    async function keep(raw, tools, told) {
+      const buttons = tools.querySelectorAll("button");
+      for (const b of buttons) b.disabled = true;
+      try {
+        if (!player || currentPlayer() !== player) throw Error("The player changed. Open your own player to record.");
+        await V.add(raw, V.shelf(localStorage, true));
+        if (!tools.isConnected || !dialog.open) return;
+        record(id, null, how, order);
+        body.querySelector("h3").focus();
+        announce("Kept on this device for a week.");
+      } catch (error) {
+        for (const b of buttons) b.disabled = false;
+        told.textContent = error.message || "It could not be kept. Try again.";
+      }
+    }
+    /** Compare takes in memory. Discarding one brings back the other for its own review. */
+    function compare(a, b) {
+      release();
+      const h = el("h3", "Compare two takes"),
+        pair = el("div", undefined, "job-list"),
+        told = status();
+      h.tabIndex = -1;
+      // Each player has its own label and its own Keep and Discard buttons.
+      for (const [n, take, other] of [
+        [1, a, b],
+        [2, b, a]
+      ]) {
+        const box = el("article", undefined, "interview-clip"),
+          title = "Take " + n,
+          player = media(take);
+        player.setAttribute("aria-label", title + ". " + question.q);
+        player.onplay = () =>
+          pair.querySelectorAll("audio,video").forEach(m => {
+            if (m !== player) m.pause();
+          });
+        box.append(
+          el("h4", title),
+          player,
+          button("Keep take " + n + " for a week", () => keep(take, pair, told)),
+          button("Discard take " + n, () => watch(other))
+        );
+        pair.append(box);
+      }
+      pair.append(
+        button("Keep neither", () => {
+          record(id, null, how, order);
+          body.querySelector("h3").focus();
+          announce("Both takes were discarded.");
+        })
+      );
+      body.replaceChildren(h, say, el("p", "Both are here for now. Keeping one discards the other."), pair, told);
+      h.focus();
     }
     /** Watch it back before anything is kept. */
     function watch(raw) {
+      stopCamera();
+      release();
       const h = el("h3", "How did it go?"),
         actions = el("div", undefined, "day-actions"),
         player = media(raw),
         told = status();
-      let liked = "",
-        trying = "";
       h.tabIndex = -1;
       actions.append(
-        button(
-          "Keep it for a week",
-          /** Keeps the recording on this device for a week, with what was liked and what to try. */
-          async () => {
-            try {
-              const saved = await V.add(raw);
-              await V.change(saved, { liked, trying });
-              record(id);
-              announce("Kept on this device for a week.");
-            } catch (error) {
-              told.textContent = error.message || "It could not be kept.";
-            }
-          },
-          "vs-primary"
-        ),
-        button("Record again", () => record(id)),
+        button("Keep it for a week", () => keep(raw, actions, told), "vs-primary"),
+        button("Record again", () => {
+          record(id, raw, how, order);
+          body.querySelector("h3").focus();
+        }),
         /** Throws the recording away. */
         button("Delete it", () => {
-          record(id);
+          record(id, null, how, order);
+          body.querySelector("h3").focus();
           announce("Deleted.");
         })
       );
@@ -210,22 +338,23 @@ function openInterviewStudio() {
         pickRow(
           "One thing I liked",
           V.liked.map(t => [t, t]),
-          () => [liked],
+          () => [raw.liked],
           /** Remembers one thing I liked. */
           v => {
-            liked = v;
+            raw.liked = v;
           }
         ),
         el("h4", "One thing to try next time"),
         pickRow(
           "One thing to try next time",
           V.trying.map(t => [t, t]),
-          () => [trying],
+          () => [raw.trying],
           /** Remembers one thing to try next time. */
           v => {
-            trying = v;
+            raw.trying = v;
           }
         ),
+        el("p", "Record again keeps this take here so you can compare two."),
         actions,
         told
       );
@@ -246,12 +375,16 @@ function openInterviewStudio() {
     async function showClips() {
       let kept;
       try {
-        kept = await V.tidy();
+        const owner = V.shelf(localStorage);
+        kept = (await V.tidy()).filter(c => !c.owner || c.owner === owner);
       } catch {
         return;
       }
-      if (!kept.length || !clips.isConnected) return;
+      if (!kept.length || !clips.isConnected || currentPlayer() !== player) return;
       clips.append(el("h3", "My recordings"));
+      const older = el("details", undefined, "setting-fold");
+      older.append(el("summary", "Older recordings shared on this device"));
+      if (kept.some(c => !c.owner)) clips.append(older);
       // A card for each recording kept, with its question, days left and buttons.
       for (const c of kept) {
         const box = el("article", undefined, "interview-clip"),
@@ -298,13 +431,18 @@ function openInterviewStudio() {
           row,
           sure
         );
-        clips.append(box);
+        (c.owner ? clips : older).append(box);
       }
     }
     const { scene, words: side } = storySpread(body, heading);
-    scene.append(stage, say);
+    scene.append(stage, say, cues);
+    if (first)
+      scene.prepend(
+        el("p", "Your first take is here until you leave this part.", "vs-note"),
+        button("Back to my first take", () => watch(first))
+      );
     side.append(
-      el("p", "Only you can see this. Recordings stay on this device, and are deleted after a week unless you keep them."),
+      el("p", "Recordings stay on this device for a week unless you keep them longer. Anyone using your player can open them."),
       label,
       ways,
       main,
@@ -312,7 +450,7 @@ function openInterviewStudio() {
       note,
       clips
     );
-    showClips();
+    if (!first) showClips();
   }
 
   /** One answer box with starters that add words to the answer. */
@@ -377,13 +515,14 @@ function openInterviewStudio() {
   /** A mock interview: Pat asks the questions one at a time, then How it went has notes on each answer. */
   function mock() {
     const answers = [];
+    const drafts = [];
     /** Question `i` of the mock interview. */
-    function ask(i) {
+    function ask(i, again = false) {
       if (i >= K.mock.length) return summary();
       const question = K.find(K.mock[i]);
       const heading = el("h3", "Mock interview · Question " + (i + 1) + " of " + K.mock.length);
       heading.tabIndex = -1;
-      const { wrap, area } = answerBox(question);
+      const { wrap, area } = answerBox(question, drafts[i] ?? "");
       const { scene, words } = storySpread(body, heading);
       scene.append(
         sceneWithPeople("office", "role-scene", ["Pat"], practiceSky.at()),
@@ -392,14 +531,22 @@ function openInterviewStudio() {
       words.append(
         wrap,
         button(
-          i + 1 < K.mock.length ? "Next question" : "Finish the interview",
+          again ? "Back to my answers" : i + 1 < K.mock.length ? "Next question" : "Finish the interview",
           /** Keeps this answer and asks the next question. */
           () => {
-            answers.push([question, area.value]);
-            ask(i + 1);
+            answers[i] = [question, area.value];
+            drafts[i] = area.value;
+            if (again) summary();
+            else ask(i + 1);
           },
           "vs-primary"
         ),
+        button(again ? "Leave unanswered" : "Come back to this", () => {
+          drafts[i] = area.value;
+          answers[i] = [question, ""];
+          if (again) summary();
+          else ask(i + 1);
+        }),
         authoredLineButton("Read the question aloud", () => question.q)
       );
       heading.focus();
@@ -414,13 +561,16 @@ function openInterviewStudio() {
         const li = el("li"),
           notes = el("ul");
         // Each note on this answer.
-        for (const n of K.review(question.id, answer).notes) notes.append(el("li", n));
-        li.append(el("strong", question.q), el("p", answer.trim() || "(No answer)"), notes);
+        if (answer.trim()) for (const n of K.review(question.id, answer).notes) notes.append(el("li", n));
+        li.append(el("strong", question.q), el("p", answer.trim() || "Left unanswered"), notes);
+        const index = K.mock.indexOf(question.id);
+        if (!answer.trim()) li.append(button("Return to question " + (index + 1), () => ask(index, true)));
         list.append(li);
       }
       body.replaceChildren(
         heading,
-        el("p", "Pat says: “Thank you for coming in today.” Here are your answers with tips.", "lesson-outcome"),
+        el("p", "Pat says, “Thank you for coming in today.”", "lesson-outcome"),
+        el("p", answers.length + " asked. " + answers.filter(([, a]) => a.trim()).length + " answered. You can leave any question open."),
         list,
         /** Prints the questions and answers. */
         button("Print my answers", () => {

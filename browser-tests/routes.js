@@ -29,6 +29,12 @@ const INSIDE=[
 ];
 /** Screens with no door of their own: what to call, then which buttons to press, in order. A press is a label or a selector. */
 const DEEP={
+  "interview-panel":[["openInterviewDay",3]],
+  "interview-return":[["openInterviewDay",1],".hobby-keys summary","[data-action=again]","[data-action=later]","[data-action=hours]"],
+  "interview-invites":[["openInterviewRide",3]],
+  "interview-ride-home":[["openInterviewRide",3],".hobby-keys summary","[data-action=morning]","[data-action=check]","[data-action=friends]"],
+  "interview-prompts":[["openInterviewStudio"],"See myself","No recording",".story-scene summary"],
+  "interview-parked":[["openInterviewStudio"],"Mock interview","Come back to this","Come back to this","Come back to this","Come back to this","Come back to this"],
   "hair-length":[["openHaircut",3]],
   // Use the trip’s buttons. An SVG group handles a real tap but has no HTML click() method.
   "group-space":[["openJoinIn",2],".hobby-keys summary","[data-action=no]","[data-action=space]","[data-action=near]"],

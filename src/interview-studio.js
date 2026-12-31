@@ -24,6 +24,27 @@ const interviewClips = (() => {
     "Say less",
     "Take a breath first"
   ]);
+  /** Picture notes only change order on the screen. The recorder takes the camera stream directly. */
+  const prompts = Object.freeze([
+    ["🧰", "The job"],
+    ["🙋", "What I did"],
+    ["✅", "What happened"]
+  ]);
+  const movePrompt = (order, at, to) => {
+    const next = [...order];
+    if (at >= 0 && at < order.length && to >= 0 && to < order.length) next.splice(to, 0, ...next.splice(at, 1));
+    return next;
+  };
+  /** A separate, random shelf travels with this player's local settings. No name or recording goes there. */
+  const shelf = (storage, create = false) => {
+    const key = "practiceworld.take-shelf.v1";
+    let id = storage.getItem(key);
+    if (!id && create) {
+      id = crypto.randomUUID();
+      storage.setItem(key, id);
+    }
+    return id;
+  };
   /** Clips that are more than a week old and not kept. A date in the future counts as today. */
   const old = (clips, now = Date.now()) => clips.filter(c => !c.keep && now - c.at > WEEK).map(c => c.id);
   const daysLeft = (clip, now = Date.now()) => (clip.keep ? null : Math.max(0, Math.ceil((clip.at + WEEK - now) / 864e5)));
@@ -65,7 +86,7 @@ const interviewClips = (() => {
           const t = d.transaction(STORE, mode),
             r = run(t.objectStore(STORE));
           t.oncomplete = () => res(r?.result);
-          t.onerror = () => rej(t.error);
+          t.onabort = t.onerror = () => rej(t.error || new Error("The recording could not be saved."));
         })
     );
   const list = () => tx("readonly", s => s.getAll()).then(all => all.sort((a, b) => b.at - a.at));
@@ -79,22 +100,23 @@ const interviewClips = (() => {
     return all.filter(c => !gone.includes(c.id));
   }
   /** Saves a recording if there is room. A full store throws a message to show. */
-  async function add(clip) {
+  async function add(clip, owner) {
     const room = fits(clip.blob.size, await list());
     if (!room.ok) throw new Error(room.message);
     const c = {
-      id: "iv" + Date.now().toString(36),
+      id: "iv" + crypto.randomUUID(),
+      owner,
       question: clip.question,
       sound: Boolean(clip.sound),
       seconds: clip.seconds,
       size: clip.blob.size,
       at: Date.now(),
       keep: false,
-      liked: "",
-      trying: "",
+      liked: liked.includes(clip.liked) ? clip.liked : "",
+      trying: trying.includes(clip.trying) ? clip.trying : "",
       blob: clip.blob
     };
-    await tx("readwrite", s => s.put(c));
+    await tx("readwrite", s => s.add(c));
     return c;
   }
   /** Changes a saved recording (its name or a mark) and stores it. */
@@ -102,6 +124,27 @@ const interviewClips = (() => {
     const c = { ...clip, ...to };
     return tx("readwrite", s => s.put(c)).then(() => c);
   };
-  return { DB, WEEK, MOST_SECONDS, CLIP_MAX, TOTAL_MAX, liked, trying, old, daysLeft, fits, kind, time, list, remove, tidy, add, change };
+  return {
+    prompts,
+    movePrompt,
+    shelf,
+    DB,
+    WEEK,
+    MOST_SECONDS,
+    CLIP_MAX,
+    TOTAL_MAX,
+    liked,
+    trying,
+    old,
+    daysLeft,
+    fits,
+    kind,
+    time,
+    list,
+    remove,
+    tidy,
+    add,
+    change
+  };
 })();
 if (typeof module === "object" && module.exports) module.exports = interviewClips;

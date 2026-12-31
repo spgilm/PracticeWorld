@@ -24,7 +24,7 @@ What we wrote can be read by a recording or by any voice on the device. What a p
 
 ## The camera, the microphone and the computer partner
 
-- **Interview recordings** start only after the browser has asked for permission. They stay on the device and are deleted after a week unless the person keeps them.
+- **Interview recordings** start only after the browser has asked for permission. A second take stays in memory alongside the first until you choose one or leave. The camera records its own view. Picture notes stay on the screen. A chosen clip stays in this browser for a week unless you keep it longer. Expired clips are cleared when you open See myself. A random local label connects new clips to the current player. A backup can include that label but never the recording. Older clips without a label are still shared under Older recordings on this device. Player switching has no password.
 - **The computer practice partner** is off until a supporter turns it on. It runs on the device, needs a one-time download, and forgets the talk when the window closes.
 
 ## Shared devices

@@ -1,15 +1,104 @@
 /** interview-ride.js — A new interview time, a ride both ways and a late van. Nothing is sent or booked outside the story. */
 const interviewRideTrip = (() => {
   "use strict";
-  const rounds = ["A new time", "A ride both ways", "My van is late"];
-  const start = (round = 0) => ({ round, step: ["change", "ride", "late"][round] });
+  const rounds = ["A new time", "A ride both ways", "My van is late", "Two invitations"];
+  const start = (round = 0) => ({ round, step: ["change", "ride", "late", "invites"][round] });
   const another = ["day", "New day", "Ask Amina for another day"];
   const decline = ["pass", "No thanks", "Turn down the interview"];
   const reschedule = ["reschedule", "New day", "Ask Amina for another day instead of today"];
   const check = ["check", "My ride", "Check if Nia can drive me at the new time"];
 
+  /** Two invitations refer to one interview. Only the time the person accepts goes on the plan. */
+  const plans = {
+    morning: { time: "10 AM", pickup: "9 AM", finish: "10:40 AM", back: "11:15 AM" },
+    afternoon: { time: "2 PM", pickup: "1 PM", finish: "2:40 PM", back: "3:15 PM" }
+  };
+  const defer = ["defer", "Wait", "Ask for more time before going ahead"];
+  /** The old ride belongs to the office. A ride to the library still needs a way home. */
+  function invitations({ step, slot, driver, ending }) {
+    const p = plans[slot],
+      other = driver === "Nia" ? "Sam" : "Nia";
+    switch (step) {
+      case "invites":
+        return {
+          words:
+            "Two invitations for the same interview on Friday. The first says 10 AM. The new one says 2 PM. Amina says you can choose one.",
+          choices: [["morning", "10 AM", "Keep only 10 AM"], ["afternoon", "2 PM", "Accept only 2 PM"], defer],
+          message: "I want to confirm just one time for Friday."
+        };
+      case "building":
+        return {
+          words:
+            "You chose " +
+            p.time +
+            ". The old plan said " +
+            p.pickup +
+            " to the office. Amina moves the interview to the library. Same time. The old ride needs a new check.",
+          choices: [["check", "Check ride", "Check both rides to the library and back"], defer],
+          message: "Can the van take me to the library instead, and bring me home?"
+        };
+      case "outbound":
+        return {
+          words: "The van can pick you up at " + p.pickup + ". It goes to the library for " + p.time + ". There is no ride home yet.",
+          choices: [["friends", "Ask friends", "Ask friends about a ride home"], ["video", "Video", "Ask to meet by video instead"], defer],
+          message: "I have no ride home. Can we meet by video?"
+        };
+      case "offers":
+        return {
+          words: "Nia and Sam can each drive you home from the library at " + p.back + ". Who would you like to ask?",
+          choices: [["nia", "Nia", "Choose Nia"], ["sam", "Sam", "Choose Sam"], defer],
+          message: "Can you drive me home from the library at " + p.back + "?"
+        };
+      case "confirm":
+        return {
+          words: driver + " can pick you up at " + p.back + ". Accept and say no thanks to " + other + "?",
+          choices: [
+            ["yes", "Yes", "Go with " + driver + " and say no thanks to " + other],
+            ["change", "Change", "Look at both offers again"],
+            defer
+          ],
+          message: "Thanks, " + other + ". I have a ride home."
+        };
+      case "early":
+        return {
+          words:
+            "You chose " +
+            driver +
+            " and turned down the other ride. Your " +
+            p.time +
+            " interview ends early at " +
+            p.finish +
+            ". " +
+            driver +
+            " is coming at " +
+            p.back +
+            ".",
+          choices: [
+            ["keep", "Keep it", "Keep my pickup time"],
+            ["earlier", "Earlier", "Ask for an earlier pickup"]
+          ],
+          message: "I’m finished. Can you come earlier? If not, I’ll keep our time."
+        };
+      case "done":
+        if (ending === "defer") return { words: "You ask Amina to wait. No trip is booked. You can decide later." };
+        if (ending === "video") return { words: "You ask to meet by video at " + p.time + ". Amina hasn’t replied. No rides are booked." };
+        return {
+          words:
+            (ending === "earlier" ? driver + " texts back, “That’s the soonest I can come.” " : "You keep your ride. ") +
+            "You took the van to the library for " +
+            p.time +
+            ". " +
+            driver +
+            " will pick you up at " +
+            p.back +
+            "."
+        };
+    }
+  }
   /** Each round stands alone. A different day is an offer, even when a driver is available. */
-  function view({ step, ending, withNia, home, how }) {
+  function view(state) {
+    if (state.round === 3) return invitations(state);
+    const { step, ending, withNia, home, how } = state;
     switch (step) {
       case "change":
         return {
@@ -140,6 +229,23 @@ const interviewRideTrip = (() => {
     if (state.step === "done" && id === "next") return { state: start((state.round + 1) % rounds.length) };
     const v = view(state);
     if (!v.choices?.some(([key]) => key === id)) return { state, note: v.words };
+    if (state.round === 3) {
+      if (id === "defer" || id === "video") return { state: { round: 3, step: "done", slot: state.slot, ending: id } };
+      switch (state.step) {
+        case "invites":
+          return go("building", { slot: id });
+        case "building":
+          return go("outbound");
+        case "outbound":
+          return go("offers");
+        case "offers":
+          return go("confirm", { driver: id === "nia" ? "Nia" : "Sam" });
+        case "confirm":
+          return id === "change" ? { state: { round: 3, step: "offers", slot: state.slot } } : go("early");
+        default:
+          return go("done", { ending: id });
+      }
+    }
     if (id === "day" || id === "reschedule") return go(id);
     switch (state.step) {
       case "change":
@@ -169,6 +275,6 @@ const interviewRideTrip = (() => {
     }
     return go("done", { ending: id });
   }
-  return { rounds, start, view, choose };
+  return { rounds, start, view, choose, plans };
 })();
 if (typeof module === "object" && module.exports) module.exports = interviewRideTrip;

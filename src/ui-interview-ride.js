@@ -34,11 +34,79 @@ function openInterviewRide(round) {
     );
   }
   /** Nia stays for the whole call with the van service when the player asked with her. Leave room for the player's own chair or walker. */
-  function scene({ step, withNia, home, how, ending }) {
+  function scene({ step, withNia, home, how, ending, round, slot, driver }) {
     const together = (withNia && ["when", "time", "back", "plan"].includes(step)) || (step === "clash" && how === "help");
     const player = person("Player", together ? 76 : 108, 339, 240, false, step === "clash" && how === "call" ? "phone" : undefined);
     const base = place + player + (together ? person("Nia", 175, 339, 223) : "");
     const phone = (name, lines, answer) => base + bigPhone(name, teal, message(88, lines) + (answer ? reply(212, answer) : ""));
+    // One Friday card. A question mark stays on a ride until someone confirms it.
+    if (round === 3) {
+      if (ending === "defer") return phone("Amina", ["Take your time.", "No rides booked."]);
+      const p = interviewRideTrip.plans[slot];
+      if (ending === "video") return phone("Amina", ["Waiting for a reply."], "Video at " + p.time + "?");
+      if (step === "invites")
+        return (
+          base +
+          times("One interview", [
+            ["Friday", "Office"],
+            ["First", "10 AM"],
+            ["New", "2 PM"]
+          ])
+        );
+      if (step === "building")
+        return (
+          base +
+          times(
+            "New place",
+            [
+              ["Where", "Library"],
+              ["Interview", p.time],
+              ["Old van", p.pickup + "?"]
+            ],
+            red
+          )
+        );
+      if (step === "outbound")
+        return (
+          base +
+          times("Library", [
+            ["Van", p.pickup],
+            ["Interview", p.time],
+            ["Ride home", "?"]
+          ])
+        );
+      if (step === "offers")
+        return (
+          base +
+          times("Ride home?", [
+            ["From", "Library"],
+            ["Nia", p.back],
+            ["Sam", p.back]
+          ])
+        );
+      if (step === "confirm")
+        return (
+          base +
+          times("My choice?", [
+            ["Interview", p.time],
+            ["Ride home", driver],
+            ["Pickup", p.back + "?"]
+          ])
+        );
+      return (
+        room("library", "#b9a68e") +
+        player +
+        times(
+          "Library",
+          [
+            ["Interview", p.time],
+            ["Finished", p.finish],
+            [driver, p.back]
+          ],
+          teal
+        )
+      );
+    }
     if (step === "change") return phone("Amina", ["Tomorrow at 10 AM", "Can we do 2 PM instead?"]);
     if (step === "write") return phone("Amina", ["Tomorrow at 2 PM", "instead of 10 AM."]);
     if (step === "check") return phone("Nia", ["I can only drive you", "in the morning."]);
@@ -135,6 +203,7 @@ function openInterviewRide(round) {
     round,
     trip: interviewRideTrip,
     scene,
+    storyRound: 2,
     story: ["Booking a ride", "skill-ride-book"],
     reminder: () => "Practice only. No messages, calls or bookings."
   });

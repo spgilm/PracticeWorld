@@ -6,7 +6,7 @@ const walk = require("./trip-paths.js")(trip), {take, reach} = walk;
 
 test("every offered choice leads on, each situation can be restarted and unrelated presses do nothing", () => {
   walk.noWrongAnswer();
-  for (const round of [0,1,2]) {
+  for (const round of [0,1,2,3]) {
     walk.strayPress(round, "book");
     for (const state of reach(round)) {
       const v=view(state);
@@ -63,7 +63,36 @@ test("tell Amina three ways, keep the original van, change it, or cancel both tr
       assert.match(view(offer).words,/cancel.*both rides\?/);
       assert.deepEqual(take(offer,"keep"),clash);
       assert.match(view(take(offer,"cancel")).words,/cancel.*both rides.*before you say yes/);
-      assert.deepEqual(take(offer,"cancel next"),start());
+      assert.deepEqual(take(offer,"cancel next"),start(3));
+      assert.deepEqual(take(offer,"cancel next defer next"),start());
+    }
+  }
+});
+
+test("a new place needs a new ride check even at the old time, with a genuine way to wait (656–658)",()=>{
+  assert.match(view(start(3)).words,/10 AM.*2 PM/);
+  for(const [slot,when,old] of [["morning","10 AM","2 PM"],["afternoon","2 PM","10 AM"]]){
+    const building=take(start(3),slot); assert.ok(view(building).words.includes(when)); assert.ok(!view(building).words.includes(old));
+    assert.match(view(building).words,/office.*library.*new check/);
+    assert.equal(choose(building,"friends").state,building);
+    const out=take(building,"check"); assert.match(view(out).words,/no ride home yet/);
+    assert.match(view(take(out,"video")).words,/hasn’t replied.*No rides/);
+    assert.match(view(take(out,"defer")).words,/No trip is booked/);
+  }
+});
+test("one ride home, with the other offer declined, survives a request to leave early (659–660)",()=>{
+  for(const [slot,back] of [["morning","11:15 AM"],["afternoon","3:15 PM"]]){
+    const offers=take(start(3),slot+" check friends");
+    for(const [id,name,other] of [["nia","Nia","Sam"],["sam","Sam","Nia"]]){
+      const proposed=take(offers,id); assert.match(view(proposed).message,new RegExp(other));
+      assert.deepEqual(take(proposed,"change"),offers);
+      assert.equal(take(proposed,"defer").driver,undefined);
+      for(const when of ["keep","earlier"]){
+        const end=take(proposed,"yes "+when), words=view(end).words;
+        assert.equal(end.driver,name); assert.ok(words.includes(name+" will pick you up at "+back)); assert.ok(!words.includes(other));
+        assert.equal(words.includes("soonest"),when==="earlier");
+        assert.deepEqual(take(end,"next"),start());
+      }
     }
   }
 });

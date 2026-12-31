@@ -24,11 +24,15 @@ test("arriving, a question at a time, and a question nobody has to answer",async
   await tap("need");
   await expect(say).toContainText("call you this week");
   await expect(screen.getByRole("button",{name:"Answer interview questions",exact:true})).toBeVisible();
+  await tap("next names"); await expect(say).toContainText("asks Amina");
+  await tap("shelf"); await expect(say).toContainText("straight rows");
   await tap("next home day");
   await expect(say).toContainText("Thursday");
 });
 test("the same day by keyboard, all the way to the cart",async({page})=>{
   const {keyboard,say}=await openTrip(page,"interview-day","openInterviewDay"), press=await keyboard();
-  await press("desk breathe next again later none next can show");
+  await press("desk breathe next again later none"); await expect(say).toContainText("You can skip it.");
+  await press("leave next can show");
   await expect(say).toContainText("with the cart");
+  await press("next one towels"); await expect(say).toContainText("folded them to fit,” says Pat");
 });

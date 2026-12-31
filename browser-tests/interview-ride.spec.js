@@ -27,6 +27,10 @@ test("a note, an earlier pickup and a choice of return rides by touch",async({pa
   await tap("next help van short meet");
   await expect(say).toContainText("keep your 3:15");
   await expect(screen.getByRole("button",{name:"Booking a ride",exact:true})).toBeVisible();
+  await tap("next"); await expect(picture).toContainText("2 PM"); await expect(picture).toContainText("10 AM");
+  await tap("afternoon"); await expect(picture).toContainText("1 PM?"); await expect(picture).not.toContainText("10 AM");
+  await tap("check"); await expect(say).toContainText("no ride home yet");
+  await tap("friends nia change sam yes earlier"); await expect(say).toContainText("Sam will pick you up at 3:15 PM"); await expect(picture).not.toContainText("Nia");
   await tap("next");
   await expect(say).toContainText("10 AM");
 });
@@ -36,4 +40,5 @@ test("every round with the keyboard, including a pause and a change of mind",asy
   await expect(say).toContainText("No rides are booked");
   await press("next text reschedule keep van switch");
   await expect(say).toContainText("Your van comes at 4 PM");
+  await press("next morning check video"); await expect(say).toContainText("hasn’t replied");
 });
