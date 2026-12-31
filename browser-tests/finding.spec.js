@@ -173,7 +173,8 @@ test("keep a picture still, look at the next order, and start a page fresh witho
   // Fresh here only.
   box=await pageHelp(page); await named(box,"Change these pictures").click(); await named(box,"Start this page fresh").click();
   await page.keyboard.press("Escape");
-  expect((await shown(page)).slice(0,4)).toEqual(usual.slice(0,4));
+  // The page is drawn again once the window has closed.
+  await expect.poll(async()=>(await shown(page)).slice(0,4)).toEqual(usual.slice(0,4));
   await page.evaluate(()=>mainPages.show("hobbies"));
   expect((await shown(page))[0]).toBe("golf");
 });

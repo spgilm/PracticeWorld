@@ -212,13 +212,15 @@ function searchReturn(opened, entry) {
   if (["setting", "course"].includes(entry.type)) return;
   Promise.resolve(opened).then(() => {
     const here = [...document.querySelectorAll("dialog[open]")].pop();
-    if (!here || mine !== lastSearch.opened) return;
+    if (mine !== lastSearch.opened) return;
     /** Opens the results again, once whatever closed the window is done. */
     const back = () =>
       setTimeout(() => {
         if (mine === lastSearch.opened && !document.querySelector("dialog[open]") && at === mode + " " + mainPages.now())
           openSearch("", { back: true });
       });
-    here.addEventListener("close", back, { once: true });
+    if (here) here.addEventListener("close", back, { once: true });
+    // Someone can close the window before all of it is here. A note that offers to try again stays on its own.
+    else if (!document.querySelector(".load-retry")) back();
   });
 }
