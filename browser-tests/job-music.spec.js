@@ -55,3 +55,43 @@ test("build a beat by keyboard, play it, stop it and save it",async({page})=>{
   await press(d,"Save this song");
   await expect(d.getByRole("button",{name:"Open Song 1"})).toBeVisible();
 });
+
+test("a revised order keeps both blue mugs and needs the towel out before finishing",async({page})=>{
+  const d=await task(page,"pack");
+  for(const name of ["Blue mug","Blue mug","Kitchen towel","Candle","Candle","Candle"])await press(d,"Add one: "+name);
+  await press(d,"The customer cancels the towel");await expect(d.locator(".pack-slip")).toBeFocused();
+  await expect(d.locator(".pack-count")).toHaveText(["2","0","1","3","0"]);
+  await press(d,"Check it against the slip");await expect(d.locator(".task-say")).toContainText("Take it out");
+  await press(d,"Take out one: Kitchen towel");await press(d,"Check it against the slip");await expect(d.locator(".task-end")).toHaveCount(1);
+});
+test("keep other mail in place across a department check, a wrong desk and a retry",async({page})=>{
+  const d=await task(page,"mail");
+  await press(d,"Letter for Cruz");await press(d,/1st floor/);
+  await press(d,"Check a letter for Lee");await expect(d.getByRole("button",{name:"Lee in Shipping"})).toHaveCount(0);
+  await press(d,"Ask which department");await press(d,"Lee in Sales");await expect(d.locator(".task-extra")).toContainText("still have the letter");
+  await press(d,"Lee in Shipping");await expect(d.locator(".task-extra")).toContainText("has the letter");
+  await expect(d.locator(".sort-inside li")).toHaveText(["Letter for Cruz"]);
+});
+test("Jordan holds a torn ticket without scanning or losing the place",async({page})=>{
+  const d=await task(page,"tickets");
+  await press(d,/room is torn/);await press(d,"Room 1");await expect(d.locator(".task-extra")).toBeEmpty();
+  await press(d,"Ask Jordan");await press(d,/Seat B4/);await press(d,"Room 1");
+  await expect(d.locator(".task-extra")).toContainText("keeps their place. No scan yet");
+  await expect(d.locator(".sort-inside").last()).toContainText("torn");await expect(d.locator(".sort-inside").first()).not.toContainText("torn");
+});
+test("change bag while holding another item without losing or duplicating groceries",async({page})=>{
+  const d=await task(page,"bag");
+  await press(d,"Milk");await press(d,"Bag 2");await press(d,"Eggs");
+  await press(d,"Use the customer’s bag instead of bag 2");
+  const b=d.getByRole("button",{name:"Customer’s bag",exact:true});
+  await expect(b).toBeFocused();await page.keyboard.press("Enter");
+  await expect(d.locator(".bag-inside li")).toHaveText(["Milk","Eggs"]);
+  await press(d,"Take out the top one");await expect(d.locator(".sort-item")).toHaveCount(7);
+  await expect(d.locator(".bag-inside li")).toHaveText(["Milk"]);
+});
+test("offer once, respect no and only bring the one agreed crate on a retry",async({page})=>{
+  const d=await task(page,"shelf");
+  await press(d,"Offer to help Omar");await press(d,"Omar says no thanks");await expect(d.locator(".task-extra")).toContainText("leave both");
+  await press(d,"Try the other reply");await press(d,"Omar asks for one crate");await press(d,"Bring one crate");
+  await expect(d.locator(".task-extra button")).toHaveCount(0);await expect(d.locator(".sort-item")).toHaveCount(6);
+});

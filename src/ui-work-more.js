@@ -192,6 +192,12 @@ function openWorkWeek() {
         ],
         ["What I take home", fmt(p.net)]
       ),
+      payBreakdown([
+        ["Hours I worked", p.week.map(d => d.worked), p.regular],
+        ["Paid sick time", p.week.map(d => d.sick), p.sickPay]
+      ]),
+      sampleTimeCard(),
+      extraShiftPreview(p),
       el("h3", "A short talk with my supervisor"),
       el("p", "“Here’s what went well this week:”"),
       good,
@@ -215,6 +221,148 @@ function openWorkWeek() {
   }
   if (state) intro();
   else pick();
+}
+
+/** Follow one pay line back to just the shifts it includes. The table stays available above it. */
+function payBreakdown(lines) {
+  const group = el("div"),
+    names = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+  for (const [name, minutes, amount] of lines) {
+    if (!minutes.some(Boolean)) continue;
+    const fold = el("details", undefined, "setting-fold"),
+      list = el("ul");
+    minutes.forEach((n, i) => {
+      if (n) list.append(el("li", names[i] + " · " + workWeek.hours(n) + " (" + n + " min)"));
+    });
+    fold.append(
+      el("summary", name + " · " + moneyKit.fmt(amount)),
+      list,
+      el("p", minutes.reduce((s, n) => s + n, 0) + " minutes in this line.")
+    );
+    group.append(fold);
+  }
+  return group;
+}
+
+/** Practice with a separate five-day card. A preview never writes to a saved week or starts a payroll request. */
+function sampleTimeCard() {
+  const W = workWeek,
+    S = workScreens,
+    root = el("details", undefined, "setting-fold"),
+    panel = el("div"),
+    link = el("summary", "Check a sample time card"),
+    stamped = 12 * 60 + 43,
+    actual = 13 * 60,
+    original = W.timeCard(stamped),
+    revised = W.timeCard(actual),
+    money = c => moneyKit.fmt(c / 100),
+    total = card => W.hours(card.total) + " · " + money(card.cents);
+  let stage = "missing";
+  root.classList.add("time-card");
+  root.append(link, panel);
+  /** The heading is the current state, so someone can return to the question without advancing it. */
+  function draw(focus = true) {
+    const unknown = stage === "missing" || stage === "waiting",
+      fixed = stage === "corrected";
+    const [title, note, options] = {
+      missing: [
+        "Wednesday has no clock-out",
+        "In at 9 AM. Out at what time? Wednesday’s hours and the week’s pay are unknown.",
+        [
+          ["ask", "Ask payroll to check"],
+          ["check", "Look at the backup clock"]
+        ]
+      ],
+      waiting: [
+        "Waiting for a time",
+        "You asked payroll. Wednesday’s hours are still unknown. You can leave this open.",
+        [["reply", "See what payroll found"]]
+      ],
+      original: [
+        "Check Wednesday",
+        "The backup clock shows 12:43 PM. Your note says you worked until 1 PM.",
+        [["edit", "Edit Wednesday’s clock-out"]]
+      ],
+      edit: [
+        "Which time did you work until?",
+        "Your note says 1 PM. The original time is 12:43 PM.",
+        [
+          ["correct", "Use 1 PM"],
+          ["keep", "Keep 12:43 PM"]
+        ]
+      ],
+      preview: [
+        "Compare both weeks",
+        "Your change is a preview. Nothing has been sent.",
+        [
+          ["ask", "Request a review"],
+          ["edit", "Change the time again"]
+        ]
+      ],
+      requested: ["Review requested", "No reply yet. Your payslip still shows 12:43 PM.", [["reply", "Read the reply"]]],
+      received: [
+        "Payroll got your question",
+        "“We got your note. We’ll check the time.” Your payslip hasn’t changed.",
+        [["reply", "See the next payslip"]]
+      ],
+      corrected: ["Corrected payslip", "Payroll checked your note and changed Wednesday to 1 PM.", []]
+    }[stage];
+    const h = S.title(title);
+    panel.replaceChildren(
+      h,
+      el("p", "Practice schedule. Five days from 9 AM to 1 PM at " + moneyKit.fmt(W.RATE) + " an hour. Pay before deductions."),
+      el("p", note)
+    );
+    if (unknown) panel.append(el("p", "Wednesday · 9 AM to ? · Hours unknown"));
+    if (!unknown) panel.append(el("p", "Current slip · " + total(fixed ? revised : original)));
+    if (["preview", "requested", "received", "corrected"].includes(stage)) {
+      panel.append(
+        fixed ? el("p", "Original · " + total(original)) : el("p", "With 1 PM · " + total(revised)),
+        el("strong", revised.total - original.total + " more minutes · " + money(revised.cents - original.cents) + " more")
+      );
+    }
+    for (const [action, name] of options)
+      panel.append(
+        button(name, () => {
+          stage = W.review(stage, action);
+          draw();
+        })
+      );
+    if (stage !== "missing")
+      panel.append(
+        button("Start the sample again", () => {
+          stage = "missing";
+          draw();
+        })
+      );
+    if (focus) h.focus();
+  }
+  draw(false);
+  return root;
+}
+
+/** Compare a proposed Saturday shift with a personal plan. Closing the preview keeps the original week. */
+function extraShiftPreview(pay) {
+  const root = el("div"),
+    { now: old, extra: more } = workWeek.saturday(pay);
+  const summary = card => workWeek.hours(card.total) + " · " + moneyKit.fmt(card.cents / 100);
+  const open = button("Compare a Saturday shift", () => {
+    const h = workScreens.title("Saturday morning");
+    root.replaceChildren(
+      h,
+      el("p", "You’re meeting a friend at 10 AM. The extra shift is 9 to 11 AM. They overlap."),
+      el("p", "Paid time before deductions · " + summary(old)),
+      el("p", "With Saturday · " + summary(more)),
+      el("p", "No shift accepted. Your plan stays the same."),
+      button("Cancel preview", () => {
+        root.replaceChildren(open);
+        open.focus();
+      })
+    );
+    h.focus();
+  });
+  root.append(open);
+  return root;
 }
 
 /** @param {"papers"|"clock"|"week"} [part] */
@@ -311,6 +459,7 @@ function openPayBasics(part = "papers") {
   function week(id = "part") {
     const row = P.weeks.find(w => w[0] === id),
       w = P.week(row[2]),
+      lines = P.byLine(row[2]),
       days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
       chart = el("div", undefined, "hours-chart"),
       h = S.title("My hours and pay");
@@ -347,6 +496,13 @@ function openPayBasics(part = "papers") {
         ],
         ["What I take home", fmt(w.net)]
       ),
+      payBreakdown([
+        ["Regular pay", lines.regular, w.base],
+        ["Overtime pay", lines.extra, w.over]
+      ]),
+      ...(id === "part"
+        ? [sampleTimeCard(), extraShiftPreview({ worked: w.total * 60, regular: w.base, sick: 0, sickPay: 0, gross: w.gross })]
+        : []),
       el("h4", "Why is it smaller?"),
       /** Each thing taken out of the pay, and why. */
       (() => {

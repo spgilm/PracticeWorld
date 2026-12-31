@@ -51,9 +51,7 @@ function openJobTasks(taskId) {
         top,
         el(
           "p",
-          helped.size
-            ? "These took another try: " + [...helped].join(", ") + ". That’s how people learn."
-            : "You did each step on your own."
+          helped.size ? "These took another try: " + [...helped].join(", ") + ". That’s how people learn." : "You finished the steps."
         ),
         button("Do it again", () => play(t), "vs-primary"),
         button("Next job: " + next.title, () => play(next))
@@ -84,14 +82,31 @@ function openJobTasks(taskId) {
   }
   /** Sort task: put things into the right groups. */
   function sort(t, box, { tell, done, helped }) {
-    const board = el("div");
-    box.append(board);
+    const board = el("div"),
+      extra = el("div", undefined, "task-extra");
+    box.append(extra, board);
+    if (t.id === "mail" || t.id === "shelf") interrupt("start");
+    /** Keep a held item and all the placements while a question is open. */
+    function interrupt(step) {
+      const action = T.aside(t.id, step),
+        line = el("p", action.words);
+      line.tabIndex = -1;
+      extra.replaceChildren(line, ...action.choices.map(([id, name]) => button(name, () => interrupt(action.next(id)))));
+      if (step !== "start") line.focus();
+    }
     sortBoard(board, t.set, {
       tell,
       itemsLabel: "Things to do",
+      onPlace: placed => {
+        if (t.id === "tickets" && placed.e === "jordan" && !extra.firstChild) {
+          const notice = el("p", "Jordan is checking the torn ticket. The person keeps their place. No scan yet.", "helper-line");
+          extra.append(notice);
+          announce(notice.textContent);
+        }
+      },
       onTry: item => helped.add(item[1]),
       done: "All done.",
-      onDone: () => done("All done.")
+      onDone: () => done(t.id === "tickets" ? "All tickets sorted. Jordan is still checking the torn one." : "All done.")
     });
   }
   /** Pack task: add or take out one of each thing until it matches the order slip, then check it against the slip. */
@@ -100,9 +115,23 @@ function openJobTasks(taskId) {
       slip = el("div", undefined, "pack-slip"),
       ul = el("ul"),
       shelf = el("ul", undefined, "pack-shelf");
-    // Each thing on the packing slip and how many.
-    for (const [id, n] of Object.entries(t.want)) ul.append(el("li", n + " × " + t.shelf.find(x => x[0] === id)[1]));
-    slip.append(el("strong", t.slip), ul);
+    let order = t;
+    const change = button("The customer cancels the towel", () => {
+      order = T.reviseOrder(t);
+      change.hidden = true;
+      updateSlip();
+      slip.focus();
+      tell(have.towel ? "Take the towel out. Keep the mugs and candles." : "Keep the mugs and candles.");
+    });
+    change.hidden = true;
+    slip.tabIndex = -1;
+    /** The revised slip never changes how many things are in the box. */
+    function updateSlip() {
+      ul.replaceChildren();
+      for (const [id, n] of Object.entries(order.want)) ul.append(el("li", n + " × " + t.shelf.find(x => x[0] === id)[1]));
+      slip.replaceChildren(el("strong", order.slip), ul);
+    }
+    updateSlip();
     // A row for each thing on the shelf, with buttons to put more or fewer in the box.
     for (const [id, name, pic] of t.shelf) {
       const li = el("li"),
@@ -112,6 +141,8 @@ function openJobTasks(taskId) {
           have[id] = Math.max(0, Math.min(9, n));
           count.textContent = String(have[id]);
           less.disabled = !have[id];
+          change.hidden = t.id !== "pack" || order !== t || !Object.values(have).some(Boolean);
+          if (!have[id]) more.focus();
           tell(name + ": " + have[id] + " in the box.");
         };
       const less = button("−", () => set((have[id] || 0) - 1)),
@@ -128,9 +159,11 @@ function openJobTasks(taskId) {
       "Check it against the slip",
       /** Checks the box against the slip. If it matches, the task is done. */
       () => {
-        const r = T.checkPack(t, have);
+        const r = T.checkPack(order, have);
         if (r.ok) {
           check.disabled = true;
+          change.hidden = true;
+          shelf.querySelectorAll("button").forEach(b => (b.disabled = true));
           done(r.message);
         } else {
           helped.add("Checking the slip");
@@ -139,11 +172,19 @@ function openJobTasks(taskId) {
       },
       "vs-primary"
     );
-    box.append(slip, shelf, check);
+    box.append(slip, change, shelf, check);
   }
   /** Bag task: fill two bags, heavy things in first and soft things on top. */
   function bag(t, box, { tell, done, helped }) {
-    let held = null;
+    let held = null,
+      replacement = -1;
+    const switchBag = button("Use the customer’s bag", () => {
+      replacement = bags.findIndex(b => b.length > 0);
+      draw();
+      tell("You moved everything from bag " + (replacement + 1) + " to the customer’s bag. The other bag stays the same.");
+      two.querySelectorAll(".sort-bin-button")[replacement].focus();
+    });
+    const bagName = i => (replacement === i ? "Customer’s bag" : "Bag " + (i + 1));
     const bags = [[], []],
       items = el("div", undefined, "sort-items"),
       two = el("div", undefined, "sort-bins"),
@@ -152,10 +193,12 @@ function openJobTasks(taskId) {
     items.setAttribute("aria-label", "Groceries");
     two.setAttribute("role", "group");
     two.setAttribute("aria-label", "Bags");
-    box.append(items, two);
+    box.append(items, switchBag, two);
     draw();
     /** What is still on the counter, and what each bag holds. */
     function draw() {
+      switchBag.hidden = replacement >= 0 || !bags.flat().length || bags.flat().length === t.items.length;
+      if (!switchBag.hidden) switchBag.textContent = "Use the customer’s bag instead of bag " + (bags.findIndex(b => b.length > 0) + 1);
       items.replaceChildren(
         ...t.items
           .filter(x => !bags.flat().includes(x[0]))
@@ -183,9 +226,9 @@ function openJobTasks(taskId) {
         /** One bag: pressing it puts the picked-up item in, and the list shows what is inside. */
         ...bags.map((bag, i) => {
           const wrap = el("div", undefined, "sort-bin"),
-            b = button("Bag " + (i + 1), () => put(i), "sort-bin-button"),
+            b = button(bagName(i), () => put(i), "sort-bin-button"),
             inside = el("ol", undefined, "sort-inside bag-inside");
-          inside.setAttribute("aria-label", "In bag " + (i + 1) + ", bottom first");
+          inside.setAttribute("aria-label", "In " + bagName(i).toLowerCase() + ", bottom first");
           // What is in this bag, bottom to top.
           for (const id of bag) inside.append(pictured(el("li"), of(id)[2], of(id)[1]));
           wrap.append(b, inside);
@@ -225,9 +268,11 @@ function openJobTasks(taskId) {
       bags[i].push(held);
       held = null;
       draw();
-      if (bags.flat().length === t.items.length) done("Nothing is squashed. The customer says thank you!");
-      else {
-        tell(name + " is in bag " + (i + 1) + ".");
+      if (bags.flat().length === t.items.length) {
+        two.querySelectorAll("button").forEach(b => (b.disabled = true));
+        done("Nothing is squashed. The customer says thank you!");
+      } else {
+        tell(name + " is in " + (replacement === i ? "the customer’s bag" : bagName(i).toLowerCase()) + ".");
         items.querySelector("button").focus();
       }
     }

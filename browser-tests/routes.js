@@ -29,6 +29,15 @@ const INSIDE=[
 ];
 /** Screens with no door of their own: what to call, then which buttons to press, in order. A press is a label or a selector. */
 const DEEP={
+  "changed-slip":[["openJobTasks","pack"],'[aria-label="Add one: Blue mug"]','[aria-label="Add one: Kitchen towel"]',"The customer cancels the towel"],
+  "mail-lee":[["openJobTasks","mail"],"Check a letter for Lee","Ask which department"],
+  "milk-offer":[["openJobTasks","shelf"],"Offer to help Omar","Omar asks for one crate"],
+  "torn-ticket":[["openJobTasks","tickets"],"The room is torn off","Ask Jordan"],
+  "customer-bag":[["openJobTasks","bag"],"Milk","Bag 1","Use the customer’s bag instead of bag 1"],
+  "pay-clock-out":[["openPayBasics","week"],".time-card summary","Ask payroll to check"],
+  "pay-change":[["openPayBasics","week"],".time-card summary","Look at the backup clock","Edit Wednesday’s clock-out","Use 1 PM"],
+  "pay-extra":[["openPayBasics","week"],"Compare a Saturday shift"],
+  "pay-trace":[["openPayBasics","week"],"A week with overtime","details:nth-of-type(2) summary"],
   "shift-priority":[["openFirstShift",3]],
   "shift-section":[["openFirstShift",3],".hobby-keys summary","[data-action=check]","[data-action=accept]","[data-action=swept]","[data-action=fill]"],
   "shift-label":[["openFirstShift",4]],

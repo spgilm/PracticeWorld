@@ -229,6 +229,33 @@ const workWeek = (() => {
       net: dollars(gross - taken.reduce((n, [, v]) => n + v, 0))
     };
   }
+  /** This fictional card is independent of the saved week. Wednesday runs from 9 AM to the selected clock-out. */
+  function timeCard(out = null) {
+    const minutes = days.map((_, i) => (i === 2 ? (out === null ? null : out - 9 * 60) : SHIFT));
+
+    const total = minutes.includes(null) ? null : minutes.reduce((sum, n) => sum + n, 0);
+    return { minutes, total, cents: total === null ? null : Math.round((total * RATE * 100) / 60) };
+  }
+  /** Preview two paid hours alongside this week's worked and paid sick minutes. No answers change. */
+  function saturday(p) {
+    const total = p.worked + p.sick;
+    const now = { total, cents: cents(p.gross) };
+    return { now, extra: { total: total + 120, cents: cents(p.regular + RATE * 2) + cents(p.sickPay) } };
+  }
+  /** A request, an acknowledgment and an updated slip are three different events. Only the last changes pay. */
+  function review(stage, action) {
+    return (
+      {
+        missing: { ask: "waiting", check: "original" },
+        waiting: { reply: "original" },
+        original: { edit: "edit" },
+        edit: { keep: "original", correct: "preview" },
+        preview: { edit: "edit", ask: "requested" },
+        requested: { reply: "received" },
+        received: { reply: "corrected" }
+      }[stage]?.[action] || stage
+    );
+  }
   /** Friday’s talk: up to three good things, then one thing to try. The job always goes on. */
   function talk(state) {
     const list = picked(state),
@@ -270,6 +297,26 @@ const workWeek = (() => {
       return false;
     }
   };
-  return { KEY, RATE, SHIFT, days, all, start, now, choose, picked, minutes, pay, talk, hours, clean, load, save };
+  return {
+    KEY,
+    RATE,
+    SHIFT,
+    days,
+    all,
+    start,
+    now,
+    choose,
+    picked,
+    minutes,
+    pay,
+    timeCard,
+    saturday,
+    review,
+    talk,
+    hours,
+    clean,
+    load,
+    save
+  };
 })();
 if (typeof module === "object" && module.exports) module.exports = workWeek;

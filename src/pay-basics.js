@@ -141,6 +141,20 @@ const payBasics = (() => {
       net: dollars(gross - taken.reduce((n, [, v]) => n + v, 0))
     };
   }
-  return { checked, sources, papers, clock, RATE, FULL, weeks, week };
+  /** Split a shift at the boundary used by week(). Never count the same minute in both lines. */
+  function byLine(hours) {
+    let remaining = FULL * 60;
+    const regular = [],
+      extra = [];
+    for (const h of hours) {
+      const minutes = h * 60,
+        base = Math.min(remaining, minutes);
+      regular.push(base);
+      extra.push(minutes - base);
+      remaining -= base;
+    }
+    return { regular, extra };
+  }
+  return { checked, sources, papers, clock, RATE, FULL, weeks, week, byLine };
 })();
 if (typeof module === "object" && module.exports) module.exports = payBasics;

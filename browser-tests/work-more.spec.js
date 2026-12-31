@@ -135,3 +135,26 @@ test("the saved practice form never receives a reference without a choice, even 
   await expect(d.getByLabel("References",{exact:true})).toHaveValue("Sam, job coach");await expect(d.getByLabel("Email (optional)")).toHaveValue("");
   expect(await page.evaluate(()=>resumeKit.load().name)).toBe("");
 });
+
+test("a payroll request can stay open, and an acknowledgment alone leaves the pay unchanged",async({page})=>{
+  await page.goto(url);await page.evaluate(()=>openPayBasics("week"));
+  const d=page.locator("dialog.pay-basics"),card=d.locator(".time-card");
+  await card.locator("summary").click();await press(card,"Ask payroll to check");await expect(card).toContainText("Hours unknown");
+  await expect(card).not.toContainText("$0.00");
+  await press(card,"See what payroll found");await press(card,"Edit Wednesday’s clock-out");await press(card,"Use 1 PM");
+  await expect(card).toContainText("17 more minutes · $4.53 more");await press(card,"Change the time again");await press(card,"Keep 12:43 PM");
+  await expect(card).not.toContainText("$320.00");
+  await press(card,"Edit Wednesday’s clock-out");await press(card,"Use 1 PM");await press(card,"Request a review");
+  await expect(card.locator("h3")).toBeFocused();await card.locator("summary").click();await card.locator("summary").click();
+  await expect(card).toContainText("Review requested");await press(card,"Read the reply");await expect(card).toContainText("Current slip · 19 hours 43 minutes · $315.47");
+  await press(card,"See the next payslip");await expect(card).toContainText("Current slip · 20 hours · $320.00");
+});
+test("a canceled extra shift leaves the table alone and Saturday belongs only to the overtime line",async({page})=>{
+  await page.goto(url);await page.evaluate(()=>openPayBasics("week"));
+  const d=page.locator("dialog.pay-basics"),stub=d.getByRole("table"),before=await stub.innerText();
+  await press(d,"Compare a Saturday shift");await expect(d).toContainText("22 hours · $352.00");await press(d,"Cancel preview");
+  await expect(d.getByRole("button",{name:"Compare a Saturday shift"})).toBeFocused();expect(await stub.innerText()).toBe(before);
+  await press(d,"A week with overtime");const overtime=d.locator("details").filter({hasText:"Overtime pay"});
+  await overtime.locator("summary").click();await expect(overtime.locator("li")).toHaveText(["Saturday · 4 hours (240 min)"]);
+  await expect(d.locator("details").filter({hasText:"Regular pay"})).not.toContainText("Saturday");
+});

@@ -118,6 +118,14 @@ In [Apply for a job online](https://practiceworld.onrender.com/#go=open:job-site
 
 In [Interview studio](https://practiceworld.onrender.com/#go=open:interview), choose **See myself** and **No recording** to practice with three picture notes. In **Mock interview**, **Come back to this** lets you leave a question open. You can return to it at the end or leave it unanswered.
 
+### At work
+
+In [Start my shift](https://practiceworld.onrender.com/#go=open:first-shift), open **Choose a round**. Try **Which job comes first?** to pause before changing a list. In **One label at a time**, Sofia shows each step without talking. You can watch either step again.
+
+In [Hands-on job tasks](https://practiceworld.onrender.com/#go=open:job-tasks), try **Pack an order**. Put a mug and a towel in the box, then let the customer cancel the towel. The mug stays in the box. In **Sort the mail cart**, ask which Lee should get a letter.
+
+In [My pay, step by step](https://practiceworld.onrender.com/#go=open:pay-basics), choose **My hours and pay**. Open a pay line to see its shifts. Try **Check a sample time card**. A missing time can stay unknown. Payroll getting your question and payroll changing your pay are separate steps. These examples use made-up numbers. Your saved week stays the same.
+
 ## Play
 
 | | |

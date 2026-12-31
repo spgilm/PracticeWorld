@@ -391,6 +391,67 @@ const jobTasks = (() => {
       : { ok: true, message: "" };
   }
   const BAG_MAX = 5;
+  /** Only the towel was canceled. The original slip and the contents of the box stay separate. */
+  function reviseOrder(task) {
+    if (task.id !== "pack") return task;
+    const want = { ...task.want };
+    delete want.towel;
+    return { ...task, want, slip: "Order 118 · No towel" };
+  }
+  /** A second envelope and an offer to help are optional. Neither changes a placement on the sorting board. */
+  function aside(job, step = "start") {
+    const scenes = {
+      mail: {
+        start: ["One more envelope", [["open", "Check a letter for Lee"]]],
+        open: [
+          "Two labels say Lee. One is in Sales and one is in Shipping.",
+          [
+            ["ask", "Ask which department"],
+            ["wait", "Set this letter aside"]
+          ]
+        ],
+        ask: [
+          "Pat checks. “It’s for Lee in Shipping.”",
+          [
+            ["sales", "Lee in Sales"],
+            ["shipping", "Lee in Shipping"],
+            ["wait", "Set this letter aside"]
+          ]
+        ],
+        sales: [
+          "This desk is in Sales. You still have the letter for Shipping.",
+          [
+            ["shipping", "Lee in Shipping"],
+            ["wait", "Set this letter aside"]
+          ]
+        ],
+        shipping: ["Lee in Shipping has the letter.", []],
+        wait: ["The envelope is still on your cart.", [["open", "Check the labels again"]]]
+      },
+      shelf: {
+        start: ["Omar has two crates of milk.", [["offer", "Offer to help Omar"]]],
+        offer: [
+          "You ask, “Would you like help?” Try either reply from Omar.",
+          [
+            ["none", "Omar says no thanks"],
+            ["one", "Omar asks for one crate"]
+          ]
+        ],
+        none: ["You leave both crates with Omar.", [["offer", "Try the other reply"]]],
+        one: [
+          "Omar says, “Can you bring one crate to the shelf?”",
+          [
+            ["bring", "Bring one crate"],
+            ["pass", "I can’t right now"]
+          ]
+        ],
+        pass: ["Both crates stay with Omar.", [["offer", "Ask again"]]],
+        bring: ["One crate is at the shelf. The other stays with Omar.", []]
+      }
+    };
+    const [words, choices] = scenes[job][step];
+    return { words, choices, next: id => (choices.some(([key]) => key === id) ? id : step) };
+  }
   /** Compares a box with its slip. The first thing to fix is said in words. */
   function checkPack(task, box) {
     // Something that must never be packed (food the person can't have, say) is the first thing to fix.
@@ -471,6 +532,6 @@ const jobTasks = (() => {
         .map(([text, times]) => ({ text, times }))
     };
   }
-  return { KEY, BAG_MAX, tasks, find, canBag, checkPack, goods, sale, clean, load, save, summary };
+  return { KEY, BAG_MAX, tasks, find, canBag, reviseOrder, aside, checkPack, goods, sale, clean, load, save, summary };
 })();
 if (typeof module === "object" && module.exports) module.exports = jobTasks;

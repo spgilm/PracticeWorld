@@ -131,3 +131,30 @@ test("saved jobs keep valid fictional ids once, without answers, and a failed wr
   assert.deepEqual(J.saved(store),["stocker"]);
   assert.ok(J.save(store,[]));assert.deepEqual(J.saved(store),[]);
 });
+
+test("a missing clock-out stays unknown, and only a corrected slip ends the review",()=>{
+  const missing=W.timeCard();assert.deepEqual(missing.minutes,[240,240,null,240,240]);assert.equal(missing.total,null);assert.equal(missing.cents,null);
+  const old=W.timeCard(763), fixed=W.timeCard(780);
+  assert.deepEqual(old.minutes,[240,240,223,240,240]);assert.equal(old.total,1183);assert.equal(old.cents,31547);
+  assert.equal(fixed.total,1200);assert.equal(fixed.cents,32000);assert.equal(fixed.cents-old.cents,453);
+  assert.equal(W.review("waiting","correct"),"waiting");assert.equal(W.review("edit","keep"),"original");
+  let stage="missing";
+  for(const [action,result] of [["ask","waiting"],["reply","original"],["edit","edit"],["correct","preview"],["ask","requested"],["ask","requested"],["reply","received"],["reply","corrected"]]){
+    stage=W.review(stage,action);assert.equal(stage,result);
+  }
+});
+test("trace shifts to one line at a time and split a shift at the boundary",()=>{
+  for(const days of [...P.weeks.map(r=>r[2]),[8,8,8,8,7.5,2,0]]){
+    const lines=P.byLine(days), w=P.week(days),sum=a=>a.reduce((n,v)=>n+v,0);
+    assert.equal(sum(lines.regular),w.regular*60);assert.equal(sum(lines.extra),w.extra*60);
+    days.forEach((h,i)=>assert.equal(lines.regular[i]+lines.extra[i],60*h));
+  }
+  assert.deepEqual(P.byLine([8,8,8,8,7.5,2,0]).extra,[0,0,0,0,0,90,0]);
+});
+test("a Saturday preview adds two paid hours and $32 without changing any week or sick time",()=>{
+  for (const s of weeks()){
+    const p=W.pay(s),snapshot=JSON.stringify(p),{now,extra}=W.saturday(p);
+    assert.equal(extra.total-now.total,120);assert.equal(extra.cents-now.cents,3200);assert.equal(JSON.stringify(p),snapshot);
+    assert.deepEqual(W.pay(s),p);
+  }
+});

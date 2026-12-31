@@ -54,3 +54,20 @@ test("each job with a hands-on task has a button to it, and each group with acti
   assert.deepEqual(Object.keys(jobs).sort(),[...new Set(T.tasks.map(t=>t.track))].sort()); for(const [track,id] of Object.entries(jobs)) assert.equal(T.find(id).track,track);
   for(const [,group,area] of part("handsOn").matchAll(/(\w+): \["(\w+)"/g)){ assert.ok(groups.some(g=>g[0]===group),group); assert.ok(areas.some(a=>a.id===area),area); }
 });
+
+test("changing order 118 leaves the box and the next order intact",()=>{
+  const original=T.find("pack"),change=T.reviseOrder(original),box={mugblue:2,towel:1,candle:3};
+  assert.equal(T.checkPack(original,box).ok,true);
+  assert.match(T.checkPack(change,box).message,/Kitchen towel.*Take it out/);
+  assert.equal(T.checkPack(change,{...box,towel:0}).ok,true);
+  assert.deepEqual(original.want,box);assert.equal(T.reviseOrder(T.find("tray")),T.find("tray"));
+});
+test("Lee’s department has to be checked and Omar can turn down help",()=>{
+  const next=(job,step,...ids)=>ids.reduce((s,id)=>T.aside(job,s).next(id),step);
+  assert.equal(next("mail","open","shipping"),"open");
+  assert.equal(next("mail","open","ask","sales"),"sales");
+  assert.equal(next("mail","open","wait","open","ask","shipping"),"shipping");
+  assert.equal(next("shelf","start","offer","none","bring"),"none");
+  assert.equal(next("shelf","start","offer","one","pass","bring"),"pass");
+  assert.deepEqual(T.aside("shelf",next("shelf","start","offer","one","bring")).choices,[]);
+});
