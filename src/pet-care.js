@@ -228,8 +228,8 @@ const petCare = (() => {
   /** An eye at x, y: open as a dot, or shut as a curve. */
   const eye = (x, y, shut, r = 3.6) =>
     shut
-      ? L(`M${x - 4} ${y}Q${x} ${y + 4} ${x + 4} ${y}`, "#213951", 2.2)
-      : E(x, y, r, r * 1.15, "#213951") + E(x + 1.2, y - 1.5, 1.3, 1.3, "#ffffff");
+      ? L(`M${x - 4} ${y}Q${x} ${y + 4} ${x + 4} ${y}`, "#1b2150", 2.2)
+      : E(x, y, r, r * 1.15, "#1b2150") + E(x + 1.2, y - 1.5, 1.3, 1.3, "#ffffff");
   /** Pets with a shape of their own. Each sits on the same floor line as the others. */
   const small = {
     /** A bird on a perch. `shut` closes its eyes. */
@@ -256,7 +256,7 @@ const petCare = (() => {
       eye(-15, -2, shut) +
       eye(-32, -1, shut, 3) +
       E(-36, 7, 4, 3, "#e79a93") +
-      L("M-36 11Q-33 14 -29 12", "#213951", 1.6) +
+      L("M-36 11Q-33 14 -29 12", "#1b2150", 1.6) +
       E(-14, 35, 7, 4, "#e8b3a4") +
       E(24, 36, 7, 4, "#e8b3a4"),
     /** A turtle. `shut` closes its eyes. */
@@ -270,7 +270,7 @@ const petCare = (() => {
       E(-42, 4, 15, 13, "#7fb56a") +
       P("M-36 12Q-28 20 -30 26L-40 22Z", "#7fb56a") +
       eye(-46, 1, shut, 3) +
-      L("M-52 9Q-47 13 -41 11", "#213951", 1.7)
+      L("M-52 9Q-47 13 -41 11", "#1b2150", 1.7)
   };
   /** Small SVG art for a pet, sized by stage. Shapes only; no user text. */
   function art(kind, stageName = "grown", asleep = false) {
@@ -293,7 +293,7 @@ const petCare = (() => {
       dog: ["#8a5a3c", "#d9b48c", "#5a3a28"],
       rabbit: ["#d9d2c7", "#ffffff", "#b3a899"]
     }[kind] || ["#8a5a3c", "#d9b48c", "#5a3a28"];
-    const ink = "#213951",
+    const ink = "#1b2150",
       shape = (d, c) => '<path d="' + d + '" fill="' + c + '"/>',
       dot = (x, y, rx, ry, c) => '<ellipse cx="' + x + '" cy="' + y + '" rx="' + rx + '" ry="' + ry + '" fill="' + c + '"/>',
       stroke = (d, c, w) => '<path d="' + d + '" fill="none" stroke="' + c + '" stroke-width="' + w + '" stroke-linecap="round"/>';

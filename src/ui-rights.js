@@ -713,14 +713,14 @@ function openLetterBuilder(to) {
     // A button for each person to write to.
     for (const w of L.who)
       grid.append(
-        button(
-          w.pic + " " + w.name,
+        pictureEntry(
+          w.pic,
+          w.name,
           /** Writes to this person, from the start. */
           () => {
             Object.assign(parts, { who: w.id, problems: [], wants: [], ownProblem: "", ownWant: "", hideReason: false });
             build();
-          },
-          "lesson-entry"
+          }
         )
       );
     page.replaceChildren(h, el("p", "Build a short letter. This page never sends it. You do, when you’re ready."), grid);

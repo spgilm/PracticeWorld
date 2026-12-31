@@ -5,12 +5,12 @@
  */
 const aacBoards = (() => {
   const types = Object.freeze({
-    people: ["People", "#fff0b8"],
-    action: ["Actions", "#d2f6d9"],
-    describe: ["Describing", "#d3efff"],
-    thing: ["Things and places", "#ffe2c6"],
-    social: ["Social", "#ffdee4"],
-    little: ["Little words", "#f1f3f7"]
+    people: ["People", "#ffd65c"],
+    action: ["Actions", "#a5e08e"],
+    describe: ["Describing", "#9fd8fa"],
+    thing: ["Things and places", "#ffbf8f"],
+    social: ["Social", "#ffb8c8"],
+    little: ["Little words", "#dbe3f0"]
   });
   const w = (word, pic, type) => Object.freeze({ word, pic, type });
   const core = Object.freeze([

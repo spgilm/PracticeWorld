@@ -291,3 +291,18 @@ test("a game board keeps its squares when they can't be pressed",()=>{
   const square=everyRule.find(([s])=>s===".pw-workspace .checkers-board button");
   assert.match(square[1],/background:#7d5a43/);
 });
+
+test("small posters: the colors carry dark lines, the bar of a window has words that are easy to read, and nothing moves",()=>{
+  // Without the comments, so a word in a note can't pass or fail a check.
+  const small=fs.readFileSync(path.join(root,"styles/13-small-posters.css"),"utf8").replace(/\/\*[\s\S]*?\*\//g,"");
+  const tints=[...small.matchAll(/--tint-[a-z]+:(#[0-9a-f]{6})/g)].map(m=>m[1]);
+  assert.equal(new Set(tints).size,6,"six colors take turns");
+  for(const tint of tints) assert.ok(ratio(value("--look-ink"),tint)>=6,tint+": a dark line on it");
+  assert.match(small,/dialog>\.audio-tools-header\{[^}]*background:var\(--bar,var\(--look-ink\)\);\s*color:var\(--bar-words,#fff\)/);
+  const {bars,bar}=require("../src/posters.js");
+  for(const name of Object.keys(bars)){ const {color,words}=bar(name); assert.ok(ratio(color,words)>=7,name+": "+words+" on "+color); }
+  assert.doesNotMatch(small,/!important|theme-/,"High contrast, Calm and Dark still win");
+  assert.doesNotMatch(small,/(^|[;{\s])(animation|transition)(-[a-z]+)?\s*:/);
+  // Each kind of word on the talk board has one color, and dark words on it.
+  for(const [kind,color] of Object.values(require("../src/aac-boards.js").types)) assert.ok(ratio(value("--look-ink"),color)>=7,kind);
+});

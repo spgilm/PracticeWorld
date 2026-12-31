@@ -69,5 +69,38 @@ const pictureTiles=(()=>{
     if(drawn){ const {color,words}=posters.bar(drawn); button.style.setProperty("--bar",color); button.style.setProperty("--bar-words",words); }
     return button;
   }
-  return {figure,dress,has:posters.has};
+  /**
+   * The bar at the top of a window. An activity's window has the picture and the color of the tile that opens it, so someone can see
+   * that this is the right place, also without reading. A window that belongs to no activity, such as Settings, keeps a dark bar.
+   * @param {HTMLElement} bar The bar, with the title and the X in it.
+   * @param {string} title The window's title, which is most often the name of its tile.
+   * @param {string} [poster] The poster's name, when the title doesn't lead to it.
+   */
+  function crown(bar,title,poster){
+    const name=posters.find(poster||playCorner.tiles.find(t=>t.label===title)?.id||title);
+    if(!name) return;
+    const {color,words}=posters.bar(name), img=el("img",undefined,"window-poster");
+    img.alt=""; img.width=400; img.height=300; img.src=posters.file(name);
+    img.addEventListener("error",()=>img.remove());
+    bar.style.setProperty("--bar",color); bar.style.setProperty("--bar-words",words); bar.prepend(img);
+  }
+  return {figure,dress,crown,has:posters.has};
 })();
+/**
+ * A row to choose from a list: a picture beside its name. A screen reader hears only the words.
+ * @param {string|Node} picture A small picture (emoji), a drawing, or "@Nia" for the face of someone in town.
+ * @param {string} words The name of the choice.
+ * @param {Function} fn What happens when it is pressed.
+ * @returns {HTMLButtonElement}
+ */
+function pictureEntry(picture,words,fn){
+  const b=button("",fn,"lesson-entry");
+  if(typeof picture==="string"){
+    const face=picture[0]==="@", pic=el("span",face?undefined:picture,"kit-pic"+(face?" is-face":""));
+    pic.setAttribute("aria-hidden","true");
+    if(face) pic.append(characterPortrait(picture.slice(1)));
+    b.append(pic);
+  } else b.append(picture);
+  b.append(el("span",words,"entry-words"));
+  return b;
+}

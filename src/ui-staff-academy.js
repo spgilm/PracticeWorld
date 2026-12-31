@@ -49,7 +49,7 @@ function showStaffAcademy(courseId, assignment, part) {
   }
   const data = staffAcademy,
     E = globalThis.practiceEngine;
-  const dialog = dayWorkspace.open(staffT("Staff academy"), { tools: false });
+  const dialog = dayWorkspace.open(staffT("Staff academy"), { tools: false, poster: "academy" });
   // One width for every page, so the window doesn't jump between them.
   dialog.classList.add("lessons", "staff-academy", "is-wide");
   // Staff text follows the staff language; the player side stays English.
@@ -123,13 +123,15 @@ function showStaffAcademy(courseId, assignment, part) {
     return entry;
   }
   /** A tool: its name, and one line about what it's for. */
-  function toolButton(name, about, run, cls) {
+  function toolButton(pic, name, about, run, cls) {
     const b = button("", run, "academy-tool" + (cls ? " " + cls : "")),
+      picture = el("span", pic, "kit-pic"),
       note = el("span", about);
+    picture.setAttribute("aria-hidden", "true");
     note.id = "tool-about-" + ++toolCount;
     b.setAttribute("aria-label", name);
     b.setAttribute("aria-describedby", note.id);
-    b.append(el("strong", name), note);
+    b.append(picture, el("strong", name), note);
     return b;
   }
 
@@ -333,6 +335,7 @@ function showStaffAcademy(courseId, assignment, part) {
   function toolList() {
     const tools = el("div", undefined, "academy-tools");
     const supervisor = toolButton(
+      "📤",
       staffT("Create a practice link"),
       staffT("Send someone courses to do"),
       /** Opens the practice link builder, coming back here after. */
@@ -344,9 +347,9 @@ function showStaffAcademy(courseId, assignment, part) {
       "assignment-launch"
     );
     /** A button for one of the academy's tools. */
-    const plain = (id, about) => {
+    const plain = (id, pic, about) => {
       /** A button for one tool, coming back with focus on it. */
-      const b = toolButton(staffT(learningPaths.tools[id]), about, () =>
+      const b = toolButton(pic, staffT(learningPaths.tools[id]), about, () =>
         useTool(id, () => {
           list();
           page.querySelector('[data-tool="' + id + '"]')?.focus();
@@ -356,15 +359,15 @@ function showStaffAcademy(courseId, assignment, part) {
       return b;
     };
     tools.append(
-      plain("talks", staffT("Fifteen hard conversations, and how they feel")),
-      plain("observe", staffT("See a short scene, then write the facts")),
-      plain("desk", staffT("Sort facts, fix a note, hand over a shift")),
-      plain("shift", staffT("Work through a shift, choice by choice")),
-      plain("plan", staffT("Teach a skill, then help less each time")),
-      plain("note", staffT("Write a note and get tips")),
-      plain("ethics", staffT("Nine parts, with a situation for each")),
+      plain("talks", "💬", staffT("Fifteen hard conversations, and how they feel")),
+      plain("observe", "👀", staffT("See a short scene, then write the facts")),
+      plain("desk", "📋", staffT("Sort facts, fix a note, hand over a shift")),
+      plain("shift", "🕒", staffT("Work through a shift, choice by choice")),
+      plain("plan", "🪜", staffT("Teach a skill, then help less each time")),
+      plain("note", "✏️", staffT("Write a note and get tips")),
+      plain("ethics", "⚖️", staffT("Nine parts, with a situation for each")),
       /** Opens the glossary. A term's course opens from there. */
-      toolButton(staffT("Staff glossary"), staffT("Work words and what they mean"), () =>
+      toolButton("📖", staffT("Staff glossary"), staffT("Work words and what they mean"), () =>
         renderGlossary(
           page,
           () => list(),
@@ -372,18 +375,24 @@ function showStaffAcademy(courseId, assignment, part) {
         )
       ),
       /** Opens my practice record. */
-      toolButton(staffT("My practice record"), staffT("See and print what you finished"), () =>
+      toolButton("✅", staffT("My practice record"), staffT("See and print what you finished"), () =>
         renderPracticeRecord(page, () => list(), stateKey)
       ),
       supervisor,
-      plain("team", staffT("Look at results your team shares")),
-      plain("huddle", staffT("Three months of training and 15-minute team talks")),
-      plain("sources", staffT("Where the facts come from, and what is still open"))
+      plain("team", "👥", staffT("Look at results your team shares")),
+      plain("huddle", "📅", staffT("Three months of training and 15-minute team talks")),
+      plain("sources", "🔎", staffT("Where the facts come from, and what is still open"))
     );
     // Optional account (item 81): the screen itself is in English; staff practice never syncs without asking.
     if (typeof openAccount === "function")
       tools.append(
-        toolButton(staffT("Account (optional)"), staffT("Save your place on more than one device"), () => openAccount(), "academy-account")
+        toolButton(
+          "🔐",
+          staffT("Account (optional)"),
+          staffT("Save your place on more than one device"),
+          () => openAccount(),
+          "academy-account"
+        )
       );
     return tools;
   }

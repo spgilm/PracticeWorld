@@ -449,3 +449,21 @@ test("the long list shows places as pictures, drawn only as they come near the s
   await press(page,"Pharmacy");
   await expect(page.getByRole("dialog",{name:"Pharmacy"})).toBeVisible();
 });
+
+test("a window has the picture and the color of the tile that opened it, and Settings has a plain dark bar",async({page})=>{
+  await page.setViewportSize({width:390,height:844});
+  await page.goto(url+"#go=page:games");
+  const tile=page.locator('#screen [data-tile="memory"]'), color=await tile.evaluate(b=>getComputedStyle(b).backgroundColor);
+  await tile.click();
+  const bar=page.getByRole("dialog",{name:"Memory match"}).locator(".audio-tools-header");
+  await expect(bar.locator(".window-poster")).toBeVisible();
+  expect(await bar.locator(".window-poster").evaluate(img=>img.getAttribute("src"))).toBe("src/posters/memory.svg");
+  // The window may still be on its way in, but its color doesn't change.
+  expect(await bar.evaluate(b=>getComputedStyle(b).backgroundColor)).toBe(color);
+  // The bar reaches the edges of the window.
+  const [edge,box]=await bar.evaluate(b=>[b,b.parentElement].map(n=>{ const r=n.getBoundingClientRect(); return [r.left,r.right,r.top]; }));
+  for(const [i,at] of edge.entries()) expect(Math.abs(at-box[i])).toBeLessThan(3);
+  await page.keyboard.press("Escape");
+  await openSettings(page);
+  await expect(page.locator("dialog[open]>.audio-tools-header .window-poster")).toHaveCount(0);
+});

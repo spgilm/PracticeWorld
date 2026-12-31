@@ -38,18 +38,18 @@ function bodyPicture(side) {
   const skin = "#d9a27c",
     shade = "#b9805c",
     hair = "#4b3529",
-    shirt = "#7fa6c9",
-    pants = "#53677f";
+    shirt = "#3f97e8",
+    pants = "#27408f";
   svg.innerHTML =
-    '<ellipse cx="100" cy="430" rx="62" ry="7" fill="#142b50" opacity=".12"/>' +
+    '<ellipse cx="100" cy="430" rx="62" ry="7" fill="#1b2150" opacity=".12"/>' +
     `<path d="M58 104Q34 112 30 150L18 214Q14 232 24 236Q34 238 38 222L56 160ZM142 104Q166 112 170 150L182 214Q186 232 176 236Q166 238 162 222L144 160Z" fill="${skin}"/>` +
     `<path d="M66 216H98V404Q96 418 78 420Q60 420 62 410L68 396ZM134 216H102V404Q104 418 122 420Q140 420 138 410L132 396Z" fill="${skin}"/>` +
     `<path d="M86 70H114V100H86Z" fill="${skin}"/><path d="M62 98Q100 88 138 98Q160 104 166 140L146 156L142 134V226H58V134L54 156L34 140Q40 104 62 98Z" fill="${shirt}"/>` +
     `<path d="M58 210H142L140 300H106L100 244L94 300H60Z" fill="${pants}"/>` +
     `<ellipse cx="100" cy="44" rx="29" ry="34" fill="${skin}"/><ellipse cx="70" cy="46" rx="6" ry="9" fill="${skin}"/><ellipse cx="130" cy="46" rx="6" ry="9" fill="${skin}"/>` +
     (side === "front"
-      ? `<path d="M70 38Q70 8 100 8T130 38Q118 24 100 26T70 38Z" fill="${hair}"/><circle cx="89" cy="44" r="3" fill="#2b2320"/><circle cx="111" cy="44" r="3" fill="#2b2320"/><path d="M100 48L97 57H102" fill="none" stroke="${shade}" stroke-width="2"/><path d="M90 65Q100 71 110 65" fill="none" stroke="#7a3f34" stroke-width="2.6" stroke-linecap="round"/><path d="M84 98Q100 112 116 98" fill="none" stroke="#5f88ad" stroke-width="3"/>`
-      : `<path d="M68 52Q66 8 100 8T132 52Q128 74 100 76T68 52Z" fill="${hair}"/><path d="M100 104V206" stroke="#5f88ad" stroke-width="2.5" opacity=".6"/><path d="M100 226V244" stroke="#3c4d62" stroke-width="2.5"/>`);
+      ? `<path d="M70 38Q70 8 100 8T130 38Q118 24 100 26T70 38Z" fill="${hair}"/><circle cx="89" cy="44" r="3" fill="#2b2320"/><circle cx="111" cy="44" r="3" fill="#2b2320"/><path d="M100 48L97 57H102" fill="none" stroke="${shade}" stroke-width="2"/><path d="M90 65Q100 71 110 65" fill="none" stroke="#7a3f34" stroke-width="2.6" stroke-linecap="round"/><path d="M84 98Q100 112 116 98" fill="none" stroke="#2a72bd" stroke-width="3"/>`
+      : `<path d="M68 52Q66 8 100 8T132 52Q128 74 100 76T68 52Z" fill="${hair}"/><path d="M100 104V206" stroke="#2a72bd" stroke-width="2.5" opacity=".6"/><path d="M100 226V244" stroke="#1a2c68" stroke-width="2.5"/>`);
   return svg;
 }
 /** Point to where it hurts and make a card to show someone. It never says what may be wrong. */

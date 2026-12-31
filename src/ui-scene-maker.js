@@ -79,8 +79,8 @@ function openSceneMaker() {
       start = el("div", undefined, "lesson-choices"),
       mine = el("div", undefined, "comic-list");
     start.append(
-      button("Start with the park", () => edit(M.blank()), "lesson-entry"),
-      button("Surprise me", () => edit(M.surprise(K)), "lesson-entry")
+      pictureEntry(sceneWithPeople("park", "practice-thumbnail", ["Player"]), "Start with the park", () => edit(M.blank())),
+      pictureEntry("🎲", "Surprise me", () => edit(M.surprise(K)))
     );
     // A card for each picture kept, with its buttons.
     for (const s of store()) {

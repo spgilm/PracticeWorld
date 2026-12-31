@@ -52,13 +52,13 @@ function openTownMap(from) {
           cross += "M" + x + " " + y + "V" + b;
         }
     return (
-      '<rect width="720" height="480" fill="#dcebd3"/><path d="M0 60Q200 20 380 70T720 40V0H0Z" fill="#cfe3c4"/><ellipse cx="560" cy="438" rx="96" ry="30" fill="#8fc6de"/><path d="' +
+      '<rect width="720" height="480" fill="#a6db88"/><path d="M0 60Q200 20 380 70T720 40V0H0Z" fill="#8fce72"/><ellipse cx="560" cy="438" rx="96" ry="30" fill="#4fb8ef"/><path d="' +
       cross +
-      '" stroke="#c9b896" stroke-width="13" stroke-dasharray="7 6" fill="none"/><path d="' +
+      '" stroke="#e6bd73" stroke-width="13" stroke-dasharray="7 6" fill="none"/><path d="' +
       main +
-      '" stroke="#7c8b9c" stroke-width="26" fill="none" stroke-linejoin="round"/><path d="' +
+      '" stroke="#535f8f" stroke-width="26" fill="none" stroke-linejoin="round"/><path d="' +
       main +
-      '" stroke="#fff3c9" stroke-width="2.4" stroke-dasharray="12 12" fill="none"/>' +
+      '" stroke="#ffd65c" stroke-width="2.4" stroke-dasharray="12 12" fill="none"/>' +
       [
         [60, 196],
         [660, 140],
@@ -73,7 +73,7 @@ function openTownMap(from) {
             x +
             " " +
             y +
-            ')"><circle r="17" fill="#6fa77c"/><circle cx="-6" cy="-6" r="8" fill="#8cc199"/></g>'
+            ')"><circle r="17" fill="#2f9e52"/><circle cx="-6" cy="-6" r="8" fill="#5cc46f"/></g>'
         )
         .join("")
     );
@@ -376,8 +376,8 @@ function openMapApp(from = "home", to, via) {
         (py - 31) +
         ')"' +
         (on ? "" : ' opacity=".38"') +
-        '><rect width="76" height="62" rx="14" fill="#fff6df" stroke="' +
-        (id === goal ? "#c9302c" : on ? "#1f5fa8" : "#8fa0aa") +
+        '><rect width="76" height="62" rx="14" fill="#ffffff" stroke="' +
+        (id === goal ? "#e5432f" : on ? "#1557b0" : "#5f72a6") +
         '" stroke-width="' +
         (on ? 6 : 3) +
         '"/><g transform="translate(-41 -.5) scale(1.2)">' +
@@ -388,23 +388,23 @@ function openMapApp(from = "home", to, via) {
     return svgNode(
       "svg",
       { viewBox: "0 0 720 480", "aria-hidden": "true", class: "route-map" },
-      '<rect width="720" height="480" rx="18" fill="#dcebd3"/>' +
+      '<rect width="720" height="480" rx="18" fill="#a6db88"/>' +
         [0, 1, 2, 3]
-          .map(r => '<path d="M60 ' + (72 + r * 112.8) + 'H660" stroke="#c6d0da" stroke-width="18" stroke-linecap="round"/>')
+          .map(r => '<path d="M60 ' + (72 + r * 112.8) + 'H660" stroke="#eef3fb" stroke-width="18" stroke-linecap="round"/>')
           .join("") +
         '<polyline points="' +
         path.map(id => spot(id).join()).join(" ") +
-        '" fill="none" stroke="#1f5fa8" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>' +
+        '" fill="none" stroke="#1557b0" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>' +
         S.doors.map(d => plate(d.id)).join("") +
         '<circle cx="' +
         (x + 34) +
         '" cy="' +
         (y - 28) +
-        '" r="24" fill="#2f80ed" opacity=".3"/><circle cx="' +
+        '" r="24" fill="#1f7fe6" opacity=".3"/><circle cx="' +
         (x + 34) +
         '" cy="' +
         (y - 28) +
-        '" r="14" fill="#2f80ed" stroke="#fff" stroke-width="5"/>'
+        '" r="14" fill="#1f7fe6" stroke="#fff" stroke-width="5"/>'
     );
   }
   /** Prints only this way (750): the sign and name of each place on it, in order, and the place at the end. */

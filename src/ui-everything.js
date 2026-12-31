@@ -14,31 +14,14 @@ function openAdventure(id) {
     focusTitle();
   });
 }
-/** A picture button for a daily activity. The town uses it, too. */
-function skillCard(title, art, fn) {
-  const b = button(title, fn, "primary visual-mode skill-card");
-  b.prepend(dailyArt.art(art));
-  return b;
-}
-/** A plain picture button for the older groups. */
-function catalogTile(label, art, open) {
-  const b = button(label, open, "primary visual-mode");
-  art.setAttribute("aria-hidden", "true");
-  b.prepend(art);
-  return b;
-}
-/** A grid of picture buttons. */
-const catalogGrid = (...tiles) => {
-  const grid = el("div", undefined, "grid visual-launcher");
-  grid.append(...tiles);
-  return grid;
-};
+/** A row of tiles for the older groups. Each is [name, poster, what it opens]. */
+const catalogGrid = tiles => pictureRow("picture-row-small", ...tiles.map(([label, poster, open]) => everythingTile(label, open, poster)));
 /** The two groups for staff: play as a support professional, and the DSP Academy. They are on the Staff page, too. */
 function staffExtras() {
-  const play = catalogGrid(
-      catalogTile("Explore the staff residence", visualKit.art("residence"), () => openTownWalk("staff")),
-      catalogTile("Staff simulator · support at home", visualKit.art("residence"), () => openLifePractice("staff", "home"))
-    ),
+  const play = catalogGrid([
+      ["Explore the staff residence", "my-people", () => openTownWalk("staff")],
+      ["Staff simulator · support at home", "stories-staff", () => openLifePractice("staff", "home")]
+    ]),
     academy = el("div", undefined, "grid");
   // A button for each academy scenario.
   for (const s of scenarios) {
@@ -59,27 +42,29 @@ function staffExtras() {
 /** The older groups for players. They start folded, and each remembers whether it was open (browseSection). */
 function olderGroups() {
   const adventures = catalogGrid(
-    ...[
+    [
       ["picnic", "Plan a park picnic"],
       ["market", "Visit the weekend market"],
       ["library", "Find a new hobby"],
       ["concert", "Catch a live show"]
-    ].map(([id, title]) => catalogTile(title, placeArt.draw(id, "mode-art"), () => openAdventure(id)))
+    ].map(([id, title]) => [title, "adventure-" + id, () => openAdventure(id)])
   );
   const kitchenTiles = catalogGrid(
-    ...kitchenKit.recipes.map(r =>
-      catalogTile(r.name, dailyArt.art({ sandwich: "bread", fruit: "apple", cereal: "milk" }[r.id]), () => openKitchen(r.id))
-    )
+    kitchenKit.recipes.map(r => [
+      r.name,
+      { sandwich: "recipes", fruit: "food-labels", cereal: "daily-routine" }[r.id],
+      () => openKitchen(r.id)
+    ])
   );
-  const dailyTiles = catalogGrid(...dailyKit.defs.map(d => skillCard(d.title, d.art, () => openDaily(d.id, false))));
+  const dailyPosters = { shopping: "grocery-game", travel: "ride-bus" };
+  const dailyTiles = catalogGrid(dailyKit.defs.map(d => [d.title, dailyPosters[d.id] || "daily-" + d.id, () => openDaily(d.id, false)]));
   const talks = catalogGrid(
-    ...[
-      ["work", "Life practice · workplace"],
-      ["community", "Life practice · community"],
-      ["daily", "Life practice · everyday living"]
-    ].map(([place, label]) => catalogTile(label, visualKit.art(place), () => openLifePractice("learner", place)))
+    [
+      ["work", "Life practice · workplace", "stories-work"],
+      ["community", "Life practice · community", "stories-people"],
+      ["daily", "Life practice · everyday living", "stories-home"]
+    ].map(([place, label, poster]) => [label, poster, () => openLifePractice("learner", place)])
   );
-  talks.classList.add("secondary-launcher");
   const handsOn = el("div", undefined, "grid");
   // A button for each hands-on activity.
   for (const d of activityKit.activities) {

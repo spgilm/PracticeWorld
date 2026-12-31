@@ -20,10 +20,10 @@ const wait = ms => new Promise(done => setTimeout(done, ms));
 
 const shell = `<!doctype html><meta charset="utf-8"><title>Tour</title><style>
 @font-face{font-family:A;src:url(src/fonts/atkinson-hyperlegible-latin-700-normal.woff2);font-weight:700}
-html,body{margin:0;height:100%;overflow:hidden;background:#142b50}
+html,body{margin:0;height:100%;overflow:hidden;background:#1b2150}
 iframe{display:block;border:0;width:${WIDTH}px;height:${HEIGHT - BAND}px;background:#fff}
 #band{height:${BAND}px;display:grid;place-items:center;padding:0 70px;box-sizing:border-box;color:#fff;font:700 25px/1.25 A,system-ui,sans-serif;text-align:center;text-wrap:balance}
-#dot{position:fixed;left:0;top:0;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:#ffb477cc;border:3px solid #142b50;box-sizing:border-box;transform:translate(640px,420px);transition:transform .7s cubic-bezier(.4,0,.2,1),opacity .4s;opacity:0}
+#dot{position:fixed;left:0;top:0;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:#ffcf4acc;border:3px solid #1b2150;box-sizing:border-box;transform:translate(640px,420px);transition:transform .7s cubic-bezier(.4,0,.2,1),opacity .4s;opacity:0}
 #dot.on{opacity:1}
 #dot.press{background:#fff}
 </style><iframe id="app" src="./"></iframe><div id="band"></div><div id="dot"></div>`;

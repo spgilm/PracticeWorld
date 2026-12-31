@@ -110,6 +110,7 @@ function refreshSharedAAC(startPage, near = null) {
     title = el("h2", "Talk board");
   title.tabIndex = -1;
   header.append(title, dialogExit(root, "Close talk board"));
+  pictureTiles.crown(header, "Talk board");
   const { message, tap } = talkComposer(choices),
     body = el("div", undefined, "talk-page");
   /** Words as a grid. One Tab stop; arrow keys move between words. */
@@ -135,7 +136,8 @@ function refreshSharedAAC(startPage, near = null) {
       const b = button("", () => use(c), "talk-cell"),
         pic = el("span", c.pic, "talk-pic");
       pic.setAttribute("aria-hidden", "true");
-      b.style.setProperty("--cell", c.color || "#fff");
+      // A word on a page of one kind has that page's color (styles/13-small-posters.css).
+      if (c.color) b.style.setProperty("--cell", c.color);
       b.append(pic, el("span", c.text || "Add a word"));
       b.tabIndex = i === firstTile ? 0 : -1;
       b.dataset.scan = "true";

@@ -1,0 +1,229 @@
+/* 13-small-posters.css · The posters, carried into every window: the bar at the top of a window with the picture that opened it,
+   and choices with a picture as small posters of their own, with one clear thing on a white circle in front of a strong color.
+   It loads after 12-one-look.css and follows the same rules: no !important, no theme names, and nothing that moves by itself.
+   Plain game boards (.high-contrast-play) keeps its black and white. */
+
+/* ---- The colors behind small pictures ----
+   A little lighter than the big posters, so the dark lines of a small picture stand out. A color says nothing about what is on it:
+   in a list the colors only take turns, so two neighbors never look the same. */
+:root{
+ --tint-sky:#7cc4f4;
+ --tint-gold:#ffcf4a;
+ --tint-coral:#ff9d85;
+ --tint-teal:#6fd3c6;
+ --tint-lilac:#c3a0ee;
+ --tint-green:#97d980;
+}
+:is(.goal-grid,.pick-row,.kit-list,.sort-items,.lesson-choices,.find-picks,.wind-steps,.pet-choices,.advocacy-grid,.paint-starts,.vs-list,.academy-tools,.tip-list,.mt-tools,.mt-choices)>:nth-child(6n+1){--tint:var(--tint-sky)}
+:is(.goal-grid,.pick-row,.kit-list,.sort-items,.lesson-choices,.find-picks,.wind-steps,.pet-choices,.advocacy-grid,.paint-starts,.vs-list,.academy-tools,.tip-list,.mt-tools,.mt-choices)>:nth-child(6n+2){--tint:var(--tint-gold)}
+:is(.goal-grid,.pick-row,.kit-list,.sort-items,.lesson-choices,.find-picks,.wind-steps,.pet-choices,.advocacy-grid,.paint-starts,.vs-list,.academy-tools,.tip-list,.mt-tools,.mt-choices)>:nth-child(6n+3){--tint:var(--tint-coral)}
+:is(.goal-grid,.pick-row,.kit-list,.sort-items,.lesson-choices,.find-picks,.wind-steps,.pet-choices,.advocacy-grid,.paint-starts,.vs-list,.academy-tools,.tip-list,.mt-tools,.mt-choices)>:nth-child(6n+4){--tint:var(--tint-teal)}
+:is(.goal-grid,.pick-row,.kit-list,.sort-items,.lesson-choices,.find-picks,.wind-steps,.pet-choices,.advocacy-grid,.paint-starts,.vs-list,.academy-tools,.tip-list,.mt-tools,.mt-choices)>:nth-child(6n+5){--tint:var(--tint-lilac)}
+:is(.goal-grid,.pick-row,.kit-list,.sort-items,.lesson-choices,.find-picks,.wind-steps,.pet-choices,.advocacy-grid,.paint-starts,.vs-list,.academy-tools,.tip-list,.mt-tools,.mt-choices)>:nth-child(6n){--tint:var(--tint-green)}
+
+/* ---- The top of a window ----
+   The same picture and color as the tile that opens it (pictureTiles.crown), so someone can see that this is the right place.
+   A window that belongs to no activity, such as Settings, has the dark bar. The space inside a window is a value, so the bar can
+   reach its edges. */
+body dialog:is(.pw-workspace,.shared-aac,.audio-tools){--side:clamp(12px,2.7vw,22px);--top:var(--side);padding:var(--top) var(--side)}
+@media(max-width:379px){body.large dialog:is(.pw-workspace,.shared-aac,.audio-tools){--side:10px}}
+@media(max-height:500px) and (orientation:landscape){body dialog:is(.pw-workspace,.shared-aac,.audio-tools){--top:10px}}
+body:not(.high-contrast-play) dialog>.audio-tools-header{
+ margin:calc(-1*var(--top)) calc(-1*var(--side)) 16px;
+ padding:10px var(--side);
+ border:0;
+ background:var(--bar,var(--look-ink));
+ color:var(--bar-words,#fff);
+}
+/* The story library keeps its bar in view and has a little less room at the sides (09). */
+@media(max-width:740px){body:not(.high-contrast-play) dialog.skills-practice>.audio-tools-header{margin-inline:calc(-1*max(2px,var(--side) - 8px))}}
+body:not(.high-contrast-play) dialog>.audio-tools-header h2{color:inherit}
+.window-poster{flex:0 1 auto;min-width:24px;width:72px;height:54px;border-radius:10px;object-fit:cover}
+@media(max-width:479px){
+ /* A phone: a smaller picture and a little less space, so most names fit on two lines. */
+ .window-poster{width:46px;height:48px}
+ /* A long word stays in one piece. The picture gives up some of its room for it. */
+ dialog>.audio-tools-header:has(>.window-poster) h2{min-width:min-content;overflow-wrap:normal}
+ body:not(.high-contrast-play,.large,.letters-wider,.big-buttons) dialog>.audio-tools-header{gap:8px}
+ body:not(.high-contrast-play,.large,.letters-wider,.big-buttons) dialog>.audio-tools-header h2{font-size:1.05em;line-height:1.15}
+ /* The words need the room more than the picture does. */
+ :is(html.large-text,body:is(.large,.letters-wider,.big-buttons)) .window-poster{display:none}
+}
+@media(max-width:359px){.window-poster{display:none}}
+body.text-first .window-poster{display:none}
+body:not(.high-contrast-play) dialog>.audio-tools-header button:is(.window-tool,.dialog-exit){background:#fff;border:0;border-radius:14px;color:#1b2150}
+body:not(.high-contrast-play) dialog>.audio-tools-header button:is(.window-tool,.dialog-exit):hover{background:#dbe8fb}
+body:not(.high-contrast-play) dialog>.audio-tools-header :is(button,h2):not(.scan-now,.scan-row):focus-visible{outline-color:var(--bar-words,#fff)}
+
+/* ---- A choice with a picture over its words ---- */
+body:not(.high-contrast-play) :is(.goal-tile,.pw-workspace .has-pictures .pick-chip,.pw-workspace .label-food,.pw-workspace .pet-choices button,.pw-workspace .find-pick):not([aria-pressed="true"],.is-on){border-width:0 0 4px}
+body:not(.high-contrast-play) :is(.goal-tile,.pw-workspace .has-pictures .pick-chip,.pw-workspace .label-food,.pw-workspace .pet-choices button,.pw-workspace .find-pick){
+ justify-content:flex-start;
+ gap:8px;
+ padding:0 0 10px;
+ overflow:hidden;
+}
+:is(.goal-tile,.has-pictures .pick-chip,.label-food,.pet-choices button,.find-pick)>:not(:first-child){padding-inline:8px}
+/* The picture on a white circle, in front of its color. */
+body:not(.high-contrast-play) :is(.goal-tile>.goal-pic,.has-pictures .pick-pic,.label-food>.fix-pic){
+ align-self:stretch;
+ display:grid;
+ place-items:center;
+ min-height:5rem;
+ margin:0;
+ font-size:2.25rem;
+ line-height:1;
+ background:radial-gradient(circle 2rem at 50% 50%,var(--look-surface) 97%,transparent) var(--tint,var(--tint-sky));
+}
+body:not(.high-contrast-play) :is(.pet-choices .pet-thumb,.find-pick>.find-face){background:var(--tint,var(--tint-sky))}
+
+/* ---- A row with a picture beside its words ---- */
+body:not(.high-contrast-play) .lessons .lesson-entry:is(:has(>.kit-pic),:has(>.practice-thumbnail)){padding:0 14px 0 0;border-width:0 0 4px;overflow:hidden}
+body:not(.high-contrast-play) :is(.kit-pic,.wind-step .pick-pic){
+ flex:none;
+ align-self:stretch;
+ display:grid;
+ place-items:center;
+ width:68px;
+ height:auto;
+ min-height:64px;
+ border-radius:0;
+ font-size:1.8rem;
+ background:radial-gradient(circle 1.6rem at 50% 50%,var(--look-surface) 97%,transparent) var(--tint,var(--tint-sky));
+}
+body:not(.high-contrast-play) :is(.kit-pic,.has-pictures .pick-pic).is-face{overflow:hidden;background:var(--tint,var(--tint-sky))}
+.is-face>svg{display:block;width:100%;height:100%;max-height:5rem}
+body:not(.high-contrast-play) .pw-workspace .wind-step{padding:0 16px 0 0;border-width:0 0 4px;overflow:hidden}
+body:not(.high-contrast-play) .lessons .lesson-entry>.practice-thumbnail{align-self:stretch;width:7.5rem;height:auto;min-height:4.6rem;border-radius:0}
+
+/* ---- A place or a person's day: the drawing fills the top of the card ---- */
+body:not(.high-contrast-play) .main-street-place{gap:0;padding:0 0 10px;border-width:0 0 4px;overflow:hidden}
+.main-street-place .practice-thumbnail{border-radius:0;margin-bottom:8px}
+.main-street-place>:not(:first-child){padding-inline:8px}
+
+body:not(.high-contrast-play) .staff-academy .academy-tile:not(.is-done){border-width:0 0 4px;padding-inline:0;background:var(--look-key)}
+.staff-academy .academy-tile:not(.is-done)>.picture-figure{width:100%;margin-inline:0}
+.academy-tile>:not(:first-child){padding-inline:8px}
+
+/* The tools for staff: the picture on the left, the name and what it does beside it. */
+.staff-academy .academy-tool{display:grid;grid-template-columns:68px minmax(0,1fr);align-content:center;gap:2px 14px;padding:0 12px 0 0;text-align:left;overflow:hidden}
+body:not(.high-contrast-play) .staff-academy .academy-tool{border-width:0 0 4px}
+.academy-tool>.kit-pic{grid-row:1/3}
+.academy-tool>strong{align-self:end;padding-top:10px}
+.academy-tool>span:last-child{align-self:start;padding-bottom:10px}
+
+/* Ready-made plans and tips for supporters. */
+body:not(.high-contrast-play) .pw-workspace .plan-card{border-width:0 0 4px;background:var(--look-key)}
+body:not(.high-contrast-play) .tip-card{border:0;background:var(--look-key);overflow:hidden}
+body:not(.high-contrast-play) .tip-card>summary{padding:0 14px 0 0}
+body:not(.high-contrast-play) .tip-card .tip-pic{
+ flex:none;
+ align-self:stretch;
+ display:grid;
+ place-items:center;
+ width:64px;
+ min-height:60px;
+ background:radial-gradient(circle 1.5rem at 50% 50%,var(--look-surface) 97%,transparent) var(--tint,var(--tint-sky));
+}
+/* The three ways in: the poster, and what is behind it. */
+body:not(.high-contrast-play) .front-door-choice:has(>.door-poster){grid-template-columns:7.5rem minmax(0,1fr);gap:2px 14px;padding:0 14px 0 0;border-width:0 0 4px;overflow:hidden}
+.door-poster{grid-row:1/3;width:100%;height:100%;min-height:5.4rem;object-fit:cover}
+.front-door-choice:has(>.door-poster)>:nth-child(2){align-self:end;padding-top:10px}
+.front-door-choice:has(>.door-poster)>:last-child{align-self:start;padding-bottom:10px}
+body:not(.high-contrast-play) .chore-cell:not(.is-on){background:var(--look-key)}
+
+/* ---- Sorting: things as small rows, and the places they go as solid boxes ---- */
+body:not(.high-contrast-play) .sort-items .sort-item{padding:0 8px 0 0;overflow:hidden}
+body:not(.high-contrast-play) .sort-items .sort-item:not([aria-pressed="true"]){border-width:0 0 4px}
+body:not(.high-contrast-play) .sort-item>.sort-pic{
+ flex:none;
+ align-self:stretch;
+ display:grid;
+ place-items:center;
+ width:50px;
+ min-height:48px;
+ font-size:1.45rem;
+ background:radial-gradient(circle 1.2rem at 50% 50%,var(--look-surface) 97%,transparent) var(--tint,var(--tint-sky));
+}
+:where(.sort-bin){--key-fill:var(--look-surface)}
+body:not(.high-contrast-play) .sort-bin{padding:10px;border:0;background:#c9ddf6}
+
+/* ---- Games ---- */
+body:not(.high-contrast-play) .memory-card{border:0;border-bottom:5px solid #0f4088;background:#1557b0;color:#ffcf4a}
+.memory-back{font-size:2.2rem;font-weight:800}
+body:not(.high-contrast-play) .memory-card:is(.is-open,.is-matched){border:3px solid #1557b0;background:#fff;color:#1b2150}
+body:not(.high-contrast-play) .memory-card.is-matched{border-color:#087e3a;background:#caf9d3}
+body:not(.high-contrast-play) .find-scene{gap:.5rem;background:#97d980}
+body:not(.high-contrast-play) .find-item:not(.is-found){border:0;border-bottom:4px solid #4f8f3d}
+body:not(.high-contrast-play) .find-list li:not(.is-found){background:var(--look-warm)}
+body:not(.high-contrast-play) .route-cell{border-color:#74bd5d;background:#97d980}
+body:not(.high-contrast-play) .route-cell.kind-building{border-color:#8f9fc8;background:#b4c1e0}
+body:not(.high-contrast-play) .route-cell:is(.kind-home,.kind-goal){border-color:#d9a51c;background:#ffcf4a}
+body:not(.high-contrast-play) .pw-workspace .song-pad:not([aria-pressed="true"]){border:0;border-bottom:4px solid #8fa6d6;background:#dbe6f8}
+
+/* ---- The talk board: each word is a solid block in the color of its kind ---- */
+body:not(.high-contrast-play) .talk-cell:not(.talk-gap){border:0;border-bottom:4px solid #1b215055;background:var(--cell,var(--page-cell,#dbe6f8))}
+.talk-pic{font-size:2rem}
+[data-page="quick"],[data-page="phrases"]{--page-cell:#ffb8c8}
+[data-page="feelings"],[data-page="senses"]{--page-cell:#9fd8fa}
+[data-page="places"]{--page-cell:#ffbf8f}
+
+/* ---- Cards to show someone ---- */
+body:not(.high-contrast-play) .advocacy-card{padding:0 8px 10px;border:3px solid transparent;background:var(--look-key);overflow:hidden}
+body:not(.high-contrast-play) .advocacy-card.is-fav{border-color:var(--look-warm)}
+:where(.advocacy-card){--key-fill:var(--look-surface)}
+body:not(.high-contrast-play) .advocacy-card>.advocacy-pic{
+ display:grid;
+ place-items:center;
+ min-height:5rem;
+ margin:0 -8px 4px;
+ font-size:2.25rem;
+ background:radial-gradient(circle 2rem at 50% 50%,var(--look-surface) 97%,transparent) var(--tint,var(--tint-sky));
+}
+
+/* ---- My day: each activity's picture on a color ---- */
+body:not(.high-contrast-play) .vs-card .vs-pic-lg{
+ width:5.2rem;
+ height:5.2rem;
+ border-radius:14px;
+ padding:0;
+ background:radial-gradient(circle 2.2rem at 50% 50%,#fff 97%,transparent) var(--tint,var(--tint-sky));
+}
+.vs-card .vs-pic-lg.has-symbol img{width:3.1rem;height:3.1rem;margin:auto}
+
+/* ---- Things that are drawn with styles: a jar of coins, the town's signs, the body to point at, and paper to paint on ---- */
+.jar{border-color:#8fb4e6;border-top-color:#e5432f;background:#eaf4ff}
+.jar-fill{background:radial-gradient(circle,#ffcf4a 0 7px,#c98a00 7.5px 9px,#ffb829 9.5px) 0 100%/20px 20px}
+.atm-screen{background:#1557b0;color:#fff}
+.pw-workspace .map-pin:not(.is-here),.map-name,.sign-picture,.pw-workspace .is-closer .map-pin .sign-picture{background:#fff}
+.body-frame{background:#a8d8f8}
+body:not(.high-contrast-play) .pw-workspace .paint-start{padding:0 0 10px;border-width:0 0 4px;overflow:hidden}
+body:not(.high-contrast-play) .paint-start>.paint-thumb{border:10px solid var(--tint,var(--tint-sky));border-radius:0;box-sizing:border-box}
+.paint-start>:not(:first-child){padding-inline:8px}
+/* A message from someone, with their face. The end of a long message is cut off here and shown when it opens. */
+.pw-workspace .text-threads .text-thread{margin:.2rem 0;flex-direction:row;align-items:center;gap:12px;padding:8px 12px;overflow:hidden}
+.text-thread>.mix-face{overflow:hidden;font-size:1.5rem}
+.text-thread>.thread-words{display:grid;flex:1;min-width:0;font-size:1rem;color:var(--look-ink)}
+.thread-words>:is(strong,span){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.thread-words>span{font-size:.92rem;color:var(--look-calm)}
+
+/* My tools: the same picture cards, with picture symbols. A symbol is a black line drawing, so its circle stays white. */
+body:not(.high-contrast-play) :is(button.mt-tool,.mt-choices.has-pictures button.mt-choice){justify-content:flex-start;gap:8px;padding:0 0 10px;overflow:hidden}
+body:not(.high-contrast-play) :is(button.mt-tool,.mt-choices.has-pictures button.mt-choice):not([aria-pressed="true"]){border-width:0 0 4px}
+body:not(.high-contrast-play) :is(button.mt-tool,.mt-choices.has-pictures button.mt-choice)>.vs-pic:first-child{
+ align-self:stretch;
+ display:grid;
+ place-items:center;
+ width:auto;
+ height:auto;
+ min-height:5rem;
+ border-radius:0;
+ background:radial-gradient(circle 2.1rem at 50% 50%,#fff 97%,transparent) var(--tint,var(--tint-sky));
+}
+:is(button.mt-tool,.mt-choices.has-pictures button.mt-choice)>.vs-pic.has-symbol>img{width:3rem;height:3rem}
+:is(button.mt-tool,button.mt-choice)>:not(:first-child){padding-inline:8px}
+
+/* Fewer pictures, and simple scenery: a row or card whose drawing is hidden gets its room at the edge back, and small pictures take less room. */
+body:is(.simple-play,.text-first):not(.high-contrast-play) .lessons .lesson-entry:has(>.practice-thumbnail){padding:12px 14px}
+body:is(.simple-play,.text-first):not(.high-contrast-play) .main-street-place{padding-top:10px}
+body.text-first:not(.high-contrast-play) :is(.goal-tile>.goal-pic,.has-pictures .pick-pic,.label-food>.fix-pic){min-height:3.4rem;font-size:1.7rem;background:var(--tint,var(--tint-sky))}

@@ -8,18 +8,33 @@
  */
 function openSkillsPractice(storyId) {
   const data = globalThis.jobCommunity;
-  const dialog = dayWorkspace.open("Work and community practice");
+  const wanted = storyId && data.stories.find(s => s.id === storyId || s.id === "skill-" + storyId);
+  const asked = wanted?.group || data.groups.find(g => g[0] === storyId)?.[0];
+  const dialog = dayWorkspace.open("Work and community practice", { poster: posterFor(asked) });
   dialog.classList.add("lessons", "skills-practice");
   dialog.addEventListener("close", stopSpeech, { once: true });
   const body = el("div", undefined, "skills-practice-body");
   const page = el("div");
   body.append(page);
   dialog.append(body);
-  const wanted = storyId && data.stories.find(s => s.id === storyId || s.id === "skill-" + storyId);
-  const asked = wanted?.group || data.groups.find(g => g[0] === storyId)?.[0];
   let group = asked || data.groups[0][0],
     // Someone who came for one topic sees its stories first. On a phone the other topics wait in a fold.
     topicsOpen = !asked;
+  /** The poster of the tile that leads to a group of stories: its own, or the one for that part of life. */
+  function posterFor(group) {
+    const own = {
+        emergency: "emergency",
+        helpers: "helpers",
+        job: "job",
+        money: "money",
+        mychoice: "rights",
+        mystaff: "staff",
+        understood: "help"
+      },
+      parts = { people: "people", body: "health", safe: "safe", out: "out", trips: "out", home: "home", online: "phone" },
+      part = data.sections.find(([, , ids]) => ids.includes(group))?.[0];
+    return "stories-" + (own[group] || parts[part] || "work");
+  }
   /** Story groups with hands-on activities (kits-*.js), and what the button to them says. */
   const handsOn = {
     homelife: ["home", "Try it yourself: shop, plan and sort"],

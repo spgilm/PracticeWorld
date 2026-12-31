@@ -6,6 +6,13 @@
 // Kitchen, daily skills, hands-on interaction and helper dialogue.
 // Definitions only: app.js owns session state and startup.
 
+/** A picture button for a daily activity. The town uses it, too. */
+function skillCard(title, art, fn) {
+  const b = button(title, fn, "primary visual-mode skill-card");
+  b.prepend(dailyArt.art(art));
+  return b;
+}
+
 /** Draws the kitchen practice: the recipe, its ingredients, the plate, and the buttons for each step. */
 function renderKitchen() {
   prepareHands("kitchen", kitchen);

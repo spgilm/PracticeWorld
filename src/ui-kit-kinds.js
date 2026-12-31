@@ -600,7 +600,7 @@ function kitLab({ K, actions, screen, finish }) {
       phone.dataset.weight = now.weight;
       // Set here, not in the style sheets: the pretend phone keeps its own colors in every theme.
       [phone.style.background, phone.style.color] = {
-        light: ["#ffffff", "#142b50"],
+        light: ["#ffffff", "#1b2150"],
         dark: ["#101a2b", "#f1f5fb"],
         strong: ["#000000", "#ffe600"]
       }[now.colors];

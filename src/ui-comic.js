@@ -86,8 +86,17 @@ function openComicMaker() {
       start = el("div", undefined, "lesson-choices"),
       mine = el("div", undefined, "comic-list");
     start.append(
-      button("Start with an empty box", () => edit(K.blank()), "lesson-entry"),
-      ...K.ideas.map(x => button(x.name, () => edit({ ...copy(x.comic), id: "" }), "lesson-entry"))
+      pictureEntry("✏️", "Start with an empty box", () => edit(K.blank())),
+      // Each idea shows its first box.
+      ...K.ideas.map(x => {
+        const [{ place, who }] = x.comic.boxes,
+          scene = sceneWithPeople(
+            place,
+            "practice-thumbnail",
+            who.map(w => w.n)
+          );
+        return pictureEntry(scene, x.name, () => edit({ ...copy(x.comic), id: "" }));
+      })
     );
     // A card for each comic kept, with its buttons.
     for (const c of store()) {

@@ -7,11 +7,11 @@ const workScreens = {
     h.tabIndex = -1;
     return h;
   },
-  /** @param {[string, Function, string?][]} list */
+  /** @param {[string, Function, (string|Node)?][]} list The words, what they do, and a picture when there is one. */
   choices(list) {
     const box = el("div", undefined, "lesson-choices");
     // A button for each choice.
-    for (const [words, run, cls] of list) box.append(button(words, run, cls || "lesson-entry"));
+    for (const [words, run, pic] of list) box.append(pic ? pictureEntry(pic, words, run) : button(words, run, "lesson-entry"));
     return box;
   },
   /** A small table of names and amounts, with the total set apart. */
@@ -95,7 +95,8 @@ function openWorkWeek() {
             state = W.start(t[0]);
             keep();
             intro();
-          }
+          },
+          sceneWithPeople(t[4], "practice-thumbnail", t[5])
         ])
       )
     );
@@ -243,7 +244,7 @@ function openPayBasics(part = "papers") {
     page.replaceChildren(
       S.title("First-day papers"),
       el("p", "Your first day comes with papers. You can take your time, ask questions and bring someone to help."),
-      S.choices(P.papers.map(p => [p.pic + " " + p.name, () => paper(p)]))
+      S.choices(P.papers.map(p => [p.name, () => paper(p), p.pic]))
     );
   }
   /** A work paper with each box filled in and what it means. */

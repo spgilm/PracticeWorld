@@ -642,15 +642,17 @@ const dayWorkspace = (() => {
   /**
    * Mount one native dialog per visit and release its contents on close.
    * @param {string} title What the window is called.
-   * @param {{tools?: boolean}} [options] `tools: false` for windows that aren't an activity, such as settings and staff pages.
+   * @param {{tools?: boolean, poster?: string}} [options] `tools: false` for windows that aren't an activity, such as settings and
+   * staff pages. `poster` is the picture for the top (src/posters.js), when the title isn't the name of a tile.
    */
-  function open(title, { tools = true } = {}) {
+  function open(title, { tools = true, poster } = {}) {
     const dialog = el("dialog", undefined, "pw-workspace");
     const heading = el("h2", title);
     heading.tabIndex = -1;
     dialog.setAttribute("aria-label", title);
     const header = el("div", undefined, "audio-tools-header");
     header.append(heading, ...(tools ? [windowTools()] : []), dialogExit(dialog, "Close " + title));
+    pictureTiles.crown(header, title, poster);
     dialog.append(header);
     if (practiceSettings.flag("practiceworld.one-hand.v1", false).get()) {
       const foot = el("div", undefined, "one-hand-foot");

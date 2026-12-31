@@ -129,7 +129,8 @@ function openConversation(id) {
     page.replaceChildren(el("p", "Longer talks with turns. Watch for cues like “Your turn” and “They changed the topic”.", "vs-note"));
     const grid = el("div", undefined, "lesson-choices");
     // A button for each practice conversation.
-    for (const c of conversations.list) grid.append(button(c.title, () => play(c), "lesson-entry"));
+    for (const c of conversations.list)
+      grid.append(pictureEntry(sceneWithPeople(c.setting, "practice-thumbnail", c.cast), c.title, () => play(c)));
     page.append(grid);
     page.querySelector("button")?.focus();
   }
@@ -185,7 +186,7 @@ function openPhoneCalls(id) {
   function list() {
     const grid = el("div", undefined, "lesson-choices");
     // A button for each call, marked as one coming in or going out.
-    for (const c of phoneSims.calls) grid.append(button((c.incoming ? "📲 " : "📞 ") + c.title, () => start(c), "lesson-entry"));
+    for (const c of phoneSims.calls) grid.append(pictureEntry(c.incoming ? "📲" : "📞", c.title, () => start(c)));
     page.replaceChildren(
       el("p", "Practice answering, making and finishing calls. Lines are shown as captions and can be read aloud.", "vs-note"),
       grid
@@ -251,7 +252,7 @@ function openVideoCall(id) {
   function list() {
     const grid = el("div", undefined, "lesson-choices");
     // A button for each video call.
-    for (const v of phoneSims.videos) grid.append(button(v.title, () => call(v), "lesson-entry"));
+    for (const v of phoneSims.videos) grid.append(pictureEntry("@" + v.cast[0], v.title, () => call(v)));
     page.replaceChildren(
       el("p", "Practice muting, the camera, raising your hand and saying goodbye. The camera is pretend: nothing is turned on.", "vs-note"),
       grid,
@@ -363,7 +364,11 @@ function openTexting(id) {
     for (const t of phoneSims.texts.filter(x => !deleted.has(x.id))) {
       const li = el("li");
       const b = button("", () => thread(t), "text-thread");
-      b.append(el("strong", t.title + (t.scam ? " ⚠️" : "")), el("span", t.nodes[t.start].text));
+      // Who writes: a face, a group, or a sign to look twice.
+      const pic = mixupFace(t.scam ? { pic: "⚠️" } : t.cast.length > 1 ? { pic: "👥" } : { face: t.cast[0] }),
+        words = el("span", undefined, "thread-words");
+      words.append(el("strong", t.title), el("span", t.nodes[t.start].text));
+      b.append(pic, words);
       li.append(b);
       list.append(li);
     }
@@ -422,9 +427,16 @@ function openSocialSim(id) {
   /** The posts to pick from. */
   function feed() {
     const { frame, screen } = phoneFrame("TownSquare");
-    const list = el("div", undefined, "lesson-choices");
+    const list = el("div", undefined, "lesson-choices"),
+      pictures = {
+        "social-post": "📷",
+        "social-mean": "💬",
+        "social-stranger": "👤",
+        "social-photo-others": "👥",
+        "social-scroll": "⏳"
+      };
     // A button for each pretend post.
-    for (const s of phoneSims.social) list.append(button(s.title, () => play(s), "lesson-entry"));
+    for (const s of phoneSims.social) list.append(pictureEntry(pictures[s.id] || "📱", s.title, () => play(s)));
     screen.append(el("p", "A pretend app for practice. Nothing here is real or posted anywhere.", "vs-note"), list);
     page.replaceChildren(frame);
   }

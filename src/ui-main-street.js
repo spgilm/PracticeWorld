@@ -45,7 +45,7 @@ function openMainStreet() {
 function openTownPlace(id) {
   const place = townPlaces.find(id);
   if (!place) return;
-  const dialog = dayWorkspace.open(place.title);
+  const dialog = dayWorkspace.open(place.title, { poster: "main-street" });
   dialog.classList.add("lessons", "town-place");
   dialog.dataset.place = place.id;
   dialog.addEventListener(

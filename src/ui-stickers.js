@@ -24,29 +24,48 @@ const stickerView = (() => {
   };
   const celebrate = practiceSettings.choice(CELEBRATE, "calm", ["calm", "full", "off"]);
   const tone = page => (B.pages.find(p => p[0] === page) || [])[2] || "sky";
-  const fills = { sky: "#cfeaff", mint: "#c8f1d2", sun: "#ffe79a", lilac: "#e2d6ff", rose: "#ffd6de" };
+  /** For each page of the book: the color of its stickers, and the darker side on the right. White lines are easy to see on all of them. */
+  const fills = {
+    sky: ["#1557b0", "#0f4088"],
+    mint: ["#0b6b5d", "#085046"],
+    sun: ["#8f5400", "#6e4000"],
+    lilac: ["#6a35a3", "#4f2580"],
+    rose: ["#b3264f", "#8a1b3c"]
+  };
+  /** The wavy white edge of a cut-out sticker, twelve round waves. */
+  const edge = Array.from({ length: 12 }, (_, i) => {
+    const [x, y] = [Math.sin, n => -Math.cos(n)].map(f => (24 + 18.5 * f((i * Math.PI) / 6)).toFixed(1));
+    return '<circle cx="' + x + '" cy="' + y + '" r="5.4"/>';
+  }).join("");
 
-  /** Round badge: page color, white rim and the sticker's line icon. */
+  /** A sticker: the page's color with a wavy white edge, and a white picture. One that isn't earned yet is a dashed circle in that color. */
   function art(sticker, earned = true) {
     const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
     svg.setAttribute("viewBox", "0 0 48 48");
     svg.setAttribute("aria-hidden", "true");
     svg.classList.add("sticker-art");
     if (!earned) svg.classList.add("sticker-missing");
-    const icon = toolIcon(sticker.icon).querySelector("path").getAttribute("d");
+    const icon = toolIcon(sticker.icon).querySelector("path").getAttribute("d"),
+      [color, dark] = fills[tone(sticker.page)];
     svg.innerHTML =
-      '<circle cx="24" cy="24" r="22" fill="' +
-      (earned ? fills[tone(sticker.page)] : "#f2f4f8") +
-      '" stroke="' +
-      (earned ? "#fff" : "#9aa8bf") +
-      '" stroke-width="3"' +
-      (earned ? "" : ' stroke-dasharray="4 3"') +
-      "/>" +
+      (earned
+        ? '<g fill="#c3d2e8" transform="translate(0 1)">' +
+          edge +
+          '</g><g fill="#fff">' +
+          edge +
+          '<circle cx="24" cy="24" r="20"/></g><circle cx="24" cy="24" r="19" fill="' +
+          color +
+          '"/><path d="M30 6A19 19 0 0 1 24 43Q40 26 30 6Z" fill="' +
+          dark +
+          '"/>'
+        : '<circle cx="24" cy="24" r="21" fill="#fff" stroke="' + color + '" stroke-width="2.5" stroke-dasharray="4 3"/>') +
       '<g transform="translate(12 12)"><path d="' +
       icon +
       '" fill="none" stroke="' +
-      (earned ? "#142b50" : "#9aa8bf") +
-      '" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>';
+      (earned ? "#fff" : color) +
+      '" stroke-width="' +
+      (earned ? 2.4 : 2) +
+      '" stroke-linecap="round" stroke-linejoin="round"/></g>';
     return svg;
   }
   /** A burst of confetti on a new sticker, unless motion is reduced. */

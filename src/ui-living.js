@@ -720,22 +720,22 @@ function openTimeSkills() {
       const r = (i * Math.PI) / 6;
       marks +=
         '<text x="' +
-        (100 + 78 * Math.sin(r)).toFixed(1) +
+        (100 + 69 * Math.sin(r)).toFixed(1) +
         '" y="' +
-        (106 - 78 * Math.cos(r)).toFixed(1) +
-        '" text-anchor="middle" font-size="16" fill="#142b50">' +
+        (107 - 69 * Math.cos(r)).toFixed(1) +
+        '" text-anchor="middle" font-size="20" font-weight="700" fill="#1b2150">' +
         i +
         "</text>";
     }
     svg.innerHTML =
-      '<circle cx="100" cy="100" r="95" fill="#fff" stroke="#142b50" stroke-width="5"/>' +
+      '<circle cx="100" cy="100" r="98" fill="#1557b0"/><circle cx="100" cy="100" r="85" fill="#fff"/>' +
       marks +
-      '<line x1="100" y1="100" x2="100" y2="52" stroke="#142b50" stroke-width="7" stroke-linecap="round" transform="rotate(' +
+      '<line x1="100" y1="100" x2="100" y2="64" stroke="#1b2150" stroke-width="9" stroke-linecap="round" transform="rotate(' +
       a.hour +
       ' 100 100)"/>' +
-      '<line x1="100" y1="100" x2="100" y2="24" stroke="#0d7a6f" stroke-width="4" stroke-linecap="round" transform="rotate(' +
+      '<line x1="100" y1="100" x2="100" y2="45" stroke="#e5432f" stroke-width="6" stroke-linecap="round" transform="rotate(' +
       a.minute +
-      ' 100 100)"/><circle cx="100" cy="100" r="6" fill="#142b50"/>';
+      ' 100 100)"/><circle cx="100" cy="100" r="9" fill="#1b2150"/>';
     return svg;
   }
   /** Set the hands to a time. `goals` are [hour, minute]. */

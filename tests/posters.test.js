@@ -57,3 +57,17 @@ test("pictures that share a page don't share a bar color, so a color helps to fi
     }
   }
 });
+
+test("a window finds the poster of its tile, also when its title is another one",()=>{
+  const {readdirSync,readFileSync}=require("node:fs"), {join}=require("node:path"), src=join(__dirname,"../src");
+  const code=readdirSync(src).filter(f=>/^ui-.*\.js$/.test(f)).map(f=>readFileSync(join(src,f),"utf8")).join("\n");
+  // A title has a capital letter. The other names are places and older names of activities.
+  const titles=Object.keys(posters.also).filter(name=>/^[A-Z]/.test(name));
+  assert.ok(titles.length>20);
+  for(const title of titles){ assert.ok(code.includes('"'+title+'"'),title+" is still the title of a window"); assert.ok(posters.has(title),title); }
+});
+
+test("the town on top of the About page is the one from Home",()=>{
+  const {readFileSync}=require("node:fs"), {join}=require("node:path");
+  assert.equal(readFileSync(join(__dirname,"../src/icons/town.svg"),"utf8"),sheet.town(),"Run node scripts/posters.js town");
+});

@@ -28,9 +28,12 @@ function openFrontDoor() {
   const doors = el("div", undefined, "front-door-doors");
   // A button for each kind of person who comes in, with a note on what they find.
   for (const [id, label, note] of frontDoor.roles) {
-    const b = button(label, () => choose(id), "front-door-choice");
+    const b = button("", () => choose(id), "front-door-choice"),
+      picture = el("img", undefined, "door-poster");
+    picture.alt = "";
+    picture.src = posters.file({ supporter: "supporter-corner", staff: "academy" }[id] || "page-practice");
     b.dataset.role = id;
-    b.append(el("span", note, "front-door-note"));
+    b.append(picture, el("span", label), el("span", note, "front-door-note"));
     doors.append(b);
   }
   // For someone who looks at the project, such as an employer. "Show me around" is in Settings.

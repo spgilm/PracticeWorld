@@ -37,7 +37,7 @@ const wait = ms => new Promise(done => setTimeout(done, ms));
     await page.locator("#home").waitFor({ state: "attached" });
     await page.addStyleTag({
       content:
-        ".demo-banner,.staff-voice{display:none!important}:focus-visible:not([class*=scan]){outline-color:transparent!important}#film-dot{position:fixed;z-index:99999;left:0;top:0;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;background:#ffb477cc;border:3px solid #142b50;box-sizing:border-box;pointer-events:none;transition:transform .5s ease;transform:translate(450px,660px)}"
+        ".demo-banner,.staff-voice{display:none!important}:focus-visible:not([class*=scan]){outline-color:transparent!important}#film-dot{position:fixed;z-index:99999;left:0;top:0;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;background:#ffcf4acc;border:3px solid #1b2150;box-sizing:border-box;pointer-events:none;transition:transform .5s ease;transform:translate(450px,660px)}"
     });
     /** A dot shows where the tap lands. It sits in the open dialog, so the dialog can't cover it. */
     const press = async (node, settle) => {

@@ -3,6 +3,8 @@
 
 /** The job tracks, such as grocery or office: each has a name and a routine of steps. */
 const workTracks = () => jobCommunity.tracks;
+/** A row for one kind of job, with a picture of where the work is and who is there. */
+const trackEntry = ([, title, , , setting, cast], open) => pictureEntry(sceneWithPeople(setting, "practice-thumbnail", cast), title, open);
 /** Career explorer: what a job is like, the skills it uses and what to try next. */
 function openCareers(id, task) {
   const dialog = dayWorkspace.open("Career explorer");
@@ -675,7 +677,7 @@ function openWorkday() {
   function pick() {
     const grid = el("div", undefined, "lesson-choices");
     // A button for each job. Pressing it starts that workday.
-    for (const t of workTracks()) grid.append(button(t[1], () => play(t), "lesson-entry"));
+    for (const t of workTracks()) grid.append(trackEntry(t, () => play(t)));
     page.replaceChildren(
       el(
         "p",
@@ -799,7 +801,7 @@ function showJobCoach() {
   function pickTrack() {
     const grid = el("div", undefined, "lesson-choices");
     // A button for each job.
-    for (const t of workTracks()) grid.append(button(t[1], () => pickTasks(t), "lesson-entry"));
+    for (const t of workTracks()) grid.append(trackEntry(t, () => pickTasks(t)));
     body.replaceChildren(grid);
   }
   /** Which steps of the routine to work on. */

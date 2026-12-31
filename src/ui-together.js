@@ -37,7 +37,7 @@ function openTogether(which) {
     const h = title("Who is playing?"),
       who = pickRow(
         "Who is playing?",
-        [["two", "Two people here", "🧑‍🤝‍🧑"], ...T.partners.map(([id, n]) => [id, "Me and " + n])],
+        [["two", "Two people here", "🧑‍🤝‍🧑"], ...T.partners.map(([id, n]) => [id, "Me and " + n, "@" + n])],
         () => [robot || "two"],
         /** Two people here, or a partner played by the app. With a partner, the second name isn't asked for. */
         v => {
@@ -64,7 +64,7 @@ function openTogether(which) {
     fields.hidden = !!robot;
     const list = el("div", undefined, "lesson-choices");
     // A button for each game.
-    for (const [id, n, pic] of games) list.append(button(pic + " " + n, () => play(id), "lesson-entry"));
+    for (const [id, n, pic] of games) list.append(pictureEntry(pic, n, () => play(id)));
     page.replaceChildren(h, el("p", "Names are not saved. Nobody has to finish a game."), who, fields, el("h3", "Pick a game"), list);
     if (focus) h.focus();
   }

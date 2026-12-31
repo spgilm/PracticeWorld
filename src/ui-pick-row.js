@@ -1,5 +1,5 @@
 /** ui-pick-row.js — Buttons that can be picked, one or many, with a picture on each. Shared by the health, rights and celebration tools. */
-/** `options` are [value, words, picture]. `picked()` returns the values picked now; `change(value)` is told after each tap. */
+/** `options` are [value, words, picture]. A picture is an emoji, or "@Bea" for someone's face. `picked()` returns the values picked now; `change(value)` is told after each tap. */
 function pickRow(label, options, picked, change, many) {
   const box = el("div", undefined, "pick-row");
   box.setAttribute("role", "group");
@@ -20,7 +20,9 @@ function pickRow(label, options, picked, change, many) {
     // The check mark is decoration. A selected button keeps the same name and reports its state through aria-pressed.
     if (text) b.setAttribute("aria-label", text);
     if (pic) {
-      const p = el("span", pic, "pick-pic");
+      const face = pic[0] === "@",
+        p = el("span", face ? undefined : pic, "pick-pic" + (face ? " is-face" : ""));
+      if (face) p.append(characterPortrait(pic.slice(1)));
       p.setAttribute("aria-hidden", "true");
       b.append(p);
     }

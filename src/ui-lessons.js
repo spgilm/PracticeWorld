@@ -3,7 +3,9 @@
 /** One question at a time. Closing the dialog discards all responses. */
 function openLessons(audience, practice = false) {
   const lessons = practiceLessons[audience];
-  const dialog = dayWorkspace.open(practice ? "Practice real situations" : audience === "student" ? "Everyday lessons" : "Staff lessons");
+  const dialog = dayWorkspace.open(practice ? "Practice real situations" : audience === "student" ? "Everyday lessons" : "Staff lessons", {
+    poster: practice || audience === "student" ? "situations" : "staff-lessons"
+  });
   dialog.classList.add("lessons");
   dialog.addEventListener("close", stopSpeech, { once: true });
   const page = el("div");

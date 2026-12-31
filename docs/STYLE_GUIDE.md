@@ -1,6 +1,6 @@
 # Stylesheet component map
 
-The app's styles are in `styles/`, twelve files split by subject. The build joins them into one `style.css` in the order of their numbers (`scripts/styles.js`), so a visitor downloads one file.
+The app's styles are in `styles/`, thirteen files split by subject. The build joins them into one `style.css` in the order of their numbers (`scripts/styles.js`), so a visitor downloads one file.
 
 | File | What it covers |
 |---|---|
@@ -16,8 +16,9 @@ The app's styles are in `styles/`, twelve files split by subject. The build join
 | `10-tabs-and-rows.css` | Every row of tabs and every row of buttons, and nothing else |
 | `11-pages.css` | The frame around everything (tools, menu, Back) and the pages of picture tiles |
 | `12-one-look.css` | The shared values (colors, text sizes, corners, shadow) and the parts every screen uses. Use its values for every new rule |
+| `13-small-posters.css` | The bar at the top of every window, and choices with a picture as small posters |
 
-The dark theme is a separate file, `dark.css`, that the build makes from these twelve (`scripts/dark-theme.js`). `styles/dark.css` holds the few rules only the dark theme needs. A new color here gets its dark twin by itself. If a color belongs to a picture or a game, add its class to `KEEP` in the script so it stays as drawn.
+The dark theme is a separate file, `dark.css`, that the build makes from these thirteen (`scripts/dark-theme.js`). `styles/dark.css` holds the few rules only the dark theme needs. A new color here gets its dark twin by itself. If a color belongs to a picture or a game, add its class to `KEEP` in the script so it stays as drawn.
 
 A later rule wins over an earlier one of the same strength, so don't move rules between files. Add new ones at the end of the last file that fits. CSS layers were considered and left out: many later rules rely on being more specific than earlier ones, and layers would change which rule wins.
 
@@ -34,7 +35,7 @@ Every screen uses the shared values in `12-one-look.css`. [The design](superpowe
 - **A new rule has to be as strong as the old one it replaces.** Loading last only wins a tie. The older look styles every page box with `body:not(.high-contrast-play) .panel:not(.world-home)` in `03-picture-theme.css`, so `12-one-look.css` uses that same selector. Before you count on a rule, search the earlier files for a stronger one on the same thing.
 - **`12-one-look.css` never uses `!important` and never names a theme.** High contrast wins with `!important`, and the dark theme skips any rule that names a theme. Calm changes the values instead (`html.theme-calm{--look-main:…}`).
 - **The page color is written out** (`#e6eff8`, not a variable), so the dark theme turns it into its page color.
-- **No color because of a place in the row.** Three answers are the same kind of thing, so they look the same. Talk board words keep theirs, because those group words by kind.
+- **No color because of a place in the row for answers.** Three answers are the same kind of thing, so they look the same. Things to pick with a picture are different: there the color is behind the picture, as on a poster ([small posters](#small-posters)). Talk board words have the color of their kind.
 - **A button that can't be pressed** is white with a dashed edge, except on a game board (`.checkers-board`, `.pairs-board`, `.jigsaw-board`), where it is part of the picture. A new board with real buttons in it goes on that list in `12-one-look.css`.
 - **What keeps its own colors:** drawings, game boards and pieces, play money, receipts and other paper props, toy phones, emergency red, the read-aloud highlight and the tour's orange ring.
 - **The older names** (`--ink`, `--muted`, `--sea`, `--edge`, `--world-ink`) point to the `--look-` ones. Use the `--look-` names in new rules.
@@ -56,6 +57,16 @@ A picture to choose is a poster: one clear thing in a few bold colors, on a bloc
 - **Look at it small.** In Find it is 80 pixels wide. If you can't tell what it is there, take something out.
 
 Simplify scenery and Plain game boards show the small icon instead, and Fewer pictures shows only the names.
+
+## Small posters
+
+Inside a window the posters go on (`styles/13-small-posters.css`).
+
+- **The bar at the top of a window** has the picture and the color of the tile that opens it, so someone can see that this is the right place without reading. `dayWorkspace.open(title)` does it by itself when the title is the name of a tile. When it isn't, add the title to `also` in `src/posters.js`, or give the poster's name: `dayWorkspace.open(place.title, { poster: "main-street" })`. A window that belongs to no activity, such as Settings, has the dark bar.
+- **A choice with a picture** is a small poster: a strong color, a white circle, and one small picture on it, with the name below. `pictureTile` and `pickRow` make them. In `pickRow` a picture can be `"@Bea"`, for someone's face.
+- **A row in a list** has its picture on the left. `pictureEntry(picture, words, fn)` makes one from a small picture, a face (`"@Nia"`) or a drawn place. A list of things to open always has pictures. A list of answers has none, so nobody thinks the picture is a hint.
+- **Six colors take turns** (`--tint-sky` to `--tint-green`), by place in the list. They mean nothing. A new kind of list goes in the six `:nth-child` rules at the top of the file.
+- **Fewer pictures** keeps the names and makes the small pictures smaller. Plain game boards has none of this.
 
 ## Small pictures
 

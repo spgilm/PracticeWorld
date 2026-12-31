@@ -194,7 +194,7 @@ function openTownEvent(eventId) {
   const T = townEvents,
     event = T.find(eventId) || T.eventFor(new Date());
   globalThis.practiceEvents?.emit("event-joined", { id: event.id });
-  const dialog = dayWorkspace.open(event.title);
+  const dialog = dayWorkspace.open(event.title, { poster: "event" });
   dialog.classList.add("lessons", "town-event");
   dialog.addEventListener("close", stopSpeech, { once: true });
   const page = el("div");

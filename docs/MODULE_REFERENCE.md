@@ -33,7 +33,6 @@ A file named `ui-….js` draws screens. The others hold rules, words or pictures
 | [visual.js](../src/visual.js) | Authored visual vocabulary and accessible action decoration. Decorative artwork must not alter native control names or simulation state. |
 | [kitchen.js](../src/kitchen.js) | Prepared-food recipe simulation with fictional ingredient selection; no actual equipment or real food-safety claim. |
 | [daily.js](../src/daily.js) | Independent living activity definitions and transitions. Review and voluntary confirmation precede applicable completion. |
-| [dailyart.js](../src/dailyart.js) | Original scene illustrations for daily living activities. Rendering is a projection of the domain state, not an alternate simulation. |
 | [places-outdoors.js](../src/places-outdoors.js) | Outdoor scenes (street, crossing, bus stop, park, garden, yard) for every time of day and season. Pure: it returns SVG markup with no ids, remote images or player text. places-art.js wraps it in an <svg>. |
 | [hobby-art.js](../src/hobby-art.js) | Scenes for hobbies and outings: the lake, mini golf, the music room, the gallery, the wardrobe, the pet room, the art studio, the bowling lane and the town square with bunting. |
 | [places-art.js](../src/places-art.js) | Shared original environments. No IDs, remote images or player text in SVG markup. |
@@ -168,6 +167,7 @@ A file named `ui-….js` draws screens. The others hold rules, words or pictures
 | [skillplay.js](../src/skillplay.js) | Hands-on object transitions and contextual helper replies for daily and kitchen skills. Preserve underlying domain validation. |
 | [skillroom.js](../src/skillroom.js) | Interactive activity-room projection and temporary transfer animation. Commit state before effects; cancel animations when leaving or redrawing. |
 | [learner-dialogue.js](../src/learner-dialogue.js) | Small learner-first authored graphs. Nodes are the other character's words; edges are the player's replies. Preserve role and reachable endings. |
+| [dailyart.js](../src/dailyart.js) | Original scene illustrations for daily living activities. Rendering is a projection of the domain state, not an alternate simulation. |
 | [ui-workplace.js](../src/ui-workplace.js) | The "Hands-on practice" screen: tasks, a message board, two-button scanning and own words. Do not save typed or AAC drafts. |
 | [ui-life.js](../src/ui-life.js) | Render authored life dialogue with separate player and character roles, contextual options, optional speech and communication methods. |
 | [ui-roomview.js](../src/ui-roomview.js) | Perspective room controls and object projection; native targets preserve accessible names and keyboard interaction. |
