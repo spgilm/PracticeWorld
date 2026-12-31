@@ -10,7 +10,7 @@ Everything is in this browser. **Backup** means it goes into a backup file when 
 | --- | --- | --- | --- | --- |
 | Health and calm | `health-cards.v1`, `body-card.v1`, `calm-plan.v1`, `quiet-choice.v1`, `quiet-keep.v1` | yes | never | yes |
 | Choices and meetings | `decisions.v1`, `advocacy.v1`, `goals.v2`, `meeting.v1`, `interests.v1` | yes | `goals.v2` | yes |
-| Your own pictures and videos | `photos.v1`, `videos.v1` | yes | never | No. Take these off in My day, on the step where you added them, or with Delete several at once. |
+| Your own pictures and videos | `photos.v1`, `videos.v1`, `take-shelf.v1` | yes | never | No. Take these off in My day, on the step where you added them, or with Delete several at once. |
 | People on this device | `players.v1`, `player.*`, `visit.v1`, `demo.v1`, `demo.backup` | yes | never | No. Change these in Who’s playing. |
 
 ## Yours: something the person wrote or made
@@ -20,7 +20,7 @@ Everything is in this browser. **Backup** means it goes into a backup file when 
 | My day and routines | `myday`, `myday.v2.*`, `mytools.v1`, `chores.v1`, `suggest.v1`, `daily-idea.v1` | yes | `myday.v2.Sun`, `myday.v2.Moon`, `myday.v2.Star` | yes |
 | Hands-on activities | `kits.v1` | yes | never | yes |
 | Talk board | `aac-boards.v1`, `talk-board.v1` | yes | never | yes |
-| Work and money | `resume.v1`, `application.v1`, `interview.v1`, `take-shelf.v1`, `job-likes.v1`, `saved-jobs.v1`, `job-tasks.v1`, `work-week.v1`, `small-business.v1`, `savings.v1` | yes | `resume.v1` | yes |
+| Work and money | `resume.v1`, `application.v1`, `interview.v1`, `job-likes.v1`, `saved-jobs.v1`, `job-tasks.v1`, `work-week.v1`, `small-business.v1`, `savings.v1` | yes | `resume.v1` | yes |
 | Things you made | `paint.v1`, `mosaic.v1`, `comics.v1`, `scenes.v1`, `songs.v1`, `memory-pages.v1`, `apartment.v1`, `garden.v1`, `pet.v1`, `pet-school.v1`, `avatar.v1` | yes | never | yes |
 
 ## Progress: what was played or finished

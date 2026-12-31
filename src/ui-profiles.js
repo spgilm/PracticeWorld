@@ -18,14 +18,13 @@ function whatWouldClose(picker) {
   });
 }
 
-/** Deletes interview recordings a guest made. Looked for at the start of a visit, too, in case the last one ended without internet. */
+/** Deletes the interview recordings made during the visit. The label that says whose they are is in the guest's own settings. */
 async function dropGuestRecordings() {
-  // Nothing to load when nobody ever recorded here. A browser that can't tell gets the longer way.
-  const stores = await globalThis.indexedDB?.databases?.();
-  if (!globalThis.indexedDB || (stores && !stores.some(d => d.name === "practiceworld-interview"))) return;
+  if (!localStorage.getItem("practiceworld.take-shelf.v1")) return;
   await practiceLoader.loadGroup("interview");
-  // Each recording made during a visit.
-  for (const clip of await interviewClips.list()) if (clip.owner === playerProfiles.guest.id) await interviewClips.remove(clip.id);
+  const mine = interviewClips.shelf(localStorage);
+  // Each recording with the guest's label.
+  for (const clip of await interviewClips.list()) if (mine && clip.owner === mine) await interviewClips.remove(clip.id);
 }
 /** Deletes the pictures and videos a guest added. The list of them is gone with the visit, so this comes first. */
 async function dropGuestFiles() {
@@ -146,10 +145,10 @@ function openWhosPlaying(first) {
     b.disabled = (demo || locked) && !now;
     return b;
   }
-  /** A box for a name and twelve pictures to pick from. Used for a new player and for changing one. */
-  function form(id, name, chosen, others) {
+  /** A box for a name, with `words` as its label, and twelve pictures to pick from. Used for a new player and for changing one. */
+  function form(id, words, name, chosen, others) {
     const box = el("input"),
-      label = el("label", "Nickname (optional)", "vs-field"),
+      label = el("label", words, "vs-field"),
       pics = el("fieldset", undefined, "player-pictures");
     box.id = id;
     box.maxLength = 20;
@@ -203,11 +202,7 @@ function openWhosPlaying(first) {
               " has everything back as it is now.",
             lines: whatWouldClose(dialog).map(line => line + " (this closes now)"),
             yes: "Start the visit",
-            /** Clears what an older visit left behind, then starts this one. */
-            run: () =>
-              dropGuestRecordings()
-                .catch(() => {})
-                .then(change(() => T.startVisit(localStorage) && startAgain())),
+            run: () => T.startVisit(localStorage) && startAgain(),
             from: P.guest.id
           })
         )
@@ -223,7 +218,7 @@ function openWhosPlaying(first) {
   function addPart() {
     const part = el("details", undefined, "player-add setting-fold"),
       say = el("p", undefined, "form-error"),
-      f = form("player-name", "", T.freePicture(state.players), state.players);
+      f = form("player-name", "Nickname (optional)", "", T.freePicture(state.players), state.players);
     say.setAttribute("role", "status");
     part.append(
       el("summary", "Add a player"),
@@ -269,6 +264,7 @@ function openWhosPlaying(first) {
         head = el("p", "Changing " + P.label(p), "player-tag"),
         f = form(
           "player-edit",
+          "Name to show",
           p.name,
           p.picture,
           state.players.filter(x => x.id !== p.id)

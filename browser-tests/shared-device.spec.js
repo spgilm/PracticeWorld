@@ -38,7 +38,8 @@ test("the picker covers what was open, says what would close, and going back is 
   await page.locator("#audio-start").click();
   await page.evaluate(() => openMyMeeting());
   const meeting = page.getByRole("dialog", { name: "My meeting" });
-  await meeting.getByLabel("Another goal").fill("PRIVATE WORDS");
+  await press(meeting, "Start");
+  await meeting.getByRole("textbox").first().fill("PRIVATE WORDS");
   const d = await who(page);
   expect(await d.evaluate(n => getComputedStyle(n, "::backdrop").backgroundColor)).toBe("rgb(27, 33, 80)");
   await d.getByRole("button", { name: "Alex, cat" }).click();
@@ -50,7 +51,7 @@ test("the picker covers what was open, says what would close, and going back is 
   await expect(d.getByRole("button", { name: "Alex, cat" })).toBeFocused();
   await d.getByRole("button", { name: "Sam (playing now), sunflower" }).click();
   await expect(d).toHaveCount(0);
-  await expect(meeting.getByLabel("Another goal")).toHaveValue("PRIVATE WORDS");
+  await expect(meeting.getByRole("textbox").first()).toHaveValue("PRIVATE WORDS");
   expect(await page.evaluate(() => practiceAudio.listening())).toBe(false);
 });
 
@@ -67,13 +68,19 @@ test("a guest plays, the visit ends, and the player has everything back (944)", 
   await page.evaluate(() => openBackup());
   await expect(page.getByRole("dialog", { name: "Back up or move my data" })).toContainText("End the visit first");
   await page.keyboard.press("Escape");
-  await page.evaluate(() => localStorage.setItem("practiceworld.goals.v2", '["guest"]'));
+  await page.evaluate(async () => {
+    localStorage.setItem("practiceworld.goals.v2", '["guest"]');
+    await practiceLoader.loadGroup("interview");
+    await interviewClips.add({ blob: new Blob(["x"]), question: "about", seconds: 1 }, interviewClips.shelf(localStorage, true));
+  });
   await press(page, "End the visit");
   await expect(d.getByRole("heading", { name: "End the visit and play as Sam?" })).toBeFocused();
   await Promise.all([page.waitForEvent("load"), press(d, "Play as Sam")]);
   await expect(page.getByRole("button", { name: "Playing: 🌻 Sam" })).toBeVisible();
   expect(await page.evaluate(() => Object.entries(localStorage).filter(([k]) => /goals|health|players/.test(k)).sort())).toEqual(before);
   expect(await saved(page, "visit.v1")).toBe(null);
+  // The guest's interview recording is gone from the browser, too.
+  expect(await page.evaluate(() => practiceLoader.loadGroup("interview").then(() => interviewClips.list()).then(list => list.length))).toBe(0);
 });
 
 test("two players with one name get different pictures, and removing asks with the picture (942)", async ({ page }) => {

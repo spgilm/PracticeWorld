@@ -39,6 +39,8 @@ const overflow=()=>{
 
 /** Controls under 44 by 44 pixels and text under 13 pixels. Runs in the page. */
 const sizes=()=>{
+  // A window grows out of its picture for a quarter of a second. It is measured at its full size.
+  for(const move of document.getAnimations()) try{ move.finish(); }catch{ /* one that never ends */ }
   const root=[...document.querySelectorAll("dialog[open]")].pop()||document.body, targets=new Set(), small=new Set();
   /** Whether someone can see it, not only a screen reader. */
   const seen=node=>{ const s=getComputedStyle(node); return node.checkVisibility?.({visibilityProperty:true,opacityProperty:true})!==false&&s.clip!=="rect(0px, 0px, 0px, 0px)"; };

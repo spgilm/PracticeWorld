@@ -37,6 +37,10 @@ Use simulated speech for ordering and cancellation. Keep phone sound, intelligib
 
 **What is kept.** `quiet-keep.v1`, `hear-first.v1` and `quiet-games.v1`, on this device. The slower speed, the place in the words and a silent return are gone when the window closes.
 
+**Checked.** All nine jobs passed on 38ba9bd. In the run before it, on 025268e, one older test failed once: the first key press in the memory game was lost. The same test then passed 250 times in a row on a branch of its own, so the cause isn’t known. It now says where the keyboard was if it happens again.
+
+**Seen live on 38ba9bd, December 31.** In Fly a kite, More ways to listen opened, With no sound stayed on, and Next bit showed “It’s Sunday.” in large words and colored it in the sentence above. How the voices sound still needs a person’s ears.
+
 ## Quiet space
 
 [quiet-space.js](../../../src/quiet-space.js) · [ui-quiet-space.js](../../../src/ui-quiet-space.js)

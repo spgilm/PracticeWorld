@@ -64,7 +64,6 @@ const savedThings = (() => {
           "resume.v1",
           "application.v1",
           "interview.v1",
-          "take-shelf.v1",
           "job-likes.v1",
           "saved-jobs.v1",
           "job-tasks.v1",
@@ -172,10 +171,10 @@ const savedThings = (() => {
         id: "files",
         type: "private",
         title: "Your own pictures and videos",
-        about: "Which steps have a picture or video of yours.",
+        about: "Which steps have a picture or video of yours, and which interview recordings are yours.",
         // The pictures themselves are in the browser's file store, so they are taken off where they were added.
         stays: "Take these off in My day, on the step where you added them, or with Delete several at once.",
-        keys: ["photos.v1", "videos.v1"]
+        keys: ["photos.v1", "videos.v1", "take-shelf.v1"]
       },
       {
         id: "privacy",

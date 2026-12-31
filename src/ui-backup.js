@@ -264,7 +264,7 @@ function openBackup() {
           (parsed.date ? " from " + day(parsed.date) : "") +
           (parsed.only
             ? ". It only has these kinds. Everything else stays."
-            : ". Take off a tick to keep what you have now. Your sign-in stays as it is.")
+            : ". Loading it replaces what is saved in this browser. Take off a tick to keep what you have now. Your sign-in stays as it is.")
       ),
       rows.length ? list : el("p", "It’s the same as what is here now. Nothing would change."),
       ...(missing.length ? [mediaNote(missing)] : []),

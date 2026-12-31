@@ -163,11 +163,11 @@ Press **?** on a keyboard to see the shortcuts.
 
 ## What is kept
 
-What you make or choose stays on this device. **Settings → What is saved here** shows all of it, and you can delete any of it. If you delete something by mistake, press **Undo**.
+What you make or choose stays on this device. **Settings → What is saved here** shows all of it, and you can delete any of it, or just one thing you made. If you delete something by mistake, press **Undo**. It's there until you close the window.
 
-- **More than one person on this device?** Use **Who's playing?** Each player has their own things.
-- **A copy to keep:** **Back up or move my data** makes a file.
-- **A second device:** an account can copy My day, stickers, goals and settings. It's your choice, and it's off until you turn it on. Health cards, letters and pictures never leave the device.
+- **More than one person on this device?** Use **Who's playing?** Each player has their own things. For someone who only visits, pick **A guest, just for now**. When the visit ends, what they did is gone and your things are back.
+- **A copy to keep:** **Back up or move my data** makes a file. Later you can bring back all of it or only some kinds. Photos and videos aren't in the file.
+- **A second device:** an account can copy My day, stickers, goals and settings. It's your choice, and it's off until you turn it on. You tick what goes there, and when two devices disagree, you pick which copy to keep. Health cards, letters and pictures never leave the device.
 - **No internet?** After the first visit, most of it still works. **Use without internet** shows what is ready.
 
 Don't type real passwords, card numbers or other private things. Nothing here needs them.

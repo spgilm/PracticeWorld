@@ -9,7 +9,7 @@ This is a portfolio project with made-up examples. Don't put real names, health 
 | What | When | What goes |
 | --- | --- | --- |
 | **Nothing** | By default | The site's own files are downloaded. Voices, translations and photos come from jsDelivr |
-| **Sync** | Someone signs in and turns on "Keep my stuff on my other devices" | My day (with the activities and short words someone wrote for it), display settings, stickers, goals, academy progress and the resume of the player in use. At most 100 KB |
+| **Sync** | Someone signs in and turns on "Keep my stuff on my other devices" | My day (with the activities and short words someone wrote for it), display settings, stickers, goals, academy progress and the resume of the player in use. A category without a tick stays on the device. At most 100 KB |
 | **Photo copies** | They also turn on "Also save my photos". Not for guests | The photos on My day steps, made smaller, in a folder only that account can open. At most 20 MB |
 | **Visit counts** | Once a visit, unless Do Not Track or "Don't count my visits" is on | The names of the parts that were opened, from a fixed list. No name, cookie or address |
 | **A link someone makes** | They share a story, comic, course list or setup | What is in the link. It sits after the `#`, which browsers don't send to the server |
@@ -24,7 +24,7 @@ What we wrote can be read by a recording or by any voice on the device. What a p
 
 ## The camera, the microphone and the computer partner
 
-- **Interview recordings** start only after the browser has asked for permission. A second take stays in memory alongside the first until you choose one or leave. The camera records its own view. Picture notes stay on the screen. A chosen clip stays in this browser for a week unless you keep it longer. Expired clips are cleared when you open See myself. A random local label connects new clips to the current player. A backup can include that label but never the recording. Older clips without a label are still shared under Older recordings shared on this device. Player switching has no password.
+- **Interview recordings** start only after the browser has asked for permission. A second take stays in memory alongside the first until you choose one or leave. The camera records its own view. Picture notes stay on the screen. A chosen clip stays in this browser for a week unless you keep it longer. Expired clips are cleared when you open See myself. A random local label connects new clips to the current player. It is listed with your own pictures and videos in What is saved here. A backup can include that label but never the recording. Older clips without a label are still shared under Older recordings shared on this device. Player switching has no password.
 - **The computer practice partner** is off until a supporter turns it on. It runs on the device, needs a one-time download, and forgets the talk when the window closes.
 
 ## Practice applications
@@ -34,6 +34,13 @@ Trying a sample leaves your resume alone. Copying changes only the boxes you cho
 ## Shared devices
 
 Nothing saved in a browser is locked. Anyone who uses the browser can see it. "Who's playing?" keeps players apart but has no password.
+
+- The window covers what was open and turns Listen off. It names the kinds of work that would close, never their words.
+- A **guest visit** puts the player's things away and starts empty. Ending it deletes the guest's saves, photos, videos and recordings. Being left out of the visit count goes along.
+- When another tab changes the player, the older tab is covered and can't save into the wrong player's things.
+- Deleted things wait for Undo in the memory of that window only. Closing it, or the tab, makes the deletion final.
+- **Sign out** takes the sign-in off the device even when the account service can't be reached. The service still has the old sign-in on its side until it runs out, but nothing on this device can use it.
+- A choice to sync belongs to one account. Another person who signs in starts with Sync off.
 
 ## Staff records
 

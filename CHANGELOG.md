@@ -14,7 +14,11 @@ The short version for visitors is the [What's new](https://practiceworld.onrende
 - **Listen your way.** A trip can be heard one sentence at a time, slower, or read along with no sound. A story goes on where it stopped after you talked. An answer can be said first and picked with a second press.
 - **A Quiet space that is yours.** Hold a picture still, start with your favorite, pick a dark color, show a break message, or come back with no sound.
 - **Sounds you can see.** The sound of each place shows what makes each sound, and asks before it gets loud. One game can be quiet while the others keep their sounds.
-- **Hear where things are.** A trip can tell what is in the picture and on which side. A payslip can be heard one row at a time. After a hint, the question can come back.
+- **Who’s playing?, kinder to everyone.** What was open is covered before the next person picks. A guest can play and leave nothing behind. A switch says what would close first.
+- **Delete, and change your mind.** In What is saved here, Undo stays next to what you deleted until you close the window. Delete just one painting or comic, or several kinds at once. See where the space goes.
+- **Backups that ask first.** Bring back one kind and leave the rest. The window says which photos aren’t in the file, and looks again if something here changed.
+- **Your account, your choice.** Tick what goes to your account. When two devices disagree, you pick which copy to keep. Signing out works without internet, too.
+- **Hear where things are.** A trip can tell what is in the picture and on which side. A payslip and your own pay stub can be heard one row at a time. After a hint, the question can come back.
 - **Always the newest version.** If PracticeWorld was left open on a phone, it opens the newest version when someone comes back to Home.
 - **Find something, easier.** Start with pictures or a face. If you type “locked out”, it asks of what. It finds a moment inside a trip, tells two that sound alike apart, and comes back to the same place when you close an activity.
 - **Show me the way.** Find can show where a picture is in the menu, or lead you there one press at a time.

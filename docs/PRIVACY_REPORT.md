@@ -8,10 +8,13 @@ Roadmap items 456–470. December 22, 2026. [The data map](DATA_MAP.md) lists ev
 | What someone types in a story, on the talk board or in a staff note is never saved | `browser-tests/keep-and-close.spec.js` ("drafts") |
 | Private words are read aloud only by a voice on the device, never by a recording or a network voice | `tests/audio-routing.test.js`, `browser-tests/audio-routing.spec.js` |
 | Two players on one device don't see each other's things | `browser-tests/keep-and-close.spec.js` ("another player") |
+| A guest visit leaves nothing behind, and the player's saves are back exactly as they were | `tests/shared-device.test.js`, `browser-tests/shared-device.spec.js` ("a guest plays") |
+| An older tab stops when another one changes the player | `browser-tests/shared-device.spec.js` ("another tab") |
+| Signing out without internet clears the sign-in here, and nothing old syncs for the next person | `tests/shared-device.test.js`, `browser-tests/shared-device.spec.js` ("signing out") |
 | Without an account, ten kinds of screens ask no other site for anything. (Visit counting is off in tests; see below) | `browser-tests/keep-and-close.spec.js` ("no other site") |
 | Only eight kinds of saves can go to an account. Health, pictures, stories and the talk board never do | `tests/sync.test.js`, `tests/data-and-size.test.js` |
-| When two devices disagree, the newer one wins, lists are joined, and the replaced copy is kept | `tests/sync.test.js` |
-| A backup can hold only some kinds. Before loading, it says what would be new, different and deleted | `tests/data-and-size.test.js` |
+| When two devices disagree, lists are joined. For anything else nothing moves until the person picks a copy, and the replaced one is kept | `tests/sync.test.js`, `tests/shared-device.test.js` |
+| A backup can hold only some kinds, and one kind can come back alone. Before loading, it says what would be new, different and deleted, and it compares again when something changed since | `tests/data-and-size.test.js`, `tests/shared-device.test.js` |
 | A broken, huge or unknown backup or link changes nothing | `tests/backup.test.js`, `tests/hostile-input.test.js` |
 | When the browser is full or blocks saving, the app still works and says so | `browser-tests/keep-and-close.spec.js` ("storage full", "storage blocked") |
 | No script from elsewhere can run | `browser-tests/security.spec.js` |

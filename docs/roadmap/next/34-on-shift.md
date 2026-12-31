@@ -23,45 +23,54 @@ ChatGPT has the [claim](https://github.com/spgilm/PracticeWorld/commit/c7b682a).
 
 I inspected all three drawing sets. Pat’s name needed room on the phone. After the fix the drawing tool reported no warnings across seven views per trip. The three groups load on demand. Start my shift now uses 19,346 bytes, calling in uses 13,117 and Too loud at work uses 14,928. The two other groups, jobTasks and workMore, use 28,233 and 51,946 bytes. Their new limits are 29,000 and 53,000 for the hands-on tasks and pay tools. No new startup scripts.
 
+## Second reading, December 31
+
+By Claude, on the live site at 1dc1ab2, while ChatGPT was at its limit. All twenty are checked.
+
+- I worked out the pay again from the hours alone: 1,183 minutes give $315.47 and 1,200 give $320.00, so the correction is $4.53. Two more hours on Saturday give $352.00. The four hours of overtime are $24.00 each. All of it matches.
+- I looked at pictures of all seventeen new screens. The list, the label, the voicemail, the swap, the two quiet days, the changed slip, Lee’s letter, the crate, the ticket and the bag say what the page says.
+- Three things changed: the words inside a pay line and the sample time card keep away from the edge, the torn ticket has words of its own when Jordan takes it, and both pay tables can be heard one row at a time.
+- All nine jobs passed on 38ba9bd.
+
 ## Start my shift
 
 [first-shift.js](../../../src/first-shift.js) · [ui-first-shift.js](../../../src/ui-first-shift.js)
 
-- [ ] **661. Two people say “first”.** A coworker interrupts Sofia’s list. Confirm priorities or pause for clarification before the list changes.
-- [ ] **662. Print I cannot read.** Ask for one label in large type or as a picture. The item and shelf number stay the same.
-- [ ] **663. A quiet demonstration.** Ask Sofia to show the label maker without talking. The two actions can be advanced and repeated separately.
-- [ ] **664. A task interrupted.** Stop between printing and peeling to answer a question. Resume with the same label and no duplicate print.
-- [ ] **665. Hand over unfinished work.** Leave a partial shelf for the next shift. The handoff names the last filled section and the next open one.
+- [x] **661. Two people say “first”.** A coworker interrupts Sofia’s list. Confirm priorities or pause for clarification before the list changes.
+- [x] **662. Print I cannot read.** Ask for one label in large type or as a picture. The item and shelf number stay the same.
+- [x] **663. A quiet demonstration.** Ask Sofia to show the label maker without talking. The two actions can be advanced and repeated separately.
+- [x] **664. A task interrupted.** Stop between printing and peeling to answer a question. Resume with the same label and no duplicate print.
+- [x] **665. Hand over unfinished work.** Leave a partial shelf for the next shift. The handoff names the last filled section and the next open one.
 
 ## Work alongside someone
 
 [job-tasks.js](../../../src/job-tasks.js) · [ui-job-tasks.js](../../../src/ui-job-tasks.js)
 
-- [ ] **666. A packing list changes.** Remove a canceled item midway through packing. Already packed items still needed remain in the box.
-- [ ] **667. Two mail recipients share a name.** Request the department when two labels match. Only the matching department accepts the envelope.
-- [ ] **668. An unreadable ticket.** Route a torn ticket to a colleague for a check. The person keeps their place without a fabricated scan.
-- [ ] **669. The customer brings a bag.** At bagging, switch containers after the first item. No product disappears or counts twice.
-- [ ] **670. Offer help at the shelf.** A coworker can decline help or ask for one crate. The player handles only what was agreed.
+- [x] **666. A packing list changes.** Remove a canceled item midway through packing. Already packed items still needed remain in the box.
+- [x] **667. Two mail recipients share a name.** Request the department when two labels match. Only the matching department accepts the envelope.
+- [x] **668. An unreadable ticket.** Route a torn ticket to a colleague for a check. The person keeps their place without a fabricated scan.
+- [x] **669. The customer brings a bag.** At bagging, switch containers after the first item. No product disappears or counts twice.
+- [x] **670. Offer help at the shelf.** A coworker can decline help or ask for one crate. The player handles only what was agreed.
 
 ## Calling in and getting support
 
 [call-work.js](../../../src/call-work.js) · [ui-call-work.js](../../../src/ui-call-work.js) · [loud-work.js](../../../src/loud-work.js) · [work-supports.js](../../../src/work-supports.js)
 
-- [ ] **671. A supervisor never answered.** Distinguish a voicemail from a confirmed conversation. Choose another fictional contact or mark the reply pending.
-- [ ] **672. A shift swap is tentative.** A peer agrees to swap before the schedule changes. Show the old shift until the fictional manager confirms.
-- [ ] **673. Leave the reason private.** Ask to change a shift without sharing a reason. The later coworker conversation contains no explanation.
-- [ ] **674. A support trial ends.** Compare two fictional days after trying a quieter spot. Keep it, adjust it or stop without rating the worker.
-- [ ] **675. Different needs at one station.** Two workers prefer different noise levels. Try separate stations or take turns and let either worker reject the proposal.
+- [x] **671. A supervisor never answered.** Distinguish a voicemail from a confirmed conversation. Choose another fictional contact or mark the reply pending.
+- [x] **672. A shift swap is tentative.** A peer agrees to swap before the schedule changes. Show the old shift until the fictional manager confirms.
+- [x] **673. Leave the reason private.** Ask to change a shift without sharing a reason. The later coworker conversation contains no explanation.
+- [x] **674. A support trial ends.** Compare two fictional days after trying a quieter spot. Keep it, adjust it or stop without rating the worker.
+- [x] **675. Different needs at one station.** Two workers prefer different noise levels. Try separate stations or take turns and let either worker reject the proposal.
 
 ## A whole work week
 
 [work-week.js](../../../src/work-week.js) · [pay-basics.js](../../../src/pay-basics.js) · [kits-work.js](../../../src/kits-work.js) · [ui-work-more.js](../../../src/ui-work-more.js)
 
-- [ ] **676. A missing clock-out.** Flag one unpaired clock entry. Choosing to ask about it leaves that day’s hours unknown instead of zero.
-- [ ] **677. Trace one payslip line.** Select a fictional pay line to see the shifts behind it. Their minutes add up to that line alone.
-- [ ] **678. One correction, two totals.** Edit a sample time entry. Show original and corrected week totals with the exact difference in cents.
-- [ ] **679. Compare an extra shift.** Preview taking an extra shift against a personal plan. Cancelling the preview leaves both the week and pay unchanged.
-- [ ] **680. A question still with payroll.** Request review of a discrepancy. The end-of-week screen distinguishes a request, an acknowledgment and a corrected payslip.
+- [x] **676. A missing clock-out.** Flag one unpaired clock entry. Choosing to ask about it leaves that day’s hours unknown instead of zero.
+- [x] **677. Trace one payslip line.** Select a fictional pay line to see the shifts behind it. Their minutes add up to that line alone.
+- [x] **678. One correction, two totals.** Edit a sample time entry. Show original and corrected week totals with the exact difference in cents.
+- [x] **679. Compare an extra shift.** Preview taking an extra shift against a personal plan. Cancelling the preview leaves both the week and pay unchanged.
+- [x] **680. A question still with payroll.** Request review of a discrepancy. The end-of-week screen distinguishes a request, an acknowledgment and a corrected payslip.
 
 ## Where to extend coverage
 

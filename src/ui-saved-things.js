@@ -14,6 +14,8 @@ function openSavedThings() {
     /** Photos of memory pages that were deleted. They leave the photo store when Undo isn't possible any more. @type {Set<string>} */
     photos = new Set();
   status.setAttribute("role", "status");
+  // The random label on this player's interview recordings.
+  const SHELF = "practiceworld.take-shelf.v1";
   const BLOCKED = "This browser is not allowing changes. Nothing was deleted.";
   /** What is here now. Nothing when the browser won't say. */
   const look = () => {
@@ -67,15 +69,15 @@ function openSavedThings() {
     }
     // Each recording of an interview answer.
     for (const clip of (await myClips()) || []) await interviewClips.remove(clip.id);
+    localStorage.removeItem(SHELF);
   }
   /** This player's interview recordings, without playing any. Null when they can't be looked at. */
   async function myClips() {
     try {
-      const stores = await indexedDB.databases?.();
-      if (stores && !stores.some(d => d.name === "practiceworld-interview")) return [];
+      if (!localStorage.getItem(SHELF)) return [];
       await practiceLoader.loadGroup("interview");
-      const me = playerProfiles.active(localStorage).id;
-      return (await interviewClips.list()).filter(clip => clip.owner === me);
+      const mine = interviewClips.shelf(localStorage);
+      return (await interviewClips.list()).filter(clip => mine && clip.owner === mine);
     } catch {
       return null;
     }
