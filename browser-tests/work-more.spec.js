@@ -69,6 +69,11 @@ test("a chosen task narrows the explorer and removing it brings back all careers
   await expect(c.locator(".helper-line")).toContainText("Putting things in order");await expect(all).toHaveCount(8);
   await card.click();await c.locator(".setting-fold summary").click();await press(c,"Picture steps");
   await expect(c).toContainText("Nobody has agreed yet.");await press(c,"Back to matching jobs");
+  await expect(c.getByRole("group",{name:"Filter by interest"}).getByRole("button")).toHaveCount(4);
+  await c.getByText("See more interests",{exact:true}).click();
+  const games=c.getByRole("button",{name:"Games",exact:true});
+  await games.focus();await page.keyboard.press("Enter");await expect(games).toBeFocused();await expect(games).toHaveAttribute("aria-pressed","true");
+  await games.click();await c.getByText("See more interests",{exact:true}).click();
   await press(c,/Animals/);await expect(all).toHaveCount(0);
   await press(c,"Show all jobs");await expect(all).toHaveCount(27);await expect(card).toContainText("Picture steps");
   await page.reload();await page.evaluate(()=>openCareers("stocker"));

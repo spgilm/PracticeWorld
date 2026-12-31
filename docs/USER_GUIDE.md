@@ -110,6 +110,14 @@ In **Getting help**, try [I can’t find my group](https://practiceworld.onrende
 | My rights | Help me decide · My meeting · Speak-up cards · Write a letter · Voting practice · Choosing where I live |
 | Getting help | My talker is broken · Let me try first · I need a different helper · I can’t find my group · The power went out · I lost my keys · Me and my staff · Emergencies · Police and first responders |
 
+### Find a job
+
+In [Follow a day at work](https://practiceworld.onrender.com/#go=open:job-shadow), pick **Next** to see a task. Ask how the worker does it or choose **I liked this task** to see jobs like it. **Show all jobs** brings the whole list back. At the busy part, you can compare two jobs. At the hard part, try one step with a clue.
+
+In [Apply for a job online](https://practiceworld.onrender.com/#go=open:job-site), choose **Try a sample resume**. You can copy just one part and leave out the rest. **Review my answers** lets you change one box at a time. Nothing goes to an employer. **Save for later** saves just the job on this device.
+
+In [Interview studio](https://practiceworld.onrender.com/#go=open:interview), choose **See myself** and **No recording** to practice with three picture notes. In **Mock interview**, **Come back to this** lets you leave a question open. You can return to it at the end or leave it unanswered.
+
 ## Play
 
 | | |

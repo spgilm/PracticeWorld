@@ -13,20 +13,28 @@ function openCareers(id, task) {
   dialog.append(page);
   const D = jobShadow;
   let chosen = [],
+    expanded = false,
     filter = Object.hasOwn(D.tasks, task) ? task : "";
   /** Interests narrow the list. The optional task from a shadow can be removed in one press. */
   function list(focus) {
     const interests = interestTags.list.filter(x => careerCards.cards.some(c => c.tags.includes(x.id))),
-      chips = pickRow(
-        "Filter by interest",
-        interests.map(i => [i.id, i.label, i.pic]),
-        () => chosen,
-        v => {
-          chosen = chosen.includes(v) ? chosen.filter(x => x !== v) : [...chosen, v];
-          list(v);
-        },
-        true
-      ),
+      /** Show four interests before the jobs. More options stay open while their choices change. */
+      row = (title, items) =>
+        pickRow(
+          title,
+          items.map(i => [i.id, i.label, i.pic]),
+          () => chosen,
+          v => {
+            expanded = more.open;
+            chosen = chosen.includes(v) ? chosen.filter(x => x !== v) : [...chosen, v];
+            list(v);
+          },
+          true
+        ),
+      chips = row("Filter by interest", interests.slice(0, 4)),
+      more = el("details", undefined, "setting-fold"),
+      extra = interests.slice(4),
+      active = extra.filter(i => chosen.includes(i.id)),
       grid = el("div", undefined, "main-street-grid"),
       likes = D.load(localStorage),
       matches = D.sort(D.matching(careerCards.filter(chosen), filter), likes),
@@ -38,6 +46,14 @@ function openCareers(id, task) {
         "vs-note"
       );
     note.tabIndex = -1;
+    more.open = expanded;
+    more.append(
+      el("summary", "See more interests" + (active.length ? " (" + active.length + " picked)" : "")),
+      row("More interests", extra)
+    );
+    more.ontoggle = () => {
+      if (more.isConnected) expanded = more.open;
+    };
     // Every matching job keeps its own saved preference, including a condition.
     for (const c of matches) {
       const b = button("", () => card(c), "main-street-place");
@@ -54,14 +70,17 @@ function openCareers(id, task) {
         button("Show all jobs", () => {
           filter = "";
           chosen = [];
+          expanded = false;
           list(true);
         })
       );
       page.append(line);
     }
-    page.append(chips, grid);
+    page.append(chips);
+    if (extra.length) page.append(more);
+    page.append(grid);
     if (focus) {
-      (chips.querySelector('[data-value="' + focus + '"]') || note).focus();
+      (page.querySelector('[data-value="' + focus + '"]') || note).focus();
       announce(note.textContent);
     }
   }

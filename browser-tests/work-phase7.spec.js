@@ -4,9 +4,11 @@ test.use({storageState:{cookies:[],origins:[]}});
 const url="http://127.0.0.1:8000/";
 
 test("career explorer: filter by animals, open a card and follow Try it",async({page})=>{
+  await page.setViewportSize({width:390,height:844});
   await page.goto(url);
   await page.evaluate(()=>openCareers());
   const d=page.locator("dialog.careers");
+  await expect(d.locator("[data-career]").first()).toBeInViewport();
   await d.getByRole("button",{name:/Animals/}).click();
   await expect(d.locator("[data-career]")).toHaveCount(1);
   await d.locator('[data-career="animal-care"]').click();
