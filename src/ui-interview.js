@@ -271,14 +271,14 @@ function openInterviewStudio() {
         told.textContent = error.message || "It could not be kept. Try again.";
       }
     }
-    /** Compare takes in memory. Discarding one brings back the other for its own review. */
+    /** Compare takes in memory. Deleting one brings back the other for its own review. */
     function compare(a, b) {
       release();
       const h = el("h3", "Compare two takes"),
         pair = el("div", undefined, "job-list"),
         told = status();
       h.tabIndex = -1;
-      // Each player has its own label and its own Keep and Discard buttons.
+      // Each player has its own label and its own Keep and Delete buttons.
       for (const [n, take, other] of [
         [1, a, b],
         [2, b, a]
@@ -291,11 +291,28 @@ function openInterviewStudio() {
           pair.querySelectorAll("audio,video").forEach(m => {
             if (m !== player) m.pause();
           });
+        const sure = el("div", undefined, "day-actions"),
+          remove = button("Delete take " + n, () => {
+            sure.hidden = false;
+            remove.hidden = true;
+            sure.querySelector("button").focus();
+          });
+        sure.hidden = true;
+        sure.append(
+          el("p", "Delete take " + n + "? You can’t bring it back."),
+          button("Yes, delete take " + n, () => watch(other)),
+          button("Go back to take " + n, () => {
+            sure.hidden = true;
+            remove.hidden = false;
+            remove.focus();
+          })
+        );
         box.append(
           el("h4", title),
           player,
           button("Keep take " + n + " for a week", () => keep(take, pair, told)),
-          button("Discard take " + n, () => watch(other))
+          remove,
+          sure
         );
         pair.append(box);
       }
@@ -303,10 +320,10 @@ function openInterviewStudio() {
         button("Keep neither", () => {
           record(id, null, how, order);
           body.querySelector("h3").focus();
-          announce("Both takes were discarded.");
+          announce("Both takes were deleted.");
         })
       );
-      body.replaceChildren(h, say, el("p", "Both are here for now. Keeping one discards the other."), pair, told);
+      body.replaceChildren(h, say, el("p", "Both are here for now. Keeping one deletes the other."), pair, told);
       h.focus();
     }
     /** Watch it back before anything is kept. */

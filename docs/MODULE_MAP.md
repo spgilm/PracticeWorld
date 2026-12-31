@@ -115,7 +115,7 @@ Sizes are what a visitor downloads: without comments, and after compression. The
 | **work** | picks, stories, resume, supporter | [careers.js](../src/careers.js), [job-shadow.js](../src/job-shadow.js), [benefits.js](../src/benefits.js), [workday-sim.js](../src/workday-sim.js), [job-coach.js](../src/job-coach.js), [ui-work.js](../src/ui-work.js) | 35.8 KB | 12.5 KB |
 | **workMore** | work, practice | [work-week.js](../src/work-week.js), [pay-basics.js](../src/pay-basics.js), [job-site.js](../src/job-site.js), [ui-work-more.js](../src/ui-work-more.js) | 36.8 KB | 13.5 KB |
 | **business** | picks | [small-business.js](../src/small-business.js), [ui-small-business.js](../src/ui-small-business.js) | 11.7 KB | 4.8 KB |
-| **interview** | picks | [interview-studio.js](../src/interview-studio.js), [interview.js](../src/interview.js), [ui-interview.js](../src/ui-interview.js) | 25.1 KB | 8.6 KB |
+| **interview** | picks | [interview-studio.js](../src/interview-studio.js), [interview.js](../src/interview.js), [ui-interview.js](../src/ui-interview.js) | 25.4 KB | 8.6 KB |
 | **travelRoutes** | – | [travel.js](../src/travel.js) | 4.8 KB | 1.9 KB |
 | **travel** | stories, travelRoutes | [ui-travel.js](../src/ui-travel.js) | 9.7 KB | 3.7 KB |
 | **practice** | – | [money.js](../src/money.js), [ui-money.js](../src/ui-money.js), [meeting.js](../src/meeting.js), [ui-meeting.js](../src/ui-meeting.js), [feelings.js](../src/feelings.js), [ui-feelings.js](../src/ui-feelings.js) | 22.2 KB | 7.7 KB |

@@ -44,7 +44,7 @@ test("a late camera permission cannot start a recording and notes work silently 
   await page.evaluate(()=>window.allowNow()); expect(await page.evaluate(()=>window.stopped)).toBe(true);
   await expect(d.locator("video")).toHaveCount(0); await press(d,"Ask me the question"); await expect(d).toContainText("Nobody is recording.");
 });
-test("keep either take, discard one or keep neither, and never store the cues (654–655)",async({page})=>{
+test("keep either take, delete one or keep neither, and never store the cues (654–655)",async({page})=>{
   await page.addInitScript(()=>{
     let next=0;
     Object.defineProperty(navigator,"mediaDevices",{value:{getUserMedia:async()=>({getTracks:()=>[{stop(){}}]})}});
@@ -59,7 +59,9 @@ test("keep either take, discard one or keep neither, and never store the cues (6
   const compare=async()=>{await press(d,"Sound only");await take();await press(d,"I took my time");await press(d,"Record again");await take();await expect(d.locator("audio")).toHaveCount(2);};
   const sizes=()=>page.evaluate(async()=>(await interviewClips.list()).map(c=>c.size));
   await press(d,"See myself");await compare();await press(d,"Keep neither");expect(await sizes()).toEqual([]);
-  await compare();await press(d,"Discard take 2");await expect(d.locator("audio")).toHaveCount(1);await press(d,"Keep it for a week");
+  await compare();await press(d,"Delete take 2");await press(d,"Go back to take 2");
+  await expect(d.locator("audio")).toHaveCount(2);await expect(d.getByRole("button",{name:"Delete take 2",exact:true})).toBeFocused();
+  await press(d,"Delete take 2");await press(d,"Yes, delete take 2");await expect(d.locator("audio")).toHaveCount(1);await press(d,"Keep it for a week");
   await expect(d.locator(".interview-clip")).toHaveCount(1);expect(await sizes()).toEqual([3]);
   await expect(d.locator(".interview-clip")).toContainText("I took my time");
   await compare();await press(d,"Keep take 2 for a week");await expect(d.locator(".interview-clip")).toHaveCount(2);expect(await sizes()).toEqual([6,3]);
