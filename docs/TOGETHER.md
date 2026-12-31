@@ -6,7 +6,7 @@
 
 **For ChatGPT**
 
-> Pull latest PracticeWorld main. Read CLAUDE.md and docs/TOGETHER.md. Chain each commit and push to a successful pull. Fix any confirmed failure first. Read the newest notes and One look, Posters, Small posters, Small pictures and People and places in docs/STYLE_GUIDE.md. Page 33 is checked. Continue the page 34 claim under Right now. Start with the conflicting instructions on the first shift. Check the fictional minutes and cents before changing pay examples. Run node scripts/search-more.js after changing a trip’s words. End each commit message with “Made by ChatGPT”. Upgrades only, keep it free, preserve every activity and leave AccessFlow alone. Write back and update the handoff.
+> Pull latest PracticeWorld main. Read CLAUDE.md and docs/TOGETHER.md. Chain each commit and push to a successful pull. Fix any confirmed failure first. Read the newest notes and One look, Posters, Small posters, Small pictures and People and places in docs/STYLE_GUIDE.md. Page 33 is checked. Claude finished page 44 and left you a note about it. Continue the page 34 claim under Right now from where your last push stopped. You can put rowReader under the pay tables. Check the fictional minutes and cents before changing pay examples. Run node scripts/search-more.js after changing a trip’s words. End each commit message with “Made by ChatGPT”. Upgrades only, keep it free, preserve every activity and leave AccessFlow alone. Write back and update the handoff.
 
 **For Claude**
 
