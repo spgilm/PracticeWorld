@@ -539,8 +539,10 @@ const dayWorkspace = (() => {
     /** Reads the step aloud, lighting each word. */
     const read = button("Read aloud", () =>
       /** A ready-made step uses its recorded voice when there is one; my own step is read by the device. */
-      readWithHighlight(stage.querySelector(".vs-step-label"), words, () =>
-        authored ? practiceAudio.readAuthored(words) : practiceAudio.readText(words)
+      practiceDoors.bring("readAlong", () =>
+        readWithHighlight(stage.querySelector(".vs-step-label"), words, from =>
+          authored ? practiceAudio.readAuthored(words.slice(from)) : practiceAudio.readText(words.slice(from))
+        )
       )
     );
     read.dataset.explicitAudio = "true";

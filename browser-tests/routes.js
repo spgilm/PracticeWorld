@@ -124,7 +124,9 @@ const DEEP={
   "list-part":[["goToPage","all"],"Help with this page","Show one part of the list","Show this part"],
   "steady-gaze":[["openSteadyHelp","gaze"]], "steady-touch":[["openSteadyHelp","touch"]], "steady-keys":[["openSteadyHelp","keys"]],
   "payslip-rows":[["openKits","payslip"],".row-reader summary","Next row","Next row"], "paystub-rows":[["openMoneyPractice"],"Read a paystub",".row-reader summary","Next row","Across this row"],
-  "trip-hint":[["openCamping",2],".hobby-keys summary","[data-action=bed]"], "trip-places":[["openCamping",2],".hobby-keys summary","Where things are in the picture"]
+  "trip-hint":[["openCamping",2],".hobby-keys summary","[data-action=bed]"], "trip-places":[["openCamping",2],".hobby-keys summary","Where things are in the picture"],
+  "trip-listen":[["openCamping",2],"More ways to listen","Next bit"], "sound-map":[["openPlaceSounds","cafe"],"Cups and plates"], "voice-compare":[["openSoundCheck"],".voice-compare summary"],
+  "quiet-choices":[["openQuietSpace"],".quiet-picks summary","Fish tank",".quiet-mine summary","Hold it still","Always start with this","Warm and dark"], "quiet-message":[["openQuietSpace"],"Show a message"]
 };
 /** The Account window asks which ways to sign in are on. Answering here keeps it the same every time, with no wait. */
 const sameAccount=page=>page.route("**/auth/v1/settings",r=>r.fulfill({json:{external:{anonymous_users:true,google:false,email:true}}}));

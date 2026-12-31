@@ -46,7 +46,7 @@ const savedThings = (() => {
         type: "private",
         title: "Health and calm",
         about: "Health cards, where it hurts, and your calm plan.",
-        keys: ["health-cards.v1", "body-card.v1", "calm-plan.v1", "quiet-choice.v1"]
+        keys: ["health-cards.v1", "body-card.v1", "calm-plan.v1", "quiet-choice.v1", "quiet-keep.v1"]
       },
       {
         id: "rights",
@@ -143,6 +143,8 @@ const savedThings = (() => {
           "weather.v1",
           "real-photos.v1",
           "sounds.v1",
+          "quiet-games.v1",
+          "hear-first.v1",
           "speech-rate",
           "speech-voice.v1",
           "language",

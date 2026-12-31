@@ -448,9 +448,20 @@ function openMusicMaker() {
         : [el("p", "Songs you save show up here.")])
     );
   }
-  const tools = el("div", undefined, "day-actions");
+  const how =
+      "Tap a box to add a sound. Tap it again to take it away. Each row is one sound, and the beats go from left to right. Press Play to hear it.",
+    explain = button("Hear how it works", () => {
+      const was = songPlayer.playing;
+      if (was) halt();
+      say.textContent = how + (was ? " Your beat is still here. Press Play when you want it back." : "");
+      practiceAudio.readAuthored(how);
+    }),
+    tools = el("div", undefined, "day-actions");
+  explain.dataset.explicitAudio = "true";
   tools.append(
     play,
+    /** Says how it works. The beat stops for it, the pads stay as they are, and only Play brings the beat back (860). */
+    explain,
     /** Makes up a song. */
     button("Surprise me", () => {
       open(M.idea(Math.floor(Math.random() * 1e6)));

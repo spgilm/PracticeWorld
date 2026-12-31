@@ -6,8 +6,8 @@ Sizes are what a visitor downloads: without comments, and after compression. The
 
 | At the start | Files | Size | Compressed |
 | --- | --- | --- | --- |
-| Scripts | 88 (joined into 4) | 611.6 KB | 198.3 KB |
-| Styles | 13 (joined into 1) | 333.3 KB | 63.3 KB |
+| Scripts | 87 (joined into 4) | 612.7 KB | 198.5 KB |
+| Styles | 13 (joined into 1) | 336.2 KB | 63.8 KB |
 
 | Group | Loads first | Files | Size | Compressed |
 | --- | --- | --- | --- | --- |
@@ -20,7 +20,7 @@ Sizes are what a visitor downloads: without comments, and after compression. The
 | **hobbyRooms** | – | [ui-hobby-rooms.js](../src/ui-hobby-rooms.js) | 7.6 KB | 2.9 KB |
 | **stickerBook** | – | [ui-sticker-book.js](../src/ui-sticker-book.js) | 1.1 KB | 0.6 KB |
 | **avatarStudio** | – | [ui-avatar-studio.js](../src/ui-avatar-studio.js) | 7.7 KB | 2.6 KB |
-| **comfort** | – | [ui-comfort.js](../src/ui-comfort.js) | 6.4 KB | 2.6 KB |
+| **comfort** | – | [ui-comfort.js](../src/ui-comfort.js) | 8.2 KB | 3.1 KB |
 | **steadyHelp** | picks | [ui-steady-help.js](../src/ui-steady-help.js) | 6.5 KB | 2.6 KB |
 | **magnify** | – | [magnify.js](../src/magnify.js) | 2.8 KB | 1.3 KB |
 | **rowReader** | – | [row-reader.js](../src/row-reader.js) | 1.7 KB | 0.8 KB |
@@ -34,14 +34,17 @@ Sizes are what a visitor downloads: without comments, and after compression. The
 | **phone** | games, talk | [practice-phone.js](../src/practice-phone.js), [scam-check.js](../src/scam-check.js), [sign-in-practice.js](../src/sign-in-practice.js), [fix-it.js](../src/fix-it.js), [online-shop.js](../src/online-shop.js), [pay-list.js](../src/pay-list.js), [bank-app.js](../src/bank-app.js), [ai-smarts.js](../src/ai-smarts.js), [sharing-circles.js](../src/sharing-circles.js), [phone-changes.js](../src/phone-changes.js), [ui-phone-changes.js](../src/ui-phone-changes.js), [ui-phone-apps.js](../src/ui-phone-apps.js), [ui-practice-phone.js](../src/ui-practice-phone.js) | 68.9 KB | 23.2 KB |
 | **jobTasks** | games, townArt | [job-tasks.js](../src/job-tasks.js), [ui-job-tasks.js](../src/ui-job-tasks.js) | 27.6 KB | 9.8 KB |
 | **snacks** | – | [cafe-play.js](../src/cafe-play.js), [market-play.js](../src/market-play.js), [ui-cafe-play.js](../src/ui-cafe-play.js), [ui-market-play.js](../src/ui-market-play.js) | 19.1 KB | 6.0 KB |
-| **musicMaker** | picks | [music-maker.js](../src/music-maker.js), [ui-music-maker.js](../src/ui-music-maker.js) | 17.7 KB | 6.3 KB |
+| **musicMaker** | picks | [music-maker.js](../src/music-maker.js), [ui-music-maker.js](../src/ui-music-maker.js) | 18.1 KB | 6.5 KB |
 | **health** | picks | [body-map.js](../src/body-map.js), [health-cards.js](../src/health-cards.js), [food-labels.js](../src/food-labels.js), [calm-plan.js](../src/calm-plan.js), [ui-health.js](../src/ui-health.js) | 37.7 KB | 12.7 KB |
 | **picks** | – | [ui-pick-row.js](../src/ui-pick-row.js) | 0.9 KB | 0.4 KB |
 | **paint** | – | [paint.js](../src/paint.js) | 16.5 KB | 6.6 KB |
-| **hobbyBase** | – | [hobby-rules.js](../src/hobby-rules.js), [ui-hobby-play.js](../src/ui-hobby-play.js) | 33.5 KB | 12.3 KB |
-| **fishing** | hobbyBase | [ui-fishing.js](../src/ui-fishing.js) | 7.9 KB | 3.4 KB |
-| **miniGolf** | hobbyBase, picks | [ui-golf.js](../src/ui-golf.js) | 9.6 KB | 3.8 KB |
-| **bowling** | hobbyBase, picks | [ui-bowling.js](../src/ui-bowling.js) | 9.5 KB | 4.0 KB |
+| **hobbyBase** | – | [hobby-rules.js](../src/hobby-rules.js), [ui-hobby-play.js](../src/ui-hobby-play.js) | 34.6 KB | 12.6 KB |
+| **readAlong** | – | [read-highlight.js](../src/read-highlight.js) | 2.9 KB | 1.3 KB |
+| **listenWays** | – | [listen-ways.js](../src/listen-ways.js) | 4.1 KB | 1.7 KB |
+| **hearFirst** | – | [hear-first.js](../src/hear-first.js) | 1.3 KB | 0.7 KB |
+| **fishing** | hobbyBase | [ui-fishing.js](../src/ui-fishing.js) | 8.0 KB | 3.5 KB |
+| **miniGolf** | hobbyBase, picks | [ui-golf.js](../src/ui-golf.js) | 9.7 KB | 3.8 KB |
+| **bowling** | hobbyBase, picks | [ui-bowling.js](../src/ui-bowling.js) | 9.6 KB | 4.0 KB |
 | **photography** | hobbyBase | [photo-walk.js](../src/photo-walk.js), [ui-photo-walk.js](../src/ui-photo-walk.js) | 4.8 KB | 1.9 KB |
 | **myPet** | hobbyBase | [ui-my-pet.js](../src/ui-my-pet.js) | 6.0 KB | 2.3 KB |
 | **mosaic** | – | [mosaic.js](../src/mosaic.js) | 12.9 KB | 4.7 KB |
@@ -93,7 +96,7 @@ Sizes are what a visitor downloads: without comments, and after compression. The
 | **sceneMaker** | picks, comic | [scene-maker.js](../src/scene-maker.js), [ui-scene-maker.js](../src/ui-scene-maker.js) | 12.6 KB | 4.8 KB |
 | **surprise** | – | [daily-surprise.js](../src/daily-surprise.js), [ui-surprise.js](../src/ui-surprise.js) | 10.6 KB | 4.5 KB |
 | **petSchool** | – | [pet-school.js](../src/pet-school.js), [ui-pet-school.js](../src/ui-pet-school.js) | 9.3 KB | 3.8 KB |
-| **placeSounds** | picks, townArt | [place-sounds.js](../src/place-sounds.js), [ui-place-sounds.js](../src/ui-place-sounds.js) | 9.8 KB | 3.9 KB |
+| **placeSounds** | picks, townArt | [place-sounds.js](../src/place-sounds.js), [ui-place-sounds.js](../src/ui-place-sounds.js) | 13.6 KB | 5.2 KB |
 | **apartment** | picks, paint | [apartment.js](../src/apartment.js), [ui-apartment.js](../src/ui-apartment.js) | 24.0 KB | 9.4 KB |
 | **townArt** | – | [town-art.js](../src/town-art.js) | 25.5 KB | 9.6 KB |
 | **street** | placeSounds, games, picks, stories, mainStreet | [street.js](../src/street.js), [street-art.js](../src/street-art.js), [town-people.js](../src/town-people.js), [weather.js](../src/weather.js), [town-map.js](../src/town-map.js), [ride-booking.js](../src/ride-booking.js), [ui-street.js](../src/ui-street.js), [ui-town-map.js](../src/ui-town-map.js) | 56.5 KB | 19.4 KB |
@@ -102,11 +105,11 @@ Sizes are what a visitor downloads: without comments, and after compression. The
 | **skillsTried** | stories | [skills-tried.js](../src/skills-tried.js), [ui-skills-tried.js](../src/ui-skills-tried.js) | 5.1 KB | 2.3 KB |
 | **celebrations** | picks | [celebrations.js](../src/celebrations.js), [ui-celebrations.js](../src/ui-celebrations.js) | 11.4 KB | 4.9 KB |
 | **movement** | musicMaker | [movement.js](../src/movement.js), [ui-movement.js](../src/ui-movement.js) | 7.4 KB | 2.9 KB |
-| **quiet** | – | [quiet-space.js](../src/quiet-space.js), [ui-quiet-space.js](../src/ui-quiet-space.js) | 9.1 KB | 3.6 KB |
+| **quiet** | – | [quiet-space.js](../src/quiet-space.js), [ui-quiet-space.js](../src/ui-quiet-space.js) | 12.8 KB | 4.8 KB |
 | **memoryPage** | – | [ui-memory-page.js](../src/ui-memory-page.js) | 4.2 KB | 1.8 KB |
 | **storyPaths** | – | [engine.js](../src/engine.js), [story-paths.js](../src/story-paths.js) | 12.2 KB | 3.8 KB |
 | **depth** | storyPaths | [scenario-depth.js](../src/scenario-depth.js), [ui-scenario-depth.js](../src/ui-scenario-depth.js) | 130.0 KB | 41.2 KB |
-| **player** | storyPaths | [story-voice.js](../src/story-voice.js), [story-levels.js](../src/story-levels.js), [say-it.js](../src/say-it.js), [ui-say-it.js](../src/ui-say-it.js), [story-extras.js](../src/story-extras.js), [acting.js](../src/acting.js), [story-map.js](../src/story-map.js), [story-places.js](../src/story-places.js), [my-stories.js](../src/my-stories.js), [ui-story-player.js](../src/ui-story-player.js) | 51.2 KB | 17.5 KB |
+| **player** | storyPaths, readAlong | [story-voice.js](../src/story-voice.js), [story-levels.js](../src/story-levels.js), [say-it.js](../src/say-it.js), [ui-say-it.js](../src/ui-say-it.js), [story-extras.js](../src/story-extras.js), [acting.js](../src/acting.js), [story-map.js](../src/story-map.js), [story-places.js](../src/story-places.js), [my-stories.js](../src/my-stories.js), [ui-story-player.js](../src/ui-story-player.js) | 52.3 KB | 17.9 KB |
 | **resume** | – | [resume.js](../src/resume.js), [job-application.js](../src/job-application.js) | 5.8 KB | 2.4 KB |
 | **stories** | resume, player, townArt, storyPaths | [story-deep.js](../src/story-deep.js), [story-paths-life.js](../src/story-paths-life.js), [story-paths-places.js](../src/story-paths-places.js), [story-paths-work.js](../src/story-paths-work.js), [story-paths-jobs.js](../src/story-paths-jobs.js), [story-paths-care.js](../src/story-paths-care.js), [story-paths-more.js](../src/story-paths-more.js), [story-looks.js](../src/story-looks.js), [stories-online.js](../src/stories-online.js), [stories-health.js](../src/stories-health.js), [stories-people.js](../src/stories-people.js), [stories-jobs.js](../src/stories-jobs.js), [stories-town.js](../src/stories-town.js), [stories-understood.js](../src/stories-understood.js), [stories-living.js](../src/stories-living.js), [stories-outings.js](../src/stories-outings.js), [stories-together.js](../src/stories-together.js), [stories-care.js](../src/stories-care.js), [stories-working.js](../src/stories-working.js), [stories-digital.js](../src/stories-digital.js), [stories-years.js](../src/stories-years.js), [stories-support.js](../src/stories-support.js), [stories-messages.js](../src/stories-messages.js), [stories-morejobs.js](../src/stories-morejobs.js), [stories-choices.js](../src/stories-choices.js), [job-community.js](../src/job-community.js), [story-packs.js](../src/story-packs.js), [ui-job-community.js](../src/ui-job-community.js) | 98.8 KB | 24.3 KB |
 | **conversations** | storyPaths | [story-paths-phone.js](../src/story-paths-phone.js), [convo.js](../src/convo.js) | 28.2 KB | 10.1 KB |
@@ -127,9 +130,9 @@ Sizes are what a visitor downloads: without comments, and after compression. The
 | **travel** | stories, travelRoutes | [ui-travel.js](../src/ui-travel.js) | 9.7 KB | 3.7 KB |
 | **practice** | rowReader | [money.js](../src/money.js), [ui-money.js](../src/ui-money.js), [meeting.js](../src/meeting.js), [ui-meeting.js](../src/ui-meeting.js), [feelings.js](../src/feelings.js), [ui-feelings.js](../src/ui-feelings.js) | 22.3 KB | 7.7 KB |
 | **stepVideo** | – | [video-store.js](../src/video-store.js), [ui-step-video.js](../src/ui-step-video.js) | 4.7 KB | 2.0 KB |
-| **dayPlan** | – | [day-changes.js](../src/day-changes.js), [ui-day-edit.js](../src/ui-day-edit.js), [ui-day-steps.js](../src/ui-day-steps.js), [ui-day-changes.js](../src/ui-day-changes.js) | 40.1 KB | 12.0 KB |
+| **dayPlan** | readAlong | [day-changes.js](../src/day-changes.js), [ui-day-edit.js](../src/ui-day-edit.js), [ui-day-steps.js](../src/ui-day-steps.js), [ui-day-changes.js](../src/ui-day-changes.js) | 40.1 KB | 12.0 KB |
 | **staffNotes** | – | [staff-notes.js](../src/staff-notes.js), [ui-staff-notes.js](../src/ui-staff-notes.js) | 5.2 KB | 2.2 KB |
-| **setup** | – | [backup.js](../src/backup.js), [ui-backup.js](../src/ui-backup.js), [saved-things.js](../src/saved-things.js), [ui-saved-things.js](../src/ui-saved-things.js), [share-setup.js](../src/share-setup.js), [ui-share-setup.js](../src/ui-share-setup.js), [setup-wizard.js](../src/setup-wizard.js), [ui-setup-wizard.js](../src/ui-setup-wizard.js) | 23.2 KB | 8.0 KB |
+| **setup** | – | [backup.js](../src/backup.js), [ui-backup.js](../src/ui-backup.js), [saved-things.js](../src/saved-things.js), [ui-saved-things.js](../src/ui-saved-things.js), [share-setup.js](../src/share-setup.js), [ui-share-setup.js](../src/ui-share-setup.js), [setup-wizard.js](../src/setup-wizard.js), [ui-setup-wizard.js](../src/ui-setup-wizard.js) | 23.3 KB | 8.0 KB |
 | **tour** | – | [tour.js](../src/tour.js), [ui-tour.js](../src/ui-tour.js) | 2.8 KB | 1.4 KB |
 | **buildNotes** | – | [build-notes.js](../src/build-notes.js) | 3.5 KB | 1.5 KB |
 | **visit** | buildNotes | [visit.js](../src/visit.js), [ui-visit.js](../src/ui-visit.js) | 5.4 KB | 2.4 KB |

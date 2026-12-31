@@ -169,11 +169,46 @@ const placeSounds = (() => {
     ["park", "Park", "🌳", "park", ["Player", "Bea/wave"]],
     ["rain", "Rainy day", "🌧️", "home", ["Player/cup"]],
     ["cafe", "Café", "☕", "cafe", ["Morgan/cup", "Player"]],
-    ["store", "Store", "🛒", "store", ["Player/basket", "Harjit"]],
+    ["store", "Store", "🛒", "checkout", ["Player/basket", "Harjit"]],
     ["bus", "Bus", "🚌", "busride", ["Player", "Amina"]],
     ["kitchen", "Work kitchen", "🍳", "kitchen", ["Sam/bowl", "Player"]],
     ["station", "Train station", "🚉", "trainstation", ["Kofi", "Player/bag"]]
   ]);
+  /**
+   * Where each sound comes from in the picture (858): [what you hear, where it is, its tone, x, y, width, height]. The picture is 720 by
+   * 360. "bed" is the steady sound of the place, without the others.
+   */
+  const spots = Object.freeze({
+    library: [["A page turns", "in the book", "tick", 262, 176, 76, 58]],
+    park: [
+      ["Birds", "in the tree", "bird", 18, 34, 96, 112],
+      ["Wind", "in the tree on the right", "bed", 604, 28, 112, 200]
+    ],
+    rain: [["Rain", "on the window", "bed", 44, 30, 192, 178]],
+    cafe: [
+      ["Cups and plates", "on the table", "clatter", 48, 184, 166, 62],
+      ["People talking", "Morgan, and people behind you", "murmur", 254, 112, 96, 246]
+    ],
+    store: [
+      ["Beeps", "at the register", "beep", 536, 96, 120, 104],
+      ["People talking", "Harjit, and people in line", "murmur", 356, 112, 96, 246]
+    ],
+    bus: [
+      ["The stop bell", "the red button on the pole", "ding", 190, 126, 48, 62],
+      ["The door", "it opens with a whoosh", "whoosh", 580, 26, 136, 236],
+      ["The engine", "under the floor", "bed", 60, 268, 500, 86]
+    ],
+    kitchen: [
+      ["Pans", "on the stove", "clatter", 384, 150, 104, 156],
+      ["A timer", "on the front of the stove", "beep", 374, 206, 114, 34],
+      ["Water", "in the sink", "bed", 188, 150, 72, 66]
+    ],
+    station: [
+      ["A train", "it comes in on the right", "whoosh", 296, 98, 420, 142],
+      ["A bell", "at the sign with the trains", "ding", 138, 60, 158, 84],
+      ["A crowd", "Kofi, and people around you", "murmur", 254, 112, 96, 246]
+    ]
+  });
   /** Things people say in each place: [who, words, what they said, two other answers]. */
   const lines = Object.freeze({
     library: ["Jordan", "The book is on the second shelf.", "The second shelf", ["The second floor", "The seventh shelf"]],
@@ -199,6 +234,6 @@ const placeSounds = (() => {
     "I didn’t hear you. Can you say that again, please?",
     "I need a short break from the noise. I’ll be back."
   ]);
-  return { kinds, at, recipe, levels, MOST, tries, lines, helps, say };
+  return { kinds, at, recipe, levels, MOST, tries, spots, lines, helps, say };
 })();
 if (typeof module === "object" && module.exports) module.exports = placeSounds;

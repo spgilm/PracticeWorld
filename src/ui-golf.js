@@ -101,6 +101,7 @@ const golfGame = (() => {
   /** Miniature golf: aim, choose how hard, putt, and count the hits on each hole. */
   function open() {
     const { dialog, stage, side, keys, tell } = hobbyPlay.open("Miniature golf", "golf-play");
+    keys.after(hobbyPlay.quietGame(dialog, "golf"));
     let aim = 0,
       power = "medium",
       rolling = false,
@@ -135,7 +136,7 @@ const golfGame = (() => {
       ball = r.end;
       point(null);
       tell("");
-      soundFx.play("tick");
+      soundFx.play("tick", { game: "golf" });
       hobbyPlay.move(
         art,
         r.path.length,
@@ -146,7 +147,7 @@ const golfGame = (() => {
           rolling = false;
           if (r.in) return win();
           if (r.splash) {
-            soundFx.play("whoosh");
+            soundFx.play("whoosh", { game: "golf" });
             tell("Splash! The ball got wet. You have it back where it was.");
           } else tell("The ball is " + near(where(ball)) + ". " + times(hits) + ".");
           place(ball);
@@ -166,7 +167,7 @@ const golfGame = (() => {
         first = !d.holes.includes(at);
       if (first) R.save(localStorage, { ...d, holes: [...d.holes, at] });
       tell(hits === 1 ? "In the hole with one hit! That is a hole in one." : "In the hole! " + times(hits) + ".");
-      soundFx.play("chime");
+      soundFx.play("chime", { game: "golf" });
       hobbyPlay.played("golf");
       controls(true);
     }

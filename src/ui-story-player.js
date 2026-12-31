@@ -341,16 +341,24 @@ function storyPlayer(page, story, opts = {}) {
   }
   /** Read aloud (with words highlighted) and a recorded line when there is one. */
   function audioRow(words, recorded, shown) {
-    const row = el("div", undefined, "day-actions");
+    const row = el("div", undefined, "day-actions"),
+      prompt = () => page.querySelector(".lesson-prompt,.lesson-outcome");
     /** Reads the words aloud, lighting each word as it is said. */
     const read = button("Read aloud", () =>
       /** A ready-made story uses its recorded voice when there is one. A story someone made is read by the device's voice only. */
-      readWithHighlight(page.querySelector(".lesson-prompt,.lesson-outcome"), shown, async () => {
-        const text = words.filter(Boolean).join(" ");
+      readWithHighlight(prompt(), shown, async from => {
+        // From the middle, only what is left of these words. From the start, what came before them, too.
+        const text = from ? prompt().textContent.slice(from) : words.filter(Boolean).join(" ");
         // Only curated stories may use the recorded or system voice routes. Custom stories stay private.
-        if (opts.authored === true) {
-          if (!(await storyVoice.read(story.id, recorded))) practiceAudio.readAuthored(text);
-        } else practiceAudio.readText(text);
+        if (opts.authored !== true) return practiceAudio.readText(text);
+        const got = await storyVoice.read(story.id, from ? [shown] : recorded, from);
+        if (got === "cut" && prompt()?.isConnected)
+          // The recording broke off. The words are still here, and the person says what comes next (853).
+          readingNote(prompt(), "The recording stopped partway. The words are still here.", [
+            ["Play it again", () => read.click()],
+            ["Use my device’s voice", () => readWithHighlight(prompt(), shown, () => practiceAudio.readAuthored(text))]
+          ]);
+        else if (!got) practiceAudio.readAuthored(text);
       })
     );
     read.dataset.explicitAudio = "true";

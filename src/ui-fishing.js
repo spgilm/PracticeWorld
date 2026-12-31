@@ -74,6 +74,7 @@ const fishingGame = (() => {
   /** Lakeside fishing: tap the water to cast, wait for a bite, pull it in, then keep it or let it go. */
   function open() {
     const { dialog, stage, side, keys, tell } = hobbyPlay.open("Lakeside fishing", "fishing-play");
+    keys.after(hobbyPlay.quietGame(dialog, "fishing"));
     /** `at` is the float. `who` is the fish on the line. */
     let at = null,
       spot = null,
@@ -102,7 +103,7 @@ const fishingGame = (() => {
       spot = R.spotAt(x, y);
       who = null;
       draw();
-      soundFx.play("whoosh");
+      soundFx.play("whoosh", { game: "fishing" });
       tell("Your line is in the water. Wait and see.");
       actions();
       const id = R.bite(spot[0], kept().fish, dark()),
@@ -127,7 +128,7 @@ const fishingGame = (() => {
           if (at !== here || got) return;
           who = id;
           water.classList.add("is-biting");
-          soundFx.play("tick");
+          soundFx.play("tick", { game: "fishing" });
           tell("Something is on the line! Pull it in when you are ready.");
           actions();
         }
@@ -149,7 +150,7 @@ const fishingGame = (() => {
         fresh = !d.fish[id];
       R.save(localStorage, { ...d, fish: { ...d.fish, [id]: (d.fish[id] || 0) + 1 } });
       draw();
-      soundFx.play("chime");
+      soundFx.play("chime", { game: "fishing" });
       hobbyPlay.played("fishing");
       tell(
         id === "boot"

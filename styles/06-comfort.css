@@ -97,6 +97,26 @@ body.dwell-rest :is(.lesson-choices,.kit-choices,.word-choices,.hobby-keys>.hobb
 .is-read,tr.is-read>*{outline:4px solid var(--look-main);outline-offset:-4px}
 .trip-places:empty{display:none}
 .trip-places{font-weight:700}
+/* More ways to listen in a trip (846-850): the piece that is read now, and what to press */
+.listen-ways{margin:0 0 14px;padding:14px;border-radius:var(--look-radius);background:var(--look-main-soft)}
+.listen-line{min-height:3.2em;margin:0 0 12px;display:grid;place-items:center;text-align:center;color:var(--look-ink)}
+.listen-line.is-on{font-size:1.3em;font-weight:800;line-height:1.4}
+.listen-keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,7.4em),1fr));gap:8px}
+.pw-workspace .listen-keys>button{margin:0;min-height:52px;justify-content:center;text-align:center}
+.listen-keys>:last-child{grid-column:1/-1}
+.listen-ways [hidden]{display:none}
+.pw-workspace .listen-keys>[aria-pressed=true]{outline:4px solid currentColor;outline-offset:-4px;font-weight:800}
+::highlight(reading){background-color:#ffdc78;color:#1b2150}
+/* An answer that was heard and waits for a second press (849) */
+.gaze-note.is-low{top:auto;bottom:16px}
+button.is-heard{outline:5px dashed var(--look-main)!important;outline-offset:2px!important}
+g.is-heard>rect:first-child{stroke:#ffdc78;stroke-width:10;stroke-dasharray:18 10;filter:drop-shadow(0 0 3px #1b2150)}
+/* The same line in two voices and at two speeds (852, 855) */
+.voice-compare>:not(summary){margin-inline:14px}
+.voice-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11em),1fr));gap:12px;margin-block:12px}
+.voice-card{padding:12px;border:2px solid var(--look-seam);border-radius:var(--look-radius);background:var(--look-surface);text-align:center}
+.voice-card :is(h4,p){margin:0 0 8px}
+.pw-workspace .voice-card button{margin:0}
 .setting-group{margin-top:1rem}
 
 /* Offline note and voice download (item 95) */

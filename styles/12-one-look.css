@@ -131,6 +131,7 @@ body:not(.high-contrast-play) :is(button,button.primary,button.vs-primary,.vs-pa
 /* A picked chip (a golf hole, a size, one choice in a list) and a picked quiet space setting used a dark fill.
    They get the chosen look too, and a picked chip keeps its check mark from 09. Plain game boards keeps its own. */
 body:not(.high-contrast-play) :is(.pw-workspace .pick-chip,.quiet-picks button)[aria-pressed="true"]{background:var(--look-main-soft);border:3px solid var(--look-main);color:var(--look-ink)}
+body:not(.high-contrast-play) .quiet-mine button[aria-pressed="true"]{background:var(--look-main-soft);border:3px solid var(--look-main);color:var(--look-ink)}
 
 /* ---- One focus ring, outside the control so it sits on the page. Switch scanning keeps its own colors. ---- */
 :is(button,input,select,textarea,a,summary,[tabindex]):not(.scan-now,.scan-row):focus-visible{

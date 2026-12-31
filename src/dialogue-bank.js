@@ -48,16 +48,17 @@
        return true;
      }
      stop();const owner=generation;
-     let media;
+     let media,begun=false;
      function owns(){return owner===generation&&active===media;}
+     /** The recording didn't start, or stopped partway. Whoever listens is told which. */
      function failed(){
        if(!owns())return;
-       stop();events.error?.("Recorded dialogue could not play. Tap the character again or check your audio output.",text,settings);
+       stop();events.error?.("Recorded dialogue could not play. Tap the character again or check your audio output.",text,settings,begun);
      }
      try{
        media=factory(src);active=media;
        media.playbackRate=Math.max(.6,Math.min(1.4,rate*(settings.tone==="clear"?.9:1)));
-       media.onplaying=()=>{if(owns())events.start?.(settings.character);};
+       media.onplaying=()=>{if(owns()){begun=true;events.start?.(settings.character);}};
        media.onended=()=>{if(owns()){active=null;generation++;events.complete?.();}};
        media.onerror=failed;
        Promise.resolve(media.play()).catch(failed);

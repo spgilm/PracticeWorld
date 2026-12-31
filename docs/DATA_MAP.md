@@ -8,7 +8,7 @@ Everything is in this browser. **Backup** means it goes into a backup file when 
 
 | Kind | Saved as | Backup | Account | Can be deleted in “What is saved here” |
 | --- | --- | --- | --- | --- |
-| Health and calm | `health-cards.v1`, `body-card.v1`, `calm-plan.v1`, `quiet-choice.v1` | yes | never | yes |
+| Health and calm | `health-cards.v1`, `body-card.v1`, `calm-plan.v1`, `quiet-choice.v1`, `quiet-keep.v1` | yes | never | yes |
 | Choices and meetings | `decisions.v1`, `advocacy.v1`, `goals.v2`, `meeting.v1`, `interests.v1` | yes | `goals.v2` | yes |
 | Your own pictures and videos | `photos.v1`, `videos.v1` | yes | never | No. Take these off in My day, on the step where you added them. |
 | People on this device | `players.v1`, `player.*`, `demo.v1`, `demo.backup` | yes | never | No. Change these in Who’s playing. |
@@ -35,7 +35,7 @@ Everything is in this browser. **Backup** means it goes into a backup file when 
 
 | Kind | Saved as | Backup | Account | Can be deleted in “What is saved here” |
 | --- | --- | --- | --- | --- |
-| How it looks and sounds | `display.v1`, `larger-text.v1`, `sound-tools.v1`, `reading.v1`, `choices.v1`, `simple.v1`, `sky`, `weather.v1`, `real-photos.v1`, `sounds.v1`, `speech-rate`, `speech-voice.v1`, `language`, `staff-language`, `play-access.v1`, `homeLayout`, `catalogOpen.*`, `scan-mode.v1`, `scan-rows.v1`, `scan-first.v1`, `scan-more.v1`, `one-hand.v1`, `my-tiles.v1`, `most-used.v1`, `by-fours.v1`, `scan-speed.v1`, `dwell-time.v1`, `shortcuts.v1`, `build-notes.v1`, `role.v1`, `setup-wizard.v1` | yes | `display.v1` | yes |
+| How it looks and sounds | `display.v1`, `larger-text.v1`, `sound-tools.v1`, `reading.v1`, `choices.v1`, `simple.v1`, `sky`, `weather.v1`, `real-photos.v1`, `sounds.v1`, `quiet-games.v1`, `hear-first.v1`, `speech-rate`, `speech-voice.v1`, `language`, `staff-language`, `play-access.v1`, `homeLayout`, `catalogOpen.*`, `scan-mode.v1`, `scan-rows.v1`, `scan-first.v1`, `scan-more.v1`, `one-hand.v1`, `my-tiles.v1`, `most-used.v1`, `by-fours.v1`, `scan-speed.v1`, `dwell-time.v1`, `shortcuts.v1`, `build-notes.v1`, `role.v1`, `setup-wizard.v1` | yes | `display.v1` | yes |
 | Privacy choices | `setup-lock`, `no-count.v1`, `speech-input.v1`, `ai-partner.v1` | yes | never | No. Change these in Settings. |
 
 ## Never saved

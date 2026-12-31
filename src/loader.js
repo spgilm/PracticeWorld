@@ -106,6 +106,12 @@ const practiceLoader = (() => {
     picks: ["src/ui-pick-row.js"],
     paint: ["src/paint.js"],
     hobbyBase: ["src/hobby-rules.js", "src/ui-hobby-play.js"],
+    // Words that light up as they are read, for stories and the steps of My day.
+    readAlong: ["src/read-highlight.js"],
+    // More ways to listen in a trip: bit by bit, with no sound, slower, or only what changed.
+    listenWays: ["src/listen-ways.js"],
+    // Hear an answer before it is picked. Only for someone who turned it on.
+    hearFirst: ["src/hear-first.js"],
     fishing: ["src/ui-fishing.js"],
     miniGolf: ["src/ui-golf.js"],
     bowling: ["src/ui-bowling.js"],
@@ -360,7 +366,8 @@ const practiceLoader = (() => {
   /** Groups whose code uses another group's data. Those load first. */
   const needs = {
     townWalk: ["storyPaths"],
-    player: ["storyPaths"],
+    player: ["storyPaths", "readAlong"],
+    dayPlan: ["readAlong"],
     depth: ["storyPaths"],
     stories: ["resume", "player", "townArt", "storyPaths"],
     chapters: ["player", "townArt", "storyPaths", "picks"],

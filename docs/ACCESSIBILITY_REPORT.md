@@ -98,6 +98,7 @@ VoiceOver on a Mac, with Safari's engine, had its first full run the same day. I
 - With every comfort setting on at once on a 320 pixel phone, a word may still split in a few places.
 - Switch scanning passes over date and time boxes. Other text boxes open a switch keyboard with likely words first.
 - Dwell uses the pointer, so it needs an eye-gaze or head-mouse device that moves the system pointer. The place to rest the eyes, the second look and the grace at an edge were tried with a mouse only.
+- The tests use a pretend voice. Whether the sentences, the slower speed and the compared voices sound right on a real phone is for a person to say.
 - “Bigger first” looks at what is within 24 pixels of a tap. Sliders, menus and drawing surfaces are left alone.
 - Rows for scanning come from where controls sit on the screen, not from a hand-made order.
 - Spanish, Portuguese and Haitian Creole staff text has not been reviewed by fluent speakers.

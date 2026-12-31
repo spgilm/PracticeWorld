@@ -63,7 +63,8 @@ const bowlingGame = (() => {
 
   /** Go bowling: aim, roll, see which pins fall and keep score, taking turns with Morgan. */
   function open() {
-    const { stage, side, keys, tell } = hobbyPlay.open("Go bowling", "bowling-play");
+    const { dialog, stage, side, keys, tell } = hobbyPlay.open("Go bowling", "bowling-play");
+    keys.after(hobbyPlay.quietGame(dialog, "bowling"));
     let art,
       ball,
       rolling = false;
@@ -138,7 +139,7 @@ const bowlingGame = (() => {
         r = R.roll(before, aim),
         waiting = [...r.down];
       tell("");
-      soundFx.play("whoosh");
+      soundFx.play("whoosh", { game: "bowling" });
       hobbyPlay.move(
         art,
         r.ball.length,
@@ -151,7 +152,7 @@ const bowlingGame = (() => {
           // Knock down each pin whose time has come.
           while (waiting.length && (hobbyPlay.still() || waiting[0].at <= i)) {
             fall(waiting.shift());
-            soundFx.play("clatter");
+            soundFx.play("clatter", { game: "bowling" });
           }
         },
         /** The ball has stopped: the rest of the pins fall, and the turn is counted. */
@@ -179,7 +180,7 @@ const bowlingGame = (() => {
         again();
         return;
       }
-      if (!left) soundFx.play("chime");
+      if (!left) soundFx.play("chime", { game: "bowling" });
       game.mine.push(10 - left);
       tell(
         (strike

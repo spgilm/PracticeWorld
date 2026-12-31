@@ -4,7 +4,8 @@
  */
 const quietSpace = (() => {
   "use strict";
-  const KEY = "practiceworld.quiet-choice.v1";
+  const KEY = "practiceworld.quiet-choice.v1",
+    KEEP = "practiceworld.quiet-keep.v1";
   const kinds = Object.freeze([
     ["breathe", "Breathing shape"],
     ["lights", "Floating lights"],
@@ -135,6 +136,40 @@ const quietSpace = (() => {
     return [];
   }
   const clean = value => (kinds.some(k => k[0] === value) ? value : "breathe");
-  return { KEY, IN, OUT, kinds, back, breath, breathWord, frame, clean };
+  /** Two colors for around the picture, about as dark as each other, so neither one glares. "" is the usual one. */
+  const shades = Object.freeze([
+    ["", "The usual color"],
+    ["cool", "Cool and dark"],
+    ["warm", "Warm and dark"]
+  ]);
+  /** Things that move, so they can be held still. The tray and the plain color have nothing to hold. */
+  const moves = kind => kinds.some(k => k[0] === kind) && !["tray", "none"].includes(kind);
+  /** What someone wants to find here every time, made safe: the thing that comes first, the pictures held still, and the color. */
+  function cleanKeep(raw) {
+    const still = {};
+    // Each picture that is held still, with the second it is held at.
+    for (const [kind, second] of Object.entries(raw?.still && typeof raw.still === "object" ? raw.still : {}))
+      if (moves(kind) && Number.isFinite(second) && second >= 0 && second < 1e5) still[kind] = Math.round(second * 10) / 10;
+    return {
+      first: kinds.some(k => k[0] === raw?.first) ? raw.first : "",
+      shade: shades.some(s => s[0] === raw?.shade) ? raw.shade : "",
+      still
+    };
+  }
+  return {
+    KEEP,
+    shades,
+    moves,
+    cleanKeep,
+    KEY,
+    IN,
+    OUT,
+    kinds,
+    back,
+    breath,
+    breathWord,
+    frame,
+    clean
+  };
 })();
 if (typeof module === "object" && module.exports) module.exports = quietSpace;

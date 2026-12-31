@@ -66,6 +66,7 @@ const soundFx = (() => {
     bed = null,
     pending = null,
     generation = 0,
+    hushed = false,
     ducked = false;
   const active = new Set();
   /** Tells the page that the place sound started, stopped or was blocked, so its button can show it. */
@@ -85,9 +86,29 @@ const soundFx = (() => {
       return null;
     }
   }
+  /** Quiet for everything nobody asked for, for one visit (841). A sound someone presses Play for still plays. */
+  const hush = on => {
+    hushed = on;
+  };
+  const GAMES = "practiceworld.quiet-games.v1";
+  /** The games that are quiet on this device (856). Reading aloud isn't one of these sounds. */
+  const quietGames = () => {
+    try {
+      const list = JSON.parse(localStorage.getItem(GAMES) || "[]");
+      return Array.isArray(list) ? list.filter(id => /^[a-z-]{1,20}$/.test(id)) : [];
+    } catch {
+      return [];
+    }
+  };
+  /** Makes one game quiet, or gives it its sounds back. The other games keep theirs. */
+  const setQuietGame = (id, on) => {
+    try {
+      localStorage.setItem(GAMES, JSON.stringify([...quietGames().filter(g => g !== id), ...(on ? [id] : [])]));
+    } catch {}
+  };
   /** Play a short named tone. An optional signal cancels just this tone, including a delayed device start. */
-  function play(name, { asked = false, busy = 1, signal, blocked } = {}) {
-    if (signal?.aborted) return false;
+  function play(name, { asked = false, busy = 1, signal, blocked, game } = {}) {
+    if (signal?.aborted || (!asked && (hushed || (game && quietGames().includes(game))))) return false;
     if (!asked && settings().off.includes(kindOf(name))) return false;
     const t = tones[name],
       c = t && context(asked);
@@ -154,7 +175,7 @@ const soundFx = (() => {
    */
   function ambient(kind, { recipe = ambience[kind], busy = 1, most, asked = false } = {}) {
     const replaced = endBed();
-    const c = recipe && (asked || !settings().off.includes("places")) && context(asked);
+    const c = recipe && (asked || (!hushed && !settings().off.includes("places"))) && context(asked);
     if (!c) {
       if (replaced) changed();
       return false;
@@ -287,6 +308,9 @@ const soundFx = (() => {
     ambient,
     stopAmbient,
     duck,
+    hush,
+    quietGames,
+    setQuietGame,
     loudness,
     pending: () => !!pending,
     playing: () => !!bed,
@@ -309,7 +333,8 @@ const soundFx = (() => {
       "click",
       event => {
         const b = event.target.closest?.("button");
-        if (b && !b.matches("#audio-stop, #quiet-space, #audio-start.is-on, [data-silent], [aria-label='Quiet space']")) play("tap");
+        if (b && !b.matches("#audio-stop, #quiet-space, #audio-start.is-on, [data-silent], [aria-label='Quiet space']"))
+          play("tap", { game: b.closest("[data-game]")?.dataset.game });
       },
       true
     );
@@ -323,6 +348,7 @@ const soundFx = (() => {
       /** Turning gentle sounds off also stops the place sound. */
       set: on => {
         save({ ...settings(), on });
+        hush(false);
         if (!on) stopAmbient();
       }
     });

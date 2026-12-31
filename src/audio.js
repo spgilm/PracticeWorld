@@ -205,6 +205,8 @@
         if (!defaultRoute && voice) u.voice = voice;
         u.lang = defaultRoute ? settings.lang || "en-US" : voice?.lang || settings.lang || "en-US";
         u.rate = settings.authored === true && settings.tone === "clear" ? Math.max(0.6, rate * 0.9) : rate;
+        // One activity can be slower than the person's usual speed, which stays as it is (850).
+        if (settings.pace) u.rate = Math.max(0.5, u.rate * settings.pace);
         u.pitch = profile(settings.character);
         u.volume = 1;
         /** As each word is spoken, tell the page which word it is, so it can be highlighted. */
@@ -298,7 +300,8 @@
       status.textContent = t;
       quickStatus.textContent = t;
     };
-  let watchdog = null;
+  let watchdog = null,
+    lateLine = false; // a recorded line was asked for and hasn't started
   /** Stops the timer that waits for speech to start, if one is running. */
   function clearWatch() {
     if (watchdog !== null) {
@@ -342,10 +345,12 @@
   const bank = dialogueBank.player(src => new Audio(src), {
     /** A recorded line is loading. */
     loading() {
+      lateLine = true;
       notify("Loading voice…");
     },
     /** A recorded line started: lower the background sounds and move the character's mouth. */
     start(name) {
+      lateLine = false;
       globalThis.soundFx?.duck?.(true);
       globalThis.characterSpeechState?.(name);
       notify("Recorded character voice playing.");
@@ -361,9 +366,17 @@
       globalThis.characterSpeechState?.(null);
       notify("");
     },
-    /** A recorded line failed: bring the sounds back up and say what went wrong. */
-    error(message, text, settings) {
+    /**
+     * A recorded line failed: bring the sounds back up and say what went wrong. One that stopped partway isn't started again by
+     * itself. Replay audio then says the whole line in the device's voice (853).
+     */
+    error(message, text, settings, begun) {
       globalThis.soundFx?.duck?.(false);
+      lateLine = false;
+      if (begun) {
+        last = { text, settings: { ...settings, systemDefault: true } };
+        return notify("The recording stopped partway. The words are on the screen. Replay audio says them in your device’s voice.");
+      }
       notify(message);
       if (settings?.authored === true && text) ctl.speak(text, { ...settings, systemDefault: true, skipRecordingFallback: true });
     }
@@ -381,7 +394,7 @@
   function playDialogueRecording(text, settings) {
     ctl.stop();
     recorded.stop();
-    return bank.play(text, settings, Number(document.getElementById("audio-rate").value) || 1);
+    return bank.play(text, settings, (Number(document.getElementById("audio-rate").value) || 1) * (settings.pace || 1));
   }
   /** Prefer recorded lines only when selected or when no local synthesis is available. */
   function shouldRecord(text, settings) {
@@ -391,11 +404,19 @@
       (settings.recorded === true || preferRecordings.checked || !hasLocalSpeech())
     );
   }
+  /** Another voice was picked: what plays now stops, and a line that was still loading can't start later in the old voice (854). */
+  function dropLine() {
+    const late = lateLine || globalThis.storyVoice?.waiting?.();
+    lateLine = false;
+    bank.stop();
+    globalThis.storyVoice?.stop();
+    ctl.stop();
+    return late ? " The line that was loading won’t play. Ask for it again to hear it in this voice." : "";
+  }
   /** Switching between recorded voices and the device voice stops anything playing now. */
   preferRecordings.addEventListener("change", () => {
-    bank.stop();
-    ctl.stop();
-    notify(preferRecordings.checked ? "Bundled character voices preferred." : "Local synthesis preferred when available.");
+    const dropped = dropLine();
+    notify((preferRecordings.checked ? "Bundled character voices preferred." : "Local synthesis preferred when available.") + dropped);
   });
   /** Test recorded voice: plays a known recording, to tell a sound problem from a speech problem. */
   document.getElementById("audio-recorded").addEventListener("click", () => {
@@ -737,13 +758,19 @@
     showListen();
     stop();
   }
+  /** No sound until someone asks for it (841): Listen is off, and taps and chimes wait. Listen brings them back. */
+  function silence() {
+    stopListening();
+    globalThis.soundFx?.hush?.(true);
+  }
   /**
    * Keep one authored trip prompt in memory, including any correction. Never read the player’s fields or the page behind it.
    * A close event may arrive after a story has opened. Only cancel this trip’s own voice.
    */
   function tripVoice(dialog, prompt = "") {
     const owner = Symbol("trip");
-    let changed = () => {};
+    let changed = () => {},
+      pace = 1;
     /** Whether this prompt is being read now, and whether Listen will read the next one too. */
     const now = () => ({
       speaking: ctl.isActive() && last?.settings.trip === owner,
@@ -754,9 +781,10 @@
     function cancel() {
       if (last?.settings.trip === owner) stop();
     }
-    /** Reads the trip's prompt aloud, unless the window is closed, hidden or paused. */
-    function hear() {
-      if (dialog.open && prompt && !document.hidden && !globalThis.isPracticePaused?.()) readAuthored(prompt, { trip: owner });
+    /** Reads the trip's prompt aloud, or one part of it, unless the window is closed, hidden or paused. */
+    function hear(words = prompt) {
+      if (dialog.open && words && !document.hidden && !globalThis.isPracticePaused?.())
+        readAuthored(words, { trip: owner, ...(pace < 1 && { pace }) });
       ended();
     }
     /** Takes the new prompt for the trip and reads it when Listen is on. */
@@ -786,13 +814,18 @@
       changed = tell;
       ended();
     }
-    return { hear, update, stop: stopListening, watch };
+    /** Reads this trip more slowly, or as usual. It is forgotten with the window. */
+    const setPace = value => {
+      pace = value;
+    };
+    return { hear, update, stop: stopListening, watch, setPace, cancel };
   }
   /** The trip's Listen button: turns automatic reading on and reads now, or turns it off. */
   listen.addEventListener("click", () => {
     if (auto.checked || focusAudio.checked) return stopListening();
     auto.checked = true;
     focusAudio.checked = true;
+    globalThis.soundFx?.hush?.(false);
     showListen();
     refreshVoices();
     readAuthored(
@@ -849,11 +882,11 @@
   } catch {}
   /** Choosing another voice stops speech, uses the new voice and remembers it. */
   voiceSelect.addEventListener("change", () => {
-    bank.stop();
-    ctl.stop();
+    const dropped = dropLine();
     ctl.setVoice(voiceSelect.value);
     rememberVoice(voiceSelect.value);
-    say("Voice selected.");
+    say("Voice selected.", {}, false);
+    if (dropped) notify(dropped.trim());
   });
   /** Some Android voices appear late without telling the page, so look again a few times over eight seconds. */
   window.speechSynthesis?.addEventListener?.("voiceschanged", refreshVoices);
@@ -930,7 +963,28 @@
   function readRecording(value, settings = {}) {
     return say(value, { ...settings, authored: true, recorded: true });
   }
+  // Hear an answer before it is picked (849). The file that does it loads only for someone who wants that.
+  const hearFirst = practiceSettings.flag("practiceworld.hear-first.v1", false),
+    wantHearFirst = () => hearFirst.get() && practiceLoader.loadGroup("hearFirst").catch(() => {});
+  practiceSettings.register({
+    id: "hear-first",
+    group: "Reading and touch",
+    label: "Hear an answer first, then press it again to pick it",
+    type: "toggle",
+    get: hearFirst.get,
+    /** Turning it on loads what it needs. */
+    set: on => {
+      hearFirst.set(on);
+      wantHearFirst();
+    }
+  });
+  addEventListener("load", wantHearFirst, { once: true });
   globalThis.practiceAudio = {
+    hearFirst,
+    wantHearFirst,
+    silence,
+    listening: () => auto.checked || focusAudio.checked,
+    nameOf: accessibleText,
     voiceList,
     showListen,
     tripVoice,

@@ -159,7 +159,63 @@ function openSoundCheck() {
     })
   );
   draw();
-  dialog.append(el("p", "Nothing plays until you press the button."), facts, test, say, asked, tips);
+  dialog.append(el("p", "Nothing plays until you press the button."), facts, test, say, asked, tips, compareVoices());
+}
+/** The same line in two voices and at two speeds, side by side (852, 855). Trying one changes nothing. */
+function compareVoices() {
+  const LINE = "Take as much time as you need.",
+    WHO = "Jordan",
+    box = el("details", undefined, "setting-fold voice-compare"),
+    note = el("p", undefined, "vs-note"),
+    recorded = Boolean(dialogueBank.lookup(LINE, { authored: true, character: WHO })),
+    /** Whether this device has a voice of its own. */
+    own = () => {
+      try {
+        return practiceAudio.voiceList(window.speechSynthesis?.getVoices() || []).length > 0;
+      } catch {
+        return false;
+      }
+    };
+  note.setAttribute("role", "status");
+  /** One thing to hear, with what is known about it before it plays. */
+  const card = (title, about, label, run) => {
+    const part = el("section", undefined, "voice-card"),
+      b = button(label, () => {
+        note.textContent = title + ": “" + LINE + "”";
+        run();
+      });
+    b.dataset.explicitAudio = "true";
+    part.append(el("h4", title), el("p", about), b);
+    return part;
+  };
+  const voices = el("div", undefined, "voice-cards"),
+    speeds = el("div", undefined, "voice-cards"),
+    rate = document.getElementById("audio-rate"),
+    mine = rate?.selectedOptions[0]?.textContent.trim() || "Usual";
+  voices.append(
+    card(
+      "Recorded voice",
+      !recorded ? "There is no recording of this line." : navigator.onLine === false ? "It may need the internet." : "Ready.",
+      "Hear the recording",
+      () => practiceAudio.readRecording(LINE, { character: WHO })
+    ),
+    card("My device’s voice", own() ? "Ready." : "No English voice is listed. It may still speak.", "Hear my device", () =>
+      practiceAudio.readAuthored(LINE)
+    )
+  );
+  speeds.append(
+    card("The speed I have", mine + ".", "Hear my speed", () => practiceAudio.readAuthored(LINE)),
+    card("A slower speed", "Only for this try.", "Hear it slower", () => practiceAudio.readAuthored(LINE, { pace: 0.7 }))
+  );
+  box.append(
+    el("summary", "Compare voices and speeds"),
+    el("p", "The words are: “" + LINE + "”"),
+    voices,
+    speeds,
+    note,
+    el("p", "Nothing changes here. You can change the voice and the speed under Sound tools, at the end of each page.", "vs-note")
+  );
+  return box;
 }
 
 /** Pick up to eight things and their order. They come first on Home, before what is used most, for this player only (item 319). */

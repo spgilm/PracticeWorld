@@ -51,7 +51,6 @@ A file named `ui-….js` draws screens. The others hold rules, words or pictures
 | [symbols.js](../src/symbols.js) | Picture symbols for My day: activity, step and person-made picture keys mapped to bundled Mulberry AAC symbol files in src/symbols (CC BY-SA 4.0, Steve Lee; see src/symbols/LICENSE.md). Pure data. |
 | [display.js](../src/display.js) | Look-and-feel settings and the supporter setup lock, saved in this browser. Themes: standard, match my device, calm (softer colors, no movement), dark and high contrast. Plus reduce motion, bigger buttons and the reading options from Settings. |
 | [i18n.js](../src/i18n.js) | Staff language: Spanish, Portuguese (Brazil) and Haitian Creole for the Staff academy. The player (IDD) side is always English. English is the source text. Translations sit in src/staff-lang-*.js as rows of "English/es/pt/ht" and need native-speaker review. |
-| [read-highlight.js](../src/read-highlight.js) | Read text aloud and highlight each word on screen as it is spoken, when the device's voice reports word positions. The element's words are wrapped once; its text does not change. @param {HTMLElement/null} element Text on screen to highlight. |
 | [pwa.js](../src/pwa.js) | Offline support and "Install as an app". The service worker is skipped under automated testing so tests always load fresh files, unless a test asks for it (browser-tests/offline.spec.js). |
 | [day.js](../src/day.js) | My day schedule domain: the AccessFlow visual schedule (Now/Next, First/Then and picture steps) Pure data and rules; ui-day.js owns rendering and storage access. What someone changes just for today is in day-changes.js. |
 | [story-list.js](../src/story-list.js) | Made by scripts/story-list.js. Story ids and titles by group, for Home, links and search. |
@@ -360,6 +359,24 @@ A file named `ui-….js` draws screens. The others hold rules, words or pictures
 | --- | --- |
 | [hobby-rules.js](../src/hobby-rules.js) | The rules behind fishing, mini golf and bowling. Nothing is timed, nothing is random, and nobody loses. The same tap always does the same thing, so someone can learn from it. The ui-fishing.js, ui-golf.js and ui-bowling.js files draw it. |
 | [ui-hobby-play.js](../src/ui-hobby-play.js) | What fishing, mini golf and bowling share: a picture someone touches, a message under it, and buttons for a keyboard, a switch or eye gaze that stay folded for everyone else. The rules are in hobby-rules.js. |
+
+### Words that light up as they are read (`readAlong`)
+
+| File | What it is |
+| --- | --- |
+| [read-highlight.js](../src/read-highlight.js) | Reads text aloud and highlights each word on screen as it is spoken, when the voice reports word positions. When a Talk message comes in between, the reading can go on from the sentence it stopped in (851). |
+
+### More ways to listen in a trip (`listenWays`)
+
+| File | What it is |
+| --- | --- |
+| [listen-ways.js](../src/listen-ways.js) | More ways to listen in a trip (roadmap items 846–850): bit by bit, with no sound, slower for this trip only, or only what changed. None of it answers for the player. Loads when someone presses More ways to listen. The first part is pure and is tested. |
+
+### Hear an answer before it is picked (`hearFirst`)
+
+| File | What it is |
+| --- | --- |
+| [hear-first.js](../src/hear-first.js) | Hear an answer before it is picked (roadmap item 849). The first press on an answer says it. A second press on the same one picks it. A press on another answer says that one. Loads only for someone who turned it on, under More ways to listen or Settings. |
 
 ### Fishing at the lake (`fishing`)
 

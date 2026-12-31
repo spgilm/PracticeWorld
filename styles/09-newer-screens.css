@@ -506,11 +506,24 @@ dialog.wind-down:is([data-dim="4"],[data-dim="5"]){background:#2d2336;color:#ffe
 dialog.wind-down:is([data-dim="4"],[data-dim="5"]) :is(h2,h3,p){color:#ffe8cb}
 .quiet-view canvas{display:block;width:100%;height:auto;border-radius:var(--look-radius)}
 .quiet-word{font-size:1.4rem;font-weight:800;text-align:center}
-.quiet-picks{margin:10px 0}
-.quiet-picks summary{min-height:48px;padding:12px;font-weight:800;cursor:pointer;box-sizing:border-box}
+:is(.quiet-picks,.quiet-mine){margin:10px 0}
+:is(.quiet-picks,.quiet-mine) summary{min-height:48px;padding:12px;font-weight:800;cursor:pointer;box-sizing:border-box}
 .quiet-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8.6rem),1fr));gap:8px;margin-bottom:10px}
-.quiet-picks button{margin:0;min-height:48px;text-align:center;justify-content:center}
+:is(.quiet-picks,.quiet-mine) button{margin:0;min-height:48px;text-align:center;justify-content:center}
 .quiet-picks button[aria-pressed="true"]{background:var(--look-main);color:var(--look-surface)}
+/* The color around the picture (843). Both are dark and even, and the app's own colors are back when Quiet closes. */
+dialog.quiet-space[data-shade=cool]{background:#26343f;color:#e6eef2}
+dialog.quiet-space[data-shade=cool]::backdrop{background:#18232c}
+dialog.quiet-space[data-shade=warm]{background:#3f3028;color:#f3e9e1}
+dialog.quiet-space[data-shade=warm]::backdrop{background:#2b1f18}
+dialog.quiet-space[data-shade=cool] :is(p,summary){color:#e6eef2}
+dialog.quiet-space[data-shade=warm] :is(p,summary){color:#f3e9e1}
+.quiet-label{margin:14px 0 8px;font-weight:800}
+.quiet-row [hidden]{display:none}
+/* A message to show someone, in large words (845) */
+dialog.quiet-message{text-align:center}
+.quiet-message-words{margin:20px 0 8px;font-size:clamp(1.8rem,9vw,3rem);font-weight:800;line-height:1.2}
+.quiet-hand{display:block;margin-bottom:12px;font-size:4rem;line-height:1}
 dialog.quiet-space.is-dim{background:#0c272c;color:#dcefe9}
 dialog.quiet-space.is-dim :is(h2,p,summary){color:#dcefe9}
 dialog.quiet-space.is-dim::backdrop{background:#04090b}
@@ -678,6 +691,17 @@ dialog.pw-workspace button.vs-primary:not(:disabled):hover{background:var(--look
 .noise-meter span{width:34px;height:25%;border:2px solid #1b2150;border-radius:6px;background:#fff}
 .noise-meter .noise-usual{height:50%}.noise-meter .noise-busy{height:75%}.noise-meter .noise-loud{height:100%}
 .noise-meter .is-on{background:#1557b0}
+.noise-meter .is-next{border-style:dashed;border-color:#a3007a}
+/* What comes next before it plays (859), and where each sound comes from (857, 858) */
+.noise-ahead:empty{display:none}
+.noise-ahead{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px;padding:14px;border-radius:var(--look-radius);background:var(--look-warm-soft)}
+.noise-ahead p{flex:1 0 100%;margin:0 0 4px;text-align:center;font-weight:700}
+.pw-workspace .noise-ahead button{margin:0}
+.noise-sources{margin-top:16px;text-align:center}
+.noise-sources h3{margin:0 0 8px}
+.noise-sources .day-actions{justify-content:center}
+.noise-where{font-weight:700}
+.pw-workspace .noise-sources [hidden]{display:none}
 .noise-words{text-align:center;font-weight:700}
 .noise-said:empty{display:none}.noise-said{font-weight:800}
 .high-contrast-play :is(.noise-panel,.noise-listen,.noise-help){border-color:#000}

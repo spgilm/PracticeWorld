@@ -215,6 +215,8 @@ const KEEP = [
   /\.(vs-pic|now-strip-pic|own-photo|swatch|color-dot|qr|talk-cell)\b[^\s>+~]*$/,
   /\.talk-legend li$/,
   /(^|[\s>+~])header\b/,
+  // The color behind the words that are read now. It keeps its own dark letters.
+  /::highlight/,
   // Game boards, paint, and the pins and dots that sit on top of a picture.
   /\.(map-pin|map-name|sign-picture|room-spot|room-painting|body-dot|four-board|checkers-board|paint-(page|thumb|kept)|mosaic-swatch|gallery-frame)\b/
 ];

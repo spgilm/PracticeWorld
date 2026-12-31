@@ -329,9 +329,34 @@ const hobbyPlay = (() => {
     const row = el("div", undefined, "trip-row");
     dialog.querySelector(".hobby-say").after(row);
     const voice = globalThis.practiceAudio?.tripVoice?.(dialog);
+    // The bar with more ways to listen (listen-ways.js), once someone asked for it, and what it needs to know about this step.
+    let bar = null,
+      told = ["", ""];
     if (voice) {
       voices.set(stage, voice);
-      row.append(voiceControls(voice, "Hear step"));
+      const ways = button(
+        "More ways to listen",
+        /** Opens the bar the first time, and then hides it or shows it again. */
+        () => {
+          if (bar) {
+            bar.box.hidden = !bar.box.hidden;
+            bar.off();
+            voice.cancel();
+          } else
+            return practiceDoors.bring("listenWays", () => {
+              bar = listenWays(voice, dialog.querySelector(".hobby-say"));
+              row.after(bar.box);
+              bar.update(...told);
+              ways.setAttribute("aria-expanded", "true");
+            });
+          ways.setAttribute("aria-expanded", String(!bar.box.hidden));
+        },
+        "trip-tool"
+      );
+      ways.dataset.scan = "true";
+      ways.dataset.explicitAudio = "true";
+      ways.setAttribute("aria-expanded", "false");
+      row.append(voiceControls(voice, "Hear step"), ways);
     }
     // Other views of the same picture (891–893). None of them answers, and each turns off with the same press.
     let focused = false,
@@ -438,6 +463,8 @@ const hobbyPlay = (() => {
     recall.hidden = true;
     /** Each time the words change: the first words of a step are its question, and what comes after that is a hint. */
     hearing.set(stage, words => {
+      told = [words, fresh ? asked : ""];
+      bar?.update(...told);
       if (fresh) [asked, hint, fresh] = [words, "", false];
       else if (words !== asked) hint = words;
       recall.hidden = !hint;
@@ -779,6 +806,27 @@ const hobbyPlay = (() => {
     b.setAttribute("aria-pressed", String(personal.memories.includes(id)));
     return b;
   }
+  /**
+   * "No sounds in this game" (856), for a game that has some. It is only there while gentle sounds are on. Reading aloud goes on, and the
+   * other games keep their sounds.
+   */
+  function quietGame(dialog, id) {
+    dialog.dataset.game = id;
+    const b = button(
+      "No sounds in this game",
+      () => {
+        const on = !soundFx.quietGames().includes(id);
+        soundFx.setQuietGame(id, on);
+        b.setAttribute("aria-pressed", String(on));
+        announce(on ? "This game is quiet. Other games keep their sounds." : "This game has its sounds back.");
+      },
+      "trip-tool"
+    );
+    b.dataset.scan = "true";
+    b.setAttribute("aria-pressed", String(soundFx.quietGames().includes(id)));
+    b.hidden = !soundFx.settings().on;
+    return b;
+  }
   /** Tells stickers, "Again" on Home and the counts that someone played. */
   function played(id) {
     // Staff taking a course on a shared device must not add a player sticker, count or recent activity.
@@ -807,6 +855,7 @@ const hobbyPlay = (() => {
     open,
     group,
     memory,
+    quietGame,
     played,
     still,
     showKeysWithoutPictures
