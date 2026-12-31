@@ -59,7 +59,7 @@ const stateRules=(()=>{
   {code:"AK",name:"Alaska",region:"West",checked:"2026-12-21"},
   {code:"HI",name:"Hawaii",region:"West",checked:"2026-12-22"}
  ];
- const loaded={}, refs={};
+ const loaded={}, refs={}, whole=new Set();
  /** Called by each state file. */
  function register(state){
   loaded[state.code]=state;
@@ -67,11 +67,14 @@ const stateRules=(()=>{
   if(typeof staffAcademy!=="undefined") Object.assign(staffAcademy.sources,state.refs);
  }
  const known=code=>list.some(s=>s.code===code);
- /** Load a state's rules and translations. Resolves to the state, or null for an unknown code. */
+ /**
+  * Load a state's rules and translations. Resolves to the state, or null for an unknown code. The rules arrive a moment before their
+  * translation, so a state only counts as whole when both are here. When the translation can't come, the rules still show, in English.
+  */
  function load(code){
-  if(loaded[code]) return Promise.resolve(loaded[code]);
-  if(!known(code)||!globalThis.practiceLoader) return Promise.resolve(null);
-  return practiceLoader.loadAll(["src/states/"+code+".js","src/states/"+code+"-lang.js"]).then(()=>loaded[code]||null);
+  if(whole.has(code)||!known(code)||!globalThis.practiceLoader) return Promise.resolve(loaded[code]||null);
+  const file=end=>practiceLoader.loadScript("src/states/"+code+end);
+  return file(".js").then(()=>file("-lang.js")).then(()=>{ whole.add(code); },error=>{ if(!loaded[code]) throw error; }).then(()=>loaded[code]||null);
  }
  /** States grouped by region, filtered by a search word. */
  function grouped(query=""){
@@ -80,6 +83,6 @@ const stateRules=(()=>{
  }
  const api={TOTAL,regions,list,loaded,refs,register,known,load,grouped};
  globalThis.stateRules=api;
- if(typeof module!=="undefined"&&module.exports){ module.exports=api; for(const s of list) require("./"+s.code+".js"); }
+ if(typeof module!=="undefined"&&module.exports){ module.exports=api; for(const s of list){ require("./"+s.code+".js"); whole.add(s.code); } }
  return api;
 })();

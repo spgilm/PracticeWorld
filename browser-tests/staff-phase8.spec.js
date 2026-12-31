@@ -39,6 +39,20 @@ test("Pennsylvania rules read in Haitian Creole with numbers unchanged",async({p
   await expect(dialog.locator(".academy-state-rules")).toContainText("èdtan");
 });
 
+test("rules wait for their translation, and show in English when it can’t come",async({page})=>{
+  let send; const wait=new Promise(done=>{ send=done; }), late=/\/src\/states\/FL-lang\.js$/;
+  await page.route(late,async r=>{ await wait; await r.continue(); });
+  await page.goto(url);
+  await page.evaluate(()=>{ localStorage.setItem("practiceworld.academy-state","FL"); practiceLanguage.set("es"); openStaffAcademy(); });
+  const dialog=page.locator("dialog.staff-academy"), rules=dialog.locator(".academy-state-rules");
+  await dialog.locator('[data-course="reporting"]').click();
+  // The rules are here and their translation isn't. Nothing half in English shows.
+  await expect.poll(()=>page.evaluate(()=>!!stateRules.loaded.FL)).toBe(true); await expect(dialog).not.toContainText("Call the Florida Abuse Hotline");
+  send(); await expect(rules).toContainText("línea de abuso de Florida");
+  await page.unroute(late); await page.route(/\/src\/states\/PA-lang\.js$/,r=>r.abort());
+  expect(await page.evaluate(()=>stateRules.load("PA").then(state=>state.code))).toBe("PA");
+});
+
 test("Florida rules read in Spanish, with the number and the source link",async({page})=>{
   await page.goto(url);
   await page.evaluate(()=>{ localStorage.setItem("practiceworld.academy-state","FL"); practiceLanguage.set("es"); openStaffAcademy(); });

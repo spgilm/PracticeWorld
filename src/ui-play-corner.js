@@ -13,10 +13,13 @@ const playCorner = (() => {
   function register({ open, ...rest }) {
     const tile = {
       ...rest,
-      /** Counts the use for Most used, then opens it. */
+      /** Opens it, and counts the use for Most used. What didn't open doesn't count, however often someone tried (970). */
       open: () => {
-        myUse.note(rest.id);
-        return open();
+        const opened = practiceDoors.opening(rest, open),
+          count = done => done !== false && myUse.note(rest.id);
+        if (opened?.then) opened.then(count, () => {});
+        else count();
+        return opened;
       }
     };
     const i = tiles.findIndex(t => t.id === tile.id);

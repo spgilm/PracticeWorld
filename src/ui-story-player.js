@@ -339,6 +339,7 @@ function storyPlayer(page, story, opts = {}) {
     went.set(key, [...before, way]);
     play([...path, E.select(story, state, index, way)], { another: before.length > 0 && before.at(-1) !== way });
   }
+  let awayTold = false;
   /** Read aloud (with words highlighted) and a recorded line when there is one. */
   function audioRow(words, recorded, shown) {
     const row = el("div", undefined, "day-actions"),
@@ -358,7 +359,14 @@ function storyPlayer(page, story, opts = {}) {
             ["Play it again", () => read.click()],
             ["Use my device’s voice", () => readWithHighlight(prompt(), shown, () => practiceAudio.readAuthored(text))]
           ]);
-        else if (!got) practiceAudio.readAuthored(text);
+        else if (!got || got === "away") {
+          practiceAudio.readAuthored(text);
+          // Said once. The story goes on in words, with the device's voice when it has one.
+          if (got && !awayTold && prompt()?.isConnected) {
+            awayTold = true;
+            readingNote(prompt(), "The recording isn’t here right now. The words are, and your device’s voice can read them.", []);
+          }
+        }
       })
     );
     read.dataset.explicitAudio = "true";

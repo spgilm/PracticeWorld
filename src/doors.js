@@ -129,10 +129,22 @@ const practiceDoors = (() => {
     account: ["openAccount"],
     search: ["openSearch"],
     pageHelp: ["openPageHelp"],
-    switchKeyboard: ["openSwitchKeyboard"]
+    switchKeyboard: ["openSwitchKeyboard"],
+    offline: ["openOffline"]
   });
   /* ---- Only the last thing someone picked may open ---- */
-  let latest = 0;
+  let latest = 0,
+    /** The picture that is being opened right now, {id, label}, so a wait or a lost file can say its name (966). */
+    named = null;
+  /** Opens something and remembers its name while it does. */
+  function opening(what, open) {
+    named = what;
+    try {
+      return open();
+    } finally {
+      named = null;
+    }
+  }
   /** Where someone is: the page or activity, and the window on top of it. */
   const place = () => ({
     screen: typeof mainPages === "undefined" ? "" : mode + " " + mainPages.now(),
@@ -162,8 +174,8 @@ const practiceDoors = (() => {
     if (typeof document !== "undefined") document.querySelector(".load-retry")?.remove();
   }
   /** Loads a group with a small "Opening…" note. Resolves to true when it is ready, and to false when it can't load. */
-  function load(group, text = "Opening…") {
-    return practiceLoader.busy(practiceLoader.loadGroup(group), text, leave).then(
+  function load(group, text = "Opening…", what = "") {
+    return practiceLoader.busy(practiceLoader.loadGroup(group), what ? "Opening " + what + "…" : text, leave, what).then(
       () => true,
       /** Loading failed: note it for whoever is fixing things, and answer false. */
       error => {
@@ -174,24 +186,28 @@ const practiceDoors = (() => {
   }
   /**
    * Loads a group and then runs `open`, if someone still wants it. Until then the screen stays as it is, with everything on it.
-   * When it can't load, a note offers to try again.
+   * When it can't load, a note offers to try again, with the same thing to open. Gives false when it didn't open.
    * @param {string} group A group of src/loader.js.
    * @param {() => any} open What to do once it is here.
    * @param {{text?: string, again?: () => any}} [options] What the note says meanwhile, and what Try again does.
    */
   function bring(group, open, options = {}) {
-    const wanted = pick();
+    const wanted = pick(),
+      what = named;
     if (practiceLoader.ready?.(group)) return open();
     /** Open it only if it is still wanted; if it couldn't load, offer to try again. */
-    return load(group, options.text).then(ok => {
-      if (!wanted()) return undefined;
+    return load(group, options.text, what?.label).then(ok => {
+      if (!wanted()) return false;
       if (ok) return open();
-      api.offerRetry(options.again || (() => bring(group, open, options)));
-      return undefined;
+      api.offerRetry(() => opening(what, options.again || (() => bring(group, open, options))), what);
+      return false;
     });
   }
-  /** A slow or lost connection: the page stays as it is, with a note and a way to try again (item 274). */
-  function offerRetry(again) {
+  /**
+   * A slow or lost connection: the page stays as it is, with a note and a way to try again (item 274). `what` is the picture that was
+   * pressed. More help comes from offline-help.js: something else that is saved, or a newer version of the app (968 and 978).
+   */
+  function offerRetry(again, what) {
     document.querySelector(".load-retry")?.remove();
     const note = el("aside", undefined, "load-retry"),
       /** A button of the note: closes the note, then does what it says. */
@@ -199,14 +215,22 @@ const practiceDoors = (() => {
         note.remove();
         run?.();
       },
-      text =
-        (navigator.onLine === false ? "There is no internet, and this isn’t saved on this device yet." : "That could not load.") +
-        " Your place here is safe.";
+      away = navigator.onLine === false,
+      words = el(
+        "p",
+        (away
+          ? "There is no internet, and " + (what?.label || "this") + " isn’t saved on this device yet."
+          : (what?.label || "That") + " could not load.") + " Your place here is safe."
+      );
     note.setAttribute("aria-label", "That could not load");
-    note.append(el("p", text), button("Try again", shut(again), "vs-primary"), button("Not now", shut()));
+    note.append(words, button("Try again", shut(again), "vs-primary"), button("Not now", shut()));
     ([...document.querySelectorAll("dialog[open]")].pop() || document.body).append(note);
     note.querySelector("button").focus();
-    announce(text);
+    announce(words.textContent);
+    practiceLoader
+      .loadGroup("offline")
+      .then(() => note.isConnected && offlineHelp.more(note, words, what))
+      .catch(() => {});
   }
   /** A stand-in for one function. The last tap counts, also when it is on the same button with something else to open. */
   function door(name, group) {
@@ -227,7 +251,7 @@ const practiceDoors = (() => {
     // Each group, and each function in it.
     for (const [group, names] of Object.entries(groups)) for (const name of names) globalThis[name] = door(name, group);
   }
-  const api = { groups, load, bring, pick, leave, door, install, offerRetry };
+  const api = { groups, load, bring, pick, leave, opening, door, install, offerRetry };
   return api;
 })();
 if (typeof module === "object" && module.exports) module.exports = practiceDoors;
@@ -366,6 +390,8 @@ if (typeof window !== "undefined") {
     ["work-supports", "What helps me at work", "adjust", "mint", () => openWorkSupports()],
     ["benefits", "Work and benefits basics", "bank", "rose", () => openBenefits()]
   ];
+  // Which function each picture opens tells which files it needs (offline-kit.js).
+  practiceDoors.tiles = tiles;
   // Add every tile to the play corner.
   for (const [id, label, icon, tone, open] of tiles) playCorner.register({ id, label, icon, tone, open });
   const help = practiceSettings.choice("practiceworld.story-help.v1", "own", ["help", "own", "real"]);

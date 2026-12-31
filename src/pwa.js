@@ -15,8 +15,8 @@ const practiceOffline = (() => {
     }
   };
   const supported = "serviceWorker" in navigator && /^https?:$/.test(location.protocol) && (!navigator.webdriver || testing());
-  /** Asks the service worker to do a job and waits for its answer. */
-  async function ask(type, onProgress) {
+  /** Asks the service worker to do a job and waits for its answer. `more` is what the job needs to know, such as {paths}. */
+  async function ask(type, onProgress, more) {
     if (!supported) throw new Error("not supported");
     const { active } = await navigator.serviceWorker.ready;
     /** Sends the job through a private channel and waits for its answer, passing progress on as it comes. */
@@ -29,22 +29,37 @@ const practiceOffline = (() => {
         if (data.error) reject(new Error(type));
         else resolve(data.done);
       };
-      active.postMessage({ type, report: !!onProgress }, [port2]);
+      active.postMessage({ type, report: !!onProgress, ...more }, [port2]);
     });
   }
   /** "waiting", "saving", "ready", "partly" or "off". Screens that show it listen for "practice-offline". */
-  let state = supported ? "waiting" : "off";
+  let state = supported ? "waiting" : "off",
+    /** How far the saving is, {total, saved, failed}, and whether it stopped because the device is almost full. */
+    far = null,
+    full = false;
   /** Changes the offline state and tells the screens that show it. */
   const now = next => {
     state = next;
     dispatchEvent(new Event("practice-offline"));
   };
-  /** Saves every activity. Someone saving data keeps the basic offline copy only, unless they ask for the rest. */
-  async function saveExtras(asked = false, onProgress) {
-    if (navigator.connection?.saveData && !asked) return now((await ask("status")).everything ? "ready" : "partly");
-    now("saving");
+  /** The room that is left on this device, in bytes, or null when the browser doesn't say. */
+  async function room() {
+    const e = await navigator.storage?.estimate?.().catch(() => null);
+    return e?.quota ? Math.max(0, e.quota - (e.usage || 0)) : null;
+  }
+  /** Saves every activity. Someone saving data keeps the basic offline copy only, unless they ask for the rest. So does a full device (964). */
+  async function saveExtras(asked = false) {
     try {
-      now((await ask("extras", onProgress)).failed ? "partly" : "ready");
+      const left = asked ? null : await room();
+      full = left !== null && left < 1.2 * ((await ask("size")) || 0);
+      if (!asked && (full || navigator.connection?.saveData)) return now((await ask("status")).everything ? "ready" : "partly");
+      now("saving");
+      /** Tells the screens now and then how far it is. */
+      const tell = progress => {
+        far = progress;
+        if (progress.saved % 10 === 0) now("saving");
+      };
+      now((await ask("extras", tell)).failed ? "partly" : "ready");
     } catch {
       now("partly");
     }
@@ -64,7 +79,7 @@ const practiceOffline = (() => {
     });
   // The connection is back, so what is missing can be saved now.
   addEventListener("online", () => state === "partly" && saveExtras());
-  return { supported, ask, saveExtras, state: () => state };
+  return { supported, ask, saveExtras, room, state: () => state, far: () => far, full: () => full };
 })();
 globalThis.practiceOffline = practiceOffline;
 /** Keep the browser's install offer for the Install button, instead of showing it at once. */

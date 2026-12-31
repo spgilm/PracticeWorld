@@ -98,7 +98,13 @@ function contentOf(asset) {
 function ship(asset, bytes, joined) {
   fs.mkdirSync(path.dirname(path.join(out, asset)), { recursive: true });
   fs.writeFileSync(path.join(out, asset), bytes);
-  return { path: asset, sha256: crypto.createHash("sha256").update(bytes).digest("hex"), ...(joined ? { joined: true } : {}) };
+  // `bytes` tells someone how much a download is before it starts (sw.js).
+  return {
+    path: asset,
+    sha256: crypto.createHash("sha256").update(bytes).digest("hex"),
+    bytes: bytes.length,
+    ...(joined ? { joined: true } : {})
+  };
 }
 const inBundle = new Set(plan ? plan.bundles.flatMap(b => b.files) : []);
 const manifest = assets.map(asset => ship(asset, contentOf(asset), inBundle.has(asset)));

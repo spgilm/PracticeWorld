@@ -98,7 +98,8 @@ const GROUPS = {
   demo: "Demo data",
   academy: "Staff academy",
   storyVoice: "Recorded stories",
-  sync: "Keeping things on a second device"
+  sync: "Keeping things on a second device",
+  offline: "Use without internet, and help when something can’t load"
 };
 /** Made by a script or by someone else, so there is no comment to read. */
 const MADE = {

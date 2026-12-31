@@ -63,10 +63,11 @@ const practiceLanguage = (() => {
   }
   const has = text => table().has(text);
   const info = () => LANGS.find(([code]) => code === lang);
-  /** Choose the staff language and save it. */
-  function set(code) {
+  /** Choose the staff language and save it. With `keep` false it is only for now, and the saved choice stays (973). */
+  function set(code, keep = true) {
     if (!LANGS.some(([c]) => c === code)) return false;
     lang = code;
+    if (!keep) return true;
     try {
       localStorage.setItem(KEY, code);
     } catch {

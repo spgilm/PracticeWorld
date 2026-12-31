@@ -72,15 +72,35 @@ const storyPacks = (() => {
       practiceDoors.leave();
       missed?.();
     };
-    return practiceLoader.busy(open([id]), "Opening the story…", stop).then(
+    const what = { label: "“" + (find(id)?.title || "the story") + "”" };
+    return practiceLoader.busy(open([id]), "Opening " + what.label + "…", stop, what.label).then(
       ([story]) => (wanted() ? begin(story) : missed?.()),
       /** The story couldn't load: say so and offer to try again, if it is still wanted. */
       () => {
         missed?.();
-        if (wanted()) practiceDoors.offerRetry(() => start(id, begin, missed));
+        if (wanted()) practiceDoors.offerRetry(() => start(id, begin, missed), what);
       }
     );
   }
-  return { brief, pathOf, add, here, open, warm, start };
+  let unsaid = [];
+  /**
+   * While there is no internet, says next to a story or a chapter whether its words are here (971). One that isn't here says nothing
+   * about the others. Without an id, the words came with the list.
+   */
+  function sayReady(place, id) {
+    if (navigator.onLine !== false) return;
+    unsaid.push([place, !id || here(id) ? "" : pathOf(find(id)?.group)]);
+    // The whole list is asked about at once.
+    if (unsaid.length === 1)
+      setTimeout(() => {
+        const all = unsaid;
+        unsaid = [];
+        practiceLoader
+          .loadGroup("offline")
+          .then(() => offlineHelp.mark(all))
+          .catch(() => {});
+      });
+  }
+  return { brief, pathOf, add, here, open, warm, start, sayReady };
 })();
 if (typeof module === "object" && module.exports) module.exports = storyPacks;

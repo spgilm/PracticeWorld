@@ -57,7 +57,7 @@ if (typeof window !== "undefined") {
     get: on.get,
     set: on.set
   });
-  /** A figure with the real photo, or nothing. Tries the CDN, then this site; if both fail the figure goes away. */
+  /** A figure with the real photo, or nothing. Tries the CDN, then this site; if both fail, a drawing of the same place takes its spot (975). */
   photoPack.figure = place => {
     const id = on.get() ? photoPack.find(place) : null;
     if (!id) return document.createDocumentFragment();
@@ -70,10 +70,18 @@ if (typeof window !== "undefined") {
     img.width = 640;
     img.height = 400;
     img.decoding = "async";
-    /** A photo that won't load from the file server is tried from this site; if that fails too, it is taken away. */
+    /** A photo that won't load from the file server is tried from this site. Then the drawing comes, with the same words. */
     img.onerror = () => {
-      if (img.getAttribute("src") !== local) img.src = local;
-      else fig.remove();
+      if (img.getAttribute("src") !== local) {
+        img.src = local;
+        return;
+      }
+      const drawn = sceneWithPeople(id, "real-photo-drawing");
+      drawn.removeAttribute("aria-hidden");
+      drawn.setAttribute("role", "img");
+      drawn.setAttribute("aria-label", photoPack.alt[id]);
+      img.replaceWith(drawn);
+      cap.textContent = "The photo isn’t here right now. This is a drawing.";
     };
     img.src = practiceLoader.assetUrl(local);
     credit.href = "credits.html#" + id;

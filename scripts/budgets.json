@@ -129,5 +129,6 @@
   "account": 7500,
   "demo": 6000,
   "academy": 407500,
-  "sync": 29500
+  "sync": 29500,
+  "offline": 14000
 }

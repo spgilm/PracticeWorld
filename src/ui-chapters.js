@@ -72,9 +72,12 @@ function openChapters(arcId, chapterIndex) {
       arc.chapters.forEach((ch, i) => {
         const li = el("li"),
           open = storyChapters.isOpen(progress, arc.id, i);
-        if (open)
-          li.append(button(i + 1 + ". " + ch.title + (done.includes(ch.id) ? " · Finished" : ""), () => play(arc, i), "lesson-entry"));
-        else {
+        if (open) {
+          const entry = button(i + 1 + ". " + ch.title + (done.includes(ch.id) ? " · Finished" : ""), () => play(arc, i), "lesson-entry");
+          // The words of every chapter come with this window.
+          if (navigator.onLine === false) entry.append(" ", el("small", "Ready without internet"));
+          li.append(entry);
+        } else {
           const later = el("span", undefined, "chapter-locked");
           later.append(el("span", i + 1 + ". " + ch.title), " ", el("small", "Opens after chapter " + i));
           li.append(later);

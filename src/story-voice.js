@@ -156,7 +156,8 @@ if (typeof window !== "undefined")
     }
     /**
      * Reads story lines in the recorded voice. Returns false when any line has no recording, so the caller can use the device's voice,
-     * and "cut" when the recording stopped partway (853). Then the person decides what comes next.
+     * "away" when there is one and it can't be reached now (974), and "cut" when the recording stopped partway (853). Then the person
+     * decides what comes next. A recording that arrives after someone left never starts.
      * @param {string} id Story id.
      * @param {string[]} texts Lines to read, in order.
      * @param {number} [from] Where to begin in the first line, as a character position (851).
@@ -187,7 +188,7 @@ if (typeof window !== "undefined")
       } catch (error) {
         if (mine !== run) return true;
         waiting = false;
-        if (!at && !error.begun) return false;
+        if (!at && !error.begun) return "away";
         tell("practice-speech-end");
         return "cut";
       }

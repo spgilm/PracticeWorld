@@ -168,7 +168,7 @@ What you make or choose stays on this device. **Settings → What is saved here*
 - **More than one person on this device?** Use **Who's playing?** Each player has their own things. For someone who only visits, pick **A guest, just for now**. When the visit ends, what they did is gone and your things are back.
 - **A copy to keep:** **Back up or move my data** makes a file. Later you can bring back all of it or only some kinds. Photos and videos aren't in the file.
 - **A second device:** an account can copy My day, stickers, goals and settings. It's your choice, and it's off until you turn it on. You tick what goes there, and when two devices disagree, you pick which copy to keep. Health cards, letters and pictures never leave the device.
-- **No internet?** After the first visit, most of it still works. **Use without internet** shows what is ready.
+- **No internet?** After the first visit, most of it still works. **Use without internet** shows what is ready. Pick an activity there to save it first, for example before a trip.
 
 Don't type real passwords, card numbers or other private things. Nothing here needs them.
 

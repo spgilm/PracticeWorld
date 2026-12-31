@@ -20,6 +20,7 @@
 /* Real photos beside the drawings (off by default) */
 .real-photo{margin:.6rem 0}
 .real-photo img{display:block;width:100%;max-width:26rem;height:auto;aspect-ratio:8/5;object-fit:cover;border-radius:var(--look-radius);border:1px solid var(--look-seam);background:var(--look-paper)}
+.real-photo-drawing{display:block;width:100%;max-width:26rem;aspect-ratio:8/5;border-radius:var(--look-radius)}
 .real-photo figcaption{margin-top:.25rem;font-size:var(--look-text-s);color:var(--look-calm)}
 .vs-step-card .real-photo img{margin:0 auto}
 
@@ -121,6 +122,9 @@ g.is-heard>rect:first-child{stroke:#ffdc78;stroke-width:10;stroke-dasharray:18 1
 
 /* Offline note and voice download (item 95) */
 .offline-note{width:fit-content;max-width:calc(100% - 2rem);margin:.6rem auto;padding:.5rem 1rem;border:1px solid var(--look-seam);border-radius:var(--look-radius);background:var(--look-surface);color:var(--look-ink);box-shadow:var(--look-shadow);font-weight:700;text-align:center}
+.offline-tools .offline-most{margin:0 0 14px}
+.offline-one .vs-field select{display:block;width:100%;margin-top:6px}
+.offline-ask:empty{display:none}
 .offline-tools progress{width:min(100%,22rem);height:1.2rem;margin:.6rem auto;display:block;accent-color:var(--look-main)}
 .offline-tools progress[hidden]{display:none}
 
@@ -148,8 +152,9 @@ g.is-heard>rect:first-child{stroke:#ffdc78;stroke-width:10;stroke-dasharray:18 1
 .talk-board .talk-cell{padding:.35rem .25rem;font-size:.94rem;overflow-wrap:break-word;hyphens:none}
 .staff-academy :is(.academy-course-search,.academy-state-find){display:grid;gap:.3rem;max-width:24rem;margin:0 0 .75rem}
 #academy-state-find{font:inherit;min-height:48px;padding:.4em .6em;border:2px solid var(--look-line);border-radius:var(--look-radius);background:var(--look-surface);color:var(--look-ink);min-width:0;max-width:100%}
-.loading-note{display:flex;align-items:center;gap:.9rem;max-width:calc(100vw - 32px);box-sizing:border-box;position:fixed;left:50%;top:40%;transform:translateX(-50%);z-index:300;margin:0;padding:.8rem 1.3rem;border:1px solid var(--look-seam);border-radius:var(--look-radius);background:var(--look-surface);color:var(--look-ink);font-weight:700;box-shadow:var(--look-shadow)}
-.loading-note p{margin:0}
+.loading-note{width:max-content;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.9rem;max-width:calc(100vw - 32px);box-sizing:border-box;position:fixed;left:50%;top:40%;transform:translateX(-50%);z-index:300;margin:0;padding:.8rem 1.3rem;border:1px solid var(--look-seam);border-radius:var(--look-radius);background:var(--look-surface);color:var(--look-ink);font-weight:700;box-shadow:var(--look-shadow)}
+.loading-note p{flex:1 1 auto;margin:0;max-width:100%}
+.loading-note p.is-long{flex-basis:12em}
 .loading-note button{flex:none;min-height:44px;margin:0;padding:.4rem 1rem}
 
 /* Layout fixes from looking at every screen at phone and laptop size, December 2026.

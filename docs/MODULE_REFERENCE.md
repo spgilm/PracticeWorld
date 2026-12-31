@@ -98,7 +98,7 @@ A file named `ui-….js` draws screens. The others hold rules, words or pictures
 | [ui-player-chip.js](../src/ui-player-chip.js) | Who is playing, in small. The chip on Home, the line at the top of Settings, and a check that this tab still belongs to the same player: with two tabs open, one of them can change the player for both (roadmap items 944 and 945). |
 | [ui-simple-home.js](../src/ui-simple-home.js) | Simple Home: three huge buttons (My day, Talk, Play) and nothing else. "See more" shows the usual Home. Saved per player. It can't be changed while setup is locked. |
 | [ui-event-banner.js](../src/ui-event-banner.js) | "This week in town" on Home. The event itself opens from ui-chapters.js. |
-| [ui-offline.js](../src/ui-offline.js) | "Use without internet": a small note when the connection drops, and the voice download (roadmap item 95). It also gets the newest version when someone comes back to a page that was left open. |
+| [ui-offline.js](../src/ui-offline.js) | A small note when the connection drops (roadmap item 95), and the newest version for a page that was left open. The window "Use without internet" is in ui-offline-window.js and comes when someone opens it. |
 | [ui-everything.js](../src/ui-everything.js) | "See everything": one long list of all there is, with the older groups of activities at the end. The short pages (ui-pages.js) are the way in for most people. This list is for someone who would rather see it all at once, and it can be their Home (Settings). |
 | [ui-pages.js](../src/ui-pages.js) | The pages of the main menu: Home, Practice, Play, Town and Staff, and the smaller pages inside them. What is on each page comes from topics.js. This file draws it, keeps the menu bar and the Back button right, and makes the phone's own Back button work. |
 | [app.js](../src/app.js) | Starts the app and holds what the whole page shares: the state of each screen, Home, the drawing of the page and a few small helpers (el, button, panel, announce). It loads last. |
@@ -1197,6 +1197,14 @@ A file named `ui-….js` draws screens. The others hold rules, words or pictures
 | --- | --- |
 | [sync.js](../src/sync.js) | "Keep my stuff on my other devices" (roadmap item 82). Off until someone signed in turns it on. Syncs the active player's My day, display settings, stickers, goals, Staff academy progress and resume. |
 | [photo-sync.js](../src/photo-sync.js) | "Also save my photos" (roadmap item 198). Copies the photos on My day steps to a private folder that only this account can open, so they show up on another device. Off until someone turns it on. |
+
+### Use without internet, and help when something can’t load (`offline`)
+
+| File | What it is |
+| --- | --- |
+| [offline-kit.js](../src/offline-kit.js) | Which files an activity needs, and what to say about them when there is no internet (roadmap items 961 to 971). Pure rules; offline-help.js and ui-offline-window.js ask the service worker and show the answers. |
+| [offline-help.js](../src/offline-help.js) | More help when something could not load: another activity that is saved (roadmap item 968), a newer version of the app (976 and 978), and which chapters are here (971). Nothing opens by itself. Loaded by doors.js, ui-offline.js and ui-chapters.js. |
+| [ui-offline-window.js](../src/ui-offline-window.js) | The window "Use without internet": what is saved, checking or saving one activity first, how much a download needs, and the recorded voices (roadmap items 95, 961 to 965, 979 and 980). It works without internet, too. |
 
 ## State rules
 

@@ -30,6 +30,53 @@ function academyMarkComplete(id) {
   }
 }
 
+/** Opens the same page of the academy again. Each page with a language choice says here how. */
+let academyAgain = () => openStaffAcademy();
+/** What the note says when a translation didn't load. It has to be here, because the translation files are what is missing. Pending native-speaker review. */
+const LANGUAGE_AWAY = {
+  es: ["La traducción no se pudo cargar. Por ahora, la academia está en inglés.", "Intentar de nuevo en español"],
+  pt: ["A tradução não carregou. Por enquanto, a academia está em inglês.", "Tentar de novo em português"],
+  ht: ["Tradiksyon an pa t chaje. Pou kounye a, akademi an an anglè.", "Eseye ankò an kreyòl ayisyen"]
+};
+/**
+ * The academy is open in English because the translation didn't come. This note offers the chosen language again, and then the same
+ * course and part open in it. The saved choice was never changed.
+ */
+function offerLanguageAgain(wanted) {
+  const [text, again] = LANGUAGE_AWAY[wanted] || LANGUAGE_AWAY.es,
+    note = el("aside", undefined, "load-retry language-retry"),
+    words = el("p", text);
+  words.lang = wanted;
+  note.setAttribute("aria-label", "The translation could not load");
+  const retry = button(
+    again,
+    () => {
+      note.remove();
+      practiceLanguage.set(wanted, false);
+      practiceLoader.busy(practiceLanguage.prepare(), "Opening the Staff academy…").then(
+        () => {
+          document.querySelector("dialog.staff-academy")?.close();
+          academyAgain();
+        },
+        () => {
+          practiceLanguage.set("en", false);
+          offerLanguageAgain(wanted);
+        }
+      );
+    },
+    "vs-primary"
+  );
+  retry.lang = wanted;
+  note.append(
+    words,
+    el("p", "The translation could not load, so the academy opened in English for now."),
+    retry,
+    button("Stay in English for now", () => note.remove())
+  );
+  ([...document.querySelectorAll("dialog[open]")].pop() || document.body).append(note);
+  announce(text);
+}
+
 /**
  * Open the staff academy.
  * @returns {Promise<void>|undefined} A promise when a translation has to load first, so a caller (the guided visit) can wait for the window. Mounts a native dialog owned by dayWorkspace.open.
@@ -41,10 +88,11 @@ function showStaffAcademy(courseId, assignment, part) {
       .busy(practiceLanguage.prepare(), "Opening the Staff academy…")
       .then(() => showStaffAcademy(courseId, assignment, part))
       .catch(() => {
-        // The language didn't load: open in English and say so.
-        practiceLanguage.set("en");
+        // The language didn't load: open in English for now, and offer the chosen language again (973).
+        const wanted = practiceLanguage.current();
+        practiceLanguage.set("en", false);
         showStaffAcademy(courseId, assignment, part);
-        announce?.("The translation could not load, so the academy opened in English.");
+        offerLanguageAgain(wanted);
       });
   }
   const data = staffAcademy,
@@ -184,6 +232,7 @@ function showStaffAcademy(courseId, assignment, part) {
 
   /** The language choice. `again` opens the same place in the new language (item 446). */
   function languageField(again) {
+    academyAgain = again;
     const label = el("label", staffT("Language"), "vs-field academy-language"),
       box = el("select");
     box.id = "staff-language";

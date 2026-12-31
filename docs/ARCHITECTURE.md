@@ -37,7 +37,7 @@ The first visit gets what Home needs. Everything else waits in a **group** until
 - Only the last thing someone picked may open. `practiceDoors.pick()` remembers where they were, and `bring()` asks again when the files have arrived. Another page, another window or Stop means they don't want it any more.
 - `scripts/build.js` joins each group into one file and leaves out comments, so comments cost visitors nothing.
 - Voices, translations and photos come from jsDelivr for the exact commit, with this site as the fallback.
-- `sw.js` keeps the first files for use without internet, and the rest when the browser is idle.
+- `sw.js` keeps the first files for use without internet, as one set in a place of its own, and the rest when the browser is idle. It answers what is saved, what is missing and how much is still to come (`manifest.json` has the size of each file).
 
 Sizes and limits: [module map](MODULE_MAP.md) and [performance report](PERFORMANCE_REPORT.md).
 

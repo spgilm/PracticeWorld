@@ -362,7 +362,9 @@ const practiceLoader = (() => {
     // Where each story line starts in its recording (item 93). Made by scripts/story-voices.js.
     storyVoice: ["src/story-voice-index.js"],
     // Sync loads only once someone is signed in (item 82).
-    sync: ["src/sync.js", "src/photo-sync.js"]
+    sync: ["src/sync.js", "src/photo-sync.js"],
+    // Help for when the connection drops. sw.js saves it with the first files, so it is there when it is needed.
+    offline: ["src/offline-kit.js", "src/offline-help.js", "src/ui-offline-window.js"]
   };
   /** Groups whose code uses another group's data. Those load first. */
   const needs = {
@@ -609,9 +611,10 @@ const practiceLoader = (() => {
    * Shows a small "Opening…" note when a job takes longer than a moment. Returns the same promise.
    * @param {Promise} job What someone waits for.
    * @param {string} text What the note says.
-   * @param {() => void} [stop] What Stop does. With it, the note has a Stop button.
+   * @param {() => void} [stop] What Stop does. With it, the note has a Stop button, and nothing opens or complains later.
+   * @param {string} [what] The name of what opens, for a long wait.
    */
-  function busy(job, text, stop) {
+  function busy(job, text, stop, what = "") {
     let note = null,
       slow = 0;
     const from = globalThis.document?.activeElement,
@@ -641,7 +644,12 @@ const practiceLoader = (() => {
         ([...document.querySelectorAll("dialog[open]")].pop() || document.body).append(note);
         /** Still waiting after a while: say the internet is slow. */
         slow = setTimeout(() => {
-          words.textContent = "Still opening. The internet is slow right now.";
+          words.className = "is-long";
+          words.textContent =
+            "Still opening" +
+            (what && " " + what) +
+            ". The internet is slow right now." +
+            (stop ? " You can stop, and nothing opens later." : "");
         }, SLOW);
       }, 350);
     /** Takes the Opening note away and stops its timers. */
@@ -668,6 +676,8 @@ const practiceLoader = (() => {
     /** Whether a group has loaded, so its functions can be called right away. */
     ready: name => here.has(name),
     loaded: path => pending.has(path),
+    /** The files a group needs from this site, with those of the groups it needs: joined ones where the build made them. */
+    filesOf: name => order(name).flatMap(n => (bundled(n) ? [bundlePath(n)] : lazy[n])),
     /** Lets a file load again, for one that arrived without what was needed from it. */
     forget: path => pending.delete(path)
   };
