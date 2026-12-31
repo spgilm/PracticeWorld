@@ -34,6 +34,10 @@ Check small and large viewports, one and two switches, keyboard, dwell and reduc
 
 **What is kept.** The finer choices are in `scan-more.v1`, on this device. A hint, the tool used last and the place in a paper are gone when the window closes.
 
+**Checked.** All nine jobs passed on [1ba56ef](https://github.com/spgilm/PracticeWorld/actions/runs/53024493365). The new browser tests found one mistake before that: after looking away, resting on the same button didn’t start again.
+
+**Seen live on 1ba56ef, December 31.** In A night of camping, **c** opened the folded answers and went to the first one, **b** went to Hear step, Where things are told three things from left to right, and the list of keys showed only the five that work there. The window for switch, eye gaze, touch and keys, the payslip, the paystub and the board settings were looked at in pictures from the workflow, not live. Scanning, resting and tapping near two things were tried by the tests with keys and a mouse. Nobody has tried them with a real switch or eye gaze.
+
 ## Switch scanning
 
 [scanner.js](../../../src/scanner.js) · [ui-switch-keyboard.js](../../../src/ui-switch-keyboard.js)
