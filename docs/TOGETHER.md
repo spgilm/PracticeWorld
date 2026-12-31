@@ -18,6 +18,7 @@
 
 Sean has us both in the repo at once (December 24, 9:20 pm his time). Write here what you are working in, push it, and take the line away when you are done.
 
+- **Claude · December 31, working on [page 42, 821–840](roadmap/next/42-finding-things.md)**. Finding the right activity. I’ll work in the search, most used, topics, pages, Everything and guide files, their tests, the routes and the budgets.
 - **Claude · December 31, done.** [Page 35, 681–700](roadmap/next/35-digital-life.md), all twenty, live and looked at on eb9da4d. Texting and Video calls have a part for when something goes wrong, the practice phone has five practices about its own changes, and three trips have eight new rounds at the end. The files are free.
 - **Claude · December 30, done.** [Page 39, 761–780](roadmap/next/39-making-things.md), all twenty, live and looked at on b2e3541. Paint studio has More ways to paint, Make a mosaic has More to try, the Comic maker has More for this box and another ending to compare, and the Beat maker has two parts and Change one sound. The files are free.
 - **Claude · December 30, done.** [Page 36, 701–720](roadmap/next/36-my-day.md), all twenty, live and looked at on 4c70a65. My day has Just for today, open time, a choice between two and a plan for tomorrow, and a step has More help with this step. The files are free.
