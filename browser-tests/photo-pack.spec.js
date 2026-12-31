@@ -30,13 +30,14 @@ test("with photos on, a story and a routine show a described photo beside the dr
   await expect(page.getByRole("img",{name:/red seats in a dark movie theater/})).toBeVisible();
 });
 
-test("a photo that can't load leaves no gap or broken picture",async({page})=>{
+test("a photo that can't load leaves no gap or broken picture, and the drawing stands in for it",async({page})=>{
   await turnOn(page);
   await page.route("**/media/photos/*.webp",r=>r.abort());
   await page.goto(url);
   await page.evaluate(()=>openSkillsPractice("skill-bus-late"));
   await expect(page.locator("dialog.skills-practice .role-scene")).toBeVisible();
-  await expect(page.locator(".real-photo")).toHaveCount(0);
+  await expect(page.locator(".real-photo figcaption")).toHaveText("The photo isn’t here right now. The drawing shows the same place.");
+  await expect(page.locator(".real-photo :is(img,svg)")).toHaveCount(0);
 });
 
 test("the credits page lists every photo and passes axe",async({page})=>{

@@ -234,6 +234,7 @@ test("a file the browser took away is noticed, and only that one is fetched agai
   const b=browser(bigger()); await b.fire("install"); await b.tell("extras");
   b.stores.get(CORE).delete(ORIGIN+"src/bundles/b.js");
   assert.deepEqual((await b.tell("status"))[0].done,{voices:0,everything:false,missing:["src/bundles/b.js"]});
+  assert.equal((await b.tell("size"))[0].done,2,"what is gone counts as still to come");
   b.asked.length=0; await b.tell("some",{paths:["src/bundles/b.js"]}); assert.deepEqual(b.asked,["manifest.json","src/bundles/b.js"]);
   assert.equal((await b.tell("status"))[0].done.everything,true);
   // When one of the first files is gone, nothing would open. The whole set is saved again.

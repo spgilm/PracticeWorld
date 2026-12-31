@@ -32,7 +32,7 @@ Use a cold visit, a partial cache, a second visit and a changed revision. In Act
 - When what happens next can’t load, the story stays open, and trying again carries the same facts.
 - When a translation can’t load, the academy opens in English for now. A note in the chosen language offers it again, and then the same course opens in it. The saved language stays. The three short notes are pending native-speaker review.
 - When a recording can’t be reached, the story says so once, and the device’s voice can read the words.
-- A photo that isn’t there becomes a drawing of the same place, with the same words for a screen reader.
+- A photo that isn’t there becomes a drawing of the same place, with the same words for a screen reader. Next to a drawing of that place, a line says so and nothing shows twice.
 
 **Newer versions**
 

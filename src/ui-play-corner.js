@@ -15,7 +15,8 @@ const playCorner = (() => {
       ...rest,
       /** Opens it, and counts the use for Most used. What didn't open doesn't count, however often someone tried (970). */
       open: () => {
-        const opened = practiceDoors.opening(rest, open),
+        // Trying again after a lost connection comes back here, so it counts, too.
+        const opened = practiceDoors.opening({ ...rest, again: tile.open }, open),
           count = done => done !== false && myUse.note(rest.id);
         if (opened?.then) opened.then(count, () => {});
         else count();

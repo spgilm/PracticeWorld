@@ -271,9 +271,12 @@ self.addEventListener("message", event => {
     async size() {
       const { all, list } = await freshList(),
         voices = event.data.of === "voices",
-        record = await recordOf(voices ? VOICES : CORE),
+        place = voices ? VOICES : CORE,
+        record = await recordOf(place),
+        // A file that was saved once can be gone again, so what is really there counts.
+        here = new Set(await namesIn(place)),
         want = (voices ? all.filter(file => isVoice(file.path)) : list).filter(
-          file => record[file.path] !== file.sha256 && (!asked.length || asked.includes(file.path))
+          file => (record[file.path] !== file.sha256 || !here.has(file.path)) && (!asked.length || asked.includes(file.path))
         );
       return want.every(file => file.bytes >= 0) ? want.reduce((sum, file) => sum + file.bytes, 0) : null;
     },

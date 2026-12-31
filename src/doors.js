@@ -134,7 +134,7 @@ const practiceDoors = (() => {
   });
   /* ---- Only the last thing someone picked may open ---- */
   let latest = 0,
-    /** The picture that is being opened right now, {id, label}, so a wait or a lost file can say its name (966). */
+    /** The picture that is being opened right now, {id, label, again}, so a wait or a lost file can say its name (966) and try again. */
     named = null;
   /** Opens something and remembers its name while it does. */
   function opening(what, open) {
@@ -199,7 +199,7 @@ const practiceDoors = (() => {
     return load(group, options.text, what?.label).then(ok => {
       if (!wanted()) return false;
       if (ok) return open();
-      api.offerRetry(() => opening(what, options.again || (() => bring(group, open, options))), what);
+      api.offerRetry(what?.again || options.again || (() => bring(group, open, options)), what);
       return false;
     });
   }

@@ -76,6 +76,13 @@ if (typeof window !== "undefined") {
         img.src = local;
         return;
       }
+      // Next to most photos there is a drawing of the same place already. Then only the words change.
+      const near = [...(fig.closest("dialog,#screen") || document).querySelectorAll("svg[data-setting]")];
+      if (near.some(svg => [place, id].includes(svg.dataset.setting))) {
+        img.remove();
+        cap.textContent = "The photo isn’t here right now. The drawing shows the same place.";
+        return;
+      }
       const drawn = sceneWithPeople(id, "real-photo-drawing");
       drawn.removeAttribute("aria-hidden");
       drawn.setAttribute("role", "img");

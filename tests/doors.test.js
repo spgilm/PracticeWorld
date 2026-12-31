@@ -39,7 +39,7 @@ test("while something loads, the last thing someone picked is the one that opens
 });
 test("someone who leaves while something loads isn't pulled back to it",async()=>{
   const w=waiting(), job=w.stand("laundry"); doors.leave(); w.arrive();
-  assert.equal(await job,undefined); assert.deepEqual(w.calls,[]); w.end();
+  assert.equal(await job,false); assert.deepEqual(w.calls,[]); w.end();
 });
 test("a pick is over when the page or the window on top has changed",async()=>{
   let page="play", top=null; const had=[globalThis.document,globalThis.mainPages,globalThis.mode];
@@ -53,7 +53,7 @@ test("a pick is over when the page or the window on top has changed",async()=>{
 });
 test("a door that can't load can be tried again, unless someone has left",async()=>{
   const warn=console.warn, offer=doors.offerRetry, offers=[]; console.warn=()=>{}; doors.offerRetry=run=>offers.push(run);
-  let w=waiting(), job=w.stand("x"); w.arrive(false); assert.equal(await job,undefined); assert.equal(offers.length,1,"a way to try again is offered");
+  let w=waiting(), job=w.stand("x"); w.arrive(false); assert.equal(await job,false); assert.equal(offers.length,1,"a way to try again is offered");
   globalThis.practiceLoader.loadGroup=()=>Promise.resolve().then(()=>{ globalThis.openThing=a=>"open "+a; }); assert.equal(await offers[0](),"open x"); w.end();
   w=waiting(); job=w.stand("x"); doors.leave(); w.arrive(false); await job; assert.equal(offers.length,1,"no note about something nobody wants any more"); w.end();
   doors.offerRetry=offer; console.warn=warn;

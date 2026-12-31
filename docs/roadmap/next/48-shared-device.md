@@ -42,6 +42,8 @@ Try two fictional profiles, a blocked storage write and an old backup. Inspect t
 - **Sign out** works without internet. The message says apart that the account service wasn’t told. Someone who signs in later doesn’t get the first person’s Sync.
 - **What the last sync did** lists names and reasons. It isn’t saved.
 
+**Checked.** Every new test for this page passed on [0ceab2d](https://github.com/spgilm/PracticeWorld/commit/0ceab2d). One older test failed there, and it found a mistake that had nothing to do with this page: a state’s rules could show before their translation had arrived. That is fixed, with a test of its own.
+
 **What it doesn’t do.** Nothing here is locked. A person who uses this browser can pick any player. A covered window is for politeness and for less confusion, not for secrets.
 
 ## Who’s playing?
