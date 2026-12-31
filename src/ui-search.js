@@ -1,4 +1,7 @@
-/** ui-search.js — "Find something": one search for stories, places, routines, recipes, games, jobs, staff courses and settings. */
+/**
+ * ui-search.js — "Find something": one search for stories, places, routines, recipes, games, jobs, staff courses and settings.
+ * What helps with the results (a question, a face, why it matched, where it lives) is in ui-search-help.js.
+ */
 const searchKinds = Object.freeze({
   story: ["Practice stories", id => openSkillsPractice(id)],
   place: ["Places", id => openTownPlace(id)],
@@ -18,8 +21,15 @@ const searchKinds = Object.freeze({
   social: ["Talking and phone", id => openSocialSim(id)],
   job: ["Jobs to explore", id => openCareers(id)],
   course: ["Staff courses", id => openStaffAcademy(id)],
+  moment: ["One part of an activity", id => openMoment(id)],
   setting: ["Settings", id => openSetting(id)]
 });
+/** Opens a trip at one of its rounds (822). An id is the trip's tile and the number of the round, such as "pool-day/2". */
+function openMoment(id) {
+  const [tile, round] = id.split("/");
+  myUse.note(tile);
+  return globalThis[searchMoments.opens[tile]](Number(round));
+}
 /** Opens Settings at one setting, or runs it if it is an action. */
 function openSetting(label) {
   const action = practiceSettings.list().find(s => s.label === label && s.type === "action");
@@ -158,6 +168,16 @@ function searchEntries() {
     ["openFeelingsPractice", "How do they feel?", "feelings faces emotions sad angry happy"]
   ])
     rows.push({ type: "tool", id, title, words, scene: "@" + id });
+  // Each round of each picture trip. The name of the trip is shown under it.
+  for (const [tile, round, title, words] of searchMoments.rounds)
+    rows.push({
+      type: "moment",
+      id: tile + "/" + round,
+      title,
+      words,
+      scene: "@" + tile,
+      note: playCorner.tiles.find(t => t.id === tile)?.label
+    });
   rows.push({ type: "tool", id: "openMyTools", title: "My tools", words: "about me goals break plan hurts choice wheel", scene: "@day" });
   const settings = [
     "Larger text",
@@ -184,100 +204,170 @@ function searchEntries() {
     });
   return rows;
 }
-/** Find something: type to search activities, stories, places and help, with results grouped. */
-function openSearch(text = "") {
+/** What was asked last, so that closing an activity comes back to the same result (826). Kept for this visit only, never saved. */
+const lastSearch = { asked: null, opened: 0 };
+/** Topics to start from, with their pictures (827). */
+const searchTopics = Object.freeze([
+  ["Bus", "🚌"],
+  ["Money", "💵"],
+  ["Friends", "🧑‍🤝‍🧑"],
+  ["Cooking", "🍳"],
+  ["Work", "💼"],
+  ["Doctor", "🩺"],
+  ["Games", "🎲"]
+]);
+/**
+ * Find something: type, pick a picture or pick a face, and open a result.
+ * @param {string} [text] Words to start with.
+ * @param {{back?: boolean, where?: boolean}} [how] `back` shows the last results again, at the result that was opened.
+ *   `where` shows where each result has its picture in the menu.
+ */
+function openSearch(text = "", { back = false, where = false } = {}) {
   if (document.querySelector("dialog.find-anything[open]")) return;
   const dialog = dayWorkspace.open("Find something", { tools: false });
   dialog.classList.add("find-anything");
-  const prepared = searchIndex.prepare(searchEntries()),
+  const all = searchEntries(),
+    prepared = searchIndex.prepare(all),
     SHOWN = 5;
+  /**
+   * What is asked now. `pieces` means the words came from pictures, `adding` and `faces` say which pictures are out to pick from,
+   * and `more`, `why`, `where` and `twins` what is shown about the results.
+   */
+  let ask = { ...searchHelp.fresh, text, where, more: where };
+  if (back && lastSearch.asked) ask = { ...lastSearch.asked };
   const box = el("input"),
     label = el("label", "What are you looking for?", "vs-field"),
-    count = el("p", undefined, "vs-note"),
+    pieces = el("div", undefined, "find-pieces"),
+    ideas = el("div", undefined, "find-ideas"),
+    count = el("p", undefined, "vs-note find-count"),
+    help = el("div", undefined, "find-help"),
     results = el("div", undefined, "find-results");
   box.type = "search";
   box.id = "find-box";
-  box.value = text;
+  box.value = ask.text;
   box.autocomplete = "off";
   box.maxLength = 60;
   label.append(box);
   count.setAttribute("role", "status");
-  const ideas = el("div", undefined, "find-ideas");
-  // A button for each idea to search for.
-  for (const word of ["Bus", "Money", "Friends", "Cooking", "Work", "Doctor", "Games"])
-    ideas.append(
-      button(
-        word,
-        /** Searches for this idea. */
-        () => {
-          box.value = word;
-          draw();
-          box.focus();
-        },
-        "find-idea"
-      )
-    );
-  dialog.append(label, ideas, count, results);
-  /** Closes search and opens what was chosen. */
-  const go = entry => {
+  count.tabIndex = -1;
+  dialog.append(label, pieces, ideas, count, help, results);
+
+  /** Changes what is asked and draws again. The keyboard stays on the control that was used, or goes to the results. */
+  function set(change, focus) {
+    const place = keepPlace.note(dialog, document.activeElement);
+    ask = { ...ask, ...change };
+    if ("text" in change) box.value = change.text;
+    draw();
+    (focus ? dialog.querySelector(focus) : keepPlace.find(dialog, place) || count)?.focus();
+  }
+  /** Closes search and opens what was chosen. When its window closes, the results come back. */
+  function go(entry, open = () => searchKinds[entry.type][1](entry.id)) {
+    lastSearch.asked = { ...ask, key: searchHelp.keyOf(entry), top: dialog.scrollTop };
     dialog.close();
-    searchKinds[entry.type][1](entry.id);
-  };
-  /** One search result as a button that opens it. */
+    searchReturn(open(), entry);
+  }
+  /** One search result as a button that opens it, with what was asked for about it: why it matched and where it lives. */
   function row(entry) {
-    const b = button("", () => go(entry), "find-result");
+    const b = button("", () => go(entry), "find-result"),
+      words = el("span", undefined, "find-words");
     b.dataset.find = entry.type + ":" + entry.id;
     const scene = entry.scene.startsWith("@") ? pictureTiles.scenes[entry.scene.slice(1)] : entry.scene ? entry.scene.split(",") : null;
     if (scene) b.append(pictureTiles.figure(scene));
-    b.append(el("span", entry.title, "find-title"));
-    return b;
+    words.append(el("span", entry.title, "find-title"));
+    if (entry.note) words.append(el("span", entry.note, "find-note"));
+    b.append(words);
+    const extras = searchExtras(entry, ask, go, dialog);
+    if (!extras.length) return b;
+    const item = el("div", undefined, "find-hit");
+    item.append(b, ...extras);
+    return item;
+  }
+  /** One group of results under its heading: the first few, and a button for the rest. */
+  function part(name, list, about) {
+    const section = el("section"),
+      grid = el("div", undefined, "find-grid"),
+      open = ask.open.includes(name);
+    grid.append(...list.slice(0, open ? list.length : SHOWN).map(row));
+    section.append(el("h3", name), ...(about ? [el("p", about, "vs-note")] : []), grid);
+    if (list.length > SHOWN && !open)
+      section.append(
+        button(
+          "Show " + (list.length - SHOWN) + " more: " + name,
+          /** Shows the rest of the group and moves the focus to the first new one. */
+          event => {
+            ask.open = [...ask.open, name];
+            grid.append(...list.slice(SHOWN).map(row));
+            event.currentTarget.remove();
+            grid.querySelectorAll(".find-result")[SHOWN].focus();
+          },
+          "find-more"
+        )
+      );
+    return section;
+  }
+  /** What fits what is asked: the words, then the person, then what a word means. Someone only talked about is apart. */
+  function look() {
+    const words = ask.text.trim(),
+      byWords = words ? searchIndex.find(prepared, words) : all,
+      who = ask.person ? searchHelp.withPerson(byWords, searchPeople[ask.person]) : null,
+      meaning = !who && searchHelp.meaningOf(words),
+      meant = meaning && ask.meant !== null ? meaning.picks[ask.meant] : null;
+    const found = who ? who.in : words ? (meant ? searchHelp.lift(byWords, meant.first, all) : byWords) : [];
+    return { found, named: who?.named || [], meaning, asked: !!(words || who) };
   }
   let first = null;
-  /** Shows the results for what is typed, grouped, or a note when nothing is found. */
+  /** Shows the pieces, what can be asked, and the results in their groups, or a way on when nothing is found. */
   function draw() {
-    const found = searchIndex.find(prepared, box.value),
-      asked = box.value.trim();
-    first = found[0] || null;
-    ideas.hidden = !!asked;
+    const { found, named, meaning, asked } = look(),
+      kinds = searchHelp.hasBoth(found),
+      shown = kinds ? searchHelp.only(found, ask.kind) : found;
+    first = shown[0] || null;
+    pieces.replaceChildren(...searchPieces(ask, set));
+    ideas.hidden = asked && !ask.adding && !ask.faces;
+    ideas.replaceChildren(...(ideas.hidden ? [] : searchIdeas(ask, set, () => (dialog.close(), openSearch("", { back: true })))));
     count.textContent = !asked
-      ? ""
-      : found.length
-        ? found.length + (found.length === 1 ? " match" : " matches")
-        : "Nothing matched. Try one word, like “bus”.";
+      ? ask.where
+        ? "Find an activity, then see where its picture is."
+        : ""
+      : shown.length
+        ? shown.length + (shown.length === 1 ? " match" : " matches")
+        : named.length
+          ? ask.person + " isn’t in any of these."
+          : "Nothing matched" + (searchIndex.asked(ask.text).length > 1 ? " all of it." : ". Try one word, like “bus”.");
+    // While someone picks another picture, the results wait.
+    count.hidden = help.hidden = results.hidden = ask.adding;
+    help.replaceChildren(
+      ...searchQuestions({
+        ask,
+        set,
+        found,
+        shown,
+        meaning,
+        kinds,
+        empty: asked && !shown.length && !named.length,
+        count: alone,
+        dialog,
+        go
+      })
+    );
     // Groups follow their best match, so what fits most is on top.
     const groups = new Map();
     // Put each result in the group for its kind, in order of how well it fits.
-    for (const e of found) {
+    for (const e of shown) {
       const name = searchKinds[e.type][0];
       if (!groups.has(name)) groups.set(name, []);
       groups.get(name).push(e);
     }
-    results.replaceChildren(
-      /** One group of results under its heading. */
-      ...[...groups].map(([name, list]) => {
-        const part = el("section"),
-          grid = el("div", undefined, "find-grid");
-        grid.append(...list.slice(0, SHOWN).map(row));
-        part.append(el("h3", name), grid);
-        if (list.length > SHOWN)
-          part.append(
-            button(
-              "Show " + (list.length - SHOWN) + " more: " + name,
-              /** Shows the rest of the group and moves the focus to the first new one. */
-              event => {
-                const at = grid.children.length;
-                grid.append(...list.slice(SHOWN).map(row));
-                event.currentTarget.remove();
-                grid.children[at].focus();
-              },
-              "find-more"
-            )
-          );
-        return part;
-      })
-    );
+    results.replaceChildren(...[...groups].map(([name, list]) => part(name, list)));
+    if (named.length) results.append(part("Only talked about", named, ask.person + " isn’t there. Someone says the name."));
   }
-  box.addEventListener("input", draw);
+  /** How many results one word has alone. */
+  const alone = word => searchIndex.find(prepared, word).length;
+  /** Typing starts over: a meaning, a kind and the open groups belonged to the words before. */
+  box.addEventListener("input", () => {
+    ask = { ...ask, ...searchHelp.anew, text: box.value };
+    draw();
+  });
   /** Enter opens the best result. */
   box.addEventListener("keydown", event => {
     if (event.key === "Enter" && first) {
@@ -286,5 +376,16 @@ function openSearch(text = "") {
     }
   });
   draw();
-  box.focus();
+  if (!back || !lastSearch.asked) {
+    box.focus();
+    return;
+  }
+  // Back at the results: the same groups are open, the list is where it was, and the result that was opened has the focus.
+  const same = [...results.querySelectorAll(".find-result")].find(
+    b => searchHelp.keyOf({ type: b.dataset.find.split(":")[0], id: b.dataset.find.slice(b.dataset.find.indexOf(":") + 1) }) === ask.key
+  );
+  dialog.scrollTop = ask.top;
+  (same || box).focus({ preventScroll: true });
+  same?.scrollIntoView({ block: "nearest" });
+  announce("Back to what you found.");
 }

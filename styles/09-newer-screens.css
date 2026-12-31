@@ -44,7 +44,8 @@
 
 /* Find something: the search dialog and its button on Home. */
 .find-anything #find-box{width:100%;font-size:1.1rem}
-.find-ideas{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}
+.find-ideas{margin:12px 0}
+.find-ideas>.find-more{margin-top:12px}
 .find-ideas[hidden]{display:none}
 .find-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,17rem),1fr));gap:8px}
 .find-results h3{margin:16px 0 8px;font-size:1.05rem}
@@ -53,6 +54,58 @@
 .find-result .picture-figure svg{display:block;width:100%;height:100%}
 .find-title{flex:1;min-width:0;overflow-wrap:break-word}
 .find-more{display:block;margin:8px auto 0}
+/* Find something: the pieces of what is asked, pictures and faces to pick, and what stands under a result. */
+.find-words{display:grid;gap:2px;min-width:0}
+.find-note{font-weight:500;color:var(--muted)}
+.find-pieces{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.find-pieces:empty,.find-help:empty{display:none}
+.pw-workspace .find-pieces button{margin:0}
+.find-piece{display:inline-flex;align-items:center;gap:8px;background:var(--look-main-soft);border:2px solid var(--look-main);color:var(--look-ink)}
+.find-piece .tool-icon{width:1.3em;height:1.3em}
+.find-count:focus{outline-offset:4px}
+.find-ideas .page-links,.find-help .page-links{justify-content:center;margin:12px 0 0}
+.find-ask{margin:14px 0 8px;font-weight:700;text-align:center}
+.find-picks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8rem),1fr));gap:10px;max-width:44rem;margin:0 auto}
+.pw-workspace .find-pick{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;margin:0;padding:8px;min-width:0;border:2px solid var(--look-line);border-radius:var(--look-radius);background:var(--look-surface);color:var(--look-ink)}
+.pw-workspace .find-pick[aria-pressed=true]{border:3px solid var(--look-main);background:var(--look-main-soft)}
+.find-pick .picture-figure{width:100%;aspect-ratio:4/3;border-radius:10px;overflow:hidden}
+.find-pick .picture-figure svg{display:block;width:100%;height:100%}
+.find-face{display:block;width:96px;height:80px}
+.find-face svg{display:block;width:100%;height:100%}
+.find-hit{display:grid;align-content:start;gap:6px}
+.find-why{margin:0;padding:0 8px;font-size:1rem}
+.find-way{display:flex;flex-wrap:wrap;gap:8px}
+.pw-workspace :is(.find-way button,.find-second){margin:0;flex:1 1 8rem}
+.find-twins{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:12px;margin:10px 0}
+.find-twins section{display:flex;flex-direction:column;gap:6px;padding:12px;border:1px solid var(--look-line);border-radius:var(--look-radius);background:var(--look-surface)}
+.find-twins .picture-figure{display:block;aspect-ratio:5/3;border-radius:10px;overflow:hidden}
+.find-twins .picture-figure svg{display:block;width:100%;height:100%}
+.find-twins :is(h3,p){margin:0}
+.find-twins button{margin-top:auto}
+/* The way to a picture: a ring with a light and a dark line, so it shows on every color. */
+html .way-here.way-here.way-here{outline:4px solid #142b50!important;outline-offset:3px!important;box-shadow:0 0 0 3px #fff,0 0 0 12px #ffd23f!important}
+html .high-contrast-play .way-here.way-here.way-here{outline-color:#000!important}
+/* A menu button touches the edge of the screen, so its ring goes inside. */
+html .main-menu .way-here.way-here.way-here{outline-offset:-4px!important}
+body>.way-card{max-width:34rem;margin-inline:auto}
+/* Help with this page. */
+:is(.page-tile,.fours-row button,[data-page=all]>*)[hidden]{display:none!important}
+.fours-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px;margin:0 0 14px}
+.fours-row p{margin:0;font-weight:700}
+.page-spots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:10px;margin:12px 0;padding:0;list-style:none}
+.page-spots li{display:flex;align-items:center;gap:12px;padding:8px;border:1px solid var(--look-line);border-radius:var(--look-radius);background:var(--look-surface)}
+.page-spots .picture-figure{flex:none;width:92px;aspect-ratio:4/3;border-radius:10px;overflow:hidden}
+.page-spots .picture-figure svg{display:block;width:100%;height:100%}
+.page-spots li>div{min-width:0;flex:1}
+.page-spots p{margin:2px 0}
+.pw-workspace .page-spots button{margin:6px 0 0}
+.page-spots button[aria-pressed=true],.page-help .vs-actions button[aria-pressed=true]{border:3px solid var(--look-main);background:var(--look-main-soft);color:var(--look-ink)}
+.page-spots button[aria-pressed=true]::before{content:"✓ ";content:"✓ "/""}
+.page-next{margin:8px 0 0;font-weight:700}
+.page-help-back{display:block;margin:18px auto 0}
+.long-mark{gap:6px 10px;padding:8px 10px;position:sticky;bottom:12px;z-index:5;box-shadow:var(--look-shadow)}
+@media(max-width:700px) and (min-height:481px){.long-mark{bottom:calc(84px + env(safe-area-inset-bottom))}}
+[data-mark]::before{content:"📍 ";content:"📍 "/""}
 
 /* A calmer Home: what was practiced last, and on phones one row for the header and one for the main buttons. */
 .recent-row{min-width:0;margin:0 0 18px}

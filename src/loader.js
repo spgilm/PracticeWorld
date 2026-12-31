@@ -60,7 +60,18 @@ const practiceLoader = (() => {
     avatarStudio: ["src/ui-avatar-studio.js"],
     comfort: ["src/ui-comfort.js"],
     // Big features. The first load holds only their doors (src/doors.js); the rest arrives when a door opens (item 194).
-    search: ["src/search-index.js", "src/search-list.js", "src/ui-search.js"],
+    // Where an activity's picture is in the menu, and the way to it one press at a time.
+    way: ["src/way-finder.js", "src/ui-way-finder.js"],
+    search: [
+      "src/search-index.js",
+      "src/search-help.js",
+      "src/search-list.js",
+      "src/search-moments.js",
+      "src/ui-search-help.js",
+      "src/ui-search.js"
+    ],
+    searchPeople: ["src/search-people.js"],
+    pageHelp: ["src/page-help.js", "src/ui-page-help.js"],
     linkCode: ["src/link-code.js"],
     switchKeyboard: ["src/switch-keyboard.js", "src/ui-switch-keyboard.js"],
     storyMaker: ["src/story-maker.js", "src/ui-story-maker.js"],
@@ -392,6 +403,8 @@ const practiceLoader = (() => {
     payCheckout: ["hobbyBase"],
     rideBus: ["hobbyBase", "tripArt", "townArt", "travelRoutes"],
     jigsaw: ["picks", "townArt"],
+    search: ["picks", "way"],
+    pageHelp: ["picks"],
     words: ["picks"],
     together: ["picks"],
     garden: ["picks"],

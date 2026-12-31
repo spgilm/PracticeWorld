@@ -104,6 +104,7 @@ const savedThings = (() => {
           "hobbies.v1",
           "activity.v1",
           "used.v1",
+          "page-order.v1",
           "celebrate.v1",
           "holidays.v1",
           "guide.v1"
@@ -155,6 +156,7 @@ const savedThings = (() => {
           "one-hand.v1",
           "my-tiles.v1",
           "most-used.v1",
+          "by-fours.v1",
           "scan-speed.v1",
           "dwell-time.v1",
           "shortcuts.v1",

@@ -36,7 +36,9 @@ const mainPages = (() => {
   const start = () => (everything.get() ? "all" : "home");
   let now = start(),
     // The page Town, Staff or Everything was opened from.
-    from = "home";
+    from = "home",
+    // The pages before this one, for "Where was I?" (836). Never saved.
+    trail = [];
 
   /* ---- What a picture on a page opens. Most are tiles from doors.js. These are the ones that aren't. ---- */
   const launch = id => () => launchPractice(id),
@@ -120,9 +122,13 @@ const mainPages = (() => {
     const box = el("details", undefined, "page-more"),
       inside = el("div", undefined, "page-more-body"),
       page = now,
-      /** Fills the box the first time it opens. */
+      /** Fills the box the first time it opens. Four pictures at a time is something someone can ask for (ui-page-help.js). */
       fillOnce = () => {
-        if (!inside.children.length) inside.append(...fill());
+        if (inside.children.length) return;
+        const help = el("div", undefined, "page-links");
+        if (page !== "staff") help.append(link("Help with this page", () => openPageHelp()));
+        inside.append(...fill(), help);
+        if (byFours.get()) practiceDoors.load("pageHelp").then(ok => ok && showFours(inside, howMany()));
       };
     box.append(el("summary", "See more"), inside);
     if (unfolded.has(page)) {
@@ -136,6 +142,8 @@ const mainPages = (() => {
     });
     return box;
   }
+  /** Whether See more shows a few pictures at a time (837). */
+  const byFours = practiceSettings.flag("practiceworld.by-fours.v1", false);
   /** How many pictures a page shows: four, or two for someone who asked for two at a time. */
   const howMany = () => (readingLevel.few() ? 2 : T.SHOWN);
   /** The ids of everything on a smaller page. */
@@ -143,10 +151,13 @@ const mainPages = (() => {
   /**
    * Splits a page into the four pictures that are used most and the rest. The rest keeps its usual order.
    * @param {Array} items Entries of topics.js, or whole parts of life. A part of life counts what is used inside it.
+   * @param {string} page The page they are on.
+   * @param {boolean} [next] The order for the next time the app is opened.
    */
-  function split(items) {
-    const use = item => (item.tiles ? idsOf(item).reduce((sum, id) => sum + myUse.of(id), 0) : myUse.of(T.idOf(item))),
-      shown = mostUsed.order(items, use).slice(0, howMany());
+  function split(items, page, next) {
+    const nameOf = item => item.id || T.idOf(item),
+      use = item => (item.tiles ? idsOf(item) : [nameOf(item)]).reduce((sum, id) => sum + myUse.of(id, page, next), 0),
+      shown = mostUsed.hold(mostUsed.order(items, use), nameOf, myUse.pin(page, next)).slice(0, howMany());
     return { shown, rest: items.filter(item => !shown.includes(item)) };
   }
   const link = (label, open) => button(label, open, "page-link");
@@ -172,18 +183,30 @@ const mainPages = (() => {
     return [T.STORIES, T.TRY].includes(item[1]) ? { ...e, label: topic.title + ": " + e.label } : e;
   }
   /** Home's pictures: favorites first, then habits, then the usual four. */
-  function homeTiles() {
+  function homeTiles(next) {
     const [last] = lastThings(1),
-      favorites = playCorner.favorites(),
-      habits = [...T.all.flatMap(idsOf), "lessons", "surprise"].filter(id => myUse.of(id) && !favorites.includes(id)),
-      own = [...favorites, ...mostUsed.order(habits, myUse.of).slice(0, T.SHOWN)].map(homeEntry),
+      favorites = myUse.usual() && !next ? [] : playCorner.favorites(),
+      use = id => myUse.of(id, "home", next),
+      habits = [...T.all.flatMap(idsOf), "lessons", "surprise"].filter(id => use(id) && !favorites.includes(id)),
+      own = [...favorites, ...mostUsed.order(habits, use).slice(0, T.SHOWN)].map(homeEntry),
       usual = [
         { id: "practice", label: "Practice", scene: "practice", icon: "practice", open: () => show("practice") },
         { id: "play", label: "Play", scene: "play", icon: "play", open: () => show("play") },
         townTile(),
         last ? { id: "again", label: "Again: " + last.label, scene: last.scene, icon: "play", open: last.open } : entry("pick-for-me")
       ];
-    return [...own, ...usual.filter(u => !own.some(o => o.id === u.id || u.label === "Again: " + o.label))];
+    return mostUsed.hold(
+      [...own, ...usual.filter(u => !own.some(o => o.id === u.id || u.label === "Again: " + o.label))],
+      o => o.id,
+      myUse.pin("home", next)
+    );
+  }
+  /** The first pictures of a page as {id, label, scene, icon}, now or the next time the app is opened. For ui-page-help.js. */
+  function pictures(key, next) {
+    if (key === "home") return homeTiles(next).slice(0, howMany());
+    const topic = T.find(key),
+      items = topic ? topic.tiles : key === "practice" ? T.practice : key === "play" ? [...T.play, T.town] : [];
+    return split(items, key, next).shown.map(item => (topic ? entry(item) : item === T.town ? townTile() : topicTile(item)));
   }
 
   const builders = {
@@ -204,7 +227,7 @@ const mainPages = (() => {
     },
     /** The Skills page: four topics, the rest under See more. */
     practice(p) {
-      const { shown, rest } = split(T.practice);
+      const { shown, rest } = split(T.practice, "practice");
       p.append(
         grid(shown.map(topicTile)),
         more(() => [grid(rest.map(topicTile)), under("practice")])
@@ -212,7 +235,7 @@ const mainPages = (() => {
     },
     /** The play page: its most-used pictures first, the rest under See more, and the town. */
     play(p) {
-      const { shown, rest } = split([...T.play, T.town]),
+      const { shown, rest } = split([...T.play, T.town], "play"),
         tile = t => (t === T.town ? townTile() : topicTile(t));
       p.append(
         grid(shown.map(tile)),
@@ -239,7 +262,7 @@ const mainPages = (() => {
   };
   /** One part of life, one kind of fun, or Town. */
   function topicPage(p, topic) {
-    const { shown, rest } = split(topic.tiles);
+    const { shown, rest } = split(topic.tiles, topic.id);
     p.append(grid(shown.map(entry)));
     if (rest.length)
       p.append(
@@ -262,6 +285,7 @@ const mainPages = (() => {
     // Town and the long list open from more than one page. The door for staff is on Home.
     if (key === "staff") from = "home";
     else if (changed && (key === "town" || key === "all") && inMenu.has(now)) from = now;
+    if (changed) trail = [...trail, now].slice(-6);
     now = key;
     const p = panel(titleOf(key));
     p.classList.add("world-home");
@@ -269,9 +293,22 @@ const mainPages = (() => {
     if (asks[key]) p.append(el("p", asks[key], "page-ask"));
     if (builders[key]) builders[key](p);
     else topicPage(p, T.find(key));
+    if (myUse.usual()) p.append(usualLine());
     frame();
     remember();
     if (changed) globalThis.visitCounter?.note("page-" + ({ practice: "skills", town: "places" }[key] || T.parentOf(key) || key));
+  }
+  /** Says that the usual pictures are shown for this visit, with the way back to someone's own order (835). */
+  function usualLine() {
+    const line = el("p", undefined, "helper-line");
+    line.append(
+      el("span", "Usual pictures for this visit."),
+      button("Use my order", () => {
+        myUse.setUsual(false);
+        show(now);
+      })
+    );
+    return line;
   }
   /** Goes to a page from anywhere: ends the activity, draws the page and starts at its top. */
   function show(key) {
@@ -389,7 +426,11 @@ const mainPages = (() => {
     titleOf,
     known,
     keys: () => [...Object.keys(titles), ...T.all.map(t => t.id)],
-    now: () => now
+    now: () => now,
+    pictures,
+    grid: items => grid(items.map(entry)),
+    byFours,
+    trail: () => trail
   };
 })();
 

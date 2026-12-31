@@ -13,6 +13,8 @@ src/qrcode-vendor.js
 src/story-voice-index.js
 src/story-list.js
 src/search-list.js
+src/search-moments.js
+src/search-people.js
 src/hobby-art.js
 src/places-art.js
 src/town-art.js

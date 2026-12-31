@@ -237,6 +237,7 @@ function everythingPage(p) {
   );
   p.append(
     ...[
+      button("Help with this page", () => openPageHelp(), "page-link page-help-door"),
       townHero(),
       dayWorkspace.nowCard(),
       recentRow(),
@@ -259,4 +260,6 @@ function everythingPage(p) {
       ...olderGroups()
     ].filter(Boolean)
   );
+  // One part of the list, or a mark in it, stays for this visit (ui-page-help.js).
+  globalThis.longList?.restore(p);
 }

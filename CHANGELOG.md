@@ -4,6 +4,9 @@ The short version for visitors is the [What's new](https://practiceworld.onrende
 
 ## December 31, 2026
 
+- **Find something, easier.** Start with pictures or a face. If you type “locked out”, it asks of what. It finds a moment inside a trip, tells two that sound alike apart, and comes back to the same place when you close an activity.
+- **Show me the way.** Find can show where a picture is in the menu, or lead you there one press at a time.
+- **Help with this page.** Keep a picture in its place, see what comes first next time, look at a few pictures at a time, or go back to where you were. In Everything, show one part or mark your place.
 - **Who made it.** Sean Gilmore started PracticeWorld and built the first version. Claude and ChatGPT have built most of it since, at his direction. The case study, About, Credits, the README and the last stop of the guided visit now say so.
 - **Follow a day at work.** Compare two busy moments, ask about a task or try one step with a clue. A job can interest you only if you get the help you need.
 - **Practice applications.** Check different hours and preview jobs without changing your search. Choose what to copy from a sample resume. Review one answer at a time. If nobody replies, you can follow up once, save the job or move on.

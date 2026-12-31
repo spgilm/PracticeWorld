@@ -124,6 +124,7 @@ const practiceDoors = (() => {
     visit: ["openVisit"],
     account: ["openAccount"],
     search: ["openSearch"],
+    pageHelp: ["openPageHelp"],
     switchKeyboard: ["openSwitchKeyboard"]
   });
   /* ---- Only the last thing someone picked may open ---- */

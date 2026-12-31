@@ -15,7 +15,9 @@ const generated = [
   "src/qrcode-vendor.js",
   "src/story-voice-index.js",
   "src/story-list.js",
-  "src/search-list.js"
+  "src/search-list.js",
+  "src/search-moments.js",
+  "src/search-people.js"
 ];
 
 /** Every name the scripts in src/ share. */

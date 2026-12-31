@@ -74,10 +74,11 @@ function guideCard() {
     card.remove();
     announce("Gus is hidden. You can bring him back in Settings.");
   });
+  const way = button("Show me the way", () => openSearch("", { where: true }));
   // In switch scanning, Gus's buttons come after the screen's main buttons.
-  for (const b of [read, next, hide]) b.dataset.secondaryScan = "true";
+  for (const b of [read, next, way, hide]) b.dataset.secondaryScan = "true";
   const actions = el("div", undefined, "guide-actions");
-  actions.append(read, next, hide);
+  actions.append(read, next, way, hide);
   bubble.append(el("strong", "Gus says"), tip, actions);
   card.append(figure, bubble);
   return card;

@@ -9,6 +9,8 @@ const mostUsed = (() => {
   "use strict";
   const KEY = "practiceworld.used.v1",
     FLAG = "practiceworld.most-used.v1",
+    /** For each page: a picture that keeps its place, and the counts it had when its order was started fresh (831 and 834). */
+    PAGES = "practiceworld.page-order.v1",
     /** After this many days without use, a count is worth half. */
     HALF = 30,
     /** Twice lately is a habit. Once is a look around. */
@@ -42,7 +44,30 @@ const mostUsed = (() => {
       .map((item, i) => ({ item, i, w: value(item) }))
       .sort((a, b) => b.w - a.w || a.i - b.i)
       .map(e => e.item);
-  return { KEY, FLAG, HALF, HABIT, dayOf, clean, worth, add, habit, order };
+  /** The same order, with one picture back in the place where someone keeps it. */
+  function hold(list, idOf, pin) {
+    const item = pin && list.find(x => idOf(x) === pin[0]);
+    if (!item) return list;
+    const rest = list.filter(x => x !== item);
+    rest.splice(pin[1], 0, item);
+    return rest;
+  }
+  /** What was saved about the pages, without anything that doesn't belong. */
+  function cleanPages(data) {
+    const out = {};
+    if (!data || typeof data !== "object" || Array.isArray(data)) return out;
+    // Keep a page's pin when it is an id and one of the first four places, and its old counts when they are counts.
+    for (const [page, value] of Object.entries(data).slice(0, 40)) {
+      const [id, slot] = Array.isArray(value?.pin) ? value.pin : [],
+        from = clean(value?.from),
+        kept = {};
+      if (/^[a-z0-9-]{1,40}$/.test(id) && [0, 1, 2, 3].includes(slot)) kept.pin = [id, slot];
+      if (Object.keys(from).length) kept.from = from;
+      if (/^[a-z-]{1,40}$/.test(page) && Object.keys(kept).length) out[page] = kept;
+    }
+    return out;
+  }
+  return { KEY, FLAG, PAGES, HALF, HABIT, dayOf, clean, worth, add, habit, order, hold, cleanPages };
 })();
 if (typeof module === "object" && module.exports) module.exports = mostUsed;
 
@@ -51,24 +76,30 @@ const myUse = (() => {
   if (typeof window === "undefined") return null;
   const AWAY = 5 * 60 * 1000,
     on = practiceSettings.flag(mostUsed.FLAG, true);
-  /** How often each activity was used, from this device, cleaned. */
-  const load = () => {
+  /** Something saved on this device, cleaned. */
+  const read = (key, clean) => {
     try {
-      return mostUsed.clean(JSON.parse(localStorage.getItem(mostUsed.KEY) || "{}"));
+      return clean(JSON.parse(localStorage.getItem(key) || "{}"));
     } catch {
       return {};
     }
   };
+  /** How often each activity was used, from this device. */
+  const load = () => read(mostUsed.KEY, mostUsed.clean);
   // What the order goes by. New uses are saved at once, but they only count from the next time the app is opened.
   let known = load(),
+    pages = read(mostUsed.PAGES, mostUsed.cleanPages),
     today = mostUsed.dayOf(),
-    left = 0;
+    left = 0,
+    // The usual order for this visit only (835). It is never saved.
+    usual = false;
   // A phone keeps a page open for days. Coming back after a while is opening the app, too.
   document.addEventListener("visibilitychange", () => {
     if (document.visibilityState === "hidden") left = Date.now();
     else if (left && Date.now() - left > AWAY) {
       known = load();
       today = mostUsed.dayOf();
+      usual = false;
     }
   });
   /** Call when an activity opens. */
@@ -77,8 +108,27 @@ const myUse = (() => {
       localStorage.setItem(mostUsed.KEY, JSON.stringify(mostUsed.add(load(), id, mostUsed.dayOf())));
     } catch {}
   }
-  /** How much of a habit an activity is. Nothing is, when the setting is off. */
-  const of = id => (on.get() ? mostUsed.habit(known, id, today) : 0);
+  /**
+   * How much of a habit an activity is. Nothing is, when the setting is off or someone wants the usual order for now.
+   * @param {string} id An activity.
+   * @param {string} [page] The page that asks. One that was started fresh counts only what came after.
+   * @param {boolean} [next] Counts what is used now, as the next opening will.
+   */
+  function of(id, page, next) {
+    if (!on.get() || (usual && !next)) return 0;
+    const data = next ? load() : known,
+      from = mostUsed.worth(pages[page]?.from || {}, id, today),
+      worth = mostUsed.worth(data, id, today) - from;
+    return worth >= mostUsed.HABIT ? worth : 0;
+  }
+  /** Changes what is saved about one page. Nothing at all leaves the page as it was made. */
+  function setPage(page, change) {
+    const value = { ...pages[page], ...change };
+    pages = mostUsed.cleanPages({ ...pages, [page]: value });
+    try {
+      localStorage.setItem(mostUsed.PAGES, JSON.stringify(pages));
+    } catch {}
+  }
   practiceSettings.register({
     id: "most-used",
     label: "Put what I use most first",
@@ -91,5 +141,18 @@ const myUse = (() => {
       if (mode === "home") home();
     }
   });
-  return { note, of };
+  return {
+    note,
+    of,
+    load,
+    on: on.get,
+    page: key => pages[key] || {},
+    setPage,
+    /** The picture that keeps its place on a page. Not while the usual order is shown. */
+    pin: (page, next) => (usual && !next ? null : pages[page]?.pin),
+    usual: () => usual,
+    setUsual: value => {
+      usual = value;
+    }
+  };
 })();

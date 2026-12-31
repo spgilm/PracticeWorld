@@ -15,6 +15,8 @@ const TYPES = {
 };
 /** Held only while a screen is open. Closing it, or the app, forgets it. */
 const MEMORY = [
+  ["What was asked last in Find something, and the result that was opened", "Until the app closes"],
+  ["The last pages, for Where was I?, and a mark or one part of Everything", "Until the app closes"],
   ["Talk board message", "Until it is cleared, the player is switched or the app closes"],
   ["Words for now on the talk board", "Until practice starts over"],
   ["“Say it my way” answers", "Until the next step of the story or talk"],

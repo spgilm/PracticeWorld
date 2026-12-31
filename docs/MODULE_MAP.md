@@ -6,8 +6,8 @@ Sizes are what a visitor downloads: without comments, and after compression. The
 
 | At the start | Files | Size | Compressed |
 | --- | --- | --- | --- |
-| Scripts | 90 (joined into 4) | 614.1 KB | 197.5 KB |
-| Styles | 12 (joined into 1) | 305.6 KB | 58.1 KB |
+| Scripts | 90 (joined into 4) | 617.3 KB | 198.5 KB |
+| Styles | 12 (joined into 1) | 309.4 KB | 58.8 KB |
 
 | Group | Loads first | Files | Size | Compressed |
 | --- | --- | --- | --- | --- |
@@ -20,7 +20,10 @@ Sizes are what a visitor downloads: without comments, and after compression. The
 | **stickerBook** | – | [ui-sticker-book.js](../src/ui-sticker-book.js) | 1.1 KB | 0.6 KB |
 | **avatarStudio** | – | [ui-avatar-studio.js](../src/ui-avatar-studio.js) | 7.7 KB | 2.6 KB |
 | **comfort** | – | [ui-comfort.js](../src/ui-comfort.js) | 6.4 KB | 2.6 KB |
-| **search** | – | [search-index.js](../src/search-index.js), [search-list.js](../src/search-list.js), [ui-search.js](../src/ui-search.js) | 77.5 KB | 21.8 KB |
+| **way** | – | [way-finder.js](../src/way-finder.js), [ui-way-finder.js](../src/ui-way-finder.js) | 3.6 KB | 1.5 KB |
+| **search** | picks, way | [search-index.js](../src/search-index.js), [search-help.js](../src/search-help.js), [search-list.js](../src/search-list.js), [search-moments.js](../src/search-moments.js), [ui-search-help.js](../src/ui-search-help.js), [ui-search.js](../src/ui-search.js) | 112.1 KB | 33.8 KB |
+| **searchPeople** | – | [search-people.js](../src/search-people.js) | 17.1 KB | 3.6 KB |
+| **pageHelp** | picks | [page-help.js](../src/page-help.js), [ui-page-help.js](../src/ui-page-help.js) | 10.8 KB | 4.1 KB |
 | **linkCode** | – | [link-code.js](../src/link-code.js) | 1.2 KB | 0.6 KB |
 | **switchKeyboard** | – | [switch-keyboard.js](../src/switch-keyboard.js), [ui-switch-keyboard.js](../src/ui-switch-keyboard.js) | 8.1 KB | 3.4 KB |
 | **storyMaker** | player, linkCode | [story-maker.js](../src/story-maker.js), [ui-story-maker.js](../src/ui-story-maker.js) | 17.7 KB | 6.4 KB |

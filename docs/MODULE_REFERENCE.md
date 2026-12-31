@@ -217,13 +217,36 @@ A file named `ui-….js` draws screens. The others hold rules, words or pictures
 | --- | --- |
 | [ui-comfort.js](../src/ui-comfort.js) | Try a look before keeping it, and check whether this device can speak (roadmap items 277 and 318). Loads when opened. |
 
+### `way`
+
+| File | What it is |
+| --- | --- |
+| [way-finder.js](../src/way-finder.js) | The way through the menu to an activity's picture (roadmap items 830 and 840): which menu button, which page and which picture, and what to press next from wherever someone is. Pure rules. The screen is in ui-way-finder.js. |
+| [ui-way-finder.js](../src/ui-way-finder.js) | Shows where an activity's picture is in the menu (830), and leads there one press at a time (840). Neither opens the activity by itself, and neither counts as using it. The way is worked out in way-finder.js. |
+
 ### Search (`search`)
 
 | File | What it is |
 | --- | --- |
 | [search-index.js](../src/search-index.js) | Finds activities by everyday words. Forgives small spelling mistakes and knows words that people use for a thing ("sick" for calling in sick, a doctor and urgent care). Nothing typed is saved or sent. |
+| [search-help.js](../src/search-help.js) | What helps with a list of results (roadmap items 821–830): asking what someone means, showing one kind, counting each word alone, telling two look-alikes apart, and where a result has its picture in the menu. Pure rules. |
 | [search-list.js](../src/search-list.js) | Made by scripts/search-list.js. What search can open: type, id, title, extra words, picture. |
-| [ui-search.js](../src/ui-search.js) | "Find something": one search for stories, places, routines, recipes, games, jobs, staff courses and settings. |
+| [search-moments.js](../src/search-moments.js) | Made by scripts/search-more.js. Each round of each picture trip: tile, number from 0, name, words only few rounds have. |
+| [ui-search-help.js](../src/ui-search-help.js) | The helpers in Find something (roadmap items 821 and 823–830): topics and faces to pick, what a word means, things to do or stories, why something matched, look-alikes side by side, where a result lives, and the way back to it. |
+| [ui-search.js](../src/ui-search.js) | "Find something": one search for stories, places, routines, recipes, games, jobs, staff courses and settings. What helps with the results (a question, a face, why it matched, where it lives) is in ui-search-help.js. |
+
+### `searchPeople`
+
+| File | What it is |
+| --- | --- |
+| [search-people.js](../src/search-people.js) | Made by scripts/search-more.js. Who is in what, and where someone is only talked about. |
+
+### `pageHelp`
+
+| File | What it is |
+| --- | --- |
+| [page-help.js](../src/page-help.js) | Rules for "Help with this page" (roadmap items 831–839): a few pictures at a time, the pages someone came from, and why a picture is first. Pure. The window is in ui-page-help.js. |
+| [ui-page-help.js](../src/ui-page-help.js) | "Help with this page", at the end of See more and at the top of Everything (roadmap items 831–839): keep a picture in its place, look at the next order, start a page fresh, the usual pictures for one visit, the last two pages, a few pictures at a time, one part of the long list, and a mark in it. |
 
 ### Links that carry something someone made (`linkCode`)
 
@@ -1161,6 +1184,7 @@ None of these run on the site. They build it, check it, or make lists and media.
 | [scenario-reviews.js](../scripts/scenario-reviews.js) | Link a reviewed statement to its exact wording, and compare selected endings with their pictures and earlier decisions. Each entry names its own scope. A match cannot certify other advice, stories or pictures. |
 | [screenshots.js](../scripts/screenshots.js) | Takes the screenshots used by the About page, the case study and the README. Also makes share.jpg, the picture that shows when someone shares a link to the site. |
 | [search-list.js](../scripts/search-list.js) | Writes src/search-list.js: everything search can open, taken from the data modules, so opening search doesn't load every feature first. Run after adding stories, recipes, courses, jobs or places: node scripts/search-list.js |
+| [search-more.js](../scripts/search-more.js) | Writes the two lists that let Find something look inside activities, taken from the data modules like search-list.js: src/search-moments.js each round of each picture trip, with the words that tell it from the others (822) src/search-people.js who is in what, and where someone is only talked about (824) Run after changing a trip, a story, a place or who is in it: node scripts/search-more.js |
 | [serve.js](../scripts/serve.js) | A small local server for dist/ that compresses text the way the live site does. Used by the page speed check. |
 | [smoke.js](../scripts/smoke.js) | Can the live site be reached, and does each file it starts with open? It reads only, and doesn't say which commit is live. |
 | [speech_check.py](../scripts/speech_check.py) | Turns written lines into spoken words, and compares what was said with what a recognizer heard. Used by both voice recorders. |

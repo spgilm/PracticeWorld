@@ -31,6 +31,10 @@ Staff have [a guide of their own](STAFF_GUIDE.md).
 
 **What you use most comes first.** Open something twice, and it is at the front the next time you open the app. Nothing moves while you are using it. You can also pick your own favorites, and those always come first: **Settings → Home and town → My favorites**. To keep every picture in one place for good, turn off **Put what I use most first** in the same group. What you use stays on your device.
 
+**Help with this page**, at the end of See more, can keep a picture in its place, show a few pictures at a time, or take you back to where you were.
+
+**Find**, at the top, looks for anything. Type a word, press a picture or look for a person. Under **Help with these results** you can see why something matched and where its picture is. **One press at a time** leads you there. When you close what you opened, you’re back at the results.
+
 **See everything**, under See more on Practice and Play, is one long list of all there is. If you like that better, you can make it your Home: **Settings → Home and town**.
 
 **Closing a window.** Press the ×, press Escape, or tap outside it.

@@ -34,7 +34,10 @@ const searchIndex = (() => {
     "at",
     "it",
     "what",
-    "when"
+    "when",
+    "someone",
+    "somebody",
+    "something"
   ]);
   /** Everyday word -> words that appear in titles. */
   const also = Object.freeze({
@@ -153,10 +156,23 @@ const searchIndex = (() => {
       x.slice(1) === y.slice(1) || x.slice(1) === y || x === y.slice(1) || (x[0] === y[1] && x[1] === y[0] && x.slice(2) === y.slice(2))
     );
   }
+  /** The same word without its ending, so "covered" is found by "cover". Short words stay as they are. */
+  const stem = word => (word.length > 5 ? word.replace(/(ing|ed|es|s)$/, "") : word);
+  /** An everyday word as `also` knows it, also when it is misspelled. */
+  const known = word => (also[word] ? word : Object.keys(also).find(k => k.length > 4 && near(word, k)) || word);
+  /** The words someone asked for, without small ones such as "the", unless there is nothing else. */
+  function asked(text) {
+    const all = split(text),
+      telling = all.filter(w => !small.has(w));
+    return telling.length ? telling : all;
+  }
   /** Prepares entries once: {type,id,title,words,...} plus their split words. */
   const prepare = entries => entries.map((e, at) => ({ entry: e, at, title: split(e.title), words: split(e.words) }));
-  /** How well one word matches an item: a whole title word scores most, then the start of one, then other words and their synonyms. */
-  function worth(word, item) {
+  /**
+   * How well one word matches an item: a whole title word scores most, then the start of one, then other words and their synonyms.
+   * `loose` lets a word match one that looks like it. That is for slips, so not for a word that the lists have: "lift" isn't "life".
+   */
+  function worth(word, item, loose) {
     if (item.title.includes(word)) return 10;
     if (item.title.some(t => t.startsWith(word))) return word.length > 1 ? 7 : 3;
     let best = item.words.includes(word) ? 5 : 0;
@@ -166,16 +182,16 @@ const searchIndex = (() => {
       else if (item.words.includes(other)) best = Math.max(best, 3);
     if (best) return best;
     if (item.words.some(t => word.length > 2 && t.startsWith(word))) return 3;
+    if (!loose) return 0;
     return item.title.some(t => near(word, t)) ? 4 : item.words.some(t => near(word, t)) ? 2 : 0;
   }
   /** Matching entries, best first. Every word has to fit, apart from small ones such as "the". */
   function find(prepared, text) {
-    const all = split(text),
-      asked = all.filter(w => !small.has(w)),
-      words = asked.length ? asked : all;
+    const words = asked(text);
     if (!words.length) return [];
     // A misspelled everyday word still counts as that word.
-    const known = words.map(w => (also[w] ? w : Object.keys(also).find(k => k.length > 4 && near(w, k)) || w));
+    const meant = words.map(known),
+      slip = words.map(w => !prepared.some(item => item.title.includes(w) || item.words.includes(w)));
     const hits = [];
     // Score every item for the words asked: an item that misses more than one word (or any, for short questions) is left out.
     for (const item of prepared) {
@@ -183,12 +199,14 @@ const searchIndex = (() => {
         missed = 0;
       /** Each word asked scores on its own, or as the everyday word it was probably meant to be. */
       words.forEach((w, i) => {
-        const v = Math.max(worth(w, item), known[i] !== w ? worth(known[i], item) - 1 : 0);
+        const v =
+          Math.max(worth(w, item, slip[i]), meant[i] !== w ? worth(meant[i], item, slip[i]) - 1 : 0) ||
+          (stem(w) !== w ? worth(stem(w), item) / 2 : 0);
         if (v) sum += v;
         else missed++;
       });
       if (missed > (words.length > 2 ? 1 : 0) || !sum) continue;
-      // A whole place is a better first answer than one story in it.
+      // A whole place is a better first answer than one story in it, and a whole activity than one part of it.
       hits.push({
         entry: item.entry,
         score:
@@ -196,12 +214,31 @@ const searchIndex = (() => {
           missed * 4 +
           (plain(item.entry.title) === plain(text) ? 20 : 0) -
           Math.min(2, item.title.length / 8) +
-          (item.entry.type === "place" ? 3 : 0),
+          (item.entry.type === "place" ? 3 : item.entry.type === "moment" ? -4 : 0),
         at: item.at
       });
     }
     return hits.sort((a, b) => b.score - a.score || a.at - b.at).map(h => h.entry);
   }
-  return { also, near, plain, prepare, find };
+  /**
+   * Why something matched, for the words that aren't in its name (825).
+   * @returns {{typed: string, found: string}[]} What was typed and the word it goes with. They are the same for a hidden word.
+   */
+  function reasons(text, entry) {
+    const [item] = prepare([entry]),
+      out = [];
+    // Look at each word asked. One that is in the name explains itself.
+    for (const typed of asked(text)) {
+      if (item.title.some(t => t.startsWith(typed))) continue;
+      const word = known(typed),
+        others = [word, ...(also[word] || []), stem(typed)],
+        /** The first of these words that a list has, as that list writes it. */
+        among = list => others.map(o => list.find(t => t === o || t.startsWith(o))).find(Boolean);
+      const found = among(item.title) || item.title.find(t => near(typed, t)) || among(item.words) || item.words.find(t => near(typed, t));
+      if (found) out.push({ typed, found });
+    }
+    return out;
+  }
+  return { also, near, plain, asked, prepare, find, reasons };
 })();
 if (typeof module === "object" && module.exports) module.exports = searchIndex;

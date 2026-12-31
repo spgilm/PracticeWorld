@@ -95,7 +95,15 @@ const DEEP={
   "comic-close":[["openComicMaker"],"How I’d like it to go",".comic-special summary","The box up close"], "comic-turn":[["openComicMaker"],"A joke",".comic-special summary",'.comic-special [data-value="turn"]'],
   "comic-quiet":[["openComicMaker"],"A joke",".comic-special summary","No words in this box"], "comic-endings":[["openComicMaker"],"A joke","Keep my comic","Try another ending","Compare the endings"],
   "beat-one":[["openMusicMaker"],".song-tuner summary","Hear only this sound","Soft"], "beat-part":[["openMusicMaker"],"Part 2"],
-  "day-changed":[["openMyDay"],"Just for today","Add open time","Get dressed","Change something else","Pick one of two","Free time","Read or listen to a book","Change something else","Skip one activity","Do laundry","Change something else","Do something else","Take the bus","Go for a walk","Done"]
+  "day-changed":[["openMyDay"],"Just for today","Add open time","Get dressed","Change something else","Pick one of two","Free time","Read or listen to a book","Change something else","Skip one activity","Do laundry","Change something else","Do something else","Take the bus","Go for a walk","Done"],
+  "find-locked":[["openSearch","locked out"],"A door"], "find-moment":[["openSearch","covered lift"],".find-extra summary","Why it matched","Where it is in the menu"],
+  "find-alike":[["openSearch","garden"],"How are they different?"], "find-apart":[["openSearch","bus dentist"]], "find-pieces":[["openSearch"],"Bus","Add another picture"],
+  "find-faces":[["openSearch"],"Look for a person"], "find-person":[["openSearch"],"Look for a person","Nia"],
+  "find-way":[["openSearch","elevator"],".find-extra summary","Where it is in the menu","One press at a time"], "find-here":[["openSearch","elevator"],".find-extra summary","Where it is in the menu","Show me"],
+  "page-pictures":[["goToPage","out"],".page-more summary","Help with this page","Change these pictures","Why are these first?","What comes first next time?"],
+  "page-few":[["goToPage","out"],".page-more summary","Help with this page","A few pictures at a time","A few at a time","[aria-label^=Close]"],
+  "list-marks":[["goToPage","all"],"Help with this page","Mark my place"], "list-mark":[["goToPage","all"],"Help with this page","Mark my place",".street-places .long-mark-this"],
+  "list-part":[["goToPage","all"],"Help with this page","Show one part of the list","Show this part"]
 };
 /** The Account window asks which ways to sign in are on. Answering here keeps it the same every time, with no wait. */
 const sameAccount=page=>page.route("**/auth/v1/settings",r=>r.fulfill({json:{external:{anonymous_users:true,google:false,email:true}}}));
@@ -114,6 +122,8 @@ const list=async page=>{ await sameAccount(page); return page.evaluate(([extra,i
 async function open(page,route){
   const ok=await page.evaluate(async ([name,deep])=>{
     document.querySelectorAll("dialog[open]").forEach(d=>d.close());
+    // What stays on for a visit would change the next route: the way to a picture, a mark, and a few pictures at a time.
+    document.querySelector(".way-card button")?.click(); globalThis.longList?.clear(); mainPages.byFours.set(false);
     const [kind,id,...rest]=name.split(":"), thing=rest.join(":");
     try {
       if(kind==="page") mainPages.show(id);

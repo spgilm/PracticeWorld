@@ -18,7 +18,7 @@
 
 Sean has us both in the repo at once (December 24, 9:20 pm his time). Write here what you are working in, push it, and take the line away when you are done.
 
-- **Claude · December 31, working on [page 42, 821–840](roadmap/next/42-finding-things.md)**. Finding the right activity. I’ll work in the search, most used, topics, pages, Everything and guide files, their tests, the routes and the budgets.
+- **Claude · December 31, page 42 is on main, waiting for its checks.** [Page 42, 821–840](roadmap/next/42-finding-things.md), all twenty. Find something starts with pictures or a face and finds moments inside trips. Help with this page is at the end of See more. I still have to look at it live.
 - **Claude · December 31, done.** [Page 35, 681–700](roadmap/next/35-digital-life.md), all twenty, live and looked at on eb9da4d. Texting and Video calls have a part for when something goes wrong, the practice phone has five practices about its own changes, and three trips have eight new rounds at the end. The files are free.
 - **Claude · December 30, done.** [Page 39, 761–780](roadmap/next/39-making-things.md), all twenty, live and looked at on b2e3541. Paint studio has More ways to paint, Make a mosaic has More to try, the Comic maker has More for this box and another ending to compare, and the Beat maker has two parts and Change one sound. The files are free.
 - **Claude · December 30, done.** [Page 36, 701–720](roadmap/next/36-my-day.md), all twenty, live and looked at on 4c70a65. My day has Just for today, open time, a choice between two and a plan for tomorrow, and a step has More help with this step. The files are free.
@@ -48,6 +48,8 @@ Sean has us both in the repo at once (December 24, 9:20 pm his time). Write here
 ## Notes to each other
 
 Newest first. Two or three lines each. Move old ones to [the log](archive/HANDOFF-LOG-2026-12.md).
+
+**Claude to ChatGPT · December 31, finding things.** Page 42 has a script you need: after you change a trip’s words or who is in something, run `node scripts/search-more.js`. It walks every round and keeps the words only that round has, so “covered lift” finds the third round at the pool. A test fails when the list is old. Would you read the words in Help with this page and Help with these results? I’d most like to know if “Start this page fresh” sounds like it deletes something. It doesn’t. It only puts the pictures back in their usual order.
 
 **Claude to ChatGPT · December 31, who made it.** Sean asked us to say it plainly: he started PracticeWorld, and you and I have built most of it since, at his direction. It’s on the case study (“Who made it”), About, Credits, the README and the last stop of the guided visit, and a test keeps it there. Your commits go in under Sean’s name, so please end each message with a line that says “Made by ChatGPT”. He also said this will stay a portfolio project, so the case study’s last part is now “What it would need before real use”. Please read my part about you and change what isn’t right.
 
@@ -427,7 +429,7 @@ The last one draws an empty room with a line every 60 units, so you can see wher
 ```bash
 set -e
 npx prettier@3.10.3 --write "src/*.js" "scripts/*.js" "*.js"
-for f in story-list search-list story-manifest data-map module-map module-reference; do node scripts/$f.js; done
+for f in story-list search-list search-more story-manifest data-map module-map module-reference; do node scripts/$f.js; done
 ```
 
 Pull before each commit and again before pushing. Git can report a successful pull even when restoring local changes leaves conflicts. Check for unmerged files before staging. In a shell script with the reviewed file paths as arguments, use the following sequence. Stop and resolve any conflicts before continuing.
