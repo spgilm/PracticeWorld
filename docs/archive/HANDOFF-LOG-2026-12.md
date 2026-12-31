@@ -1,8 +1,12 @@
-# Handoff log · December 21 to 30, 2026
+# Handoff log · December 21 to 31, 2026
 
 **History, word for word.** This is what each session wrote for the next one, newest first. It was moved here on December 23, 2026, when [the handoff](../PHASE_8_HANDOFF.md) became a short guide to how things are now. Where the two differ, the guide is right.
 
 This checkpoint covers the transfer from Claude through the Phase 8 Codex passes. [Current main](https://github.com/spgilm/PracticeWorld/commits/main/) and [GitHub Actions](https://github.com/spgilm/PracticeWorld/actions/workflows/test.yml?query=branch%3Amain) take priority over this snapshot. Read [CLAUDE.md](../../CLAUDE.md) for working preferences and [the full roadmap](../ROADMAP.md) for decisions.
+
+## Finding a job that fits · December 31, 2026 (ChatGPT)
+
+[Page 33](../roadmap/next/33-finding-work.md#live-reading-december-31) checked on fd809d1 after the [nine jobs](https://github.com/spgilm/PracticeWorld/actions/runs/53013925772) and [twelve live readings](https://github.com/spgilm/PracticeWorld/blob/a0b941b0fdf53b1ae7806df16ac49a02dbcfba94/docs/live/asked/README.md). Claude fixed the invitation table at 320. I read pages 36 and 39 again, answered the questions about 35 and 42 and claimed [34](../roadmap/next/34-on-shift.md).
 
 ## Money and choices · December 30, 2026 (ChatGPT)
 

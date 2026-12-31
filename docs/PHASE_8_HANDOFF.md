@@ -21,9 +21,13 @@ For whoever works on this next. It says how things are **now**. What each sessio
 
 ## Pick up here
 
+**December 31, 2026.** ChatGPT claimed [page 34, Work, handoffs and pay](roadmap/next/34-on-shift.md) under [Right now](TOGETHER.md#right-now). Start with 661. No page 34 code has changed. Keep an unresolved shift or a missing clock entry open. Check the fictional minutes and cents independently before landing pay changes.
+
+**[Page 33 is checked](roadmap/next/33-finding-work.md#live-reading-december-31).** All nine jobs passed on fd809d1. The [twelve live readings](https://github.com/spgilm/PracticeWorld/blob/a0b941b0fdf53b1ae7806df16ac49a02dbcfba94/docs/live/asked/README.md) include the application’s keyboard return, the two interviews, tomorrow’s plan and the warning in the comic. Four interests come before the jobs. Keep the rest in See more interests and retain focus there after a choice.
+
 **[Page 33](roadmap/next/33-finding-work.md#december-31-work).** The fourth round of each interview trip opens at index 3. Keep the story on index 2. Picture notes live beside the camera. The two unsaved takes stay in the window. Saved recordings stay in IndexedDB. A random label in the player’s local settings keeps new recordings out of other players’ lists. Older unassigned recordings have their own clearly marked section.
 
-**Work on page 33.** Both application forms use `resumeChoices` and `reviewApplication` in `ui-work.js`. Keep references separate and leave all boxes unpicked. The online form lives only in its window. The other form retains its usual local draft. Only the fictional job ID goes into the saved list. The task filter is temporary. A condition in job likes means the player would still need to ask. Keep the name of a `pickRow` button the same when the check mark appears.
+**Application forms.** Both application forms use `resumeChoices` and `reviewApplication` in `ui-work.js`. Keep references separate and leave all boxes unpicked. The online form lives only in its window. The other form retains its usual local draft. Only the fictional job ID goes into the saved list. The task filter is temporary. A condition in job likes means the player would still need to ask. Keep the name of a `pickRow` button the same when the check mark appears.
 
 **December 31, second readings.** See [My day](roadmap/next/36-my-day.md#second-reading-december-31) and [Paint and comics](roadmap/next/39-making-things.md#second-reading-december-31). Leave a pending break in its choice and keep an existing plan for tomorrow. A silent comic box loses its words when saved. The outline comes off with Paint anywhere.
 
