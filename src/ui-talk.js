@@ -254,7 +254,8 @@ function openVideoCall(id) {
     for (const v of phoneSims.videos) grid.append(button(v.title, () => call(v), "lesson-entry"));
     page.replaceChildren(
       el("p", "Practice muting, the camera, raising your hand and saying goodbye. The camera is pretend: nothing is turned on.", "vs-note"),
-      grid
+      grid,
+      mixupList(mixups.calls, "When a call goes wrong", p => callMixup(page, p, list))
     );
   }
   /** One video call. `muted`, `camera` and `hand` are the pretend state of the person's own tile. */
@@ -342,8 +343,9 @@ function openVideoCall(id) {
       }
     });
   }
-  const pick = id && phoneSims.videos.find(v => v.id === id);
-  pick ? call(pick) : list();
+  const pick = id && phoneSims.videos.find(v => v.id === id),
+    mixup = id && mixups.calls.find(p => p.id === id);
+  pick ? call(pick) : mixup ? callMixup(page, mixup, list) : list();
 }
 
 /** A pretend message inbox, with a scam text to spot, delete and report. */
@@ -375,6 +377,7 @@ function openTexting(id) {
     page.replaceChildren(
       el("p", "It's okay not to reply right away. Unknown numbers with links are often scams.", "vs-note"),
       frame,
+      mixupList(mixups.texts, "When a message goes wrong", p => textMixup(page, p, inbox)),
       emoji
     );
   }
@@ -405,8 +408,9 @@ function openTexting(id) {
       }
     });
   }
-  const pick = id && phoneSims.texts.find(t => t.id === id);
-  pick ? thread(pick) : inbox();
+  const pick = id && phoneSims.texts.find(t => t.id === id),
+    mixup = id && mixups.texts.find(p => p.id === id);
+  pick ? thread(pick) : mixup ? textMixup(page, mixup, inbox) : inbox();
 }
 
 /** TownSquare, a pretend social app: what to post, what to keep private and what to do about mean comments. */

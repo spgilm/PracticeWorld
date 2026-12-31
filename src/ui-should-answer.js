@@ -93,13 +93,61 @@ function openShouldAnswer(round) {
     `<path d="M${x} ${y + 26}C${x - 44} ${y - 4} ${x - 24} ${y - 32} ${x} ${y - 12}C${x + 24} ${y - 32} ${x + 44} ${y - 4} ${x} ${y + 26}Z" fill="${red}"/>` +
     words(x, y + 62, n, 30);
 
+  /** The player's own picture of two friends, or of Nia alone after it was cut. */
+  const friends = (x, y, s, alone) => {
+    const w = alone ? 170 : 340;
+    return (
+      rect(x - 5, y - 5, w * s + 10, 200 * s + 10, ink, 10) +
+      `<svg x="${x}" y="${y}" width="${w * s}" height="${200 * s}" viewBox="${alone ? 225 : 190} 90 ${w} 200">${room("park", "#8fbf7f")}` +
+      person("Nia", 310, 352, 250, false, "wave") +
+      (alone ? "" : person("Kwame", 430, 352, 256)) +
+      "</svg>"
+    );
+  };
+  /** Round 4: the picture, the two answers, and what is left when Kwame isn't in it. */
+  function twoFriends({ step, ending }) {
+    if (step === "answers") return phone("2 messages", "#4d5f86", got(88, ["Nia: Yes!"]) + got(166, ["Kwame: No, please.", "Not me."]));
+    if (ending === "show") return phone("Kwame", "#c27a2c", sent(92, "Is this one OK?") + got(170, ["That’s fine.", "Thanks for asking!"]));
+    if (step === "cut" || ending === "nia")
+      return phone("My picture", "#4d5f86", friends(300, 84, 0.93, true) + (ending ? heart(590, 150, 4) : ""));
+    return phone(
+      "My picture",
+      "#4d5f86",
+      friends(236, 84, 0.93) + (ending ? lock(628, 150) : words(628, 160, "Post", 34) + words(628, 200, "it?", 34))
+    );
+  }
+  /** A closed lock: the picture stays on the player's phone. */
+  const lock = (x, y) =>
+    line(`M${x - 18} ${y}v-20a18 18 0 0 1 36 0v20`, ink, 9) + rect(x - 30, y - 4, 60, 48, teal, 9) + circle(x, y + 20, 7, "#fff");
+  /** An eye with a number under it: how many people can see it. */
+  const eye = (x, y, n, note) =>
+    `<path d="M${x - 40} ${y}q40-44 80 0q-40 44-80 0Z" fill="#fff" stroke="${ink}" stroke-width="6" stroke-linejoin="round"/>` +
+    circle(x, y, 13, ink) +
+    words(x, y + 66, n, 40) +
+    words(x, y + 98, note, 26);
+  /** Round 5: a post, and an eye that says how many people can see it now. */
+  function audience({ step, ending }) {
+    if (ending === "gone") return phone("The group", "#4d5f86", words(458, 176, "No picture", 36, "#5a6b77"));
+    if (ending === "write") return phone("The group", "#4d5f86", sent(92, "Please don’t keep it.") + got(172, ["Mei: Sure!"]));
+    const shown =
+      rect(231, 79, 326, 196, ink, 10) +
+      `<svg x="236" y="84" width="316" height="186" viewBox="0 60 510 300">${room("home", "#baa692")}</svg>`;
+    if (step === "nine") return phone("Seen before", "#6d7f8c", shown + eye(628, 130, "9", "saw it"));
+    const all = step === "posted" || ending === "same";
+    return phone(all ? "The group" : "Three friends", "#4d5f86", shown + eye(628, 130, all ? "24" : "3", "see it"));
+  }
+
   hobbyPlay.conversation({
     id: "should-answer",
     title: "Should I answer?",
     round,
     trip: shouldAnswerTrip,
-    scene: state => home + me(["code", "please"].includes(state.step) ? "think" : undefined) + [parcel, code, photo][state.round](state),
+    scene: state =>
+      home +
+      me(["code", "please", "answers", "posted"].includes(state.step) ? "think" : undefined) +
+      [parcel, code, photo, twoFriends, audience][state.round](state),
     story: ["Your parcel is waiting", "skill-dg-parcel"],
+    storyRound: 2,
     source: [
       "Spam messages, from the Federal Trade Commission",
       "https://consumer.ftc.gov/articles/how-recognize-and-report-spam-text-messages"
@@ -109,7 +157,9 @@ function openShouldAnswer(round) {
       [
         "If you didn’t expect it, don’t press the link.",
         "A code is like a key. Keep it to yourself.",
-        "It’s your picture, too. You can change your mind."
+        "It’s your picture, too. You can change your mind.",
+        "Everyone in a picture has a say.",
+        "Practice only. Nothing is posted."
       ][round]
   });
 }

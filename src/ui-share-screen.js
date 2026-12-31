@@ -114,6 +114,78 @@ function openShareScreen(round) {
     return computer(desk + nobody + (step === "seen" ? wholeScreen("He sees this") : ""));
   }
 
+  /** An envelope, for the player's own mail. */
+  const envelope = (x, y) =>
+    `<path d="M${x} ${y}h72v48h-72Z" fill="#fff" stroke="${ink}" stroke-width="5" stroke-linejoin="round"/>` +
+    line(`M${x} ${y}l36 28 36-28`, ink, 5);
+  /** One of two half screens, with its name above it. `mail` shows the player's mail over the movies. */
+  const half = (x, name, mail) =>
+    words(x + 112, 50, name, 28) +
+    pane(
+      x,
+      62,
+      224,
+      188,
+      mail ? "#4d5f86" : teal,
+      mail ? envelope(22, 40) + line("M22 116h176M22 142h176M112 58h86M112 82h60", "#9fb2bd", 9) : planet(14, 40, 1.03) + dog(117, 40, 1.03)
+    );
+  /** Round 4: my own screen on the left, and on the right exactly what Nia sees. */
+  function twoSides({ step, how, ending }) {
+    if (ending === "face") return computer(face("Player", 296, 50, 1.65) + face("Nia", 562, 30, 1.03));
+    if (ending) return film({ step: "done", how, ending: "space" });
+    const mail = how === "mail" || step === "whole";
+    return (
+      computer(
+        // Nia says what she sees, so her face takes the place of my own side.
+        (step === "asked" ? face("Nia", 238, 62, 1.7) : half(230, "My screen", mail)) + half(464, "Nia sees", step === "whole")
+      ) + `<rect x="464" y="62" width="224" height="188" rx="10" fill="none" stroke="${red}" stroke-width="9"/>`
+    );
+  }
+  /** Round 5: the lake with one friend, with two, or covered so that nobody sees it. */
+  function newcomer({ step, ending }) {
+    const faces = face("Nia", 562, 30, 1.03) + (ending === "alone" ? "" : face("Alex", 562, 144, 1.03));
+    if (ending === "talk" || ending === "alone") return computer(face("Player", 296, 50, 1.65) + faces);
+    if (step === "covered")
+      return computer(
+        rect(230, 32, 316, 214, ink, 10) +
+          rect(236, 38, 304, 202, "#5a6b77", 6) +
+          rect(364, 84, 16, 62, paper, 5) +
+          rect(394, 84, 16, 62, paper, 5) +
+          words(388, 200, "Paused", 38, "#fff") +
+          faces
+      );
+    return computer(lake + faces + wholeScreen("They see this"));
+  }
+  /** Round 6: Nia's own page. Her arrow is hers; the player's ring only shows where. */
+  function herScreen({ step, how, ending }) {
+    const open = ending === "press" || ending === "more" || ending === "longer",
+      dots = [500, 514, 528].map(x => circle(x, 66, 5, ink)).join(""),
+      [ax, ay] = open ? [524, 134] : step === "there" ? [512, 72] : how === "wait" ? [280, 200] : [380, 150],
+      arrow = `<path d="M${ax} ${ay}v40l10-9 8 17 9-4-8-17h14Z" fill="#fff" stroke="${ink}" stroke-width="5" stroke-linejoin="round"/>`;
+    return (
+      computer(
+        pane(230, 32, 326, 214, "#94601e", line("M24 76h200M24 104h240M24 132h180M24 160h226", "#9fb2bd", 10)) +
+          dots +
+          (open
+            ? rect(424, 84, 126, 92, ink, 10) +
+              rect(429, 89, 116, 82, "#fff", 7) +
+              words(487, 120, "Save", 27) +
+              words(487, 158, "Print", 29, teal)
+            : "") +
+          (step === "there" && how === "point"
+            ? `<circle cx="514" cy="66" r="31" fill="none" stroke="${ink}" stroke-width="13"/><circle cx="514" cy="66" r="31" fill="none" stroke="${gold}" stroke-width="7"/>`
+            : "") +
+          arrow +
+          face("Nia", 572, 34, 0.94) +
+          // The paper comes out where her name stands.
+          (ending === "press" ? "" : words(628, 172, "Nia’s", 27) + words(628, 202, "screen", 27))
+      ) +
+      (ending === "press"
+        ? rect(536, 196, 118, 128, ink, 8) + rect(542, 202, 106, 116, "#fff", 4) + line("M558 228h72M558 250h72M558 272h50", "#9fb2bd", 8)
+        : "")
+    );
+  }
+
   hobbyPlay.conversation({
     id: "share-screen",
     title: "Can they see my screen?",
@@ -127,12 +199,13 @@ function openShareScreen(round) {
           ? "wave"
           : state.ending === "call"
             ? "phone"
-            : ["movies", "popup", "caller", "hurry"].includes(state.step)
+            : ["movies", "popup", "caller", "hurry", "joins", "stuck"].includes(state.step)
               ? "think"
               : undefined
       ) +
-      [film, pictures, stranger][state.round](state),
+      [film, pictures, stranger, twoSides, newcomer, herScreen][state.round](state),
     story: ["Can you share your screen?", "skill-ms-screen"],
+    storyRound: 2,
     source: [
       "Calls about your computer, from the Federal Trade Commission",
       "https://consumer.ftc.gov/articles/how-spot-avoid-and-report-tech-support-scams"
@@ -142,7 +215,10 @@ function openShareScreen(round) {
       [
         "Practice only. Nothing on your real screen is shared.",
         "You choose what you share, and you can stop at any time.",
-        "If you didn’t ask for help, you can hang up."
+        "If you didn’t ask for help, you can hang up.",
+        "The red frame shows what other people see.",
+        "You can pause when someone new joins.",
+        "Her screen, her arrow. Ask before you help."
       ][round]
   });
 }

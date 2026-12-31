@@ -12,6 +12,8 @@ The short version for visitors is the [What's new](https://practiceworld.onrende
 
 ## December 30, 2026
 
+- **When a message or a call goes wrong.** Texting and Video calls have seven short practices: a message to the wrong person, one that didn’t go out, a caption that misheard. The practice phone has five about its own changes, such as a setting that moved or an app that wants all your pictures. Can they see my screen?, Should I answer? and Where is my phone? have eight new rounds.
+
 - **Making things my way.** Paint with a mirror, inside a heart or on other paper, move a stamp, and use a color that is in your picture already. In a mosaic, swap two tiles, keep the ones you like, make a border, or add stripes or dots. A comic can have a box without words, a close-up, and another ending to compare. A beat can have two parts and softer sounds.
 
 - **A full gallery asks first.** The thirteenth mosaic used to push out the oldest one. Now you pick which one comes down, or keep them all.

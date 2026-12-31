@@ -185,7 +185,11 @@ const TRIPS = {
       "one dogs next close fine enough next hang call",
       "tell space next on tell quiet next share stop rest",
       "all stop dogs next stop tell enough next who hang rest",
-      "all fine space"
+      "all fine space",
+      "round 4: mail whole film ask together next who keep cover both next wait offer point press",
+      "round 4: ask face next cover talk next offer say more",
+      "round 4: whole face next keep same next wait longer",
+      "round 5: cover alone"
     ]
   },
   lostPhone: {
@@ -196,7 +200,12 @@ const TRIPS = {
       "ring sofa same next desk none work next quiet wait go photo",
       "ring sofa same next desk none stay",
       "think sofa same next desk none note",
-      "ring sofa same next desk know later"
+      "ring sofa same next desk know later",
+      "round 4: strip blue no star yes dana next closer corner next rosa company nia",
+      "round 4: paper star yes board next first photo other next nia rest",
+      "round 4: hands blue yes sit next first corner leave next company rosa rest",
+      "round 5: second unsure",
+      "round 5: second photo"
     ]
   },
   shouldAnswer: {
@@ -205,7 +214,11 @@ const TRIPS = {
     also: [
       "look delete next call done next yes friends leave",
       "ask report next no quiet next no",
-      "link ask delete next call warn next yes mind"
+      "link ask delete next call warn next yes mind",
+      "round 4: one both cut show next few nine write",
+      "round 4: both cut nia next few three",
+      "round 4: keep next gone",
+      "round 4: both keep next same"
     ]
   },
   loudWork: {

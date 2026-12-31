@@ -74,6 +74,8 @@ const practiceLoader = (() => {
       "src/bank-app.js",
       "src/ai-smarts.js",
       "src/sharing-circles.js",
+      "src/phone-changes.js",
+      "src/ui-phone-changes.js",
       "src/ui-phone-apps.js",
       "src/ui-practice-phone.js"
     ],
@@ -247,7 +249,15 @@ const practiceLoader = (() => {
       "src/ui-chapters.js"
     ],
     mainStreet: ["src/town-memory.js", "src/ui-main-street.js"],
-    talk: ["src/phone-sims.js", "src/ai-partner.js", "src/advocacy-cards.js", "src/tone.js", "src/ui-talk.js"],
+    talk: [
+      "src/phone-sims.js",
+      "src/ai-partner.js",
+      "src/advocacy-cards.js",
+      "src/tone.js",
+      "src/mixups.js",
+      "src/ui-mixups.js",
+      "src/ui-talk.js"
+    ],
     tools: ["src/my-tools.js", "src/ui-my-tools.js"],
     living: [
       "src/recipes.js",

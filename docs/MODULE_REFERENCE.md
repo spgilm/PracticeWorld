@@ -258,6 +258,8 @@ A file named `ui-….js` draws screens. The others hold rules, words or pictures
 | [bank-app.js](../src/bank-app.js) | A pretend bank app (roadmap item 137). The balance is always the start plus every line. Money is in cents. |
 | [ai-smarts.js](../src/ai-smarts.js) | AI helpers and fake pictures (roadmap item 139). Every example is written by hand. No AI is used here. |
 | [sharing-circles.js](../src/sharing-circles.js) | What I share, and who sees it (roadmap item 140). A set for the sort board: some things fit in more than one circle. |
+| [phone-changes.js](../src/phone-changes.js) | When a phone changes: a setting that moved, a yes for one picture, a way back in, a question that is too old, and a look to try first (roadmap items 691–695). Only the practice phone changes. No real setting, picture or account is touched. |
+| [ui-phone-changes.js](../src/ui-phone-changes.js) | When the practice phone changes (phone-changes.js): menus next to each other, pictures an app can see, a lock, a question that is too old, and a sample of a new look. They open from Fix it and from Passwords on the practice phone. |
 | [ui-phone-apps.js](../src/ui-phone-apps.js) | The apps on the practice phone (roadmap items 131–137, 139 and 140). Each one gets `phone` from ui-practice-phone.js and draws inside it. |
 | [ui-practice-phone.js](../src/ui-practice-phone.js) | The practice phone: a home screen of apps, with Back and Home that always work (roadmap item 131). The apps are in ui-phone-apps.js. |
 
@@ -427,21 +429,21 @@ A file named `ui-….js` draws screens. The others hold rules, words or pictures
 
 | File | What it is |
 | --- | --- |
-| [should-answer.js](../src/should-answer.js) | Messages on a phone: a parcel nobody ordered, a code someone wants, and a picture of the player. |
+| [should-answer.js](../src/should-answer.js) | Messages on a phone: a parcel nobody ordered, a code someone wants, and a picture of the player. Then the player's own pictures: two friends who don't agree, and fewer people who can see a post (items 696 and 697). |
 | [ui-should-answer.js](../src/ui-should-answer.js) | One big phone next to the player, with the messages, the page and the picture on it. |
 
 ### `lostPhone`
 
 | File | What it is |
 | --- | --- |
-| [lost-phone.js](../src/lost-phone.js) | A phone that is gone: somewhere at home, on a day out, and a message from someone who says they have it. |
+| [lost-phone.js](../src/lost-phone.js) | A phone that is gone: somewhere at home, on a day out, and a message from someone who says they have it. Then a phone that someone talks with, two phones that look the same, and one that was in the other bag (items 698–700). |
 | [ui-lost-phone.js](../src/ui-lost-phone.js) | A living room with two places to look, the desk at the library, and a message on a friend's phone. |
 
 ### `shareScreen`
 
 | File | What it is |
 | --- | --- |
-| [share-screen.js](../src/share-screen.js) | Showing a screen to other people: one window for a friend, a private message on a group call, and a stranger who asks. |
+| [share-screen.js](../src/share-screen.js) | Showing a screen to other people: one window for a friend, a private message on a group call, and a stranger who asks. Then what a friend really sees, someone new on the call, and a friend who shares her own screen (items 686–688). |
 | [ui-share-screen.js](../src/ui-share-screen.js) | One big computer next to the player. A thick red frame with words on it shows what other people see. |
 
 ### `fairDay`
@@ -904,6 +906,8 @@ A file named `ui-….js` draws screens. The others hold rules, words or pictures
 | [ai-partner.js](../src/ai-partner.js) | An optional on-device practice partner. A supporter turns it on. It runs only on this device (WebLLM with a small model, loaded from free CDNs); nothing is sent to a server and the chat is never saved. Replies are checked and kept short. |
 | [advocacy-cards.js](../src/advocacy-cards.js) | Self-advocacy cards: a picture and a short phrase each. Mark favorites, show one big, read it aloud or print wallet-size cards. |
 | [tone.js](../src/tone.js) | Tone of voice: the same words said different ways. Each item has a caption that describes the tone, so Deaf and hard-of-hearing players can play too. |
+| [mixups.js](../src/mixups.js) | What to do when a message or a call goes wrong (roadmap items 681–685, 689 and 690). Each one is a few steps long. Texting shows the messages, who gets them and what isn't sent yet. Video calls shows the caption, the chat and what is on. |
+| [ui-mixups.js](../src/ui-mixups.js) | When a message or a call goes wrong: the screens for mixups.js, inside Texting and Video calls. The practice phone uses `stepPractice` for its own steps, too (ui-phone-changes.js). |
 | [ui-talk.js](../src/ui-talk.js) | Talking and connecting: conversations, pretend phone and video calls, texting, the TownSquare social app, tone of voice, self-advocacy cards, the talk board and the practice partner. |
 
 ### My tools (`tools`)

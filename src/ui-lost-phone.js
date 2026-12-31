@@ -3,7 +3,7 @@
 function openLostPhone(round) {
   "use strict";
   const { person, playerWheels } = hobbyPlay,
-    { ink, paper, gold, teal, red, rect, circle, line, words, room, chair, card, says, bigPhone, message, reply } = tripArt,
+    { ink, paper, gold, teal, red, rect, circle, line, words, room, chair, card, says, sheet, text, bigPhone, message, reply } = tripArt,
     onWheels = playerWheels(),
     blue = "#3f6fa8";
   const star = tripArt.symbol(
@@ -178,24 +178,142 @@ function openLostPhone(round) {
     );
   }
 
+  /** The picture strip from the player's bag: a phone, a question mark, a blue square and a star. A ring shows what they point to. */
+  function strip(x, y, at) {
+    const box = (i, art, on) =>
+      rect(x + 8 + i * 62, y + 8, 56, 60, on ? gold : ink, 8) +
+      rect(x + 13 + i * 62, y + 13, 46, 50, "#fff", 5) +
+      `<g transform="translate(${x + 36 + i * 62} ${y + 38})">${art}</g>`;
+    return (
+      rect(x, y, 264, 76, ink, 12) +
+      box(0, rect(-11, -20, 22, 40, ink, 5) + rect(-7, -14, 14, 26, "#cfe8df", 2), at === "phone") +
+      box(1, words(0, 13, "?", 38), at === "phone") +
+      box(2, rect(-16, -16, 32, 32, blue, 5), at === "blue") +
+      box(3, `<path d="M0-20L6-7 20-6 9 4 13 18 0 10-13 18-9 4-20-6-6-7Z" fill="${gold}" stroke="${ink}" stroke-width="3"/>`, at === "star")
+    );
+  }
+  /** Round 4: the desk again, and the ways to say something without a voice. */
+  function silent({ step, how, pick, ending }) {
+    if (ending === "dana")
+      return (
+        library +
+        person("Dana", 420, 339, 243, false, "wave") +
+        person("Player", 280, 339, 243) +
+        rect(486, 150, 130, 92, ink, 12) +
+        rect(494, 158, 114, 76, "#cfe8df", 7) +
+        [0, 1, 2, 3, 4, 5]
+          .map(i => rect(502 + (i % 3) * 35, 165 + Math.floor(i / 3) * 33, 29, 27, [teal, gold, red, blue, gold, teal][i], 5))
+          .join("")
+      );
+    const board =
+      sheet(276, 118, 186, 142) +
+      [0, 1, 2, 3, 4, 5, 6, 7, 8]
+        .map(
+          i =>
+            rect(290 + (i % 3) * 54, 130 + Math.floor(i / 3) * 40, 48, 34, ["#d5ebe5", "#fff3cf", "#f3d5d2"][i % 3], 6) +
+            circle(314 + (i % 3) * 54, 147 + Math.floor(i / 3) * 40, 9, [teal, gold, red][i % 3])
+        )
+        .join("");
+    const said = { looks: "What does it look like?", right: "Is that right?", until: "What do you need?" }[step];
+    return (
+      library +
+      desk("Rosa") +
+      person("Player", 170, 339, 243, false, step === "looks" && how === "hands" ? "shrug" : step === "silent" ? "think" : undefined) +
+      (step === "looks" && how === "paper" ? card(250, 176, 180, "Phone lost") : "") +
+      (step === "looks" && how !== "paper" && how !== "hands" ? strip(238, 236, "phone") : "") +
+      (step === "right" ? strip(238, 236, pick) : "") +
+      (ending === "board" ? board : "") +
+      (ending === "sit" ? mine(300, 120, 1.4) : "") +
+      (said ? says(said, 566, 98) : ending ? says(ending === "sit" ? "Is this it?" : "This is for you.", 566, 98) : "")
+    );
+  }
+  /** One of two phones with the same case. Number 2 has a broken corner. */
+  const twin = (x, n, open) =>
+    rect(x - 22, 96, 44, 44, ink, 22) +
+    words(x, 129, n, 34, "#fff") +
+    `<g>${open || mine(x - 46, 150, 1.4)}</g>` +
+    (n === "2" && !open
+      ? `<path d="M${x + 47} 280v28h-30Z" fill="${paper}" stroke="${ink}" stroke-width="4" stroke-linejoin="round"/>`
+      : "");
+  /** The front of number 1: somebody else's cake. */
+  const cake = (x, y) =>
+    rect(x, y, 106, 180, ink, 20) +
+    rect(x + 8, y + 9, 90, 162, "#f3d5d2", 13) +
+    rect(x + 22, y + 92, 62, 42, "#c98f5c", 6) +
+    rect(x + 22, y + 84, 62, 16, "#fff", 7) +
+    rect(x + 50, y + 58, 7, 26, teal, 3) +
+    circle(x + 53, y + 52, 7, gold);
+  /** Round 5: both phones in front of the desk, or the one that was turned over. */
+  function twins({ step, how, ending }) {
+    const front = art =>
+      library + person("Player", 104, onWheels ? 338 : 339, 243, false, ending || step === "not" ? undefined : "think") + art;
+    if (ending === "match")
+      return (
+        front(`<g transform="translate(300 90) scale(1.15)">${how === "corner" ? twinBack : opened(0, 0)}</g>`) +
+        desk("Rosa") +
+        says("It’s yours!", 566, 98)
+      );
+    if (step === "not")
+      return front(how === "corner" ? mine(300, 100, 1.6) : cake(300, 100)) + desk("Rosa") + says("This isn’t yours.", 566, 98);
+    if (ending) return front("") + desk("Rosa") + says(ending === "leave" ? "I’ll write it down." : "I’ll keep them safe.", 566, 98);
+    return (
+      front(twin(300, "1") + twin(420, "2")) +
+      `<svg x="470" width="250" height="436" viewBox="470 0 250 436">${desk("Rosa")}</svg>` +
+      says(step === "two" ? "Which one?" : "How do you know?", 590, 98)
+    );
+  }
+  /** Number 2 from the back, with its broken corner. */
+  const twinBack = mine(0, 0, 1.6) + `<path d="M106 148v31H73Z" fill="${paper}" stroke="${ink}" stroke-width="4" stroke-linejoin="round"/>`;
+  /** Round 6: the list of people who think the phone is lost. A check mark shows who knows. */
+  function bagged({ told = [], ending }) {
+    const rows = [
+      ["rosa", "Library"],
+      ["company", "Phone company"],
+      ["nia", "Nia"]
+    ];
+    return (
+      home +
+      person("Player", 104, onWheels ? 338 : 339, 243, false, ending ? "up" : undefined) +
+      mine(204, 176, 1.15) +
+      sheet(330, 40, 366, 246) +
+      words(513, 92, "Tell them: found!", 34) +
+      rows
+        .map(([id, name], i) => {
+          const y = 116 + i * 54,
+            done = told.includes(id);
+          return (
+            rect(356, y, 38, 38, ink, 8) +
+            rect(361, y + 5, 28, 28, "#fff", 5) +
+            (done ? line(`M365 ${y + 19}l8 9 14-19`, teal, 7) : "") +
+            text(412, y + 30, name, 32, done ? "#5a6b77" : ink)
+          );
+        })
+        .join("")
+    );
+  }
+
   hobbyPlay.conversation({
     id: "lost-phone",
     title: "Where is my phone?",
     round,
     trip: lostPhoneTrip,
-    scene: state => [atHome, away, found][state.round](state),
+    scene: state => [atHome, away, found, silent, twins, bagged][state.round](state),
     /** The coat and the sofa are the choice, so their names stand under them. */
     inScene: ({ step }, v) =>
       step === "look" &&
       v.choices.map(([id, tag, name], i) => ({ id, tag, name, x: [8, 378][i], y: 50, w: [184, 334][i], h: 378, ty: 388 })),
     story: ["I left my phone on the bus", "skill-dg-gone"],
+    storyRound: 2,
     source: ["Messages about a lost phone, from Switzerland’s cyber security office", "https://www.bacs.admin.ch/en/25w44-en"],
     /** The safety note beside the scene, which changes with the round and step. */
     reminder: ({ round }) =>
       [
         "Practice only. No phone is called.",
         "A card in your wallet can hold a number you need.",
-        "Your PIN opens your phone. Only you need it."
+        "Your PIN opens your phone. Only you need it.",
+        "A paper strip works without a battery.",
+        "Nobody needs your PIN to give a phone back.",
+        "You can finish a list later."
       ][round]
   });
 }

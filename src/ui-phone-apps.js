@@ -114,6 +114,7 @@ const phoneApps = (() => {
           row("Make a strong password", "Tap three pictures", make),
           row("Sign in with a code", "Try it with a pretend code", () => signIn([0, 3, 6])),
           row("Who may have my code?", "Four people ask", askers),
+          row(phoneChanges.wayBack.title, phoneChanges.wayBack.about, () => phoneChange(phone, phoneChanges.wayBack)),
           row("Good to know", "Four short tips", () =>
             phone.go("Good to know", x => {
               const ul = el("ul");
@@ -323,6 +324,8 @@ const phoneApps = (() => {
         list(
           ...fixIt.problems.map(p => row(p.pic + " " + p.title, p.steps.length + " things to try, plus other situations", () => steps(p)))
         ),
+        el("h4", "When the phone changes"),
+        list(...phoneChanges.settings.map(p => row(p.title, p.about, () => phoneChange(phone, p)))),
         el("h4", "Make a phone easier"),
         list(
           ...fixIt.easier.map(([name, pic, how]) =>

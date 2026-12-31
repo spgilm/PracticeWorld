@@ -6,8 +6,8 @@ Sizes are what a visitor downloads: without comments, and after compression. The
 
 | At the start | Files | Size | Compressed |
 | --- | --- | --- | --- |
-| Scripts | 90 (joined into 4) | 614.0 KB | 197.5 KB |
-| Styles | 12 (joined into 1) | 301.2 KB | 57.4 KB |
+| Scripts | 90 (joined into 4) | 614.1 KB | 197.5 KB |
+| Styles | 12 (joined into 1) | 305.5 KB | 58.1 KB |
 
 | Group | Loads first | Files | Size | Compressed |
 | --- | --- | --- | --- | --- |
@@ -24,7 +24,7 @@ Sizes are what a visitor downloads: without comments, and after compression. The
 | **linkCode** | – | [link-code.js](../src/link-code.js) | 1.2 KB | 0.6 KB |
 | **switchKeyboard** | – | [switch-keyboard.js](../src/switch-keyboard.js), [ui-switch-keyboard.js](../src/ui-switch-keyboard.js) | 8.1 KB | 3.4 KB |
 | **storyMaker** | player, linkCode | [story-maker.js](../src/story-maker.js), [ui-story-maker.js](../src/ui-story-maker.js) | 17.7 KB | 6.4 KB |
-| **phone** | games, talk | [practice-phone.js](../src/practice-phone.js), [scam-check.js](../src/scam-check.js), [sign-in-practice.js](../src/sign-in-practice.js), [fix-it.js](../src/fix-it.js), [online-shop.js](../src/online-shop.js), [pay-list.js](../src/pay-list.js), [bank-app.js](../src/bank-app.js), [ai-smarts.js](../src/ai-smarts.js), [sharing-circles.js](../src/sharing-circles.js), [ui-phone-apps.js](../src/ui-phone-apps.js), [ui-practice-phone.js](../src/ui-practice-phone.js) | 58.5 KB | 20.0 KB |
+| **phone** | games, talk | [practice-phone.js](../src/practice-phone.js), [scam-check.js](../src/scam-check.js), [sign-in-practice.js](../src/sign-in-practice.js), [fix-it.js](../src/fix-it.js), [online-shop.js](../src/online-shop.js), [pay-list.js](../src/pay-list.js), [bank-app.js](../src/bank-app.js), [ai-smarts.js](../src/ai-smarts.js), [sharing-circles.js](../src/sharing-circles.js), [phone-changes.js](../src/phone-changes.js), [ui-phone-changes.js](../src/ui-phone-changes.js), [ui-phone-apps.js](../src/ui-phone-apps.js), [ui-practice-phone.js](../src/ui-practice-phone.js) | 68.9 KB | 23.2 KB |
 | **jobTasks** | games, townArt | [job-tasks.js](../src/job-tasks.js), [ui-job-tasks.js](../src/ui-job-tasks.js) | 23.9 KB | 8.6 KB |
 | **snacks** | – | [ui-cafe-play.js](../src/ui-cafe-play.js), [ui-market-play.js](../src/ui-market-play.js) | 14.3 KB | 4.6 KB |
 | **musicMaker** | picks | [music-maker.js](../src/music-maker.js), [ui-music-maker.js](../src/ui-music-maker.js) | 17.7 KB | 6.3 KB |
@@ -49,9 +49,9 @@ Sizes are what a visitor downloads: without comments, and after compression. The
 | **planMeeting** | hobbyBase, tripArt | [plan-meeting.js](../src/plan-meeting.js), [ui-plan-meeting.js](../src/ui-plan-meeting.js) | 20.0 KB | 7.0 KB |
 | **myRide** | hobbyBase, tripArt | [my-ride.js](../src/my-ride.js), [ui-my-ride.js](../src/ui-my-ride.js) | 16.2 KB | 5.8 KB |
 | **loudWork** | hobbyBase, tripArt, townArt | [loud-work.js](../src/loud-work.js), [ui-loud-work.js](../src/ui-loud-work.js) | 11.4 KB | 4.5 KB |
-| **shouldAnswer** | hobbyBase, tripArt | [should-answer.js](../src/should-answer.js), [ui-should-answer.js](../src/ui-should-answer.js) | 9.1 KB | 3.7 KB |
-| **lostPhone** | hobbyBase, tripArt | [lost-phone.js](../src/lost-phone.js), [ui-lost-phone.js](../src/ui-lost-phone.js) | 14.1 KB | 5.3 KB |
-| **shareScreen** | hobbyBase, tripArt | [share-screen.js](../src/share-screen.js), [ui-share-screen.js](../src/ui-share-screen.js) | 10.6 KB | 4.2 KB |
+| **shouldAnswer** | hobbyBase, tripArt | [should-answer.js](../src/should-answer.js), [ui-should-answer.js](../src/ui-should-answer.js) | 14.1 KB | 5.1 KB |
+| **lostPhone** | hobbyBase, tripArt | [lost-phone.js](../src/lost-phone.js), [ui-lost-phone.js](../src/ui-lost-phone.js) | 23.0 KB | 8.0 KB |
+| **shareScreen** | hobbyBase, tripArt | [share-screen.js](../src/share-screen.js), [ui-share-screen.js](../src/ui-share-screen.js) | 18.1 KB | 6.4 KB |
 | **fairDay** | hobbyBase, tripArt | [fair-day.js](../src/fair-day.js), [ui-fair-day.js](../src/ui-fair-day.js) | 20.4 KB | 7.5 KB |
 | **dogWalk** | hobbyBase, tripArt | [dog-walk.js](../src/dog-walk.js), [ui-dog-walk.js](../src/ui-dog-walk.js) | 11.9 KB | 4.8 KB |
 | **karaoke** | hobbyBase, tripArt | [karaoke.js](../src/karaoke.js), [ui-karaoke.js](../src/ui-karaoke.js) | 19.2 KB | 7.1 KB |
@@ -107,7 +107,7 @@ Sizes are what a visitor downloads: without comments, and after compression. The
 | **games** | – | [game-memory.js](../src/game-memory.js), [game-find.js](../src/game-find.js), [game-route.js](../src/game-route.js), [game-sort.js](../src/game-sort.js), [ui-sort-board.js](../src/ui-sort-board.js), [lemonade.js](../src/lemonade.js), [ui-games.js](../src/ui-games.js) | 29.6 KB | 9.9 KB |
 | **chapters** | player, townArt, storyPaths, picks | [town-event-stories.js](../src/town-event-stories.js), [town-event-ways.js](../src/town-event-ways.js), [story-paths-chapters.js](../src/story-paths-chapters.js), [chapters-more.js](../src/chapters-more.js), [chapters-home.js](../src/chapters-home.js), [chapters.js](../src/chapters.js), [ui-chapters.js](../src/ui-chapters.js) | 210.8 KB | 68.2 KB |
 | **mainStreet** | placeSounds, stories, chapters | [town-memory.js](../src/town-memory.js), [ui-main-street.js](../src/ui-main-street.js) | 6.8 KB | 2.9 KB |
-| **talk** | conversations, player, townArt | [phone-sims.js](../src/phone-sims.js), [ai-partner.js](../src/ai-partner.js), [advocacy-cards.js](../src/advocacy-cards.js), [tone.js](../src/tone.js), [ui-talk.js](../src/ui-talk.js) | 48.8 KB | 15.9 KB |
+| **talk** | conversations, player, townArt | [phone-sims.js](../src/phone-sims.js), [ai-partner.js](../src/ai-partner.js), [advocacy-cards.js](../src/advocacy-cards.js), [tone.js](../src/tone.js), [mixups.js](../src/mixups.js), [ui-mixups.js](../src/ui-mixups.js), [ui-talk.js](../src/ui-talk.js) | 66.4 KB | 21.1 KB |
 | **tools** | – | [my-tools.js](../src/my-tools.js), [ui-my-tools.js](../src/ui-my-tools.js) | 24.9 KB | 8.0 KB |
 | **living** | talk, tools, games | [recipes.js](../src/recipes.js), [money2.js](../src/money2.js), [chores.js](../src/chores.js), [grocery-trip.js](../src/grocery-trip.js), [med-routine.js](../src/med-routine.js), [time-skills.js](../src/time-skills.js), [ui-living.js](../src/ui-living.js) | 49.3 KB | 15.8 KB |
 | **supporter** | stories, chapters | [goals.js](../src/goals.js), [ui-supporter.js](../src/ui-supporter.js) | 13.2 KB | 4.6 KB |

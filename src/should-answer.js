@@ -1,8 +1,11 @@
-/** should-answer.js — Messages on a phone: a parcel nobody ordered, a code someone wants, and a picture of the player. */
+/**
+ * should-answer.js — Messages on a phone: a parcel nobody ordered, a code someone wants, and a picture of the player.
+ * Then the player's own pictures: two friends who don't agree, and fewer people who can see a post (items 696 and 697).
+ */
 const shouldAnswerTrip = (() => {
   "use strict";
-  const rounds = ["A parcel for me?", "Someone wants my code", "A picture of me"];
-  const start = (round = 0) => ({ round, step: ["parcel", "code", "photo"][round] });
+  const rounds = ["A parcel for me?", "Someone wants my code", "A picture of me", "Two friends in my picture", "Fewer people can see it"];
+  const start = (round = 0) => ({ round, step: ["parcel", "code", "photo", "mine", "posted"][round] });
 
   /** What happens at each step of the trip: the words, the choices and what someone asks or says. */
   function view({ step, how, ending, who, other }) {
@@ -101,9 +104,85 @@ const shouldAnswerTrip = (() => {
           ],
           message: "Can you take the picture down, please?"
         };
+      case "mine":
+        return {
+          words: "You took a picture of Nia and Kwame. You want to post it.",
+          choices: [
+            ["both", "Ask both", "Ask Nia and Kwame"],
+            ["one", "Ask Nia", "Ask only Nia"],
+            ["keep", "Keep it", "Keep it on my phone"]
+          ],
+          message: "Can I post this picture of you?"
+        };
+      case "one":
+        return {
+          words: "“Yes!” writes Nia. But Kwame is in the picture, too.",
+          choices: [
+            ["both", "Ask Kwame", "Ask Kwame, too"],
+            ["keep", "Keep it", "Keep it on my phone"]
+          ],
+          message: "Kwame, can I post this picture of you?"
+        };
+      case "answers":
+        return {
+          words: "Nia says yes. Kwame says no. What do you do with the picture?",
+          choices: [
+            ["cut", "Only Nia", "Cut it so only Nia is in it"],
+            ["keep", "Keep it", "Keep it on my phone"],
+            ["post", "Post it", "Post it with both of them"]
+          ],
+          message: "OK, Kwame. I’ll leave you out."
+        };
+      case "cut":
+        return {
+          words: "Now only Nia is in the picture. Kwame isn’t in it at all.",
+          choices: [
+            ["show", "Show him", "Show Kwame first"],
+            ["nia", "Post it", "Post the one with Nia"],
+            ["keep", "Keep it", "Keep it on my phone"]
+          ],
+          message: "Is this one OK for you, Kwame?"
+        };
+      case "posted":
+        return {
+          words: "You posted a picture of your living room. The whole group can see it, 24 people.",
+          choices: [
+            ["few", "Fewer", "Let only three friends see it"],
+            ["gone", "Remove it", "Take it down"],
+            ["same", "Leave it", "Leave it as it is"]
+          ],
+          message: "How do I change who can see my picture?"
+        };
+      case "few":
+        return {
+          words: "From now on, three friends can see it. Nine people saw it before.",
+          choices: [
+            ["nine", "The nine", "Ask Dana about those nine"],
+            ["three", "It’s OK", "Leave it with my three friends"],
+            ["gone", "Remove it", "Take it down"]
+          ],
+          message: "What about the people who saw it before?"
+        };
+      case "nine":
+        return {
+          words: "“They can’t open it now,” says Dana. “But they saw it. Someone may have a copy.”",
+          choices: [
+            ["write", "Write", "Ask the group not to keep it"],
+            ["three", "It’s OK", "Leave it with my three friends"],
+            ["gone", "Remove it", "Take it down"]
+          ],
+          message: "Please don’t keep my picture."
+        };
       case "done":
         return {
           words: {
+            keep: "You keep the picture. The three of you can look at it together.",
+            show: "“That’s fine. Thanks for asking,” writes Kwame. You post the one with Nia.",
+            nia: "You post it. Nia likes it, and Kwame isn’t in it.",
+            three: "Three friends can see it. You picked them.",
+            gone: "You take it down. Nobody can open it now. Some people may remember it.",
+            same: "The group can still see it. You can change that any day.",
+            write: "“Please don’t keep my picture,” you write. “Sure!” writes Mei.",
             report: "You send it to 7726. That helps your phone company stop messages like this.",
             delete: "It’s gone. If it comes again, you know what to do.",
             quiet: "You put the phone away. You can ask Kwame when you see him.",
@@ -117,7 +196,7 @@ const shouldAnswerTrip = (() => {
         };
     }
   }
-  /** Only sending the code gets a reason. The link can be pressed, because closing the page is worth practicing. */
+  /** Sending the code gets a reason, and so does posting someone who said no. The link can be pressed, because closing the page is worth practicing. */
   function choose(state, id) {
     const { step } = state,
       go = (step, extra) => ({ state: { ...state, step, ...extra } }),
@@ -138,6 +217,15 @@ const shouldAnswerTrip = (() => {
         return id === "yes" ? go("who") : done(id);
       case "who":
         return id === "mind" ? done(id) : go("later", { who: id });
+      case "mine":
+      case "one":
+      case "answers":
+        if (id === "post") return { state, note: "Kwame said no. You can leave him out, or keep the picture." };
+        return id === "keep" ? done(id) : go(id === "both" ? "answers" : id);
+      case "posted":
+      case "few":
+      case "nine":
+        return id === "few" || id === "nine" ? go(id) : done(id);
       default:
         return done(id);
     }
