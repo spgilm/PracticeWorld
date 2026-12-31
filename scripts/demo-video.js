@@ -51,7 +51,7 @@ iframe{display:block;border:0;width:${WIDTH}px;height:${HEIGHT - BAND}px;backgro
   /** Hides the note that this is a demo, which the band says, and the line around what has the keyboard. Switch scanning keeps its own. */
   const style = () =>
     app().addStyleTag({
-      content: ".demo-banner{display:none!important}:focus-visible:not([class*=scan]){outline-color:transparent!important}"
+      content: ".demo-banner{display:none!important}:focus-visible:not([class*=scan]),.town-hero{outline-color:transparent!important}"
     });
   await style();
 
@@ -240,6 +240,8 @@ iframe{display:block;border:0;width:${WIDTH}px;height:${HEIGHT - BAND}px;backgro
     /** Back to English and Home, for the last picture. */
     end: async () => {
       await close();
+      // The mouse rests on the band, so no picture lights up under it.
+      await page.mouse.move(640, HEIGHT - 20);
       await run(() => {
         practiceLanguage.set("en");
         document.getElementById("home").click();
@@ -290,7 +292,8 @@ iframe{display:block;border:0;width:${WIDTH}px;height:${HEIGHT - BAND}px;backgro
   ff(...input, "-c:v", "libx264", "-preset", "slow", "-crf", "27", "-movflags", "+faststart", path.join(out, "tour.mp4"));
   // A second copy for browsers without H.264, such as some Linux builds of Firefox and Chromium.
   ff(...input, "-c:v", "libvpx-vp9", "-b:v", "0", "-crf", "38", "-row-mt", "1", "-cpu-used", "2", path.join(out, "tour.webm"));
-  ff("-ss", "2", "-i", path.join(out, "tour.mp4"), "-frames:v", "1", "-q:v", "5", path.join(out, "tour.jpg"));
+  // Just after the start, when Home is still at its top.
+  ff("-ss", "0.8", "-i", path.join(out, "tour.mp4"), "-frames:v", "1", "-q:v", "5", path.join(out, "tour.jpg"));
   const seconds = execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", path.join(out, "tour.mp4")])
     .toString()
     .trim();

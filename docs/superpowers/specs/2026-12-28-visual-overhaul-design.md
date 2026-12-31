@@ -107,7 +107,7 @@ In this order, each part live as it is ready:
 3. The scenes inside stories, picture trips and games. Every room has one clear wall color of its own, with light from the upper left as on the posters, and the colors of the outdoors, the clothes and the things in the trips are stronger. Skin tones stay exactly as they were. **Done December 31.**
 4. My day, the talk board, the avatar studio and the staff pages. Their buttons, boxes and scenes have the new look, because they use the shared parts. **Done December 31.**
 5. Inside every window. Sean liked the pages and asked for everything to be at that level. I looked at a photo of all 715 screens. The pages were bold, but a window was still white with pale buttons. Now the bar at the top of a window has the poster and the color that opened it, choices with a picture are small posters, and lists of things to open have pictures (jobs, conversations, calls, messages, staff tools, plans). The memory cards, the find-it board, the road puzzle, the sorting boxes, the talk board, the clock, the savings jar, the town map, the body map and the coloring pages have solid colors too. So do About, the case study and the other pages about the project. **Done December 31.**
-6. The tour video, the six clips and every picture on the About page, taken again once all of it is live.
+6. The tour video, the six clips, the picture that shows when someone shares the site, and every picture on the About page. **Done December 31.**
 
 **Not chosen: keeping the scenes and only changing the colors.** That is what part one did. **Not chosen: photos.** They would need people's consent, they show one way to look, and they are heavy.
 
