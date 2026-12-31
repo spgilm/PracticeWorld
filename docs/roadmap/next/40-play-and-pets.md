@@ -34,6 +34,10 @@ Try a single-action control as well as touch. A pause cannot spoil a turn, lose 
 - **More with my pet** opens four windows. A pet goes to one of two toys, or to neither. Its bed can stand in three places with a blanket, and My pet shows it there. Each trick has a hand sign in the person’s own skin color, and two tricks make a routine with a break. A visitor sits in an armchair, and after a no the pet has its space until the visit ends.
 - Putting toys away, stopping a routine or saying no takes nothing from the pet: a test looks at what is saved.
 
+**Checked.** All nine jobs passed on cd3cdb6. On the run before it, one new test clicked a building that is marked as not available; the test uses the keyboard now.
+
+**Seen live on cd3cdb6, December 31.** In My pet, the bed moved to the scratching tree with its blanket. Escape closed only the window on top, and the keyboard was back on the button that opened it. The other screens were looked at in pictures before they went up, on a phone, on a laptop and in the dark look.
+
 **Not checked by a person.** Switch scanning and the talk board weren’t tried in these windows by hand. They are ordinary buttons and pictures, and the tests press them with a keyboard.
 
 ## Puzzles and matching
