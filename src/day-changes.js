@@ -168,8 +168,9 @@ const dayChanges = (() => {
   function reorder(day, ids) {
     const can = movable(day);
     if (ids.length !== can.length || !can.every(id => ids.includes(id))) throw Error("Each activity goes in the order once.");
-    let i = 0;
-    return day.rows.map(row => (can.includes(row.id) ? day.rows.find(r => r.id === ids[i++]) : row));
+    // The places of the activities that can move, filled one after another in the new order.
+    const next = ids.map(id => day.rows.find(r => r.id === id));
+    return day.rows.map(row => (can.includes(row.id) ? next.shift() : row));
   }
   /** The new order just for today, or for every day. */
   function applyOrder(day, ids, everyDay) {

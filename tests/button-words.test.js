@@ -16,7 +16,7 @@ test("buttons are short, and none ends with a period",()=>{
 });
 test("anything someone made can be put back after it is removed",()=>{
   // Files where Delete, Remove or Clear takes away something that was saved.
-  const saved=["ui-paint.js","ui-comic.js","ui-story-maker.js","ui-music-maker.js","ui-my-tools.js","ui-health.js","ui-aac.js","ui-work.js","ui-rights.js","ui-meeting.js","ui-day.js"];
+  const saved=["ui-paint.js","ui-comic.js","ui-story-maker.js","ui-music-maker.js","ui-my-tools.js","ui-health.js","ui-aac.js","ui-work.js","ui-rights.js","ui-meeting.js","ui-day-edit.js"];
   for(const f of saved) assert.match(fs.readFileSync(path.join(root,"src",f),"utf8"),/undoNote\(/,f);
   // Photos, videos, recordings, players and accounts are too big to keep a copy of, so those ask first.
   for(const f of ["ui-memory-page.js","ui-profiles.js","ui-interview.js","ui-account.js"]) assert.match(fs.readFileSync(path.join(root,"src",f),"utf8"),/Yes, delete|confirm\(|sure|Delete my account…/,f);
