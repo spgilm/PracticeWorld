@@ -181,7 +181,7 @@ function openWorkWeek() {
     page.replaceChildren(
       strip(),
       h,
-      S.table(
+      ...payTable(
         "My pay stub",
         [
           ["Hours I worked", W.hours(p.worked)],
@@ -221,6 +221,13 @@ function openWorkWeek() {
   }
   if (state) intro();
   else pick();
+}
+
+/** A table of pay, and under it a part that says one line at a time. The total is a line like the others. */
+function payTable(caption, rows, total) {
+  const table = workScreens.table(caption, rows, total),
+    lines = [...rows, total].map(([name, amount]) => [name, amount]);
+  return [table, rowReader(["The line", "The amount"], lines, i => table.querySelectorAll("tr")[i])];
 }
 
 /** Follow one pay line back to just the shifts it includes. The table stays available above it. */
@@ -486,7 +493,7 @@ function openPayBasics(part = "papers") {
         }
       ),
       chart,
-      S.table(
+      ...payTable(
         "Where the money goes",
         [
           [w.regular + " hours at " + fmt(P.RATE), fmt(w.base)],

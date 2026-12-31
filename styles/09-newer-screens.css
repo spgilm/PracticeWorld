@@ -694,6 +694,8 @@ dialog.pw-workspace button.vs-primary:not(:disabled):hover{background:var(--look
 .noise-meter .is-next{border-style:dashed;border-color:#a3007a}
 /* What comes next before it plays (859), and where each sound comes from (857, 858) */
 .noise-ahead:empty{display:none}
+/* What is inside a pay line or the sample time card keeps away from the edge */
+:is(.time-card,.pay-breakdown .setting-fold)>:not(summary){margin-inline:14px}
 .noise-ahead{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px;padding:14px;border-radius:var(--look-radius);background:var(--look-warm-soft)}
 .noise-ahead p{flex:1 0 100%;margin:0 0 4px;text-align:center;font-weight:700}
 .pw-workspace .noise-ahead button{margin:0}

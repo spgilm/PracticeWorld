@@ -15,6 +15,13 @@ test("stop the work week on Wednesday and carry on after a reload, to payday",as
   await expect(d.locator("h3")).toHaveText("Wednesday: A busy day"); await expect(d.locator('[aria-current="step"]')).toContainText("Wed");
   for(const next of ["Go on to Thursday","Go on to Friday","See my pay"]){ await answer(); await press(d,"Next"); await answer(); await press(d,next); }
   await expect(d.getByRole("table",{name:"My pay stub"})).toContainText("What I take home"); await expect(d.locator(".week-strip")).toContainText("Sick day");
+  // The pay stub can be heard one line at a time, and the last line is the total.
+  const lines=d.locator(".pay-table tr"), all=await lines.count(); await d.locator(".row-reader summary").click();
+  for(let i=0;i<all;i++) await d.getByRole("button",{name:"Next row"}).click();
+  await expect(d.locator(".row-said")).toContainText("What I take home");
+  // The words in an open pay line keep away from its edge.
+  await d.locator(".pay-breakdown summary").first().click();
+  const [edge,inside]=await d.locator(".pay-breakdown details").first().evaluate(f=>[f.getBoundingClientRect().left,f.querySelector("p").getBoundingClientRect().left]); expect(inside-edge).toBeGreaterThan(8);
 });
 test("an empty application points out each missing box in words, then goes through",async({page})=>{
   await page.goto(url); await page.evaluate(()=>openJobSite());

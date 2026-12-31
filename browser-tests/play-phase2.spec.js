@@ -75,7 +75,8 @@ test("a whole memory game can be played with the keyboard",async({page})=>{
   const pairs=await page.evaluate(()=>{ const d=memoryGame.deal(42,6), out=[]; d.cards.forEach((c,i)=>{ const j=d.cards.findIndex((o,k)=>k>i&&o.key===c.key); if(j>0) out.push([i,j]); }); return out; });
   const cards=page.locator("dialog.game-memory .memory-card");
   for(const [i,j] of pairs){
-    await cards.nth(i).focus(); await page.keyboard.press("Enter");
+    // On December 31 this press was lost once and never again in 250 tries. If it happens again, this line says where the keyboard was.
+    await cards.nth(i).focus(); await expect(cards.nth(i)).toBeFocused(); await page.keyboard.press("Enter");
     await expect(cards.nth(i)).not.toHaveAttribute("aria-label",/face down/);
     await cards.nth(j).focus(); await page.keyboard.press("Enter");
   }

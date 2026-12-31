@@ -76,7 +76,7 @@ test("keep other mail in place across a department check, a wrong desk and a ret
 test("Jordan holds a torn ticket without scanning or losing the place",async({page})=>{
   const d=await task(page,"tickets");
   await press(d,/room is torn/);await press(d,"Room 1");await expect(d.locator(".task-extra")).toBeEmpty();
-  await press(d,"Ask Jordan");await press(d,/Seat B4/);await press(d,"Room 1");
+  await press(d,"Ask Jordan");await expect(d.locator(".task-say")).toHaveText("Jordan has the torn ticket. Pick the next one.");await press(d,/Seat B4/);await press(d,"Room 1");
   await expect(d.locator(".task-extra")).toContainText("keeps their place. No scan yet");
   await expect(d.locator(".sort-inside").last()).toContainText("torn");await expect(d.locator(".sort-inside").first()).not.toContainText("torn");
 });

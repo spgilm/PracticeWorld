@@ -97,12 +97,13 @@ function openJobTasks(taskId) {
     sortBoard(board, t.set, {
       tell,
       itemsLabel: "Things to do",
-      onPlace: placed => {
+      onPlace: (placed, held) => {
         if (t.id === "tickets" && placed.e === "jordan" && !extra.firstChild) {
           const notice = el("p", "Jordan is checking the torn ticket. The person keeps their place. No scan yet.", "helper-line");
           extra.append(notice);
           announce(notice.textContent);
         }
+        return held[0] === "e" && t.id === "tickets" && "Jordan has the torn ticket. Pick the next one.";
       },
       onTry: item => helped.add(item[1]),
       done: "All done.",

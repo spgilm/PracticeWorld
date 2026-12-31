@@ -7,7 +7,7 @@ Sizes are what a visitor downloads: without comments, and after compression. The
 | At the start | Files | Size | Compressed |
 | --- | --- | --- | --- |
 | Scripts | 87 (joined into 4) | 612.7 KB | 198.5 KB |
-| Styles | 13 (joined into 1) | 336.2 KB | 63.8 KB |
+| Styles | 13 (joined into 1) | 336.3 KB | 63.9 KB |
 
 | Group | Loads first | Files | Size | Compressed |
 | --- | --- | --- | --- | --- |
@@ -32,7 +32,7 @@ Sizes are what a visitor downloads: without comments, and after compression. The
 | **switchKeyboard** | – | [switch-keyboard.js](../src/switch-keyboard.js), [ui-switch-keyboard.js](../src/ui-switch-keyboard.js) | 8.1 KB | 3.4 KB |
 | **storyMaker** | player, linkCode | [story-maker.js](../src/story-maker.js), [ui-story-maker.js](../src/ui-story-maker.js) | 17.7 KB | 6.4 KB |
 | **phone** | games, talk | [practice-phone.js](../src/practice-phone.js), [scam-check.js](../src/scam-check.js), [sign-in-practice.js](../src/sign-in-practice.js), [fix-it.js](../src/fix-it.js), [online-shop.js](../src/online-shop.js), [pay-list.js](../src/pay-list.js), [bank-app.js](../src/bank-app.js), [ai-smarts.js](../src/ai-smarts.js), [sharing-circles.js](../src/sharing-circles.js), [phone-changes.js](../src/phone-changes.js), [ui-phone-changes.js](../src/ui-phone-changes.js), [ui-phone-apps.js](../src/ui-phone-apps.js), [ui-practice-phone.js](../src/ui-practice-phone.js) | 68.9 KB | 23.2 KB |
-| **jobTasks** | games, townArt | [job-tasks.js](../src/job-tasks.js), [ui-job-tasks.js](../src/ui-job-tasks.js) | 27.6 KB | 9.8 KB |
+| **jobTasks** | games, townArt | [job-tasks.js](../src/job-tasks.js), [ui-job-tasks.js](../src/ui-job-tasks.js) | 27.7 KB | 9.9 KB |
 | **snacks** | – | [cafe-play.js](../src/cafe-play.js), [market-play.js](../src/market-play.js), [ui-cafe-play.js](../src/ui-cafe-play.js), [ui-market-play.js](../src/ui-market-play.js) | 19.1 KB | 6.0 KB |
 | **musicMaker** | picks | [music-maker.js](../src/music-maker.js), [ui-music-maker.js](../src/ui-music-maker.js) | 18.1 KB | 6.5 KB |
 | **health** | picks | [body-map.js](../src/body-map.js), [health-cards.js](../src/health-cards.js), [food-labels.js](../src/food-labels.js), [calm-plan.js](../src/calm-plan.js), [ui-health.js](../src/ui-health.js) | 37.7 KB | 12.7 KB |
@@ -123,7 +123,7 @@ Sizes are what a visitor downloads: without comments, and after compression. The
 | **supporter** | stories, chapters | [goals.js](../src/goals.js), [ui-supporter.js](../src/ui-supporter.js) | 13.2 KB | 4.6 KB |
 | **supporterCorner** | supporter, stories | [supporter-tips.js](../src/supporter-tips.js), [ui-supporter-corner.js](../src/ui-supporter-corner.js) | 10.7 KB | 4.4 KB |
 | **work** | picks, stories, resume, supporter | [careers.js](../src/careers.js), [job-shadow.js](../src/job-shadow.js), [benefits.js](../src/benefits.js), [workday-sim.js](../src/workday-sim.js), [job-coach.js](../src/job-coach.js), [ui-work.js](../src/ui-work.js) | 45.8 KB | 15.8 KB |
-| **workMore** | work, practice | [work-week.js](../src/work-week.js), [pay-basics.js](../src/pay-basics.js), [job-site.js](../src/job-site.js), [ui-work-more.js](../src/ui-work-more.js) | 50.7 KB | 17.7 KB |
+| **workMore** | work, practice | [work-week.js](../src/work-week.js), [pay-basics.js](../src/pay-basics.js), [job-site.js](../src/job-site.js), [ui-work-more.js](../src/ui-work-more.js) | 51.0 KB | 17.8 KB |
 | **business** | picks | [small-business.js](../src/small-business.js), [ui-small-business.js](../src/ui-small-business.js) | 11.7 KB | 4.8 KB |
 | **interview** | picks | [interview-studio.js](../src/interview-studio.js), [interview.js](../src/interview.js), [ui-interview.js](../src/ui-interview.js) | 25.4 KB | 8.6 KB |
 | **travelRoutes** | – | [travel.js](../src/travel.js) | 4.8 KB | 1.9 KB |

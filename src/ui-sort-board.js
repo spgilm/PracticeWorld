@@ -102,7 +102,8 @@ function sortBoard(host, from, opts = {}) {
       return;
     }
     state = sortGame.drop(state, binId);
-    if (state.event !== "try") opts.onPlace?.(state.placed);
+    // Whoever made the board can have words of its own for what just went in.
+    const said = state.event !== "try" && opts.onPlace?.(state.placed, held);
     draw();
     if (state.event === "try") {
       tell("Try another place. " + state.hint);
@@ -111,7 +112,7 @@ function sortBoard(host, from, opts = {}) {
       tell(opts.done || "All sorted!");
       opts.onDone?.(state);
     } else {
-      tell(held[1] + " is in. Pick the next thing.");
+      tell(said || held[1] + " is in. Pick the next thing.");
       items.querySelector("button")?.focus();
     }
   }
