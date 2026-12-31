@@ -7,7 +7,7 @@ box-sizing:border-box}
 body{
 margin:0;
 background:#f2f5f4;
-color:#17332f;
+color:#0b3530;
 font:1.0625rem/1.55 system-ui,sans-serif}
 /* "Larger text" grows the root size, so every size in em or rem follows. */
 html.large-text{
@@ -193,16 +193,16 @@ background:var(--look-main-soft)}
 .life-dialog{
 min-width:0}
 .life-portrait{
---skin:#b87e58;
---shirt:#45776f;
---hair:#352b28;
+--skin:#c37844;
+--shirt:#337a70;
+--hair:#372a26;
 position:relative;
 min-height:190px;
 width:100%;
 max-width:210px;
 overflow:hidden;
 border-radius:18px;
-background:linear-gradient(#d5e4eb 65%,#b8d1be 65%)}
+background:linear-gradient(#bbe9fe 65%,#b2d3bb 65%)}
 .life-portrait span{
 position:absolute;
 display:block}
@@ -247,7 +247,7 @@ text-align:center}
 display:grid;
 grid-template-columns:repeat(7,minmax(0,1fr));
 gap:3px;
-background:#b4c9b5;
+background:#b0cbb1;
 padding:5px;
 border-radius:10px;
 max-width:520px}
@@ -262,17 +262,17 @@ align-items:center;
 justify-content:center;
 font-weight:700;
 font-size:clamp(.72rem,2.5vw,1.2rem);
-border:1px solid #668373;
-background:#eef4e9;
-color:#234239}
+border:1px solid #5f8571;
+background:#edf5e6;
+color:#184438}
 .spatial-tile.furniture{
-background:repeating-linear-gradient(0deg,#c4a681 0 7px,#e3cdb1 7px 9px);
-color:#362b20}
+background:repeating-linear-gradient(0deg,#cba473 0 7px,#e8cca7 7px 9px);
+color:#382a1c}
 .spatial-tile.npc{
-background:#e1d6e9;
-color:#56366a}
+background:#e3d5ed;
+color:#5b2f74}
 .spatial-tile.avatar{
-background:#175e55;
+background:#045f55;
 color:#fff;
 border:2px solid #fff}
 .spatial-map:focus-visible{
@@ -285,7 +285,7 @@ z-index:1}
 .spatial-map{
 position:relative;
 isolation:isolate;
-border:3px solid #56725f;
+border:3px solid #4f745c;
 gap:3px;
 padding:5px}
 .spatial-map.theme-home,.spatial-map.theme-quiet{
@@ -311,10 +311,10 @@ gap:0;
 overflow:visible}
 .spatial-tile.avatar,.spatial-tile.npc{
 z-index:2;
-background:#e5eee0;
-color:#203b32}
+background:#e3efdd;
+color:#173d31}
 .spatial-tile.avatar{
-border:2px solid #155b4f}
+border:2px solid #1557b0}
 .room-sprite{
 display:block;
 position:relative;
@@ -323,16 +323,16 @@ height:60%;
 min-height:18px;
 pointer-events:none}
 .sprite-player,.sprite-person{
-background:radial-gradient(ellipse at 50% 20%,#47352b 0 19%,transparent 20%),radial-gradient(ellipse at 50% 29%,#dca878 0 25%,transparent 26%),linear-gradient(90deg,transparent 20%,#286c62 21% 79%,transparent 80%) 0 76%/100% 50% no-repeat}
+background:radial-gradient(ellipse at 50% 20%,#4b3326 0 19%,transparent 20%),radial-gradient(ellipse at 50% 29%,#dca878 0 25%,transparent 26%),linear-gradient(90deg,transparent 20%,#286c62 21% 79%,transparent 80%) 0 76%/100% 50% no-repeat}
 .sprite-person{
-background:radial-gradient(ellipse at 50% 20%,#3b2a23 0 19%,transparent 20%),radial-gradient(ellipse at 50% 29%,#a87554 0 25%,transparent 26%),linear-gradient(90deg,transparent 20%,#795c97 21% 79%,transparent 80%) 0 76%/100% 50% no-repeat}
+background:radial-gradient(ellipse at 50% 20%,#3e281f 0 19%,transparent 20%),radial-gradient(ellipse at 50% 29%,#b27043 0 25%,transparent 26%),linear-gradient(90deg,transparent 20%,#7d56a4 21% 79%,transparent 80%) 0 76%/100% 50% no-repeat}
 .sprite-object{
 width:78%;
 height:52%;
-border:2px solid #6a523a;
+border:2px solid #6f5030;
 border-radius:4px;
-background:repeating-linear-gradient(90deg,#d0a374 0 8px,#eed2ac 8px 11px);
-box-shadow:inset 0 -4px #a17c54}
+background:repeating-linear-gradient(90deg,#da9f60 0 8px,#f5d09e 8px 11px);
+box-shadow:inset 0 -4px #a97942}
 .theme-shop .sprite-object,.theme-stock .sprite-object{
 background:repeating-linear-gradient(90deg,#739cac 0 6px,#e3b463 6px 11px,#a8645a 11px 16px)}
 .theme-outdoor .sprite-object{
@@ -368,31 +368,31 @@ background:var(--look-main-soft);
 padding:.75rem;
 border-left:4px solid var(--look-main)}
 .sprite-player[data-avatar=blue]{
-background:radial-gradient(ellipse at 50% 20%,#47352b 0 19%,transparent 20%),radial-gradient(ellipse at 50% 29%,#dca878 0 25%,transparent 26%),linear-gradient(90deg,transparent 20%,#385a93 21% 79%,transparent 80%) 0 76%/100% 50% no-repeat}
+background:radial-gradient(ellipse at 50% 20%,#4b3326 0 19%,transparent 20%),radial-gradient(ellipse at 50% 29%,#dca878 0 25%,transparent 26%),linear-gradient(90deg,transparent 20%,#385a93 21% 79%,transparent 80%) 0 76%/100% 50% no-repeat}
 .sprite-player[data-avatar=plum]{
-background:radial-gradient(ellipse at 50% 20%,#47352b 0 19%,transparent 20%),radial-gradient(ellipse at 50% 29%,#dca878 0 25%,transparent 26%),linear-gradient(90deg,transparent 20%,#85476d 21% 79%,transparent 80%) 0 76%/100% 50% no-repeat}
+background:radial-gradient(ellipse at 50% 20%,#4b3326 0 19%,transparent 20%),radial-gradient(ellipse at 50% 29%,#dca878 0 25%,transparent 26%),linear-gradient(90deg,transparent 20%,#8f3d71 21% 79%,transparent 80%) 0 76%/100% 50% no-repeat}
 .sprite-player[data-avatar=gold]{
-background:radial-gradient(ellipse at 50% 20%,#47352b 0 19%,transparent 20%),radial-gradient(ellipse at 50% 29%,#dca878 0 25%,transparent 26%),linear-gradient(90deg,transparent 20%,#94601e 21% 79%,transparent 80%) 0 76%/100% 50% no-repeat}
+background:radial-gradient(ellipse at 50% 20%,#4b3326 0 19%,transparent 20%),radial-gradient(ellipse at 50% 29%,#dca878 0 25%,transparent 26%),linear-gradient(90deg,transparent 20%,#985e09 21% 79%,transparent 80%) 0 76%/100% 50% no-repeat}
 .sprite-person[data-person=alex],.sprite-person[data-person=riley]{
-background:radial-gradient(ellipse at 50% 20%,#65462e 0 19%,transparent 20%),radial-gradient(ellipse at 50% 29%,#e6b99a 0 25%,transparent 26%),linear-gradient(90deg,transparent 20%,#416886 21% 79%,transparent 80%) 0 76%/100% 50% no-repeat}
+background:radial-gradient(ellipse at 50% 20%,#6b4322 0 19%,transparent 20%),radial-gradient(ellipse at 50% 29%,#f0b58d 0 25%,transparent 26%),linear-gradient(90deg,transparent 20%,#336990 21% 79%,transparent 80%) 0 76%/100% 50% no-repeat}
 .sprite-person[data-person=morgan]{
-background:radial-gradient(ellipse at 50% 20%,#755033 0 19%,transparent 20%),radial-gradient(ellipse at 50% 29%,#e6bb8e 0 25%,transparent 26%),linear-gradient(90deg,transparent 20%,#a36e36 21% 79%,transparent 80%) 0 76%/100% 50% no-repeat}
+background:radial-gradient(ellipse at 50% 20%,#7c4c24 0 19%,transparent 20%),radial-gradient(ellipse at 50% 29%,#f0b87c 0 25%,transparent 26%),linear-gradient(90deg,transparent 20%,#ae6808 21% 79%,transparent 80%) 0 76%/100% 50% no-repeat}
 .sprite-object[data-object="Sofa"],.sprite-object[data-object="Armchair"]{
 border-radius:9px 9px 4px 4px;
-background:linear-gradient(#67947d 0 40%,#b4cdb6 41% 75%,#67947d 76%);
-border-color:#4a705d}
+background:linear-gradient(#5a977a 0 40%,#afcfb1 41% 75%,#5a977a 76%);
+border-color:#3f735a}
 .sprite-object[data-object="Bookshelf"]{
-background:repeating-linear-gradient(90deg,#8a4d46 0 5px,#e4bd72 5px 10px,#527e91 10px 15px);
-border:3px solid #816247}
+background:repeating-linear-gradient(90deg,#95453d 0 5px,#eeba50 5px 10px,#0883a8 10px 15px);
+border:3px solid #885f3b}
 .sprite-object[data-object="Produce shelf"]{
-background:radial-gradient(circle,#ad3d39 0 3px,transparent 4px) 0 0/10px 10px,#d8c18c;
-border-color:#8a7150}
+background:radial-gradient(circle,#be2026 0 3px,transparent 4px) 0 0/10px 10px,#dec079;
+border-color:#906f43}
 .sprite-object[data-object="Stock cart"]{
-background:repeating-linear-gradient(90deg,#d8e2dd 0 4px,#769389 4px 6px);
-border-color:#53786e}
+background:repeating-linear-gradient(90deg,#d6e3dc 0 4px,#6f9588 4px 6px);
+border-color:#487a6e}
 .sprite-object[data-object="Boxes"]{
-background:linear-gradient(90deg,#bc8e58 43%,#e9cf9a 44% 56%,#bc8e58 57%);
-border-color:#8a6740}
+background:linear-gradient(90deg,#c68a3e 43%,#f0ce87 44% 56%,#c68a3e 57%);
+border-color:#92642d}
 
 /* 06 · Audio access and contextual interaction */
 dialog.audio-tools{

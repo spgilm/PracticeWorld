@@ -105,7 +105,7 @@ In this order, each part live as it is ready:
 1. Home, the menu, the tools, buttons, boxes and colors on every screen, and the pages' own posters. **Done December 31.**
 2. A poster for every activity, 146 of them. Stories is always an open book with the subject of the page rising from it, and Try it yourself is always a finger that taps a card, so those two are easy to find on every page. **Done December 31.**
 3. The scenes inside stories, picture trips and games. Every room has one clear wall color of its own, with light from the upper left as on the posters, and the colors of the outdoors, the clothes and the things in the trips are stronger. Skin tones stay exactly as they were. **Done December 31.**
-4. My day, the talk board, the avatar studio and the staff pages.
+4. My day, the talk board, the avatar studio and the staff pages. Their buttons, boxes and scenes have the new look, because they use the shared parts. **Still to do:** the small pictures on My day and Talk, the sticker book, the body map, the coloring pages and the welcome screen.
 
 **Not chosen: keeping the scenes and only changing the colors.** That is what part one did. **Not chosen: photos.** They would need people's consent, they show one way to look, and they are heavy.
 

@@ -188,7 +188,7 @@ button.mt-choice {margin:0;text-align:center;justify-content:center;overflow-wra
 .mt-choices.has-pictures .vs-pic.has-symbol {width:2.8rem;height:2.8rem}
 .mt-message-box {margin:12px 0 0;display:grid;gap:8px}
 .mt-message.is-empty {background:var(--look-paper);border-color:var(--look-line);color:var(--look-calm);font-weight:600;font-size:1.1rem}
-.mt-emergency {margin:10px 0 0;padding:12px;border-radius:var(--look-radius);background:#ffe1e1;border:3px solid #b3261e;color:#5c0c08;font-size:1.15rem}
+.mt-emergency {margin:10px 0 0;padding:12px;border-radius:var(--look-radius);background:#ffe1e1;border:3px solid #b3261e;color:#600202;font-size:1.15rem}
 .mt-emergency p {margin:.2rem 0 0}
 .mt-now {font-weight:800;font-size:1.15rem;margin:0 0 .4rem}
 .mt-timer {font-size:clamp(3rem,16vw,5.5rem);font-weight:800;text-align:center;margin:.3rem 0;font-variant-numeric:tabular-nums;color:var(--look-ink)}
@@ -210,7 +210,7 @@ button.mt-choice {margin:0;text-align:center;justify-content:center;overflow-wra
 @media (prefers-reduced-motion:reduce){ .mt-wheel li {transition:none} }
 /* Compact welcome banner on phones so Now and the practice choices stay near the top. */
 /* Game and activity stages: a wide scene with people above the activity, keeping the art's 2:1 shape. */
-.game-stage{border-radius:var(--look-radius);overflow:hidden;line-height:0;background:#d5e8e3}
+.game-stage{border-radius:var(--look-radius);overflow:hidden;line-height:0;background:#d1e9e3}
 .game-stage svg{display:block;width:100%;height:auto;aspect-ratio:2/1;max-height:min(30vh,280px)}
 :is(.world-panel,.play-spread)>.game-stage{margin:0 0 12px}
 .cafe-play-welcome.has-stage{flex-direction:column;align-items:stretch;gap:0;padding:0;overflow:hidden}
@@ -218,7 +218,7 @@ button.mt-choice {margin:0;text-align:center;justify-content:center;overflow-wra
 .cafe-play-welcome.has-stage p{padding:10px 14px 12px}
 .map-tile svg.mode-art .scene-person,.game-stage .scene-person{pointer-events:none}
 /* The snack is built on a wooden café counter top that matches the café scene above it. */
-body:not(.high-contrast-play) .cafe-counter{background:linear-gradient(180deg,#ede3d1 0 26%,#b77954 26% 31%,#d9b48c 31% 100%);box-shadow:0 4px 0 #9c6646}
+body:not(.high-contrast-play) .cafe-counter{background:linear-gradient(180deg,#f0e3cb 0 26%,#c3723f 26% 31%,#e1b17c 31% 100%);box-shadow:0 4px 0 #a66034}
 /* Town · Explore: grouped sections that read top to bottom (where you are, walking, things to do, where to go, your things). */
 .explore-section{margin:0 0 16px;padding:clamp(10px,2.4vw,18px);border-radius:var(--look-radius);background:var(--look-surface);border:1px solid var(--look-seam);box-shadow:var(--look-shadow)}
 .explore-section>h3{margin:0 0 10px}
@@ -307,7 +307,7 @@ body:not(.high-contrast-play) .cafe-counter{background:linear-gradient(180deg,#e
 /* Money practice. */
 .money-price{font-size:1.4rem;font-weight:800;margin:10px 0}
 .money-bills{display:flex;flex-wrap:wrap;gap:6px;min-height:40px;margin:6px 0}
-.money-bill{display:inline-flex;align-items:center;justify-content:center;width:64px;height:32px;border-radius:5px;background:#9cc58f;border:2px solid #4f7a3f;color:#1f3d17;font-weight:800}
+.money-bill{display:inline-flex;align-items:center;justify-content:center;width:64px;height:32px;border-radius:5px;background:#93c982;border:2px solid #447d2c;color:#163f08;font-weight:800}
 .money-count{font-weight:700}
 .money-stub{border-collapse:collapse;width:100%;max-width:480px;margin:8px 0 16px;background:var(--look-surface)}
 .money-stub caption{text-align:left;font-weight:700;padding:6px 0}
@@ -319,7 +319,7 @@ body:not(.high-contrast-play) .cafe-counter{background:linear-gradient(180deg,#e
 .money-budget{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:10px}
 .money-budget input{display:block;width:100%;font:inherit;margin-top:4px}
 .money-left{font-weight:800;font-size:1.1rem}
-.money-left.is-over{color:#9b1c1c}
+.money-left.is-over{color:#a00b13}
 /* Travel training. */
 .travel-map-box{border-radius:var(--look-radius);overflow:hidden;margin:8px 0}
 .travel-map{display:block;width:100%;height:auto}
@@ -352,7 +352,7 @@ body:not(.high-contrast-play) .cafe-counter{background:linear-gradient(180deg,#e
 .feelings-emoji{font-size:1.6rem;margin-right:6px}
 @media(max-width:520px){.feelings-stage{grid-template-columns:1fr}.feelings-face{max-width:200px;justify-self:center}}
 /* Reading highlight while a voice reads aloud. */
-.read-word.is-reading{background:#ffe27a;border-radius:4px;box-shadow:0 0 0 2px #ffe27a}
+.read-word.is-reading{background:#fee27d;border-radius:4px;box-shadow:0 0 0 2px #fee27d}
 /* Supporter setup lock: setup-only controls are hidden while locked. */
 body.setup-locked [data-setup]{display:none!important}
 .setup-unlock.is-holding{outline:4px solid var(--look-focus);background:var(--look-warm-soft)}
@@ -374,7 +374,7 @@ html.theme-wait body{visibility:hidden}
 .coach-box{display:grid;gap:.6rem;margin:.75rem 0}
 .coach-box textarea{width:100%;min-height:7rem;font:inherit;padding:.6rem;border:2px solid var(--look-line);border-radius:var(--look-radius);box-sizing:border-box}
 .coach-preview{padding:.6rem .8rem;border-radius:var(--look-radius);background:var(--look-paper);line-height:1.7}
-.coach-preview mark{background:var(--look-warm);color:var(--look-ink);border-radius:4px;padding:0 .15em;text-decoration:underline wavy #b24d1f}
+.coach-preview mark{background:var(--look-warm);color:var(--look-ink);border-radius:4px;padding:0 .15em;text-decoration:underline wavy #b8470a}
 .coach-flags,.coach-tips,.shift-facts{display:grid;gap:.4rem;padding-left:1.2rem}
 .coach-tip{display:block;color:var(--look-main)}
 .coach-ok{font-weight:700;color:var(--look-main)}
