@@ -126,7 +126,9 @@ function openJigsaw() {
   /** Plays the puzzle: pick a piece from the tray, then a space on the board, by tap, keyboard or drag. */
   function play(name, url) {
     let s = J.start(Number(count), Math.floor(Math.random() * 1e6)),
-      held = null;
+      held = null,
+      // Only the pieces with a straight side are in the tray (781).
+      edges = false;
     const z = s.z,
       pad = Math.min(z.w, z.h) * 0.22,
       h = title(name + " · " + count + " pieces"),
@@ -140,6 +142,16 @@ function openJigsaw() {
     board.setAttribute("role", "group");
     board.setAttribute("aria-label", "Puzzle");
     board.style.setProperty("--across", z.cols);
+    // Each space has the shape of a piece, and the drawing goes past it on every side by the room for the bumps.
+    board.style.setProperty("--cell", z.w + " / " + z.h);
+    board.style.setProperty("--past-x", (pad / z.w) * 100 + "%");
+    board.style.setProperty("--past-y", (pad / z.h) * 100 + "%");
+    /** The whole picture, very pale, under the pieces (782). It is only something to look at. */
+    const under = el("img", undefined, "jigsaw-under");
+    under.src = url;
+    under.alt = "";
+    under.hidden = true;
+    board.append(under);
     const clip = "jig" + Date.now().toString(36);
     /** One piece, drawn a little larger than its space so the bumps show. */
     const art = p =>
@@ -177,6 +189,14 @@ function openJigsaw() {
       board.append(b);
       return b;
     });
+    /** Shows the pieces that are in the tray now. A piece in hand that has to wait is put down. */
+    function sort() {
+      const shown = J.inTray(s, edges);
+      // Each piece shows, or waits.
+      for (const b of tray.children) b.hidden = !shown.includes(Number(b.dataset.piece));
+      if (held !== null && !shown.includes(held)) hold(held);
+      return s.tray.length - shown.length;
+    }
     /** Picks up piece i, or puts it down. */
     function hold(i) {
       held = held === i ? null : i;
@@ -198,17 +218,25 @@ function openJigsaw() {
       s = r.state;
       held = null;
       const b = tray.querySelector('[data-piece="' + piece + '"]'),
-        next = b.nextElementSibling || b.previousElementSibling,
         focus = tray.contains(document.activeElement) || spaces.includes(document.activeElement);
       b.remove();
-      const cell = spaces[space];
+      const cell = spaces[space],
+        waiting = sort(),
+        near = [...tray.children].filter(n => !n.hidden),
+        next = near.find(n => b.dataset.order < n.dataset.order) || near.at(-1);
       cell.disabled = true;
       cell.classList.add("is-full");
       cell.setAttribute("aria-label", nameOf(piece) + ", in place");
       cell.append(art(z.pieces[piece]));
       if (J.done(s)) finish();
       else {
-        say.textContent = "It fits! " + s.tray.length + " to go.";
+        // The outside is done, so the pieces that waited come in.
+        const inside = edges && !waiting && !s.tray.some(i => J.isEdge(z.pieces[i]));
+        if (inside) edges = false;
+        edgeFirst.hidden ||= !s.tray.some(i => J.isEdge(z.pieces[i]));
+        say.textContent = inside
+          ? "It fits! The outside is done. Now the other " + s.tray.length + (s.tray.length === 1 ? " piece." : " pieces.")
+          : "It fits! " + (s.tray.length - waiting) + (waiting ? " edge pieces to go." : " to go.");
         if (focus) next?.focus();
       }
       return true;
@@ -218,6 +246,8 @@ function openJigsaw() {
       say.textContent = "You finished the puzzle!";
       board.classList.add("is-done");
       tray.remove();
+      more.remove();
+      under.remove();
       globalThis.practiceEvents?.emit("game-tried", { id: "jigsaw" });
       tools.replaceChildren(
         button(
@@ -234,7 +264,7 @@ function openJigsaw() {
       tools.firstChild.focus();
     }
     // A button for each piece in the tray, which can also be dragged.
-    for (const i of s.tray) {
+    for (const [order, i] of s.tray.entries()) {
       const b = button(
         "",
         /** A tap picks the piece up. The end of a drag doesn't count as a tap. */
@@ -245,6 +275,7 @@ function openJigsaw() {
         "jigsaw-piece"
       );
       b.dataset.piece = i;
+      b.dataset.order = String(order).padStart(2, "0");
       b.setAttribute("aria-pressed", "false");
       b.setAttribute("aria-label", nameOf(i));
       b.append(art(z.pieces[i]));
@@ -296,11 +327,44 @@ function openJigsaw() {
       }),
       button("Pick another picture", () => menu(true))
     );
+    /** A button that is on or off. `change` hears which; `press(on)` sets it without a tap. */
+    const toggle = (label, change) => {
+      let on = false;
+      const b = button(label, () => {
+        b.press(!on);
+        change(on);
+      });
+      /** Shows whether it is on. */
+      b.press = now => {
+        on = now;
+        b.setAttribute("aria-pressed", String(on));
+      };
+      b.press(false);
+      return b;
+    };
+    /** Sorts out the pieces with a straight side, or shows every piece again. */
+    const edgeFirst = toggle("Edge pieces first", on => {
+      edges = on;
+      const waiting = sort();
+      say.textContent = waiting
+        ? s.tray.length - waiting + " edge pieces are in the tray. The other " + waiting + " wait."
+        : "All the pieces are in the tray.";
+    });
+    /** Shows the pale picture under the pieces, or takes it away. Placed pieces stay. */
+    const guide = toggle("Picture under my puzzle", on => {
+      under.hidden = !on;
+      say.textContent = on ? "A pale picture is under your puzzle." : "The pale picture is gone. Your pieces stay.";
+    });
+    edgeFirst.hidden = !J.hasMiddle(z);
+    const more = el("details", undefined, "setting-fold jigsaw-more"),
+      ways = el("div", undefined, "day-actions");
+    ways.append(edgeFirst, guide);
+    more.append(el("summary", "More ways to do it"), ways);
     const peek = el("img", undefined, "jigsaw-peek");
     peek.src = url;
     peek.alt = "The finished picture: " + name;
     peek.hidden = true;
-    page.replaceChildren(h, say, board, tray, tools, peek);
+    page.replaceChildren(h, say, board, tray, tools, more, peek);
     say.textContent = "Pick a piece, then pick its space. You can also drag it.";
     h.focus();
   }

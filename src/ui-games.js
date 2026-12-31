@@ -22,7 +22,9 @@ const gameSeed = () => Math.floor(Math.random() * 2 ** 31);
 /** Memory match. `size` is the number of cards; `seed` makes the same deal again. */
 function openMemoryGame(size = 8, seed = gameSeed()) {
   const f = gameFrame("memory", "Memory match", "Flip two cards to find a pair. Take your time.");
-  let state = memoryGame.deal(seed, size);
+  // `who` is the person whose turn it is when two people share the board, or null when someone plays alone (783).
+  let state = memoryGame.deal(seed, size),
+    who = null;
   const grid = el("div", undefined, "memory-grid");
   // pageChoices selects its first page right away; that first call needs no new deal.
   const sizes = pageChoices(
@@ -34,11 +36,48 @@ function openMemoryGame(size = 8, seed = gameSeed()) {
         state = memoryGame.deal(gameSeed(), Number(key));
         f.body.querySelector(".memory-again")?.remove();
         draw();
+        goTo(who && 0);
         f.tell("New game with " + key + " cards.");
       }
     }
   );
-  f.body.append(sizes, grid);
+  const turn = el("div", undefined, "memory-turn"),
+    whose = el("strong"),
+    person = n => "Person " + (n + 1),
+    yours = () => person(who) + ", it’s your turn.";
+  turn.append(
+    whose,
+    /** Lets the other person go on. A card that is up stays up, so they can look for its pair. */
+    button("Pass", () => {
+      const up = state.up.length === 1 ? " The " + state.cards[state.up[0]].label.toLowerCase() + " stays up." : "";
+      f.tell(person(who) + " passed." + up + " " + (who ? person(0) : person(1)) + ", it’s your turn.");
+      goTo(1 - who);
+    })
+  );
+  /** Shows whose turn it is. */
+  function goTo(n) {
+    who = n;
+    turn.hidden = n === null || memoryGame.done(state);
+    if (n !== null) {
+      whose.textContent = yours();
+      turn.dataset.person = n + 1;
+    }
+  }
+  const people = pickRow(
+    "Who is playing",
+    [
+      ["one", "Just me"],
+      ["two", "Two people"]
+    ],
+    () => [who === null ? "one" : "two"],
+    /** One person or two, on the same cards. Changing it keeps the board. */
+    v => {
+      goTo(v === "two" ? 0 : null);
+      f.tell(v === "two" ? "Take turns on one board. Every pair is for both of you. " + yours() : "You play alone now. The cards stay.");
+    }
+  );
+  f.body.append(sizes, people, turn, grid);
+  goTo(null);
   /** All cards as they are now. `focus` is the card that keeps the keyboard. */
   function draw(focus) {
     grid.replaceChildren();
@@ -62,12 +101,15 @@ function openMemoryGame(size = 8, seed = gameSeed()) {
   function pick(i) {
     const before = state;
     state = memoryGame.flip(state, i);
-    const card = state.cards[i];
+    const card = state.cards[i],
+      two = who !== null;
+    if (two) goTo(memoryGame.next(state, who));
     if (state.event === "first") f.tell(card.label + ". Find the other one.");
-    else if (state.event === "miss") f.tell(state.cards[state.up[0]].label + " and " + card.label + " are different. Flip another card.");
-    else if (state.event === "match") f.tell("A pair: two " + card.label + "s.");
+    else if (state.event === "miss")
+      f.tell(state.cards[state.up[0]].label + " and " + card.label + " are different. " + (two ? yours() : "Flip another card."));
+    else if (state.event === "match") f.tell("A pair: two " + card.label + "s." + (two ? " " + yours() : ""));
     else if (state.event === "done") {
-      f.tell("You found all the pairs!");
+      f.tell(two ? "You found all the pairs together!" : "You found all the pairs!");
       f.body.append(
         button(
           "Play again",
@@ -76,6 +118,7 @@ function openMemoryGame(size = 8, seed = gameSeed()) {
             state = memoryGame.deal(gameSeed(), state.cards.length);
             f.body.querySelector(".memory-again")?.remove();
             draw(0);
+            goTo(who && 0);
             f.tell("New game.");
           },
           "vs-primary memory-again"
@@ -195,8 +238,10 @@ function roadPiece(sides, isStop) {
 /** Bus route puzzle: lay road from home to a place. `cursor` is the square that has the keyboard. */
 function openRouteGame(levelIndex = 0) {
   const f = gameFrame("route", "Bus route puzzle", "Lay road from home to the place. Pick a square to add or remove road.");
+  // `picking` is true while the next square someone picks becomes the stop.
   let state = routeGame.start(levelIndex),
-    cursor = 0;
+    cursor = 0,
+    picking = false;
   const heading = el("h3"),
     grid = el("div", undefined, "route-grid"),
     tools = el("div", undefined, "day-actions");
@@ -219,13 +264,16 @@ function openRouteGame(levelIndex = 0) {
       for (let c = 0; c < cols; c++) {
         const i = r * cols + c,
           kind = routeGame.cell(level, i),
-          road = state.roads.includes(i);
+          road = state.roads.includes(i),
+          stop = state.stop === i,
+          closed = state.closed === i;
         const b = button(
-          kind === "H" ? "🏠" : kind === "D" ? "⭐" : kind === "#" ? "🏢" : "",
-          () => place(i),
+          kind === "H" ? "🏠" : kind === "D" ? "⭐" : kind === "#" ? "🏢" : stop ? "🚏" : closed ? "🚧" : "",
+          () => (picking ? setStop(i) : place(i)),
           "route-cell kind-" +
             (kind === "." ? "empty" : { H: "home", D: "goal", "#": "building", "=": "road" }[kind]) +
-            (road ? " is-road" : "")
+            (road ? " is-road" : "") +
+            (closed ? " is-closed" : "")
         );
         b.setAttribute("role", "gridcell");
         const sides = routeGame.joins(level, state.roads, i).map(([side]) => side),
@@ -233,7 +281,8 @@ function openRouteGame(levelIndex = 0) {
         if (isRoad || sides.length) b.prepend(roadPiece(sides, !isRoad));
         b.setAttribute(
           "aria-label",
-          (kind === "." ? (road ? "Road" : "Empty") : names[kind]) +
+          (closed ? "Closed" : kind === "." ? (road ? "Road" : "Empty") : names[kind]) +
+            (stop ? ", your stop" : "") +
             ", row " +
             (r + 1) +
             ", column " +
@@ -242,7 +291,7 @@ function openRouteGame(levelIndex = 0) {
         );
         b.tabIndex = i === cursor ? 0 : -1;
         b.dataset.cell = i;
-        if (kind !== ".") b.setAttribute("aria-disabled", "true");
+        if (kind !== "." || closed) b.setAttribute("aria-disabled", "true");
         row.append(b);
       }
       grid.append(row);
@@ -250,13 +299,49 @@ function openRouteGame(levelIndex = 0) {
     if (focus) grid.querySelector('[data-cell="' + cursor + '"]')?.focus();
     tools.replaceChildren(
       button("Show a hint", hint),
-      /** Takes every road piece away. */
+      /** Takes every road piece away. A closed square opens again, too. */
       button("Clear the road", () => {
-        state = { ...state, roads: [] };
+        state = { ...state, roads: [], closed: null };
         draw();
         f.tell("Road cleared.");
-      })
+      }),
+      picking
+        ? button("Never mind the stop", () => pickStop(false))
+        : state.stop === null
+          ? button("Add a stop on the way", () => pickStop(true))
+          : /** Takes the stop away. The road stays. */
+            button("Take the stop away", () => {
+              state = { ...state, stop: null };
+              draw();
+              if (routeGame.arrives(state)) finish();
+              else f.tell("The stop is gone. Your road is still there.");
+              tools.querySelector("button:nth-child(3)").focus();
+            })
     );
+    grid.classList.toggle("is-picking", picking);
+    if (routeGame.arrives(state)) goOn();
+    else if (state.closed !== null) offerOpen();
+  }
+  /** Waits for someone to pick a square for the stop, or stops waiting. */
+  function pickStop(on) {
+    picking = on;
+    draw(on);
+    if (!on) tools.querySelector("button:nth-child(3)").focus();
+    f.tell(on ? "Pick an open square for the stop." : "No stop. Go on with your road.");
+  }
+  /** Puts the stop on square `i`, if the bus could get there. */
+  function setStop(i) {
+    cursor = i;
+    if (!routeGame.canStop(state, i)) {
+      draw(true);
+      f.tell("The bus can’t stop there. Pick an open square.");
+      return;
+    }
+    picking = false;
+    state = { ...state, stop: i };
+    draw(true);
+    if (routeGame.arrives(state)) finish();
+    else f.tell("Your stop is there. Now lay road past the stop to " + routeGame.levels[state.level].to + ".");
   }
   /** Adds or removes road on square `i`, then says whether the bus can get there. */
   function place(i) {
@@ -267,27 +352,75 @@ function openRouteGame(levelIndex = 0) {
       draw(true);
       return;
     }
+    if (i === state.closed) {
+      f.tell("This square is closed. Go around it.");
+      draw(true);
+      return;
+    }
     state = routeGame.toggle(state, i);
     draw(true);
-    if (routeGame.isConnected(level, state.roads)) {
-      f.tell("The bus can get to " + level.to + "!");
-      const next = state.level + 1 < routeGame.levels.length;
-      tools.append(
-        next
-          ? button(
-              "Next level",
-              /** Goes on to the next level. */
-              () => {
-                state = routeGame.start(state.level + 1);
-                cursor = 0;
-                draw(true);
-                f.tell("Level " + (state.level + 1) + ".");
-              },
-              "vs-primary"
-            )
-          : el("p", "You finished every level.", "vs-note")
+    if (routeGame.arrives(state)) finish();
+    else
+      f.tell(
+        state.stop !== null && routeGame.isConnected(level, state.roads)
+          ? "The road gets to " + level.to + ". It still has to go past your stop."
+          : state.roads.includes(i)
+            ? "Road added."
+            : "Road removed."
       );
-    } else f.tell(state.roads.includes(i) ? "Road added." : "Road removed.");
+  }
+  /** Says that the bus gets there. */
+  function finish() {
+    const level = routeGame.levels[state.level];
+    f.tell(
+      state.closed !== null
+        ? "You found another way! The bus can get to " + level.to + "."
+        : state.stop === null
+          ? "The bus can get to " + level.to + "!"
+          : "The bus goes past your stop and gets to " + level.to + "!"
+    );
+  }
+  /** After a finished road, someone can go on, or close one square and find another way around it (785). */
+  function goOn() {
+    const next = state.level + 1 < routeGame.levels.length,
+      closing = routeGame.canClose(state);
+    tools.append(
+      next
+        ? button(
+            "Next level",
+            /** Goes on to the next level. */
+            () => {
+              state = routeGame.start(state.level + 1);
+              cursor = 0;
+              draw(true);
+              f.tell("Level " + (state.level + 1) + ".");
+            },
+            "vs-primary"
+          )
+        : el("p", "You finished every level.", "vs-note")
+    );
+    if (closing !== null)
+      tools.append(
+        /** Closes one square. The rest of the road stays. */
+        button("Close one square", () => {
+          state = routeGame.close(state, closing);
+          cursor = closing;
+          draw(true);
+          f.tell("One square is closed today. The rest of your road is still there. Find a way around it.");
+        })
+      );
+    else if (state.closed !== null) offerOpen();
+  }
+  /** A way back from a closed square: it opens again, with its road on it. */
+  function offerOpen() {
+    tools.append(
+      button("Open the square again", () => {
+        cursor = state.closed;
+        state = routeGame.reopen(state);
+        draw(true);
+        finish();
+      })
+    );
   }
   /** Points to the next square of a good route. */
   function hint() {

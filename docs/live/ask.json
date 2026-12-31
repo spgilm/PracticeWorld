@@ -1,14 +1,118 @@
 [
-  {"picture":"busy-together","open":"deep:shadow-step","press":["Back to the hard part","Back","Compare busy times","Sam · Dishwasher","Read aloud"],"width":820,"height":1250,"contrast":true,"listen":true,"waitFor":"Two busy moments","live":true,"expected":"fd809d17f9ff2e4357026ea871d3cf7b69014b17"},
-  {"picture":"my-condition","open":"deep:shadow-example","press":["I liked this task","[data-career=stocker]",".setting-fold summary","Picture steps","Back to matching jobs"],"width":390,"height":1600,"waitFor":"I need to ask.","live":true,"expected":"fd809d17f9ff2e4357026ea871d3cf7b69014b17"},
-  {"picture":"check-hours","open":"deep:job-preview","press":["Close preview","Any distance",".job-card","Check an invitation","Ask which hours are right","Decide later"],"width":320,"height":1350,"larger":true,"waitFor":"My availability: Decide later","live":true,"expected":"fd809d17f9ff2e4357026ea871d3cf7b69014b17"},
-  {"picture":"review-a-row","open":"deep:application-review","press":["Change your name","key:Tab","key:Enter"],"width":390,"height":1600,"waitFor":"Sam, job coach","live":true,"expected":"fd809d17f9ff2e4357026ea871d3cf7b69014b17"},
-  {"picture":"one-follow-up","open":"deep:job-silence","press":["[data-follow]","Save for later"],"width":320,"height":1560,"waitFor":"Still no reply.","live":true,"expected":"fd809d17f9ff2e4357026ea871d3cf7b69014b17"},
-  {"picture":"pat-and-towels","open":"deep:interview-panel","press":["[data-tap=one]","[data-tap=towels]"],"width":320,"height":1340,"mobility":"power-chair","larger":true,"waitFor":"folded them to fit","live":true,"expected":"fd809d17f9ff2e4357026ea871d3cf7b69014b17"},
-  {"picture":"come-back","open":"deep:interview-parked","press":["Return to question 2","Leave unanswered"],"width":820,"height":1500,"waitFor":"5 asked. 0 answered.","live":true,"expected":"fd809d17f9ff2e4357026ea871d3cf7b69014b17"},
-  {"picture":"three-cues","open":"deep:interview-prompts","press":["Move up: What I did","Ask me the question"],"width":390,"height":1600,"waitFor":"Nobody is recording.","live":true,"expected":"fd809d17f9ff2e4357026ea871d3cf7b69014b17"},
-  {"picture":"still-sam","open":"deep:interview-invites","press":["[data-tap=afternoon]","[data-tap=check]","[data-tap=friends]","[data-tap=nia]","[data-tap=change]","[data-tap=sam]","[data-tap=yes]","[data-tap=earlier]"],"width":390,"height":1220,"mobility":"walker","listen":true,"waitFor":"Sam will pick you up at 3:15 PM","live":true,"expected":"fd809d17f9ff2e4357026ea871d3cf7b69014b17"},
-  {"picture":"keep-tomorrow","open":"deep:day-tomorrow","press":[".vs-primary:has-text('Use this on')","Change something else","Do something else","Do laundry","Go for a walk"],"width":320,"height":1350,"waitFor":"Your plan for tomorrow stays the same.","live":true,"expected":"fd809d17f9ff2e4357026ea871d3cf7b69014b17"},
-  {"picture":"other-workers","open":"deep:shadow-workers","width":320,"height":1300,"larger":true,"waitFor":"Whose busy time do you want to see?","live":true,"expected":"fd809d17f9ff2e4357026ea871d3cf7b69014b17"},
-  {"picture":"silent-box","open":"deep:comic-quiet","width":390,"height":1380,"waitFor":"If you save it this way, the words are gone.","live":true,"expected":"fd809d17f9ff2e4357026ea871d3cf7b69014b17"}
+ {
+  "picture": "gbasket",
+  "open": "deep:seed-garden",
+  "press": [],
+  "width": 390,
+  "height": 1600
+ },
+ {
+  "picture": "gsplit",
+  "open": "deep:seed-garden",
+  "press": [
+   "Share some tomatoes, keep some",
+   "Share one more"
+  ],
+  "width": 390,
+  "height": 800
+ },
+ {
+  "picture": "thigh",
+  "open": "deep:seed-dog",
+  "press": [
+   "[data-trick=\"high-five\"]"
+  ],
+  "width": 390,
+  "height": 1200
+ },
+ {
+  "picture": "troutine",
+  "open": "deep:seed-dog",
+  "press": [
+   "Make a short routine",
+   "Start the routine"
+  ],
+  "width": 390,
+  "height": 1200
+ },
+ {
+  "picture": "tplan",
+  "open": "deep:seed-dog",
+  "press": [
+   "Make a short routine"
+  ],
+  "width": 390,
+  "height": 1400
+ },
+ {
+  "picture": "turt",
+  "open": "deep:seed-turtle",
+  "press": [],
+  "width": 390,
+  "height": 1500
+ },
+ {
+  "picture": "visitno",
+  "open": "deep:seed-bird",
+  "press": [
+   "Ask your pet to play"
+  ],
+  "width": 390,
+  "height": 1200
+ },
+ {
+  "picture": "pot2",
+  "open": "tile:garden-beds",
+  "press": [
+   ".hobby-keys summary",
+   "[data-plant=\"mint\"]",
+   "[data-plant=\"mint\"]",
+   "[data-plant=\"mint\"]",
+   "[data-plant=\"mint\"]",
+   "[data-plant=\"basil\"]",
+   "[data-plant=\"basil\"]",
+   "[data-plant=\"basil\"]",
+   "[data-plant=\"basil\"]",
+   "Offer to Walt: some mint"
+  ],
+  "width": 390,
+  "height": 1500
+ },
+ {
+  "picture": "glast",
+  "open": "deep:golf-starts",
+  "press": [
+   ".golf-start:nth-child(2)",
+   "Show my last shot",
+   ".hobby-keys summary",
+   "Turn left",
+   "Turn left",
+   "Strong",
+   "Hit the ball"
+  ],
+  "width": 390,
+  "height": 1700
+ },
+ {
+  "picture": "bwide",
+  "open": "deep:bowling-share",
+  "press": [],
+  "width": 1280,
+  "height": 900
+ },
+ {
+  "picture": "dark",
+  "open": "deep:seed-dog",
+  "press": [],
+  "width": 390,
+  "height": 1100,
+  "dark": true
+ },
+ {
+  "picture": "visitw",
+  "open": "deep:pet-visitor",
+  "press": [],
+  "width": 1280,
+  "height": 900
+ }
 ]

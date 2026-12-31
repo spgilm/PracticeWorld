@@ -105,6 +105,18 @@ const jigsaw = (() => {
     if (a.c > b.c) list.push("more to the right");
     return "It goes " + list.join(" and ") + ".";
   }
+  /** Whether a piece has a straight side, so it goes on the outside of the picture. */
+  const isEdge = p => Object.values(p.edges).some(side => !side);
+  /** Whether a puzzle has pieces for the middle, too. The smallest one is all outside. */
+  const hasMiddle = z => z.pieces.some(p => !isEdge(p));
+  /**
+   * The pieces someone sees in the tray (781). With `edges`, only the ones with a straight side, for as long as there are any.
+   * This never changes the puzzle: the other pieces wait, and placed pieces stay where they are.
+   */
+  function inTray(state, edges) {
+    const outer = state.tray.filter(i => isEdge(state.z.pieces[i]));
+    return edges && outer.length ? outer : state.tray;
+  }
   /** The next easy piece: corners first, then edges. */
   const hint = state =>
     [...state.tray].sort((a, b) => {
@@ -121,6 +133,6 @@ const jigsaw = (() => {
     ["bus", "On the bus", "busride", ["Amina", "Kofi"]],
     ["kitchen", "In the kitchen", "kitchen", ["Sam/bowl"]]
   ]);
-  return { W, H, sizes, cut, outline, kind, mix, start, put, done, tip, hint, pictures };
+  return { W, H, sizes, cut, outline, kind, mix, start, put, done, tip, hint, isEdge, hasMiddle, inTray, pictures };
 })();
 if (typeof module === "object" && module.exports) module.exports = jigsaw;

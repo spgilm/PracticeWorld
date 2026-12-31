@@ -164,19 +164,26 @@ const hobbyRules = (() => {
       vy -= 1.75 * toward * ny;
     }
   }
-  /** Whether nothing solid or wet is between two points. */
-  function clear(hole, from, to) {
-    const n = 24;
+  /** What is on the straight line between two points: a set of "water", "rock", "wall" and "sand". */
+  function onTheWay(hole, from, to) {
+    const n = 24,
+      met = new Set();
     // Check 24 points along the straight line between the two places.
     for (let i = 1; i <= n; i++) {
       const x = from[0] + ((to[0] - from[0]) * i) / n,
         y = from[1] + ((to[1] - from[1]) * i) / n;
-      if (inWater(hole, x, y)) return false;
-      if ((hole.rocks || []).some(([rx, ry, size]) => Math.hypot(x - rx, y - ry) < size + BALL)) return false;
-      if (wallsOf(hole).some(([a, b]) => Math.hypot(...nearest(a, b, x, y).map((v, k) => v - [x, y][k])) < BALL - 1)) return false;
+      if (inWater(hole, x, y)) met.add("water");
+      if (inSand(hole, x, y)) met.add("sand");
+      if ((hole.rocks || []).some(([rx, ry, size]) => Math.hypot(x - rx, y - ry) < size + BALL)) met.add("rock");
+      if (wallsOf(hole).some(([a, b]) => Math.hypot(...nearest(a, b, x, y).map((v, k) => v - [x, y][k])) < BALL - 1)) met.add("wall");
     }
-    return true;
+    return met;
   }
+  /** Whether nothing solid or wet is between two points. Sand is only slow. */
+  const clear = (hole, from, to) => {
+    const met = onTheWay(hole, from, to);
+    return !["water", "rock", "wall"].some(thing => met.has(thing));
+  };
   /** A good place to tap next, for "Show me one way". It tries many and keeps the one that ends in the cup or closest to it. */
   function idea(hole, from) {
     let best = null;
@@ -393,6 +400,7 @@ const hobbyRules = (() => {
     CUP,
     holes,
     hit,
+    onTheWay,
     idea,
     LANE,
     BOWL,

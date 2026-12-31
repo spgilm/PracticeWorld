@@ -1,4 +1,7 @@
-/** ui-garden.js — My garden: plant, water, pick, then keep, share or sell (roadmap item 177). */
+/**
+ * ui-garden.js — My garden: plant, water, pick, then keep, share or sell (roadmap item 177). Each bed can have a plan for what comes
+ * next, and be looked at in every season.
+ */
 function openMyGarden() {
   const G = myGarden,
     dialog = dayWorkspace.open("My garden"),
@@ -29,6 +32,12 @@ function openMyGarden() {
     a.innerHTML = G.art(p, look === "winter");
     return a;
   };
+  /** A heading that can take the focus. */
+  const title = words => {
+    const h = el("h3", words);
+    h.tabIndex = -1;
+    return h;
+  };
   /** The garden: each bed with what grows there, what it needs today, and the basket of what was picked. */
   function draw(focus) {
     const beds = el("div", undefined, "garden-beds"),
@@ -36,12 +45,22 @@ function openMyGarden() {
     /** A bed for each plot: its plant and picture, and the buttons for what it needs. */
     s.plots.forEach((p, i) => {
       const x = p && G.find(p.k),
+        planned = G.find(s.plans[i]),
         bed = el("div", undefined, "garden-bed"),
         h = el("h4", p ? x.name : "Empty bed"),
         tools = el("div", undefined, "day-actions");
       bed.dataset.bed = i;
-      if (!p) tools.append(button("Plant in bed " + (i + 1), () => seeds(i), "vs-primary"));
-      else if (G.ready(p))
+      if (!p) {
+        // A plan is only an offer. Nothing is planted until someone presses it.
+        if (planned) tools.append(button("Plant the " + planned.name.toLowerCase(), () => plantIn(i, planned), "vs-primary"));
+        tools.append(
+          button(
+            planned ? "Something else in bed " + (i + 1) : "Plant in bed " + (i + 1),
+            () => seeds(i),
+            planned ? undefined : "vs-primary"
+          )
+        );
+      } else if (G.ready(p))
         tools.append(
           button(
             "Pick the " + x.name.toLowerCase(),
@@ -83,7 +102,25 @@ function openMyGarden() {
           })
         );
       }
-      bed.append(picture(p), h, el("p", p ? G.words[G.stage(p)] : "Ready for seeds", "vs-note"), tools);
+      bed.append(picture(p), h, el("p", p ? G.words[G.stage(p)] : "Ready for seeds", "vs-note"));
+      if (planned) bed.append(el("p", "Next: " + planned.name, "garden-next"));
+      bed.append(tools);
+      if (p) {
+        const more = el("details", undefined, "garden-more"),
+          ways = el("div", undefined, "day-actions"),
+          /** A button for this bed. Its name says which bed, for someone who can't see where it is. */
+          go = (words, act) => {
+            const b = button(words, act);
+            b.setAttribute("aria-label", words + ", bed " + (i + 1));
+            return b;
+          };
+        ways.append(
+          go(planned ? "Change the plan" : "Plan what’s next", () => seeds(i, true)),
+          go("See it in each season", () => seasonsOf(i))
+        );
+        more.append(el("summary", "More for bed\u00a0" + (i + 1)), ways);
+        bed.append(more);
+      }
       beds.append(bed);
     });
     basket.append(el("h3", "My basket"));
@@ -103,6 +140,8 @@ function openMyGarden() {
           say.textContent = "“Thank you! These look great,” says your neighbor.";
           draw("basket");
         }),
+        // Two uses for one basket: some to share, the rest to keep (792).
+        ...(n > 1 ? [button("Share some " + name + ", keep some", () => some(id))] : []),
         /** Sells them at the market. */
         button("Sell the " + name + " for " + fmt(n * x.price), () => {
           s = G.sell(s, id);
@@ -173,20 +212,105 @@ function openMyGarden() {
         beds.children[focus].querySelector("button:not(:disabled)") || beds.children[(focus + 1) % G.PLOTS].querySelector("button")
       )?.focus();
   }
-  /** What will you plant: the seeds to choose for an empty bed. */
-  function seeds(i) {
-    const h = el("h3", "What will you plant?");
-    h.tabIndex = -1;
-    const list = el("div", undefined, "garden-seeds");
-    // A button for each plant that can go in an empty bed.
-    for (const x of G.kinds) {
-      /** Plants it in this bed and says so. */
-      const b = button("", () => {
-          s = G.plant(s, i, x.id);
+  /** Plants `x` in bed `i` and says so. */
+  function plantIn(i, x) {
+    s = G.plant(s, i, x.id);
+    keep();
+    say.textContent = "You planted " + x.name.toLowerCase() + " in bed " + (i + 1) + ".";
+    draw(i);
+  }
+  /** Writes down what comes next in bed `i`, or takes the note away. The plant that is there stays. */
+  function planIn(i, x) {
+    s = G.plan(s, i, x && x.id);
+    keep();
+    say.textContent = x
+      ? "Next in bed " + (i + 1) + ": " + x.name.toLowerCase() + ". You can plant it when the bed is empty."
+      : "Bed " + (i + 1) + " has no plan.";
+    draw(i);
+  }
+  /**
+   * How many to share: a number to make smaller or bigger, and what stays. Nothing leaves the basket before Share, and going back
+   * leaves it as it was.
+   */
+  function some(id) {
+    const all = s.basket[id],
+      x = G.find(id),
+      name = x.name.toLowerCase(),
+      h = title("How many will you share?"),
+      words = el("p", undefined, "garden-split"),
+      ways = el("div", undefined, "day-actions"),
+      end = el("div", undefined, "day-actions");
+    words.setAttribute("role", "status");
+    let give = Math.ceil(all / 2);
+    /** One more or one fewer to share. */
+    const fewer = button("Share one fewer", () => count(-1)),
+      more = button("Share one more", () => count(1)),
+      go = button(
+        "",
+        /** Shares that many. The rest stays in the basket. */
+        () => {
+          s = G.share(s, id, give);
           keep();
-          say.textContent = "You planted " + x.name.toLowerCase() + " in bed " + (i + 1) + ".";
-          draw(i);
-        }),
+          say.textContent = "“Thank you! These look great,” says your neighbor. You kept " + (all - give) + ".";
+          draw("basket");
+        },
+        "vs-primary"
+      );
+    /** Changes the number and shows both parts: what goes and what stays. */
+    function count(by) {
+      give = Math.min(all - 1, Math.max(1, give + by));
+      words.textContent = x.pic + " " + give + " to share. " + (all - give) + " to keep.";
+      go.textContent = "Share " + give + ", keep " + (all - give);
+      fewer.disabled = give === 1;
+      more.disabled = give === all - 1;
+      // A button that just became gray gives the keyboard to the other one.
+      if (document.activeElement === document.body || document.activeElement?.disabled) (fewer.disabled ? more : fewer).focus();
+    }
+    ways.append(fewer, more);
+    end.append(
+      go,
+      button("Go back", () => draw("basket"))
+    );
+    page.replaceChildren(h, el("p", "You have " + all + " " + name + "."), words, ways, end);
+    count(0);
+    h.focus();
+  }
+  /** What grows in one bed, full-grown, in each of the four seasons. It is only a look: the plant and its dates stay as they are (793). */
+  function seasonsOf(i) {
+    const x = G.find(s.plots[i].k),
+      h = title(x.name + " in each season"),
+      list = el("ul", undefined, "garden-year");
+    // A card for each season: how the bed looks then, and how fast this plant grows.
+    for (const [id, label] of [
+      ["spring", "Spring"],
+      ["summer", "Summer"],
+      ["fall", "Fall"],
+      ["winter", "Winter"]
+    ]) {
+      const card = el("li"),
+        view = document.createElementNS(NS, "svg"),
+        { words, days } = G.pace(x, id);
+      view.setAttribute("viewBox", "0 0 120 130");
+      view.setAttribute("aria-hidden", "true");
+      view.innerHTML = G.sky(id) + G.art({ k: x.id, g: x.need, w: "" }, id === "winter");
+      card.append(view, el("strong", label + (id === when ? " (now)" : "")), el("span", words + ". About " + days + " days from seed."));
+      list.append(card);
+    }
+    page.replaceChildren(
+      h,
+      el("p", "This is how it looks when it’s ready to pick. It is only a look. Your plant stays just as it is."),
+      list,
+      button("Back to my garden", () => draw(i), "vs-primary")
+    );
+    h.focus();
+  }
+  /** What will you plant: the seeds to choose for an empty bed, or with `later` for the bed's plan. */
+  function seeds(i, later) {
+    const h = title(later ? "What comes next in bed " + (i + 1) + "?" : "What will you plant?");
+    const list = el("div", undefined, "garden-seeds");
+    // A button for each plant that can go in the bed.
+    for (const x of G.kinds) {
+      const b = button("", () => (later ? planIn(i, x) : plantIn(i, x))),
         days = Math.ceil(x.need / G.speed(x, when));
       b.append(
         picture({ k: x.id, g: x.need, w: "" }),
@@ -197,7 +321,9 @@ function openMyGarden() {
     }
     page.replaceChildren(
       h,
+      ...(later ? [el("p", "This is a plan. Nothing is planted yet.")] : []),
       list,
+      ...(later && s.plans[i] ? [button("No plan", () => planIn(i, null))] : []),
       button("Back to my garden", () => draw(i))
     );
     h.focus();

@@ -1,5 +1,7 @@
 /** garden.js — A garden that grows between visits (roadmap item 177). Growth comes from dates, and only ever goes up.
- * Nothing dies: when you are away, a neighbor waters. All of it stays on this device. */
+ * Nothing dies: when you are away, a neighbor waters. All of it stays on this device.
+ * A bed can have a plan for what comes next (791), some of a harvest can be shared and the rest kept (792), and a bed can be looked at in
+ * every season without changing it (793). */
 const myGarden = (() => {
   "use strict";
   const KEY = "practiceworld.garden.v1",
@@ -33,7 +35,7 @@ const myGarden = (() => {
   /** How much a plant grows in one day: faster in a season it likes, slowly in winter, never backward. */
   const isDay = v => typeof v === "string" && /^\d{4}-\d\d-\d\d$/.test(v);
   const speed = (plant, when) => (plant.like.includes(when) ? 1.5 : when === "winter" ? 0.5 : 1);
-  const fresh = () => ({ plots: Array(PLOTS).fill(null), basket: {}, jar: 0, shared: 0, last: "" });
+  const fresh = () => ({ plots: Array(PLOTS).fill(null), plans: Array(PLOTS).fill(null), basket: {}, jar: 0, shared: 0, last: "" });
   /** A saved garden made safe: known plants and valid days only, or a fresh garden. */
   function clean(raw) {
     const s = fresh();
@@ -43,6 +45,8 @@ const myGarden = (() => {
       raw.plots.slice(0, PLOTS).forEach((p, i) => {
         if (p && find(p.k) && Number.isFinite(p.g)) s.plots[i] = { k: p.k, g: Math.min(99, Math.max(0, p.g)), w: isDay(p.w) ? p.w : "" };
       });
+    // Keep each bed's plan if it names a plant we know. Gardens from before plans have none.
+    if (Array.isArray(raw.plans)) s.plans = s.plans.map((none, i) => (find(raw.plans[i]) ? raw.plans[i] : none));
     // Keep a count for each kind of crop in the basket, as a whole number in range.
     for (const x of kinds)
       if (Number.isInteger(raw.basket?.[x.id]) && raw.basket[x.id] > 0) s.basket[x.id] = Math.min(999, raw.basket[x.id]);
@@ -74,7 +78,10 @@ const myGarden = (() => {
     return { state: { ...s, plots, last: today }, days };
   }
   const set = (s, i, p) => ({ ...s, plots: s.plots.map((x, n) => (n === i ? p : x)) });
-  const plant = (s, i, id) => (s.plots[i] || !find(id) ? s : set(s, i, { k: id, g: 0, w: "" }));
+  /** What to plant next in bed `i` (791), or no plan with a null `id`. It is only a note: nothing is planted by itself. */
+  const plan = (s, i, id) => ({ ...s, plans: s.plans.map((x, n) => (n === i ? (find(id) ? id : null) : x)) });
+  /** Plants in an empty bed. The bed's plan is used up. */
+  const plant = (s, i, id) => (s.plots[i] || !find(id) ? s : plan(set(s, i, { k: id, g: 0, w: "" }), i, null));
   /** Water once a day. It helps a little, and forgetting never hurts. */
   function water(s, i, date = new Date()) {
     const p = s.plots[i],
@@ -103,6 +110,11 @@ const myGarden = (() => {
     ]
   });
   const weather = (date = new Date(), when = season(date)) => days[when][date.getDate() % days[when].length];
+  /** How fast a plant grows in a season, and about how many days it takes there from seed. Only words: no saved garden is changed (793). */
+  const pace = (plant, when) => {
+    const fast = speed(plant, when);
+    return { words: fast > 1 ? "Grows fast" : fast < 1 ? "Grows slowly" : "Grows steadily", days: Math.ceil(plant.need / fast) };
+  };
   /** Plants that grow fastest in a season. */
   const likes = when => kinds.filter(x => x.like.includes(when)).map(x => x.name);
   const ready = p => Boolean(p) && p.g >= find(p.k).need;
@@ -116,13 +128,15 @@ const myGarden = (() => {
     const x = find(p.k);
     return { ...set(s, i, null), basket: { ...s.basket, [p.k]: (s.basket[p.k] || 0) + x.gives } };
   }
-  /** The basket without one kind of crop. */
-  const drop = (s, id) => {
-    const basket = { ...s.basket };
-    delete basket[id];
+  /** The basket with `n` fewer of one kind of crop. */
+  const drop = (s, id, n = s.basket[id]) => {
+    const basket = { ...s.basket, [id]: s.basket[id] - n };
+    if (!basket[id]) delete basket[id];
     return basket;
   };
-  const share = (s, id) => (s.basket[id] ? { ...s, basket: drop(s, id), shared: s.shared + s.basket[id] } : s);
+  /** Shares `n` of one kind of crop, or all of it. The rest stays in the basket (792). */
+  const share = (s, id, n = s.basket[id]) =>
+    Number.isInteger(n) && n > 0 && n <= s.basket[id] ? { ...s, basket: drop(s, id, n), shared: s.shared + n } : s;
   const sell = (s, id) => (s.basket[id] ? { ...s, basket: drop(s, id), jar: s.jar + s.basket[id] * find(id).price } : s);
   const neighbors = Object.freeze(["Walt", "Rosa", "Ray", "Amina", "Tomas"]);
   /** What happened while the person was away. It is always good news. */
@@ -255,6 +269,31 @@ const myGarden = (() => {
             : grown[p.k](n))
     );
   }
+  /** What is behind a bed in each season, 120 by 130: the sky, the sun, rain, leaves or snow. */
+  const sky = when => {
+    const back = { spring: "#d6f0ff", summer: "#bfe8ff", fall: "#ffe6c2", winter: "#dbe6f7" }[when],
+      /** The same small thing in several places. */
+      many = draw =>
+        [
+          [14, 20],
+          [40, 44],
+          [66, 16],
+          [92, 40],
+          [108, 66],
+          [20, 72]
+        ]
+          .map(draw)
+          .join("");
+    return (
+      `<rect width="120" height="130" rx="10" fill="${back}"/>` +
+      {
+        spring: many(([x, y]) => l(`M${x} ${y}l-4 9`, "#3f8fd0", 3)),
+        summer: e(98, 22, 13, 13, "#ffcf4a"),
+        fall: many(([x, y], i) => e(x, y, 5, 3, i % 2 ? "#d9541e" : "#b9780f", ` transform="rotate(${i * 40} ${x} ${y})"`)),
+        winter: many(([x, y]) => e(x, y, 3, 3, "#ffffff"))
+      }[when]
+    );
+  };
   /** The garden as it was left, or a new one. */
   const load = storage => {
     try {
@@ -273,6 +312,9 @@ const myGarden = (() => {
     }
   };
   return {
+    plan,
+    pace,
+    sky,
     takeOut,
     weather,
     likes,

@@ -15,6 +15,8 @@ const petCare = (() => {
   ]);
   const pad = n => String(n).padStart(2, "0");
   const dayKey = d => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+  /** Where the pet's bed can stand: the middle of the bed in the pet room (hobby-art.js). The words are in pet-together.js. */
+  const nests = Object.freeze({ window: [396, 288], shelf: [624, 320], tree: [104, 322] });
   const fresh = () => ({ kind: null, careDays: [], plays: 0, bring: false });
   /** Saved pet data made safe: unknown kinds and values fall back to a fresh pet. */
   function clean(raw) {
@@ -25,6 +27,8 @@ const petCare = (() => {
       out.careDays = [...new Set(raw.careDays.filter(d => /^\d{4}-\d{2}-\d{2}$/.test(d)))].sort().slice(-400);
     if (Number.isInteger(raw.plays) && raw.plays >= 0) out.plays = Math.min(raw.plays, 9999);
     out.bring = raw.bring === true;
+    // Only someone who picked a place for the bed has one.
+    if (Object.hasOwn(nests, raw.nest)) out.nest = raw.nest;
     return out;
   }
   /** Young for the first 3 days of care, grown until day 10, then older. */
@@ -364,7 +368,26 @@ const petCare = (() => {
       localStorage.setItem(KEY, JSON.stringify(clean(state)));
     } catch {}
   };
-  return { roomStart, roomAction, near, KEY, kinds, tricks, dayKey, fresh, clean, stage, learned, care, choose, vetVisit, art, load, save };
+  return {
+    roomStart,
+    roomAction,
+    near,
+    KEY,
+    kinds,
+    nests,
+    tricks,
+    dayKey,
+    fresh,
+    clean,
+    stage,
+    learned,
+    care,
+    choose,
+    vetVisit,
+    art,
+    load,
+    save
+  };
 })();
 if (typeof module === "object" && module.exports) module.exports = petCare;
 else globalThis.petCare = petCare;

@@ -91,6 +91,16 @@ const DEEP={
   "mosaic-designs":[["openMosaic"],".mosaic-designs summary","Boat",".mosaic-designs summary","Show me an idea"],
   "potted-basket":[["openPottedPlants"],".hobby-keys summary",'[data-plant="mint"]','[data-plant="mint"]','[data-plant="mint"]','[data-plant="mint"]'],
   "bowling-friend":[["openBowling"],"Me and Morgan"],
+  "seed-garden":[["openSeed","garden"]], "seed-dog":[["openSeed","dog"],".pet-more>summary","Tricks with hand signs"], "seed-turtle":[["openSeed","turtle"]], "seed-bird":[["openSeed","bird"],".pet-more>summary","A quiet visitor","Walt"],
+  "bowling-share":[["openBowling"],"We share each turn",".hobby-keys summary","Far left"], "bowling-practice":[["openBowling"],"Practice on some pins","Three on the right"],
+  "golf-starts":[["openMiniGolf"],"[aria-label^='Hole 3']",".golf-more summary"], "fish-closer":[["openFishing"],".hobby-keys summary","In the middle","Pull it in","Look closer"],
+  "jigsaw-ways":[["openJigsaw"],"12 pieces","The park",".jigsaw-more summary","Edge pieces first","Picture under my puzzle"], "memory-two":[["openMemoryGame"],"Two people",".memory-card"],
+  "route-stop":[["openRouteGame"],"Add a stop on the way","[data-cell='15']","[data-cell='1']","[data-cell='2']"], "route-closed":[["openRouteGame"],"[data-cell='1']","[data-cell='2']","[data-cell='3']","[data-cell='4']","Close one square"],
+  "garden-year":[["openMyGarden"],"Plant in bed 1",".garden-seeds button:nth-child(3)",".garden-more summary","See it in each season"],
+  "potted-move":[["openPottedPlants"],".potted-move summary","Mint","Move it left"],
+  "pet-toys":[["openMyPet"],"Choose cat",".pet-more>summary","Offer two toys","Put them on the floor"], "pet-nest":[["openMyPet"],"Choose dog",".pet-more>summary","A place to rest","Under the window","Show your pet"],
+  "pet-signs":[["openMyPet"],"Choose cat",".hobby-keys summary","Play with my pet","Play with my pet","Play with my pet","Invite my pet back","Play with my pet",".pet-more>summary","Tricks with hand signs",'[data-trick="wave"]'],
+  "pet-visitor":[["openMyPet"],"Choose rabbit",".pet-more>summary","A quiet visitor","Bea"],
   "street-way":[["openStreet","park"],".street-help summary","Turn around","Practice a closed sidewalk"],
   "map-closer":[["openTownMap"],'.map-looks [data-value="top-left"]'], "map-key":[["openTownMap"],'.map-looks [data-value="health"]'], "map-friend":[["openTownMap"],"Meet a friend"],
   "room-try":[["openApartment","living"],"Evening",".room-edit summary","Try a new look first"], "room-tour":[["openApartment","kitchen"],"Tell me about my rooms"],
@@ -200,9 +210,13 @@ async function open(page,route){
         // My day and its steps are pages, and what they can do when plans change comes a moment later.
         if(/^open(MyDay|Steps)$/.test(fn)) await practiceDoors.load("dayPlan");
         await (dayWorkspace[fn]||window[fn])(...args);
+        /** The thing to press in the window on top, once it is there. */
+        const find=press=>/^[.[]/.test(press)?top().querySelector(press):[...top().querySelectorAll("button")].find(b=>b.textContent.trim().endsWith(press));
         for(const press of presses){
           await new Promise(done=>setTimeout(done,150));
-          (/^[.[]/.test(press)?top().querySelector(press):[...top().querySelectorAll("button")].find(b=>b.textContent.trim().endsWith(press))).click();
+          // A window that opens from another one can still be loading its files.
+          for(let i=0;i<40&&!find(press);i++) await new Promise(done=>setTimeout(done,100));
+          find(press).click();
         }
       }
       return true;

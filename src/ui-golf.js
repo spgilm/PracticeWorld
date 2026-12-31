@@ -1,7 +1,11 @@
-/** ui-golf.js — Mini golf: six holes seen from above. Tap where the ball should go. The rules are in hobby-rules.js. */
+/**
+ * ui-golf.js — Mini golf: six holes seen from above. Tap where the ball should go. Someone can start a hole from another place (788)
+ * and keep a still line of their last shot (789). The rules are in hobby-rules.js and golf-ways.js.
+ */
 const golfGame = (() => {
   "use strict";
   const R = hobbyRules,
+    W = golfWays,
     ink = "#212659",
     ASK = "Tap where you want the ball to go.",
     brick = "#cb4c0a";
@@ -9,28 +13,34 @@ const golfGame = (() => {
   let at = 0,
     ball = [...R.holes[0].start],
     hits = 0,
-    finished = false;
-  /** Starts hole n from its tee. */
-  const go = n => {
+    finished = false,
+    // Which of the hole's two places the ball starts from, every step of the last shot, and whether its line shows.
+    place = 0,
+    last = null,
+    showLast = false;
+  /** Starts hole n from one of its two places. The line of the last shot goes away with the old hole. */
+  const go = (n, from = 0) => {
     at = n;
-    ball = [...R.holes[n].start];
+    place = from;
+    ball = [...W.starts(R.holes[n], n)[from].at];
     hits = 0;
     finished = false;
+    last = null;
   };
   const rect = (x, y, w, h, c, r = 0) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}"/>`;
   const shape = (points, c, more = "") => `<path d="M${points.map(p => p.join(" ")).join("L")}Z" fill="${c}"${more}/>`;
   /** A green bush at x, y, made of three circles. */
   const bush = (x, y, s = 1) =>
     `<g transform="translate(${x} ${y}) scale(${s})"><circle cx="-11" cy="4" r="12" fill="#32a754"/><circle cx="11" cy="5" r="11" fill="#32a754"/><circle cx="0" cy="-4" r="14" fill="#4cbe64"/></g>`;
-  /** The course from above: grass, walls, sand, water and rocks. */
-  function course(hole) {
+  /** The course from above: grass, walls, sand, water and rocks. `start` is where the mat lies, and `key` keeps a second picture apart. */
+  function course(hole, start = hole.start, key = "") {
     let art = rect(0, 0, 420, 460, "#d5efbf", 18) + [30, 150, 290, 400].map((y, i) => bush(i % 2 ? 24 : 396, y, 0.9)).join("");
     // The bricks go outside the line where the ball bounces, so the grass is drawn over their inner half.
     art += shape(hole.edge, "none", ` stroke="#9f3015" stroke-width="26" stroke-linejoin="round"`);
     art += shape(hole.edge, "none", ` stroke="${brick}" stroke-width="18" stroke-linejoin="round"`) + shape(hole.edge, "#05a859");
     // Stripes, as if the grass was just cut.
     const xs = hole.edge.map(p => p[0]),
-      clip = "golf-grass-" + R.holes.indexOf(hole);
+      clip = "golf-grass-" + R.holes.indexOf(hole) + key;
     art += `<clipPath id="${clip}">${shape(hole.edge, "#000")}</clipPath><g clip-path="url(#${clip})">`;
     // Stripes across the grass, as if it was just cut.
     for (let y = 30; y < 430; y += 80) art += rect(Math.min(...xs), y, Math.max(...xs) - Math.min(...xs), 40, "#119d55");
@@ -67,7 +77,7 @@ const golfGame = (() => {
       art +=
         `<circle cx="${x}" cy="${y}" r="${size}" fill="#759bba" stroke="#507694" stroke-width="4"/>` +
         `<path d="M${x - size * 0.6} ${y - size * 0.3}Q${x - size * 0.3} ${y - size * 0.75} ${x + size * 0.2} ${y - size * 0.7}" stroke="#a5c8e0" stroke-width="7" stroke-linecap="round" fill="none"/>`;
-    const [sx, sy] = hole.start,
+    const [sx, sy] = start,
       [cx, cy] = hole.cup;
     return (
       art +
@@ -125,7 +135,7 @@ const golfGame = (() => {
         : "";
     }
     const showAim = () => keys.isConnected && point(keys.open && !finished ? target() : null);
-    const place = ([x, y]) => token.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)})`);
+    const put = ([x, y]) => token.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)})`);
     /** Hits the ball toward a point, shows it roll and says how it went. */
     function hit(to) {
       if (rolling || finished) return;
@@ -134,6 +144,8 @@ const golfGame = (() => {
       rolling = true;
       hits++;
       ball = r.end;
+      last = r.path;
+      trail(false);
       point(null);
       tell("");
       soundFx.play("tick", { game: "golf" });
@@ -141,16 +153,17 @@ const golfGame = (() => {
         art,
         r.path.length,
         Math.min(2600, 260 + r.path.length * 14),
-        i => place(r.path[i]),
+        i => put(r.path[i]),
         /** The ball has stopped: in the hole, back after a splash, or how far it is now. */
         () => {
           rolling = false;
+          trail();
           if (r.in) return win();
           if (r.splash) {
             soundFx.play("whoosh", { game: "golf" });
             tell("Splash! The ball got wet. You have it back where it was.");
           } else tell("The ball is " + near(where(ball)) + ". " + times(hits) + ".");
-          place(ball);
+          put(ball);
           count.textContent = times(hits);
           aim = Math.atan2(hole().cup[1] - ball[1], hole().cup[0] - ball[0]);
           if (wantsHint) giveHint();
@@ -171,6 +184,68 @@ const golfGame = (() => {
       hobbyPlay.played("golf");
       controls(true);
     }
+    /** The way the last ball rolled, as a still line under the ball (789). Nothing rolls again. */
+    function trail(show = true) {
+      art.querySelector(".golf-last").innerHTML =
+        show && showLast && last
+          ? [
+              [ink, 8, 0.4],
+              ["#ffe58a", 4, 1]
+            ]
+              .map(
+                ([color, wide, see]) =>
+                  `<path d="M${last.map(p => p.map(Math.round).join(" ")).join("L")}" fill="none" stroke="${color}" stroke-width="${wide}" stroke-linecap="round" stroke-linejoin="round" opacity="${see}"/>`
+              )
+              .join("")
+          : "";
+    }
+    /** A small picture of the hole from one of its places, with the straight way to the flag, and what is on it in words. */
+    function preview({ name, at: from }, i) {
+      const h = hole(),
+        b = button("", () => rolling || show(at, i), "golf-start"),
+        pic = hobbyPlay.picture(
+          "0 0 420 460",
+          "",
+          course(h, from, "-" + i) +
+            over(h) +
+            `<path d="M${from.join(" ")}L${h.cup.join(" ")}" stroke="${ink}" stroke-width="12" opacity=".4"/><path d="M${from.join(" ")}L${h.cup.join(" ")}" stroke="#ffffff" stroke-width="7" stroke-dasharray="4 18" stroke-linecap="round"/>` +
+            flag(h.cup) +
+            `<g transform="translate(${from.join(" ")}) scale(2.2)">${ballArt}</g>`
+        );
+      pic.setAttribute("aria-hidden", "true");
+      b.append(pic, el("strong", name), el("small", W.between(R.onTheWay(h, from, h.cup))));
+      b.dataset.scan = "true";
+      b.setAttribute("aria-pressed", String(place === i));
+      return b;
+    }
+    // Whether "More for this hole" is open. It stays that way from one hole to the next.
+    let moreOpen = false;
+    /** Another place to start from, and the line of the last shot. */
+    function more() {
+      const box = el("details", undefined, "setting-fold golf-more"),
+        two = el("div", undefined, "golf-starts"),
+        shot = button(
+          "Show my last shot",
+          /** Shows the line of the last shot, or hides it. */
+          () => {
+            showLast = !showLast;
+            shot.setAttribute("aria-pressed", String(showLast));
+            if (!rolling) trail();
+            tell(
+              !showLast ? "The line is gone." : last ? "The line shows your last shot." : "Hit the ball. Then a line shows where it went."
+            );
+          }
+        );
+      shot.dataset.scan = "true";
+      shot.setAttribute("aria-pressed", String(showLast));
+      two.setAttribute("role", "group");
+      two.setAttribute("aria-label", "Where to start this hole");
+      two.append(...W.starts(hole(), at).map(preview));
+      box.append(el("summary", "More for this hole"), shot, el("h4", "Start from another place"), two);
+      box.open = moreOpen;
+      box.addEventListener("toggle", () => (moreOpen = box.open));
+      return box;
+    }
     const count = el("p", undefined, "hobby-count");
     /** What someone can do beside the picture. */
     function controls(focus) {
@@ -190,7 +265,7 @@ const golfGame = (() => {
           hobbyPlay.group(
             "Go on",
             next,
-            button("Play this hole again", () => show(at))
+            button("Play this hole again", () => show(at, place))
           )
         );
         if (focus) setTimeout(() => next.isConnected && next.focus());
@@ -205,8 +280,9 @@ const golfGame = (() => {
               if (rolling) wantsHint = true;
               else giveHint();
             }),
-            button("Start this hole again", () => rolling || show(at))
-          )
+            button("Start this hole again", () => rolling || show(at, place))
+          ),
+          more()
         );
       }
       const pick = pickRow(
@@ -231,9 +307,9 @@ const golfGame = (() => {
       point(hint, true);
       tell("Tap the yellow ring.");
     }
-    /** Draws one hole from its start. */
-    function show(n) {
-      go(n);
+    /** Draws one hole from one of its places. */
+    function show(n, from) {
+      go(n, from);
       draw();
       tell(ASK);
       controls();
@@ -246,12 +322,17 @@ const golfGame = (() => {
       art = hobbyPlay.picture(
         "0 0 420 460",
         "Hole " + (at + 1) + ", seen from above: " + h.name + ".",
-        course(h) + `<g class="golf-ball-spot">${ballArt}</g>` + over(h) + flag(h.cup) + "<g></g>"
+        course(h, W.starts(h, at)[place].at) +
+          `<g class="golf-last"></g><g class="golf-ball-spot">${ballArt}</g>` +
+          over(h) +
+          flag(h.cup) +
+          "<g></g>"
       );
       token = art.querySelector(".golf-ball-spot");
       line = art.lastElementChild;
       hint = null;
-      place(ball);
+      put(ball);
+      trail();
       if (finished) token.style.display = "none";
       /** Tapping the course hits the ball toward the tap. */
       art.addEventListener("click", e => {

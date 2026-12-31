@@ -1,4 +1,7 @@
-/** ui-fishing.js — Fishing at the lake: tap the water, wait for a fish as long as you like, and pull it in. The rules are in hobby-rules.js. */
+/**
+ * ui-fishing.js — Fishing at the lake: tap the water, wait for a fish as long as you like, and pull it in. A catch can be looked at up
+ * close, next to another fish (790). The rules are in hobby-rules.js and fish-look.js.
+ */
 const fishingGame = (() => {
   "use strict";
   const R = hobbyRules,
@@ -187,6 +190,54 @@ const fishingGame = (() => {
       box.open = !!dialog.querySelector(".fish-book[open]");
       return box;
     }
+    /** The catch and another fish side by side, large, with what is the same and what isn't. The choice about the catch waits. */
+    function closer(other = fishLook.others(got, kept().fish)[0]) {
+      const name = id => R.fish[id][0],
+        title = el("h3", "A closer look"),
+        two = el("div", undefined, "fish-two"),
+        choices = fishLook.others(got, kept().fish);
+      title.tabIndex = -1;
+      // Each of the two, with its name.
+      for (const id of [got, other]) {
+        const box = el("figure");
+        // The other fish can be one they haven't caught yet. This is like a page in a fish book.
+        box.append(card(id, true, name(id)), el("figcaption", name(id) + (id === got ? " (yours)" : "")));
+        two.append(box);
+      }
+      side.replaceChildren(
+        title,
+        two,
+        ...fishLook.compare(got, other, id => name(id).toLowerCase()).map(words => el("p", words)),
+        hobbyPlay.group(
+          "Go on",
+          /** Back to the same choice: let it go, or put it in the bucket. */
+          button(
+            "Back to my fish",
+            () => {
+              actions();
+              side.querySelector("h3").focus({ preventScroll: true });
+            },
+            "vs-primary"
+          )
+        ),
+        // With only one other fish there is nothing to pick.
+        ...(choices.length > 1
+          ? [
+              el("h4", "Look at it next to"),
+              pickRow(
+                "Look at it next to",
+                choices.map(id => [id, name(id)]),
+                () => [other],
+                /** Another fish to compare with. The keyboard stays on the pick. */
+                id => {
+                  closer(id);
+                  side.querySelector('[data-value="' + id + '"]').focus();
+                }
+              )
+            ]
+          : [])
+      );
+    }
     /** What someone can do beside the picture. */
     function actions() {
       // These buttons are new each time. Someone on a keyboard goes on from the one that takes the old one's place.
@@ -214,7 +265,12 @@ const fishingGame = (() => {
             hobbyPlay.group(
               "The fish",
               button("Let it go", () => letGo("The " + name.toLowerCase() + " swims away."), "vs-primary"),
-              button("Put it in the bucket", () => letGo("The " + name.toLowerCase() + " is in the bucket.", true))
+              button("Put it in the bucket", () => letGo("The " + name.toLowerCase() + " is in the bucket.", true)),
+              /** Looks at it up close first. Nothing is decided by looking. */
+              button("Look closer", () => {
+                closer();
+                side.querySelector("h3").focus({ preventScroll: true });
+              })
             )
           );
         }

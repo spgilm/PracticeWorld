@@ -1,15 +1,25 @@
-/** ui-bowling.js — Bowling: tap the pins you want to hit. Alone, or taking turns with Morgan. The rules are in hobby-rules.js. */
+/**
+ * ui-bowling.js — Bowling: tap the pins you want to hit. Alone, taking turns with Morgan, or sharing each turn (787), and one set of
+ * pins to practice on (786). The rules are in hobby-rules.js and bowling-ways.js.
+ */
 const bowlingGame = (() => {
   "use strict";
   const R = hobbyRules,
+    W = bowlingWays,
     TURNS = 5,
     ASK = "Tap the pins you want to hit.";
   /** The game stays as it was when the window closes, until the page is opened again. */
-  let game = fresh(false);
-  /** `mine` and `theirs` are the pins of each finished turn. `next` says whose turn it is. */
-  function fresh(friend) {
-    return { friend, standing: R.all, rolls: 0, mine: [], theirs: [], next: "me" };
+  let game = fresh("alone");
+  /**
+   * `mode` is "alone", "friend" (each has their own turns) or "share" (Morgan takes the second ball of every turn).
+   * `mine` and `theirs` are the pins of each finished turn. When a turn is shared, both people's pins are in `mine`.
+   * `next` says who rolls: "me", "friend" for Morgan's own turn, or "helper" for Morgan's ball in a shared turn.
+   */
+  function fresh(mode) {
+    return { mode, friend: mode === "friend", share: mode === "share", standing: R.all, rolls: 0, mine: [], theirs: [], next: "me" };
   }
+  /** One set of pins to practice on, or null. The game waits, just as it was: {id, standing, tries}. */
+  let practice = null;
   /* ---- The lane, looking down it. Inches on the lane become places in a picture 420 wide and 460 high. ---- */
   const place = (x, y) => {
     const down = 430 - 2.3 * (y + 100),
@@ -68,12 +78,14 @@ const bowlingGame = (() => {
     let art,
       ball,
       rolling = false;
+    /** The pins that are up in front of the player: of the practice, or of the game. */
+    const upNow = () => (practice || game).standing;
     const total = list => list.reduce((a, b) => a + b, 0),
       over = () => game.mine.length === TURNS && (!game.friend || game.theirs.length === TURNS),
       pinsWord = n => n + (n === 1 ? " pin" : " pins");
     /** Draws the lane, the pins still standing and the ball. */
     function draw() {
-      const standing = game.standing;
+      const standing = upNow();
       art = hobbyPlay.picture(
         "0 0 420 460",
         "A bowling lane. " + pinsWord(standing.length) + (standing.length === 1 ? " is up." : " are up."),
@@ -133,9 +145,9 @@ const bowlingGame = (() => {
     }
     /** Rolls for whoever's turn it is. */
     function roll(aim, then) {
-      if (rolling || over() || (game.next !== "me" && !then)) return;
+      if (rolling || (!practice && (over() || (game.next !== "me" && !then)))) return;
       rolling = true;
-      const before = game.standing,
+      const before = upNow(),
         r = R.roll(before, aim),
         waiting = [...r.down];
       tell("");
@@ -160,10 +172,35 @@ const bowlingGame = (() => {
           waiting.forEach(fall);
           rolling = false;
           ball.style.display = "none";
-          game.standing = r.left;
-          (then || landed)(r.down.length, before.length);
+          (practice || game).standing = r.left;
+          (practice ? practiced : then || landed)(r.down.length, before.length);
         }
       );
+    }
+    /** After a practice ball. It counts for nothing, and the same pins can stand again as often as someone likes. */
+    function practiced(down, before) {
+      practice.tries++;
+      hobbyPlay.played("bowling");
+      if (down === before) soundFx.play("chime", { game: "bowling" });
+      tell(W.said(before, before - down));
+      soon(() => {
+        draw();
+        controls(true);
+      });
+    }
+    /** Sets up one arrangement of pins to practice on. */
+    function rack(id) {
+      practice = { id, standing: W.find(id)[2], tries: 0 };
+      draw();
+      tell("The pins are up. " + ASK);
+      controls();
+    }
+    /** The game goes on where it was. */
+    function backToGame() {
+      practice = null;
+      draw();
+      tell("Your game is just as you left it.");
+      controls(true);
     }
     /** After the player's own roll. */
     function landed(down, before) {
@@ -176,8 +213,12 @@ const bowlingGame = (() => {
         R.save(localStorage, { ...d, strikes: d.strikes + 1 });
       }
       if (left && game.rolls === 1) {
-        tell((down ? "You knocked down " + pinsWord(down) + ". " : "No pins this time. ") + "You can roll one more time.");
-        again();
+        if (game.share) game.next = "helper";
+        tell(
+          (down ? "You knocked down " + pinsWord(down) + ". " : "No pins this time. ") +
+            (game.share ? "The next ball can be Morgan’s." : "You can roll one more time.")
+        );
+        again(game.share);
         return;
       }
       if (!left) soundFx.play("chime", { game: "bowling" });
@@ -187,9 +228,24 @@ const bowlingGame = (() => {
           ? "All ten at once! That is called a strike."
           : left
             ? pinsWord(10 - left) + " this turn."
-            : "You got the rest. That is called a spare.") + (game.friend ? " " + cheer(10 - left) : "")
+            : "You got the rest. That is called a spare.") + (game.mode === "alone" ? "" : " " + cheer(10 - left))
       );
       ready(game.friend ? "friend" : "me");
+    }
+    /** Morgan rolls the second ball of a shared turn, at the pins the player left. The pins count for both. */
+    function helperRoll() {
+      if (rolling) return;
+      roll(W.helperAim(game.standing, game.mine.length, R.aimFor), (down, before) => {
+        const left = before - down;
+        game.mine.push(10 - left);
+        if (!left) soundFx.play("chime", { game: "bowling" });
+        tell(
+          left
+            ? "Morgan knocked down " + pinsWord(down) + ". Together you got " + (10 - left) + "."
+            : "Morgan got the rest. A spare for both of you!"
+        );
+        ready("me");
+      });
     }
     /** What Morgan says about your turn. */
     const cheer = n => "Morgan: “" + (n === 10 ? "Wow!" : n > 6 ? "Nice one!" : "Good try!") + "”";
@@ -217,10 +273,10 @@ const bowlingGame = (() => {
       });
     }
     /** The ball comes back for the second roll. */
-    const again = () =>
+    const again = focus =>
       soon(() => {
         draw();
-        controls();
+        controls(focus);
       });
     /** Morgan rolls once or twice. Someone presses the button when they are ready to watch. */
     function friendTurn() {
@@ -262,7 +318,7 @@ const bowlingGame = (() => {
       for (const th of head.children) th.scope = "col";
       table.append(head);
       // A row for each person playing.
-      for (const [name, list] of [["You", game.mine], ...(game.friend ? [["Morgan", game.theirs]] : [])]) {
+      for (const [name, list] of [[game.share ? "Together" : "You", game.mine], ...(game.friend ? [["Morgan", game.theirs]] : [])]) {
         const row = el("tr"),
           who = el("th", name);
         who.scope = "row";
@@ -278,38 +334,88 @@ const bowlingGame = (() => {
     /** What someone can do beside the picture. `focus` moves the keyboard to the next thing to press. */
     function controls(focus) {
       const parts = [],
-        /** Starts a new game, alone or with Morgan. */
-        start = friend => {
-          game = fresh(friend);
+        /** Starts a new game: alone, taking turns, or sharing them. */
+        start = mode => {
+          game = fresh(mode);
           talk = false;
           draw();
           tell(ASK);
           controls(true);
         };
       let first;
+      if (practice) {
+        const [, words] = W.find(practice.id),
+          title = el("h3", "Practice: " + words.toLowerCase());
+        title.tabIndex = -1;
+        first = practice.tries ? button("Set the same pins again", () => rack(practice.id), "vs-primary") : title;
+        side.replaceChildren(
+          title,
+          el("p", "Roll as often as you like. This isn’t part of your game."),
+          hobbyPlay.group("Practice", ...(practice.tries ? [first] : []), button("Back to my game", backToGame)),
+          pickRow(
+            "Pins to practice on",
+            W.spares.map(([id, label]) => [id, label]),
+            () => [practice.id],
+            /** Other pins to practice on. The keyboard stays on the pick. */
+            id => {
+              if (rolling) return;
+              rack(id);
+              side.querySelector('[data-value="' + id + '"]').focus();
+            }
+          )
+        );
+        keys.hidden = !practice.standing.length;
+        if (focus) first.focus({ preventScroll: true });
+        return;
+      }
       if (over()) {
-        first = button("Play again", () => start(game.friend), "vs-primary");
+        first = button("Play again", () => start(game.mode), "vs-primary");
         parts.push(
           el("h3", "That’s the game"),
           el(
             "p",
-            "You knocked down " +
+            (game.share ? "Together you knocked down " : "You knocked down ") +
               pinsWord(total(game.mine)) +
               "." +
-              (game.friend ? " Morgan: “Good game! Thanks for playing with me.”" : "")
+              (game.mode === "alone" ? "" : " Morgan: “Good game! Thanks for playing with me.”")
           ),
           hobbyPlay.group(
             "Go on",
             first,
-            button(game.friend ? "Play alone" : "Play with Morgan", () => start(!game.friend))
+            button(game.mode === "alone" ? "Play with Morgan" : "Play alone", () => start(game.mode === "alone" ? "friend" : "alone"))
           )
+        );
+      } else if (game.next === "helper") {
+        // Either of them can take the second ball. Now and then Morgan offers it back, and the player can say no to that, too.
+        const mine = () => {
+            game.next = "me";
+            tell(ASK);
+            controls(true);
+          },
+          offered = W.passesBack(game.mine.length);
+        const watch = button(
+          offered ? "You roll it, please" : "Watch Morgan roll",
+          helperRoll,
+          offered ? undefined : "vs-primary"
+        );
+        const take = button(offered ? "OK, I’ll roll" : "I’ll roll this one", mine, offered ? "vs-primary" : undefined);
+        first = offered ? take : watch;
+        parts.push(
+          el("h3", "The second ball"),
+          el(
+            "p",
+            offered
+              ? "Morgan: “You take this one, if you want.”"
+              : "Morgan can roll at the " + pinsWord(game.standing.length) + " you left. You can also roll."
+          ),
+          hobbyPlay.group("Who rolls", ...(offered ? [take, watch] : [watch, take]))
         );
       } else if (game.next === "friend") {
         first = button("Watch Morgan roll", friendTurn, "vs-primary");
         parts.push(el("h3", "Morgan’s turn"), el("p", "Waiting for a turn is part of bowling. Go on when you are ready."), first);
       } else {
         parts.push(
-          el("h3", "Your turn: " + (game.mine.length + 1) + " of " + TURNS),
+          el("h3", (game.share ? "Turn " : "Your turn: ") + (game.mine.length + 1) + " of " + TURNS),
           el("p", game.rolls ? "One more roll. Tap a pin that is still up." : "A little to the side of the front pin works well.")
         );
         first = parts[0];
@@ -337,12 +443,14 @@ const bowlingGame = (() => {
               "Who is playing",
               [
                 ["alone", "Just me"],
-                ["friend", "Me and Morgan"]
+                ["friend", "Me and Morgan"],
+                ["share", "We share each turn"]
               ],
-              () => [game.friend ? "friend" : "alone"],
+              () => [game.mode],
               /** Changes who is playing, and starts again. */
               v => {
-                game = fresh(v === "friend");
+                game = fresh(v);
+                tell(v === "share" ? "You roll first. Then Morgan can roll at the pins you left." : ASK);
                 controls();
                 side.querySelector('[data-value="' + v + '"]').focus();
               }
@@ -350,13 +458,17 @@ const bowlingGame = (() => {
           );
       }
       parts.push(scores());
-      if (game.mine.length && !over())
-        parts.push(
-          hobbyPlay.group(
-            "The game",
-            button("Start again", () => start(game.friend))
-          )
-        );
+      parts.push(
+        hobbyPlay.group(
+          "The game",
+          ...(game.mine.length && !over() ? [button("Start again", () => rolling || start(game.mode))] : []),
+          button("Practice on some pins", () => {
+            if (rolling) return;
+            rack(W.spares[0][0]);
+            side.querySelector("h3").focus({ preventScroll: true });
+          })
+        )
+      );
       side.replaceChildren(...parts);
       keys.hidden = over() || game.next !== "me";
       if (focus) first.focus({ preventScroll: true });
@@ -371,12 +483,12 @@ const bowlingGame = (() => {
           ["A little right", 3],
           ["Far right", 15]
         ].map(([words, aim]) => button(words, () => roll(aim))),
-        button("Aim for me", () => roll(R.aimFor(game.standing)), "vs-primary")
+        button("Aim for me", () => roll(R.aimFor(upNow())), "vs-primary")
       )
     );
     draw();
     controls();
-    if (!over() && game.next === "me") tell(ASK);
+    if (practice || (!over() && game.next === "me")) tell(ASK);
   }
   return { open };
 })();

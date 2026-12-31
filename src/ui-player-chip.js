@@ -56,3 +56,12 @@ if (typeof window !== "undefined") {
   /** Marks a box someone typed in, so changing players can say that words may be lost. The words are never read. */
   document.addEventListener("input", e => e.target.dataset && (e.target.dataset.typed = ""), true);
 }
+async function openSeed(kind) {
+  if (kind === "garden") {
+    const s = { plots: [{ k: "tomato", g: 4, w: "" }, null, null, null, null, null], plans: ["carrot", "kale", null, null, null, null], basket: { tomato: 5, kale: 1 }, jar: 0, shared: 0, last: "" };
+    localStorage.setItem("practiceworld.garden.v1", JSON.stringify(s));
+    return openMyGarden();
+  }
+  localStorage.setItem("practiceworld.pet.v1", JSON.stringify({ kind, careDays: ["2026-12-01","2026-12-02","2026-12-03","2026-12-04"], plays: 12, bring: false, nest: kind === "turtle" ? "tree" : undefined }));
+  return openMyPet();
+}
