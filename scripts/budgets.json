@@ -121,11 +121,13 @@
   "stepVideo": 6000,
   "dayPlan": 42000,
   "staffNotes": 5600,
-  "setup": 27500,
+  "players": 13500,
+  "saves": 40500,
+  "setup": 9500,
   "tour": 4000,
   "visit": 6000,
   "account": 7500,
   "demo": 6000,
   "academy": 407500,
-  "sync": 21000
+  "sync": 29500
 }

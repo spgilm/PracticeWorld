@@ -100,7 +100,10 @@ function openAccount() {
   /** The screen for signed in or signed out. It is only rebuilt when that changes, so a half-typed email stays. */
   function draw(s) {
     status.textContent = s.message || "";
-    const who = s.status === "signed-in" && s.user ? "in:" + s.user.id + ":" + s.user.guest + ":" + s.user.email : "out";
+    const who =
+      s.status === "signed-in" && s.user
+        ? "in:" + s.user.id + ":" + s.user.guest + ":" + s.user.email
+        : "out" + (acct.hasSaved() && navigator.onLine === false);
     if (who === shown) return;
     shown = who;
     if (s.status === "signed-in" && s.user) {
@@ -152,6 +155,12 @@ function openAccount() {
       actions.append(out, del);
       parts.push(actions, confirmBox);
       body.replaceChildren(...parts);
+      return;
+    }
+    // Without internet the account can't be shown, but the sign-in is still on this device. It can be taken off (959).
+    if (acct.hasSaved() && navigator.onLine === false) {
+      const leave = button("Sign out on this device", () => busy(() => acct.signOut(), leave), "vs-primary");
+      body.replaceChildren(el("p", "Someone is signed in on this device. The account opens again when you’re back online."), leave);
       return;
     }
     const guest = button("Try as a guest", () => busy(() => acct.guest(), guest), "vs-primary");

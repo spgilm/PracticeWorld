@@ -7,9 +7,10 @@ function openSetupWizard(known = {}) {
   const dialog = dayWorkspace.open("Let's set things up", { tools: false });
   dialog.classList.add("setup-wizard");
   const body = el("div");
-  dialog.append(body);
+  dialog.append(playerTag(), body);
   /** Remembers that setup was finished or skipped, closes it, and applies the answers if it was finished. */
   const finish = skipped => {
+    if (playerChanged()) return;
     try {
       localStorage.setItem(W.KEY, skipped ? "skipped" : "done");
     } catch {}

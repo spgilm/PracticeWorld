@@ -7,11 +7,17 @@
 const playerProfiles = (() => {
   const PREFIX = "practiceworld.",
     LIST = "practiceworld.players.v1",
-    BUCKET = "practiceworld.player.";
+    BUCKET = "practiceworld.player.",
+    // Here while a guest is visiting (item 944). The saved player waits in a bucket until the visit ends.
+    VISIT = "practiceworld.visit.v1";
   const pictures = Object.freeze(["🌻", "🐱", "🚲", "⭐", "🎸", "🌈", "⚽", "🍎", "🐢", "🚀", "🎨", "🌙"]);
+  // What each picture is called, in the same order, for a screen reader and for telling two players apart (942).
+  const pictureNames = Object.freeze("Sunflower,Cat,Bike,Star,Guitar,Rainbow,Soccer ball,Apple,Turtle,Rocket,Paint,Moon".split(","));
+  const pictureName = p => pictureNames[pictures.indexOf(p.picture)] || "Guest";
   const MAX = 8;
   // Keys that belong to the device, not to one player.
-  const isDevice = key => key === LIST || key.startsWith(BUCKET) || key === "practiceworld.demo.v1" || key === "practiceworld.demo.backup";
+  const isDevice = key =>
+    key === LIST || key === VISIT || key.startsWith(BUCKET) || key === "practiceworld.demo.v1" || key === "practiceworld.demo.backup";
   /** The keys in storage that belong to the current player, not to the device. */
   const liveKeys = storage => {
     const out = [];
@@ -69,26 +75,31 @@ const playerProfiles = (() => {
     storage.setItem(BUCKET + player.id, "{}");
     return player;
   }
-  /** Puts the active player's saves away and brings out another player's. */
-  function switchTo(storage, id) {
-    const state = list(storage);
-    if (id === state.active || !state.players.some(p => p.id === id)) return false;
+  /** Puts what is out now in the bucket of `id`. Nothing is taken out before the copy is written. */
+  function putAway(storage, id) {
     const mine = {};
-    // Copy the active player's saves, to put them away.
-    for (const k of liveKeys(storage)) {
-      mine[k] = storage.getItem(k);
-    }
+    for (const k of liveKeys(storage)) mine[k] = storage.getItem(k);
+    storage.setItem(BUCKET + id, JSON.stringify(mine));
+    // The copy is safe, so take the saves out.
+    for (const k of Object.keys(mine)) storage.removeItem(k);
+  }
+  /** Brings out what waits in the bucket of `id`. The bucket goes first, so there is always room for what was in it. */
+  function bringOut(storage, id) {
     let theirs = {};
     try {
       const v = JSON.parse(storage.getItem(BUCKET + id) || "{}");
       if (v && typeof v === "object" && !Array.isArray(v)) theirs = v;
     } catch {}
-    storage.setItem(BUCKET + state.active, JSON.stringify(mine));
-    // Take the active player's saves out of storage.
-    for (const k of Object.keys(mine)) storage.removeItem(k);
-    // Bring out the other player's saves, only PracticeWorld keys with text values.
-    for (const [k, v] of Object.entries(theirs)) if (k.startsWith(PREFIX) && !isDevice(k) && typeof v === "string") storage.setItem(k, v);
     storage.removeItem(BUCKET + id);
+    // Only PracticeWorld keys with text values.
+    for (const [k, v] of Object.entries(theirs)) if (k.startsWith(PREFIX) && !isDevice(k) && typeof v === "string") storage.setItem(k, v);
+  }
+  /** Puts the active player's saves away and brings out another player's. */
+  function switchTo(storage, id) {
+    const state = list(storage);
+    if (id === state.active || !state.players.some(p => p.id === id)) return false;
+    putAway(storage, state.active);
+    bringOut(storage, id);
     write(storage, { ...state, active: id });
     return true;
   }
@@ -100,12 +111,38 @@ const playerProfiles = (() => {
     write(storage, { ...state, players: state.players.filter(p => p.id !== id) });
     return true;
   }
+  /** Is a guest playing, just for now? */
+  const visiting = storage => storage.getItem(VISIT) !== null;
+  const guest = Object.freeze({ id: "guest", name: "Guest", picture: "👋" });
   /** The player whose things are out now. */
   const active = storage => {
+    if (visiting(storage)) return guest;
     const s = list(storage);
     return s.players.find(p => p.id === s.active);
   };
-  return { LIST, BUCKET, pictures, MAX, isDevice, liveKeys, clean, list, add, switchTo, remove, active, label };
+  return {
+    LIST,
+    BUCKET,
+    VISIT,
+    pictures,
+    pictureName,
+    MAX,
+    isDevice,
+    liveKeys,
+    clean,
+    cleanName,
+    list,
+    write,
+    add,
+    putAway,
+    bringOut,
+    switchTo,
+    remove,
+    visiting,
+    guest,
+    active,
+    label
+  };
 })();
 if (typeof module === "object" && module.exports) module.exports = playerProfiles;
 else globalThis.playerProfiles = playerProfiles;

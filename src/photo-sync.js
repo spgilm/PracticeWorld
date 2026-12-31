@@ -62,6 +62,7 @@ const photoSync =
     : (() => {
         const ON = "pw-photo-sync-on",
           META = "pw-photo-sync-meta",
+          OUT = "pw-photo-sync-out",
           EVERY = 300000;
         const K = photoSyncKit,
           listeners = new Set();
@@ -69,7 +70,9 @@ const photoSync =
           room = null,
           running = null,
           last = "",
-          lastAt = 0;
+          lastAt = 0,
+          /** What happened to the photos in the last sync, in a few words. */
+          did = "not yet";
         /** A line about the photos, for everything that shows it. */
         const say = text => {
           note = text;
@@ -88,6 +91,15 @@ const photoSync =
             return false;
           }
         };
+        /** Did this person keep photos out for now? They stay out until someone puts them back in (958). */
+        const out = () => {
+          try {
+            return localStorage.getItem(OUT) === "yes";
+          } catch {
+            return true;
+          }
+        };
+        const OUT_WORDS = "Photos are kept out for now. None goes up or comes down until you press Save my photos again.";
         /** What was the same on both sides after the last time. */
         const readMeta = () => {
           try {
@@ -121,16 +133,25 @@ const photoSync =
         async function run() {
           const who = user(),
             store = bucket();
-          if (!enabled() || !practiceSync.enabled() || !who || who.guest || !store || inDemo()) return;
+          if (!enabled() || !practiceSync.enabled() || !who || who.guest || !store || inDemo() || playerProfiles.visiting(localStorage))
+            return;
+          if (out()) {
+            did = "skipped, because you keep them out for now";
+            return say(OUT_WORDS);
+          }
           if (navigator.onLine === false) return say("You're offline. Photos will be saved when you're back online.");
           if (running) return running;
           /** Saves new photos to the cloud and fetches ones from other devices, one run at a time. */
           running = (async () => {
             say("Saving photos…");
             try {
-              const player = playerProfiles.list(localStorage).active,
+              const player = playerProfiles.active(localStorage).id,
                 folder = who.id + "/" + player,
-                slotKey = who.id + ":" + player;
+                slotKey = who.id + ":" + player,
+                /** Stops before the next photo when someone signed out, switched players or keeps photos out now. */
+                check = () => {
+                  if (out() || user()?.id !== who.id || playerProfiles.active(localStorage).id !== player) throw new Error("stopped");
+                };
               const files = good(await store.list(folder, { limit: 1000 })) || [];
               const remote = {};
               // Find the photo place each file in the cloud belongs to, with when it changed.
@@ -145,6 +166,7 @@ const photoSync =
                 came = 0;
               // Upload each photo that is new or changed here, skipping ones that are too big or that don't fit in the room left.
               for (const slot of work.up) {
+                check();
                 const id = photoStore.loadMap()[slot],
                   blob = id && (await photoStore.get(id));
                 if (!blob) continue;
@@ -161,6 +183,7 @@ const photoSync =
               // Download each photo that is new or changed in the cloud and put it in its place here.
               for (const slot of work.down) {
                 const blob = good(await store.download(folder + "/" + K.fileName(slot)));
+                check();
                 if (!blob) continue;
                 const id = await photoStore.put(blob),
                   map = photoStore.loadMap(),
@@ -184,6 +207,11 @@ const photoSync =
               localStorage.setItem(META, JSON.stringify(all));
               last = JSON.stringify(mine());
               lastAt = Date.now();
+              did = skipped
+                ? skipped + (skipped === 1 ? " skipped, because it has" : " skipped, because they have") + " no room"
+                : work.up.length + came
+                  ? work.up.length + " copied to your account, " + came + " came from it"
+                  : "nothing new";
               say(
                 (skipped
                   ? skipped + (skipped === 1 ? " photo has" : " photos have") + " no room. "
@@ -192,10 +220,13 @@ const photoSync =
                     : "Your photos are saved. ") + K.roomText(room)
               );
             } catch {
+              did = out() ? "skipped, because you keep them out for now" : "stopped before they were done";
               say(
-                navigator.onLine === false
-                  ? "You're offline. Photos will be saved when you're back online."
-                  : "Your photos didn't save this time. They are still on this device."
+                out()
+                  ? OUT_WORDS
+                  : navigator.onLine === false
+                    ? "You're offline. Photos will be saved when you're back online."
+                    : "Your photos didn't save this time. They are still on this device."
               );
             } finally {
               running = null;
@@ -229,6 +260,15 @@ const photoSync =
           enabled,
           run,
           deleteCopies,
+          out,
+          /** Keeps photos out of syncing, or lets them in again. Copies that are in the account stay there (958). */
+          keepOut(on) {
+            localStorage.setItem(OUT, on ? "yes" : "no");
+            did = on ? "skipped, because you keep them out for now" : did;
+            if (on) return say(OUT_WORDS);
+            return run();
+          },
+          last: () => (enabled() ? did : "not turned on"),
           state: () => ({ note, room }),
           /** Calls `f` whenever the state changes. Returns a function that stops it. */
           onChange: f => {
@@ -238,6 +278,7 @@ const photoSync =
           /** Turns photo sync on or off, and syncs at once when it is turned on. */
           setEnabled(on) {
             localStorage.setItem(ON, on ? "true" : "false");
+            localStorage.removeItem(OUT);
             if (on) return run();
             say("Photo saving is off. Copies you made are still in your account.");
           }
@@ -279,6 +320,7 @@ function photoSyncPanel(acct) {
     yes.disabled = false;
     sure.hidden = true;
     if (done) toggle.checked = false;
+    showOut();
     toggle.focus();
   });
   sure.append(
@@ -291,7 +333,21 @@ function photoSyncPanel(acct) {
     })
   );
   del.hidden = guest;
-  toggle.addEventListener("change", () => photoSync.setEnabled(toggle.checked));
+  /** Leaves photos out of this and the next syncs, and is also the way back in. */
+  const keepOut = button("", () => {
+    photoSync.keepOut(!photoSync.out());
+    showOut();
+  });
+  /** The button says what it will do next. It is only there while photo saving is on. */
+  const showOut = () => {
+    keepOut.hidden = guest || !photoSync.enabled();
+    keepOut.textContent = photoSync.out() ? "Save my photos again" : "Keep photos out for now";
+  };
+  showOut();
+  toggle.addEventListener("change", () => {
+    photoSync.setEnabled(toggle.checked);
+    showOut();
+  });
   let attached = false;
   /** Updates the photo sync box when sync changes, until the box is gone. */
   const off = photoSync.onChange(s => {
@@ -302,6 +358,6 @@ function photoSyncPanel(acct) {
     attached = box.isConnected;
     status.textContent = s.note;
   });
-  box.append(label, about, status, del, sure);
+  box.append(label, about, status, keepOut, del, sure);
   return box;
 }

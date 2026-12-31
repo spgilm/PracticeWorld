@@ -32,8 +32,8 @@ test("a change made offline goes up next time, even after a reload",()=>{
   assert.deepEqual(r.push,{goals:["g1","g3"]});
 });
 
-test("both changed: sets merge, other saves keep the newer one and the replaced copy is kept",()=>{
-  const r=S.plan({local:{goals:st(["mine"]),academy:st(["privacy"]),stickers:st({earned:["a"],seen:{"story-ended":["s1"]}})},
+test("both changed: sets merge, other saves take the copy that was picked and the replaced one is kept",()=>{
+  const r=S.plan({answers:{goals:{pick:"there",there:"2099-01-01T00:00:00Z"}},local:{goals:st(["mine"]),academy:st(["privacy"]),stickers:st({earned:["a"],seen:{"story-ended":["s1"]}})},
     remote:{goals:{value:["theirs"],...at("2099-01-01T00:00:00Z")},academy:{value:["seizure"],...at("2099-01-01T00:00:00Z")},stickers:{value:{earned:["b"],seen:{"story-ended":["s2"]}},...at("2099-01-01T00:00:00Z")}},meta:{}});
   assert.deepEqual(JSON.parse(r.write.academy),["privacy","seizure"]);
   assert.deepEqual(JSON.parse(r.write.stickers),{earned:["a","b"],seen:{"story-ended":["s1","s2"]}});

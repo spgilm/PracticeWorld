@@ -60,6 +60,7 @@ async function openSharedSetup(hash) {
     return;
   }
   dialog.append(
+    playerTag("This would change "),
     el(
       "p",
       "Someone shared a PracticeWorld setup. It will replace these on this device: " +
@@ -74,6 +75,7 @@ async function openSharedSetup(hash) {
       "Add this setup",
       /** Saves every setting from the link and reloads without the link in the address. */
       () => {
+        if (playerChanged()) return;
         try {
           // Each setting from the link, saved on this device.
           for (const [k, v] of Object.entries(result.data)) localStorage.setItem(k, v);

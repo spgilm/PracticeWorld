@@ -29,6 +29,9 @@ const INSIDE=[
 ];
 /** Screens with no door of their own: what to call, then which buttons to press, in order. A press is a label or a selector. */
 const DEEP={
+  "player-guest":[["openWhosPlaying"],"[data-player=guest]"],
+  "player-change":[["openWhosPlaying"],".player-change summary"],
+  "saved-room":[["openSavedThings"],".saved-room summary"],
   "changed-slip":[["openJobTasks","pack"],'[aria-label="Add one: Blue mug"]','[aria-label="Add one: Kitchen towel"]',"The customer cancels the towel"],
   "mail-lee":[["openJobTasks","mail"],"Check a letter for Lee","Ask which department"],
   "milk-offer":[["openJobTasks","shelf"],"Offer to help Omar","Omar asks for one crate"],

@@ -47,6 +47,8 @@ const photoStore = (() => {
   }
   const get = id => tx("readonly", s => s.get(id));
   const remove = id => tx("readwrite", s => s.delete(id));
+  /** The ids of all photos here, without opening one. */
+  const ids = () => tx("readonly", s => s.getAllKeys());
   /** Shrinks an image file on the device. Returns a JPEG blob. */
   async function shrink(file) {
     const bitmap = await createImageBitmap(file);
@@ -114,7 +116,7 @@ const photoStore = (() => {
       return null;
     }
   }
-  return { DB, STORE, MAP, MAX_SIDE, fit, db, put, get, remove, shrink, cleanMap, loadMap, saveMap, attach, detach, url, persist };
+  return { DB, STORE, MAP, MAX_SIDE, fit, db, put, get, remove, ids, shrink, cleanMap, loadMap, saveMap, attach, detach, url, persist };
 })();
 if (typeof module === "object" && module.exports) module.exports = photoStore;
 else globalThis.photoStore = photoStore;

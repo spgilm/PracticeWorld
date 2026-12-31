@@ -10,8 +10,8 @@ Everything is in this browser. **Backup** means it goes into a backup file when 
 | --- | --- | --- | --- | --- |
 | Health and calm | `health-cards.v1`, `body-card.v1`, `calm-plan.v1`, `quiet-choice.v1`, `quiet-keep.v1` | yes | never | yes |
 | Choices and meetings | `decisions.v1`, `advocacy.v1`, `goals.v2`, `meeting.v1`, `interests.v1` | yes | `goals.v2` | yes |
-| Your own pictures and videos | `photos.v1`, `videos.v1` | yes | never | No. Take these off in My day, on the step where you added them. |
-| People on this device | `players.v1`, `player.*`, `demo.v1`, `demo.backup` | yes | never | No. Change these in Who’s playing. |
+| Your own pictures and videos | `photos.v1`, `videos.v1` | yes | never | No. Take these off in My day, on the step where you added them, or with Delete several at once. |
+| People on this device | `players.v1`, `player.*`, `visit.v1`, `demo.v1`, `demo.backup` | yes | never | No. Change these in Who’s playing. |
 
 ## Yours: something the person wrote or made
 

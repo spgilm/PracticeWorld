@@ -95,7 +95,7 @@ A file named `ui-….js` draws screens. The others hold rules, words or pictures
 | [ui-picture-tiles.js](../src/ui-picture-tiles.js) | Big buttons with a picture of what they open. An activity has its poster (src/posters.js). A story, a course or a job task shows the place where it happens and who is there. "Riley/cup" is Riley holding a cup. |
 | [ui-play-corner.js](../src/ui-play-corner.js) | The list of games and tools. Features register a tile here. topics.js says which page each one is on, and the long list ("See everything") shows them all with section(). |
 | [ui-stickers.js](../src/ui-stickers.js) | Earns stickers from practice events, shows a calm card when one is new, and opens the sticker book. Celebrations: Calm (default), Full (gentle confetti) or Off. |
-| [ui-profiles.js](../src/ui-profiles.js) | The "Who's playing?" screen. Big picture buttons, no passwords. Switching is blocked while the supporter setup lock is on or the demo is running. |
+| [ui-player-chip.js](../src/ui-player-chip.js) | Who is playing, in small. The chip on Home, the line at the top of Settings, and a check that this tab still belongs to the same player: with two tabs open, one of them can change the player for both (roadmap items 944 and 945). |
 | [ui-simple-home.js](../src/ui-simple-home.js) | Simple Home: three huge buttons (My day, Talk, Play) and nothing else. "See more" shows the usual Home. Saved per player. It can't be changed while setup is locked. |
 | [ui-event-banner.js](../src/ui-event-banner.js) | "This week in town" on Home. The event itself opens from ui-chapters.js. |
 | [ui-offline.js](../src/ui-offline.js) | "Use without internet": a small note when the connection drops, and the voice download (roadmap item 95). It also gets the newest version when someone comes back to a page that was left open. |
@@ -1089,14 +1089,28 @@ A file named `ui-….js` draws screens. The others hold rules, words or pictures
 | [staff-notes.js](../src/staff-notes.js) | The Staff practice page: a short lesson with a quiz about who said what, and made-up notes to record. Rules and words only. ui-staff-notes.js draws the page. It loads when a staff member opens it. |
 | [ui-staff-notes.js](../src/ui-staff-notes.js) | The Staff practice page: made-up notes to record and a short quiz. Opened from Staff. |
 
-### Setting up, backups and what is saved (`setup`)
+### Who’s playing, and a guest visit (`players`)
+
+| File | What it is |
+| --- | --- |
+| [profile-tools.js](../src/profile-tools.js) | The rules behind "Who's playing?" that only that window needs (roadmap items 942 to 945): telling two players apart, changing a name or picture, a guest visit that leaves nothing behind, and what would close before a switch. Pure, so it can be tested. |
+| [ui-profiles.js](../src/ui-profiles.js) | The "Who's playing?" window. Big picture buttons, no passwords. What was open before is covered and stays quiet (item 941), a switch says what would close (943), and a guest can play without leaving anything behind (944). |
+
+### What is saved here, and backups (`saves`)
 
 | File | What it is |
 | --- | --- |
 | [backup.js](../src/backup.js) | Back up and move PracticeWorld's browser-only saves (My day, My tools, avatar, course progress) as one file. Nothing is sent anywhere: the file is saved to and loaded from the person's own device. |
-| [ui-backup.js](../src/ui-backup.js) | Back up or move my data: one file saved to and loaded from this device. Nothing is sent anywhere. |
+| [backup-check.js](../src/backup-check.js) | Looking at a backup before it is loaded (roadmap items 951 to 955): bringing back only some kinds, noticing that something here changed since the comparison, finding pictures that can't travel in the file, and saying what an old file has. |
+| [ui-backup.js](../src/ui-backup.js) | Back up or move my data: one file saved to and loaded from this device. Nothing is sent anywhere. Before a file is loaded, the window says what would change, and which pictures aren't in it (backup-check.js, roadmap items 951 to 955). |
 | [saved-things.js](../src/saved-things.js) | "What is saved here": every kind of thing PracticeWorld keeps in this browser, in plain words (roadmap items 245, 456 and 464). A test compares this list with every key in the code, so nothing is kept without being listed. |
-| [ui-saved-things.js](../src/ui-saved-things.js) | "What is saved here": see each kind of saved thing and delete it (saved-things.js). |
+| [saved-more.js](../src/saved-more.js) | What someone wants to know before they delete something (roadmap items 947 to 950): where the space goes, what stays when one kind is deleted, how to take off just one thing, and what Undo can bring back. Pure rules; ui-saved-things.js shows them. |
+| [ui-saved-things.js](../src/ui-saved-things.js) | "What is saved here": whose things are here, how much room they take, and taking them off (saved-things.js, saved-more.js). Something that was deleted stays in the list with Undo next to it until the window closes, and then it is gone. |
+
+### Setting up (`setup`)
+
+| File | What it is |
+| --- | --- |
 | [share-setup.js](../src/share-setup.js) | "Set up another device": settings and My day travel in a link (#setup=…), never through a server. Stickers, notes, About me and progress stay behind. Links over 2,000 characters are refused. |
 | [ui-share-setup.js](../src/ui-share-setup.js) | Make a setup link and QR code, and ask before adding a setup someone opened. |
 | [setup-wizard.js](../src/setup-wizard.js) | "Who's using this?": three picture questions that set reading level, choice count and a few display options. Every combination maps to valid settings. |

@@ -40,7 +40,9 @@ const accountKit = (() => {
       loading = null,
       user = null,
       status = "signed-out",
-      message = "";
+      message = "",
+      // Goes up when the sign-in is cleared here, so an old client that is still busy is ignored.
+      turns = 0;
     const listeners = new Set();
     /** A new state, told to everything that shows it. */
     const set = (next, msg = "") => {
@@ -77,10 +79,18 @@ const accountKit = (() => {
         .loadLibrary()
         /** Makes the client, keeping the sign-in in this browser under its own key. */
         .then(lib => {
+          const turn = turns;
           client = lib.createClient(CONFIG.url, CONFIG.key, {
             auth: {
               storageKey: CONFIG.storageKey,
-              storage: deps.storage,
+              // After signing out without internet, nothing this client still does may write the sign-in back (959).
+              storage: {
+                getItem: k => deps.storage.getItem(k),
+                setItem: (k, v) => {
+                  if (turn === turns) deps.storage.setItem(k, v);
+                },
+                removeItem: k => deps.storage.removeItem(k)
+              },
               persistSession: true,
               autoRefreshToken: true,
               detectSessionInUrl: true,
@@ -89,6 +99,7 @@ const accountKit = (() => {
           });
           /** Whenever the sign-in changes (signed in, signed out, refreshed), keep the user and say the new state. */
           client.auth.onAuthStateChange((event, session) => {
+            if (turn !== turns) return;
             user = session?.user || null;
             set(user ? "signed-in" : "signed-out");
           });
@@ -100,6 +111,17 @@ const accountKit = (() => {
           throw e;
         });
       return loading;
+    }
+    /** Takes the sign-in off this device, whatever the account service says. */
+    function forget() {
+      turns++;
+      client?.auth.stopAutoRefresh?.();
+      client = loading = user = null;
+      // The sign-in and what the library keeps next to it.
+      for (const end of ["", "-code-verifier", "-user"])
+        try {
+          deps.storage.removeItem(CONFIG.storageKey + end);
+        } catch {}
     }
     /** Runs an account action unless demo mode is on or the device is offline. Errors become plain messages; it returns the account state. */
     async function guard(run) {
@@ -200,16 +222,27 @@ const accountKit = (() => {
           return { error };
         });
       },
-      /** Signs out on this device. What is saved here stays. */
-      signOut: () =>
-        guard(async c => {
-          const { error } = await c.auth.signOut();
-          if (!error) {
-            user = null;
-            set("signed-out", "You're signed out. Everything on this device is still here.");
-          }
-          return { error };
-        }),
+      /**
+       * Signs out on this device, also without internet. What is saved here stays. The account service is told when it can be reached;
+       * when it can't, the message says that apart (959).
+       */
+      signOut: async () => {
+        if (deps.demo?.()) return guard(() => null);
+        let told = false;
+        if (deps.online())
+          try {
+            told = !(await (await ensure()).auth.signOut()).error;
+          } catch {}
+        if (told) user = null;
+        else forget();
+        set(
+          "signed-out",
+          told
+            ? "You're signed out. Everything on this device is still here."
+            : "You're signed out on this device, and nobody can open the account from here. The account service couldn't be told, because it couldn't be reached. Everything on this device is still here."
+        );
+        return snapshot();
+      },
       /** Deletes every saved photo copy. Storage files don't go with the account by themselves, so this comes first. */
       removePhotos: () => (user && client?.storage ? dropPhotos(client) : Promise.resolve()),
       /** Deletes the account and its cloud copy. Things on this device stay. */

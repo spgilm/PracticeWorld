@@ -1091,7 +1091,19 @@ audio.interview-video{background:none;border:0}
    "Remove everything" keeps a warm box of its own, so it stands apart. */
 .saved-list{display:grid;gap:12px;margin:0 0 18px}
 :is(.saved-kind,.saved-all){padding:14px 0;border:0;border-top:1px solid var(--look-line);border-radius:0;background:transparent;color:var(--look-ink)}
-:is(.saved-kind,.saved-all) h3{margin:0 0 4px}
+:is(.saved-kind,.saved-all) :is(h3,h4){margin:0 0 4px;font-size:1.15rem}
+.saved-whose{margin:18px 0 8px}
+.saved-kind.is-gone{opacity:1;color:var(--look-ink)}
+.saved-gone{font-weight:800}
+.saved-ask ul{margin:0 0 12px;padding-left:22px}
+.saved-items{display:grid;gap:8px;margin:0 0 12px;padding:0;list-style:none}
+.saved-items li{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.saved-items li>span{min-width:0;overflow-wrap:anywhere}
+.saved-items li.is-gone>span{text-decoration:line-through}
+.saved-items button{flex:none;margin:0}
+:is(.saved-several,.saved-room)>:not(summary){margin-inline:14px}
+:is(.saved-several,.sync-goes,.backup-changes) label{display:flex;align-items:center;gap:12px;min-height:48px}
+:is(.saved-several,.sync-goes,.backup-changes) input{width:24px;height:24px;flex:none;margin:0}
 :is(.saved-kind,.saved-all) p{margin:0 0 8px}
 .saved-kind summary{min-height:44px;padding:10px 0;font-weight:700;cursor:pointer;box-sizing:border-box}
 .saved-names{overflow-wrap:anywhere;font-size:.92em}
@@ -1318,7 +1330,36 @@ ol.desk-sheet{padding:12px 16px 12px 2.4em;border:1px solid var(--look-seam);bor
 .backup-choose summary{min-height:48px;padding:12px 0;font-weight:800;cursor:pointer;box-sizing:border-box}
 .backup-choose label{display:flex;align-items:center;gap:12px;min-height:48px}
 .backup-choose input{width:24px;height:24px;flex:none}
-.backup-changes li{margin:6px 0}
+.saved-room .pay-table{width:calc(100% - 28px)}
+.backup-body>p{margin:0}
+.backup-changes{margin:0;padding:0;list-style:none;flex-basis:100%}
+.backup-confirm>:is(h3,.setting-fold,.backup-media,.player-tag){flex-basis:100%;margin:0}
+.backup-about>:not(summary){margin-inline:14px}
+.backup-symbols{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.backup-symbol{font-size:1.7rem;line-height:1}
+.backup-symbol+span{margin-right:10px;font-weight:700}
+/* Sync in the Account window: what goes, a choice when both copies changed, and what the last sync did */
+.sync-goes{margin:14px 0;padding:10px 14px;border:1px solid var(--look-seam);border-radius:var(--look-radius)}
+.sync-goes legend{padding:0 6px;font-weight:800}
+.sync-state{color:var(--look-ink)}
+.sync-choice{margin:12px 0;padding:14px;border:1px solid var(--look-warm);border-radius:var(--look-radius);background:var(--look-warm-soft);color:var(--look-ink)}
+.sync-choice :is(h4,h5){margin:0 0 4px;font-size:1.1rem}
+.sync-choice h5{margin-top:14px;font-size:1rem}
+.sync-choice p{margin:0 0 6px}
+.sync-did>:not(summary){margin-inline:14px}
+.high-contrast-play :is(.sync-choice,.sync-goes){background:#fff;color:#000;border-color:#000}
+/* Whose things these are, and Who's playing: everything behind it is covered */
+.player-tag{display:block;width:fit-content;margin:0 0 12px;padding:8px 14px;border-radius:999px;background:var(--look-main-soft);color:var(--look-ink);font-weight:800}
+dialog.whos-playing::backdrop{background:#1b2150}
+.player-ask{text-align:center}
+.whos-playing .player-ask>.day-actions{display:flex;flex-wrap:wrap;justify-content:center;margin-inline:0}
+.player-would-close{width:fit-content;max-width:100%;margin-inline:auto}
+.player-chip-row{display:flex;flex-wrap:wrap;gap:8px}
+.player-chip-row button{margin:0}
+.player-ask .player-picture,.player-changed .player-picture{display:block;margin:6px auto;font-size:4.5rem;text-align:center}
+.player-would-close{text-align:left}
+.player-changed{text-align:center}
+.whos-playing .setting-fold>:not(summary){margin-inline:14px}
 
 /* Within reach of one hand, a second try when something can't load, and trying a look (roadmap items 262, 274 and 318). */
 dialog.pw-workspace.has-foot[open]{display:flex;flex-direction:column}

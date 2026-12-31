@@ -110,7 +110,7 @@ function installPlayPreferences() {
     h.tabIndex = -1;
     const header = el("div", undefined, "audio-tools-header");
     header.append(h, dialogExit(root, "Close settings"));
-    root.replaceChildren(header);
+    root.replaceChildren(header, playerTag());
     const reading = el("fieldset");
     reading.append(el("legend", practiceSettings.READING), larger);
     // A checkbox for each reading setting.

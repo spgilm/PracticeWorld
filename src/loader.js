@@ -307,16 +307,17 @@ const practiceLoader = (() => {
     // What My day needs once it is open: changes for today, the editing tools and help with a step. dayPlan is made last.
     dayPlan: ["src/day-changes.js", "src/ui-day-edit.js", "src/ui-day-steps.js", "src/ui-day-changes.js"],
     staffNotes: ["src/staff-notes.js", "src/ui-staff-notes.js"],
-    setup: [
+    // Who's playing, what is saved here, and backups: the windows about whose things are whose.
+    players: ["src/profile-tools.js", "src/ui-profiles.js"],
+    saves: [
       "src/backup.js",
+      "src/backup-check.js",
       "src/ui-backup.js",
       "src/saved-things.js",
-      "src/ui-saved-things.js",
-      "src/share-setup.js",
-      "src/ui-share-setup.js",
-      "src/setup-wizard.js",
-      "src/ui-setup-wizard.js"
+      "src/saved-more.js",
+      "src/ui-saved-things.js"
     ],
+    setup: ["src/share-setup.js", "src/ui-share-setup.js", "src/setup-wizard.js", "src/ui-setup-wizard.js"],
     tour: ["src/tour.js", "src/ui-tour.js"],
     // The words of the "How it's built" notes. They load when someone turns the notes on, or takes the visit.
     buildNotes: ["src/build-notes.js"],
@@ -447,6 +448,7 @@ const practiceLoader = (() => {
     living: ["talk", "tools", "games"],
     supporter: ["stories", "chapters"],
     supporterCorner: ["supporter", "stories"],
+    setup: ["saves"],
     work: ["picks", "stories", "resume", "supporter"],
     workMore: ["work", "practice"],
     business: ["picks"],

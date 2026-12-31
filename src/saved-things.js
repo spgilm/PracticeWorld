@@ -174,7 +174,7 @@ const savedThings = (() => {
         title: "Your own pictures and videos",
         about: "Which steps have a picture or video of yours.",
         // The pictures themselves are in the browser's file store, so they are taken off where they were added.
-        stays: "Take these off in My day, on the step where you added them.",
+        stays: "Take these off in My day, on the step where you added them, or with Delete several at once.",
         keys: ["photos.v1", "videos.v1"]
       },
       {
@@ -189,9 +189,11 @@ const savedThings = (() => {
         id: "device",
         type: "private",
         title: "People on this device",
-        about: "The list of players, their saved things, and demo mode.",
+        about: "The list of players, their saved things, a guest visit and demo mode.",
+        // Not one player's: it is the same whoever is playing (item 946).
+        everyone: true,
         stays: "Change these in Who’s playing.",
-        keys: ["players.v1", "player.*", "demo.v1", "demo.backup"]
+        keys: ["players.v1", "player.*", "visit.v1", "demo.v1", "demo.backup"]
       }
     ].map(kind => Object.freeze({ ...kind, keys: Object.freeze(kind.keys) }))
   );
@@ -222,17 +224,20 @@ const savedThings = (() => {
       found.push({ kind: { id: "other", title: "Other things", about: "Left from an older version.", keys: [] }, keys: other });
     return found.filter(entry => entry.keys.length).map(entry => ({ ...entry, size: size(entry.keys) }));
   }
-  /** Deletes one kind, or everything that can be deleted here with "all". Gives back how many were deleted. */
-  function clear(storage, id) {
-    const gone = look(storage)
+  /** The keys of one kind, or of everything that can be deleted here with "all". */
+  const keysOf = (storage, id) =>
+    look(storage)
       .filter(entry => !entry.kind.stays && (id === "all" || entry.kind.id === id))
       .flatMap(entry => entry.keys);
+  /** Deletes one kind, or everything that can be deleted here with "all". Gives back how many were deleted. */
+  function clear(storage, id) {
+    const gone = keysOf(storage, id);
     // Delete each key of the kinds chosen.
     for (const key of gone) storage.removeItem(key);
     return gone.length;
   }
   /** A size people can compare: "less than 1 KB", "12 KB". */
   const sizeWords = letters => (letters < 1024 ? "less than 1 KB" : Math.round(letters / 1024) + " KB");
-  return { PREFIX, kinds, kindOf, look, clear, sizeWords };
+  return { PREFIX, kinds, kindOf, look, keysOf, clear, sizeWords };
 })();
 if (typeof module === "object" && module.exports) module.exports = savedThings;

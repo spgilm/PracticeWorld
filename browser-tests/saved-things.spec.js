@@ -15,6 +15,8 @@ test("see what is saved, keep it, then delete one kind",async({page})=>{
   expect(await d.evaluate(el=>el.scrollWidth<=el.clientWidth+1)).toBe(true);
   await press(stories,"Delete stories"); await expect(stories.getByRole("button",{name:"Keep it"})).toBeFocused(); await press(stories,"Keep it"); await expect(stories.getByRole("button",{name:"Delete stories"})).toBeFocused();
   expect(await page.evaluate(()=>localStorage.getItem("practiceworld.my-stories.v1"))).toContain("skill-first-day");
-  await press(stories,"Delete stories"); await Promise.all([page.waitForEvent("load"),press(stories,"Yes, delete it")]);
+  await press(stories,"Delete stories"); await press(stories,"Yes, delete it"); await expect(stories.getByRole("button",{name:"Undo, Stories"})).toBeFocused();
+  // Closing the window makes it final, and the app starts again.
+  await Promise.all([page.waitForEvent("load"),page.keyboard.press("Escape")]);
   expect(await page.evaluate(()=>[localStorage.getItem("practiceworld.my-stories.v1"),localStorage.getItem("practiceworld.songs.v1")])).toEqual([null,"[]"]);
 });

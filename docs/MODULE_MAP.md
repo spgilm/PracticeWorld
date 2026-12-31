@@ -6,8 +6,8 @@ Sizes are what a visitor downloads: without comments, and after compression. The
 
 | At the start | Files | Size | Compressed |
 | --- | --- | --- | --- |
-| Scripts | 87 (joined into 4) | 612.7 KB | 198.5 KB |
-| Styles | 13 (joined into 1) | 336.3 KB | 63.9 KB |
+| Scripts | 87 (joined into 4) | 612.3 KB | 198.5 KB |
+| Styles | 13 (joined into 1) | 338.8 KB | 64.4 KB |
 
 | Group | Loads first | Files | Size | Compressed |
 | --- | --- | --- | --- | --- |
@@ -132,13 +132,15 @@ Sizes are what a visitor downloads: without comments, and after compression. The
 | **stepVideo** | – | [video-store.js](../src/video-store.js), [ui-step-video.js](../src/ui-step-video.js) | 4.7 KB | 2.0 KB |
 | **dayPlan** | readAlong | [day-changes.js](../src/day-changes.js), [ui-day-edit.js](../src/ui-day-edit.js), [ui-day-steps.js](../src/ui-day-steps.js), [ui-day-changes.js](../src/ui-day-changes.js) | 40.1 KB | 12.0 KB |
 | **staffNotes** | – | [staff-notes.js](../src/staff-notes.js), [ui-staff-notes.js](../src/ui-staff-notes.js) | 5.2 KB | 2.2 KB |
-| **setup** | – | [backup.js](../src/backup.js), [ui-backup.js](../src/ui-backup.js), [saved-things.js](../src/saved-things.js), [ui-saved-things.js](../src/ui-saved-things.js), [share-setup.js](../src/share-setup.js), [ui-share-setup.js](../src/ui-share-setup.js), [setup-wizard.js](../src/setup-wizard.js), [ui-setup-wizard.js](../src/ui-setup-wizard.js) | 23.3 KB | 8.0 KB |
+| **players** | – | [profile-tools.js](../src/profile-tools.js), [ui-profiles.js](../src/ui-profiles.js) | 11.7 KB | 4.1 KB |
+| **saves** | – | [backup.js](../src/backup.js), [backup-check.js](../src/backup-check.js), [ui-backup.js](../src/ui-backup.js), [saved-things.js](../src/saved-things.js), [saved-more.js](../src/saved-more.js), [ui-saved-things.js](../src/ui-saved-things.js) | 37.3 KB | 11.9 KB |
+| **setup** | saves | [share-setup.js](../src/share-setup.js), [ui-share-setup.js](../src/ui-share-setup.js), [setup-wizard.js](../src/setup-wizard.js), [ui-setup-wizard.js](../src/ui-setup-wizard.js) | 8.1 KB | 3.3 KB |
 | **tour** | – | [tour.js](../src/tour.js), [ui-tour.js](../src/ui-tour.js) | 2.8 KB | 1.4 KB |
 | **buildNotes** | – | [build-notes.js](../src/build-notes.js) | 3.5 KB | 1.5 KB |
 | **visit** | buildNotes | [visit.js](../src/visit.js), [ui-visit.js](../src/ui-visit.js) | 5.4 KB | 2.4 KB |
-| **account** | – | [ui-account.js](../src/ui-account.js) | 6.0 KB | 2.4 KB |
+| **account** | – | [ui-account.js](../src/ui-account.js) | 6.4 KB | 2.5 KB |
 | **demo** | tools, interview, practice | [demo-data.js](../src/demo-data.js) | 4.8 KB | 2.0 KB |
 | **academy** | storyPaths | [refresher.js](../src/refresher.js), [academy-link.js](../src/academy-link.js), [staff-courses-more.js](../src/staff-courses-more.js), [staff-courses-life.js](../src/staff-courses-life.js), [staff-courses-care.js](../src/staff-courses-care.js), [staff-branches.js](../src/staff-branches.js), [staff-academy.js](../src/staff-academy.js), [ethics-code.js](../src/ethics-code.js), [index.js](../src/states/index.js), [doc-coach.js](../src/doc-coach.js), [shift-sim.js](../src/shift-sim.js), [practice-record.js](../src/practice-record.js), [course-scenes.js](../src/course-scenes.js), [glossary.js](../src/glossary.js), [ui-glossary.js](../src/ui-glossary.js), [team-dashboard.js](../src/team-dashboard.js), [ui-team-dashboard.js](../src/ui-team-dashboard.js), [ui-ethics.js](../src/ui-ethics.js), [learning-paths.js](../src/learning-paths.js), [staff-talks-more.js](../src/staff-talks-more.js), [staff-talks.js](../src/staff-talks.js), [observe.js](../src/observe.js), [teaching-plan.js](../src/teaching-plan.js), [team-plan.js](../src/team-plan.js), [staff-desk.js](../src/staff-desk.js), [source-register.js](../src/source-register.js), [ui-staff-practice.js](../src/ui-staff-practice.js), [ui-staff-desk.js](../src/ui-staff-desk.js), [ui-learning-paths.js](../src/ui-learning-paths.js), [walk-first.js](../src/walk-first.js), [ui-staff-academy.js](../src/ui-staff-academy.js), [ui-staff-tools.js](../src/ui-staff-tools.js) | 368.7 KB | 119.4 KB |
-| **sync** | – | [sync.js](../src/sync.js), [photo-sync.js](../src/photo-sync.js) | 17.4 KB | 5.6 KB |
+| **sync** | – | [sync.js](../src/sync.js), [photo-sync.js](../src/photo-sync.js) | 26.4 KB | 8.4 KB |
 
 The words of the practice stories are not in the **stories** group above. They come in 76 files, one for each group of stories, when someone opens a story: 2.0 KB to 12.2 KB compressed, 322.0 KB for all of them (`scripts/story-packs.js`).

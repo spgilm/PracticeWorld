@@ -55,7 +55,7 @@ test("sync is off until switched on, and an offline change goes up when back onl
   await expect(page.locator("#sync-status")).toHaveText("☁ Synced");
 });
 
-test("a newer copy from another device comes down, and Bring back undoes it",async({page})=>{
+test("when both copies changed nothing moves until someone picks, and Bring back undoes it",async({page})=>{
   await page.addInitScript(fake);
   await page.goto(url);
   await page.evaluate(()=>{ localStorage.setItem("practiceworld.goals.v2",'["mine"]'); localStorage.setItem("pw-sync-on","true"); });
@@ -66,6 +66,9 @@ test("a newer copy from another device comes down, and Bring back undoes it",asy
   // the other device saves later
   await page.evaluate(()=>{ const r=window.__cloud.find(r=>r.key==="goals"); r.value=["theirs"]; r.updated_at="2099-01-01T00:00:00.000Z"; localStorage.setItem("practiceworld.goals.v2",'["mine","changed"]'); });
   await page.evaluate(()=>practiceSync.run());
+  await expect(d.getByRole("region",{name:"Which one do you want to keep?"})).toContainText("Goals");
+  expect(await page.evaluate(()=>localStorage.getItem("practiceworld.goals.v2"))).toBe('["mine","changed"]');
+  await d.getByRole("button",{name:"Use my account’s, Goals"}).click();
   await expect.poll(()=>page.evaluate(()=>localStorage.getItem("practiceworld.goals.v2"))).toBe('["theirs"]');
   await expect(d.getByRole("button",{name:"Show the latest"})).toBeVisible();
   await page.keyboard.press("Escape");
