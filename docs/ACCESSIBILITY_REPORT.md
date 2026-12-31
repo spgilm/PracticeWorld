@@ -14,7 +14,7 @@ This is a self-check against WCAG 2.2 levels A and AA. **It is not a claim of co
 | Sizes | Controls at least 44 by 44 pixels, words at least 13 pixels | same file |
 | Color math | High-contrast text at least 7 to 1. Standard text at least 4.5 to 1 on every tile color. Scan colors stay apart with three kinds of color blindness. | `tests/contrast.test.js` |
 | Text spacing and overflow | No button text leaves its box on a phone, with spacing wider than WCAG asks for. No word is split across lines on any screen, on a phone or a laptop, on any tab. | `browser-tests/layout-sweep.spec.js` |
-| Keyboard, focus, switches, dwell | Focus moves and returns, shortcuts, one-switch and two-switch scanning, dwell | `browser-tests/access-phase10.spec.js` and the feature tests |
+| Keyboard, focus, switches, dwell | Focus moves and returns, shortcuts, one-switch and two-switch scanning, dwell | `browser-tests/access-phase10.spec.js`, `browser-tests/access-controls.spec.js` and the feature tests |
 | Plain language | Player text averages 12 words a sentence or fewer, and none is over 20 | `tests/plain-language.test.js` |
 | Pictures of key screens | 46 pictures in the standard, dark and high-contrast themes | `browser-tests/screens/` |
 | Trips in pictures | Every step of every trip drawn without a browser, for a player who stands, uses a wheelchair or power chair, a walker or a guide dog: touch areas big enough, words that fit, nobody's face, talk board, device, walker or chair covered | `scripts/draw-steps.js`, `tests/draw-steps.test.js` |
@@ -83,7 +83,7 @@ VoiceOver on a Mac, with Safari's engine, had its first full run the same day. I
 | 1.3 Adaptable | Tested | Headings, labels, lists and groups. No locked screen orientation. The email box has autocomplete. |
 | 1.4 Distinguishable | Tested | Contrast, reflow at 320 pixels on the main screens, text spacing. Larger text is a setting as well as a browser zoom. Sound never starts by itself. |
 | 2.1 Keyboard | Tested | Every action is a native button or field. Single-key shortcuts can be turned off and wait while someone types (2.1.4). |
-| 2.2 Enough time | Reviewed | Nothing has a time limit. One-switch scanning speed is adjustable and rests after three passes. Moving scenery stops with Reduce motion, Quiet space or the device setting. |
+| 2.2 Enough time | Reviewed | Nothing has a time limit. One-switch scanning speed is adjustable, can be tried on sample pictures first and rests after three passes. The first stop can be longer. Moving scenery stops with Reduce motion, Quiet space or the device setting. |
 | 2.3 Seizures | Reviewed | Nothing is designed to flash. This was not measured with a flash analysis tool. |
 | 2.4 Navigable | Tested | Skip link, a title for each screen, focus order, visible focus, and focus not covered (2.4.11) on every screen, with the sticker card showing. |
 | 2.5 Input modalities | Tested | Target size by axe. No dragging or multi-finger gestures are needed. The setup lock uses press and hold, which also works from the keyboard. |
@@ -97,7 +97,8 @@ VoiceOver on a Mac, with Safari's engine, had its first full run the same day. I
 - NVDA and VoiceOver have only been driven by a script. No testing by people who use a screen reader, and none at all with JAWS or TalkBack, a real switch or an eye-gaze device. The scanning and dwell tests use keys and a mouse.
 - With every comfort setting on at once on a 320 pixel phone, a word may still split in a few places.
 - Switch scanning passes over date and time boxes. Other text boxes open a switch keyboard with likely words first.
-- Dwell uses the pointer, so it needs an eye-gaze or head-mouse device that moves the system pointer.
+- Dwell uses the pointer, so it needs an eye-gaze or head-mouse device that moves the system pointer. The place to rest the eyes, the second look and the grace at an edge were tried with a mouse only.
+- “Bigger first” looks at what is within 24 pixels of a tap. Sliders, menus and drawing surfaces are left alone.
 - Rows for scanning come from where controls sit on the screen, not from a hand-made order.
 - Spanish, Portuguese and Haitian Creole staff text has not been reviewed by fluent speakers.
 - axe can't judge many of the WCAG criteria. A passing sweep means "no known automatic failures", nothing more.

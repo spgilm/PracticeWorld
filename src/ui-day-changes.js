@@ -368,7 +368,7 @@ globalThis.dayPlan = (() => {
     const follow = (id, step, ids) => {
       const line = page.querySelector('.day-order [data-id="' + id + '"]');
       (line?.querySelector('[data-step="' + step + '"]:enabled') || line?.querySelector("button:enabled"))?.focus();
-      announce(labelOf(id) + " is number " + (ids.indexOf(id) + 1) + " of " + ids.length + ".");
+      announce(kit.placeWords(ids.map(labelOf), ids.indexOf(id)));
     };
     /** 706. A new order to try. Nothing changes on My day until someone says so. */
     function order(draft) {

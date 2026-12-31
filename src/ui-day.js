@@ -406,7 +406,12 @@ const dayWorkspace = (() => {
     renderMyDay();
     const card = cardFor(row.id);
     (card?.querySelector('[data-step="' + step + '"]:enabled') || card?.querySelector(".vs-edit-actions button:enabled"))?.focus();
-    announce(row.label + " is now " + (day.rows.findIndex(item => item.id === row.id) + 1) + " of " + day.rows.length + ".");
+    announce(
+      kit.placeWords(
+        day.rows.map(item => item.label),
+        day.rows.findIndex(item => item.id === row.id)
+      )
+    );
   }
   /** Takes an activity off today. It stays in the library to add back. */
   function removeActivity(row) {

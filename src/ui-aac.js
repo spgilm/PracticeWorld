@@ -255,10 +255,20 @@ function refreshSharedAAC(startPage, near = null) {
   const pagesRow = at => pageChoices("Boards", choices.partner ? [...kit.pages, ["partner", "For my partner"]] : kit.pages, at, show);
   let pages = pagesRow(first);
   const size = () => body.classList.toggle("large-tiles", choices.large);
+  /** Says where the word picked last is on this page, for example after the tiles changed size (879). */
+  const found = el("p", undefined, "vs-note");
+  found.setAttribute("role", "status");
+  const whereLast = button("Where is my last word?", () => {
+    const last = sharedDraft.at(-1),
+      tile = [...body.querySelectorAll(".talk-cell:not(.talk-gap)")].find(b => b.lastElementChild.textContent === last);
+    found.textContent = tile ? practiceShortcuts.whereIs(tile) : last ? "“" + last + "” isn’t on this page." : "Pick a word first.";
+  });
   settings.append(
     el("summary", "Board settings · " + profile),
     startLabel,
     check("Larger tiles", "large", size),
+    whereLast,
+    found,
     check("Say each word when I tap it", "say"),
     byeLabel,
     // Only the row of pages changes, so the checkbox keeps its place and the focus.
@@ -658,6 +668,11 @@ function showTalkBoards(body, gridOf) {
       button("Delete " + board.name, () => {
         const left = boards.filter((_, i) => i !== at);
         if (!save(left)) return;
+        /** To the board that took this one's place, or the one before it, or the box for a new word when none are left (874). */
+        const nearest = () => {
+          const rest = body.querySelectorAll(".talk-edit-board");
+          (rest[Math.min(at, rest.length - 1)] || document.getElementById("talk-word")).focus();
+        };
         // A later save must never be undone by restoring a stale snapshot.
         undoNote(
           board.name + " was deleted.",
@@ -671,7 +686,8 @@ function showTalkBoards(body, gridOf) {
           },
           body
         );
-        body.querySelector(".undo-go").focus();
+        body.querySelector(".undo-close").addEventListener("click", nearest);
+        nearest();
       })
     );
     parts.push(el("h3", board.name), gridOf(board.cells, board.name), row);

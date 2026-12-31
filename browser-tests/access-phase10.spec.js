@@ -9,7 +9,9 @@ test("shortcuts open the list, My day and Home, and wait while someone types",as
   await page.keyboard.press("?");
   const list=page.getByRole("dialog",{name:"Keyboard shortcuts"});
   await expect(list).toBeVisible();
-  await expect(list.locator("kbd")).toHaveCount(6);
+  // The ones that work here, and one more for a trip in pictures in the part that is closed.
+  await expect(list.locator("kbd")).toHaveCount(9);
+  await expect(list.locator("kbd:visible")).toHaveCount(8);
   await page.keyboard.press("d");
   await expect(list,"a page shortcut does nothing inside a dialog").toBeVisible();
   await page.keyboard.press("Escape");

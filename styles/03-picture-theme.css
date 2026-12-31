@@ -226,7 +226,9 @@ dialog .audio-tools-header button.dialog-exit:hover { background:var(--look-main
 .aac-settings summary {cursor:pointer; font-weight:700; padding-block:.75rem; min-height:48px}
 .aac-settings label {display:flex; align-items:center; flex-wrap:wrap; gap:.5rem; min-height:48px}
 .aac-settings select {min-height:48px; max-width:100%; font:inherit; color:var(--look-ink); background:var(--look-surface)}
-.aac-settings input {width:24px; height:24px}
+.aac-settings input[type=checkbox] {flex:none; width:24px; height:24px}
+.aac-settings label:has(>[type=checkbox]) {flex-wrap:nowrap}
+.aac-settings .vs-field input {width:100%}
 
 .lessons :is(.lesson-entry,.lesson-answer) {
   display:flex; align-items:center; justify-content:center; gap:.75rem;

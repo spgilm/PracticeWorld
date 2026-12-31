@@ -3,7 +3,7 @@
  * list() asks the running app, so a new game tile, page or place is covered without editing this file.
  */
 const EXTRA=[
-  "openMyDay","openWhosPlaying","openAccount","openBackup","openSavedThings","openInterests","openSetupWizard","openTour","openQuietSpace","openShortcuts","openOffline",
+  "openMyDay","openWhosPlaying","openAccount","openBackup","openSavedThings","openInterests","openSetupWizard","openTour","openQuietSpace","openShortcuts","openSteadyHelp","openOffline",
   "openStickerBook","openSearch","openGoals","openSupporterView","openSupporterCorner","openAvatarEditor","openFeelingsPractice","openInterviewStudio","openMoneyPractice","openMyMeeting",
   "openTravelTraining","openCrossStreet","openRideBus","openElevator","openMyDoor","openInterviewDay","openInterviewRide","openPlanMeeting","openMyRide","openLoudWork","openShouldAnswer","openLostPhone","openShareScreen","openFairDay","openDogWalk","openCamping","openBrokenTalker","openLetMeTry","openKaraoke","openFlyKite","openPowerOut","openPoolDay","openLostKeys","openOtherHelper","openFindGroup","openLaundryTrip","openLendMoney","openStrangeCall","openHaircut","openSmokeAlarm","openOrder","openCallWork","openJoinIn","openFirstShift","openCheckIn","openPayCheckout","openCareers","openResume","openJobApplication","openWorkday","openBenefits","openJobCoach","openTalkBoard","openMainStreet",
   "openChapters","openPhotoAlbum","openVetVisit","openRecipes","openChores","openGroceryTrip","openMedRoutine","openTimeSkills","openMoney2",
@@ -121,7 +121,10 @@ const DEEP={
   "page-pictures":[["goToPage","out"],".page-more summary","Help with this page","Change these pictures","Why are these first?","What comes first next time?"],
   "page-few":[["goToPage","out"],".page-more summary","Help with this page","A few pictures at a time","A few at a time","[aria-label^=Close]"],
   "list-marks":[["goToPage","all"],"Help with this page","Mark my place"], "list-mark":[["goToPage","all"],"Help with this page","Mark my place",".street-places .long-mark-this"],
-  "list-part":[["goToPage","all"],"Help with this page","Show one part of the list","Show this part"]
+  "list-part":[["goToPage","all"],"Help with this page","Show one part of the list","Show this part"],
+  "steady-gaze":[["openSteadyHelp","gaze"]], "steady-touch":[["openSteadyHelp","touch"]], "steady-keys":[["openSteadyHelp","keys"]],
+  "payslip-rows":[["openKits","payslip"],".row-reader summary","Next row","Next row"], "paystub-rows":[["openMoneyPractice"],"Read a paystub",".row-reader summary","Next row","Across this row"],
+  "trip-hint":[["openCamping",2],".hobby-keys summary","[data-action=bed]"], "trip-places":[["openCamping",2],".hobby-keys summary","Where things are in the picture"]
 };
 /** The Account window asks which ways to sign in are on. Answering here keeps it the same every time, with no wait. */
 const sameAccount=page=>page.route("**/auth/v1/settings",r=>r.fulfill({json:{external:{anonymous_users:true,google:false,email:true}}}));

@@ -153,6 +153,7 @@ const savedThings = (() => {
           "scan-mode.v1",
           "scan-rows.v1",
           "scan-first.v1",
+          "scan-more.v1",
           "one-hand.v1",
           "my-tiles.v1",
           "most-used.v1",

@@ -216,6 +216,10 @@ function browseSection(id, title, ...nodes) {
   return d;
 }
 // Cancel transient effects before replacing the screen; simulation state remains intact.
+/** Stops a melody, if the hobby rooms (ui-hobby-rooms.js) were opened at all. */
+function stopMelody() {
+  globalThis.stopRecreationTone?.();
+}
 /**
  * Replace the current screen after cancelling transient audio and animation.
  * @param {string} title Authored screen heading.
@@ -224,7 +228,7 @@ function browseSection(id, title, ...nodes) {
  */
 function panel(title) {
   notePlace();
-  stopRecreationTone();
+  stopMelody();
   globalThis.soundFx?.stopAmbient();
   globalThis.skillRoom?.cancel();
   globalThis.practiceAudio?.stop();
@@ -544,10 +548,10 @@ for (const [selector, kind] of [
   document.querySelector(selector).prepend(menuIcon(kind));
 rec = { ...rec, access: savedPlayAccess(rec.access) };
 applyPlayPreferences();
-document.getElementById("audio-stop").addEventListener("click", stopRecreationTone);
+document.getElementById("audio-stop").addEventListener("click", stopMelody);
 /** When the page is hidden, stop the recreation tune. */
 document.addEventListener("visibilitychange", () => {
-  if (document.hidden) stopRecreationTone();
+  if (document.hidden) stopMelody();
 });
 home();
 globalThis.showDemoBanner?.();

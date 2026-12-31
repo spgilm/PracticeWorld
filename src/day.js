@@ -1004,6 +1004,20 @@
     const gap = rows[rows.findIndex(row => !row.completed) - 1];
     return gap?.kind === "gap" && !gap.over ? gap : null;
   }
+  /** Where an activity is now, by what comes before and after it (878): "Lunch is now first, before Laundry. 1 of 5." */
+  function placeWords(labels, at) {
+    const before = labels[at - 1],
+      after = labels[at + 1],
+      where =
+        before && after
+          ? "between " + before + " and " + after
+          : after
+            ? "first, before " + after
+            : before
+              ? "last, after " + before
+              : "on its own";
+    return labels[at] + " is now " + where + ". " + (at + 1) + " of " + labels.length + ".";
+  }
 
   /** Reorder by stable identity without rewriting activity records. */
   function moveActivity(rows, id, step) {
@@ -1200,6 +1214,7 @@
     change,
     getFirstThenActivities,
     moveActivity,
+    placeWords,
     stepAt,
     makeCustom,
     dateKey,

@@ -109,7 +109,7 @@ const mixups = (() => {
     "text",
     "outbox",
     "My message didn’t go out",
-    "Try again, wait or take it back",
+    "Try again, find a signal or take it back",
     { step: "waiting", tries: 0 },
     ({ step, tries, ending }) => {
       if (step === "waiting")

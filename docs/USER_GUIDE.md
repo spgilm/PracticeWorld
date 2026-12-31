@@ -155,6 +155,7 @@ All of this is in **Settings**.
 | Less movement | Visuals and play |
 | A Home with three big buttons | Home and town |
 | One or two switches, or eye gaze | Keyboard, switch and eye gaze |
+| A longer first stop, a speed to try, a place to rest the eyes, close choices shown bigger | Keyboard, switch and eye gaze, then More for switch, eye gaze, touch and keys |
 | Buttons that light up one after another, in one activity | **Use two buttons**, at the end of the activity |
 | To try a look before you keep it | **Try a look before keeping it** |
 

@@ -57,9 +57,17 @@ const practiceLoader = (() => {
     adventures: ["src/adventures.js", "src/ui-adventure.js"],
     leisure: ["src/town-leisure.js", "src/ui-leisure.js"],
     personalRooms: ["src/ui-personal.js"],
+    // The town bus, writing a melody, the wardrobe and the gallery.
+    hobbyRooms: ["src/ui-hobby-rooms.js"],
     stickerBook: ["src/ui-sticker-book.js"],
     avatarStudio: ["src/ui-avatar-studio.js"],
     comfort: ["src/ui-comfort.js"],
+    // The finer choices for a switch, eye gaze, touch and keys, and the list of keyboard shortcuts.
+    steadyHelp: ["src/ui-steady-help.js"],
+    // Choices that are close together, shown bigger first. Only for someone who turned it on.
+    magnify: ["src/magnify.js"],
+    // Hear a paper or a table one row at a time.
+    rowReader: ["src/row-reader.js"],
     // Big features. The first load holds only their doors (src/doors.js); the rest arrives when a door opens (item 194).
     // Where an activity's picture is in the menu, and the way to it one press at a time.
     way: ["src/way-finder.js", "src/ui-way-finder.js"],
@@ -419,7 +427,9 @@ const practiceLoader = (() => {
     street: ["placeSounds", "games", "picks", "stories", "mainStreet"],
     health: ["picks"],
     rights: ["picks", "games", "townArt", "travelRoutes"],
-    kits: ["picks", "games", "townArt"],
+    kits: ["picks", "games", "townArt", "rowReader"],
+    practice: ["rowReader"],
+    steadyHelp: ["picks"],
     skillsTried: ["stories"],
     celebrations: ["picks"],
     lessons: ["conversations", "storyPaths"],

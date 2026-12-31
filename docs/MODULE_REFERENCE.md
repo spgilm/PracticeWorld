@@ -44,7 +44,7 @@ A file named `ui-….js` draws screens. The others hold rules, words or pictures
 | [guide.js](../src/guide.js) | Gus, the town guide: tips and what's new. Pure. |
 | [personal-world.js](../src/personal-world.js) | Session-local shared wallet, apartment, garden, bowling, pet, souvenir and collection state. Fictional purchases are bounded and reversible choices remain available. |
 | [recreation.js](../src/recreation.js) | Untimed transit, music and accessibility state. Fishing, golf and bowling are in hobby-rules.js, mosaics in mosaic.js. Collections are bounded and actions optional. |
-| [keep-place.js](../src/keep-place.js) | When a screen is drawn again after an action, the keyboard, screen reader and switch highlight stay on the control that was used, and what changed is said out loud. Without this, every "Cast line" would throw people back to the title. |
+| [keep-place.js](../src/keep-place.js) | When a screen is drawn again after an action, the keyboard, screen reader and switch highlight stay on the control that was used, and what changed is said out loud. A control with an action id of its own is found by that, wherever it moved. |
 | [downtown.js](../src/downtown.js) | Nine-position fictional street, direct building approaches and voluntary invitations. Entry requires proximity; pause blocks movement. |
 | [avatar.js](../src/avatar.js) | Allowlisted fictional appearance model and explicit device-local persistence. Sanitize stored input and never store names or participant records. |
 | [aac-boards.js](../src/aac-boards.js) | The words on the Talk board: about 60 core words colored by word type (a modified Fitzgerald key), quick words, feelings, senses, whole phrases, phrases for places, and boards people make themselves. People learn where a word is. |
@@ -69,7 +69,7 @@ A file named `ui-….js` draws screens. The others hold rules, words or pictures
 | [photo-pack.js](../src/photo-pack.js) | "Show real photos" (roadmap item 85): a free photo beside the drawing of a place, off by default. Every photo is CC0 or public domain; media/photos/credits.json and credits.html list them all. |
 | [doors.js](../src/doors.js) | The first load holds only a door for each big feature. Opening one loads its files (groups in src/loader.js), then calls the real function, which has the same name and takes the door's place. |
 | [recent.js](../src/recent.js) | "Do it again" on Home: the last three things someone practiced, newest first. It reads the activity log that already exists, so nothing new is saved. Things that no longer exist are skipped. |
-| [shortcuts.js](../src/shortcuts.js) | One-key shortcuts (roadmap item 92). Off with one switch, and never while someone is typing (WCAG 2.1.4). |
+| [shortcuts.js](../src/shortcuts.js) | One-key shortcuts (roadmap item 92). Off with one switch, and never while someone is typing (WCAG 2.1.4). The window that lists them is in ui-steady-help.js. |
 | [scanner.js](../src/scanner.js) | Switch scanning and dwell (roadmap item 91), for people who use one or two switches, a head mouse or eye gaze. One switch: the highlight moves by itself and Space or Enter picks. Two switches: Space moves, Enter picks. |
 | [session.js](../src/session.js) | Session lifecycle boundary. The shell owns live bindings; this definitions-only script groups explicit reset and pause commands without creating a second state store. |
 
@@ -198,6 +198,12 @@ A file named `ui-….js` draws screens. The others hold rules, words or pictures
 | --- | --- |
 | [ui-personal.js](../src/ui-personal.js) | Personal venue rendering: apartment, events and memories. Potted plants, mosaics and pets are windows of their own. The shell owns session state. |
 
+### The town bus, writing a melody, the wardrobe and the gallery (`hobbyRooms`)
+
+| File | What it is |
+| --- | --- |
+| [ui-hobby-rooms.js](../src/ui-hobby-rooms.js) | The hobbies that fill the page: the town bus, writing a melody, the wardrobe and the gallery. They load when one is opened. Sound plays only when someone asks for it, and stops with Stop audio. |
+
 ### The sticker book (`stickerBook`)
 
 | File | What it is |
@@ -215,6 +221,24 @@ A file named `ui-….js` draws screens. The others hold rules, words or pictures
 | File | What it is |
 | --- | --- |
 | [ui-comfort.js](../src/ui-comfort.js) | Try a look before keeping it, and check whether this device can speak (roadmap items 277 and 318). Loads when opened. |
+
+### The finer choices for a switch, eye gaze, touch and keys (`steadyHelp`)
+
+| File | What it is |
+| --- | --- |
+| [ui-steady-help.js](../src/ui-steady-help.js) | The finer choices for a switch, eye gaze, touch and keys, with a place to try a speed first, and the list of keyboard shortcuts (roadmap items 861–870 and 875). The choices themselves are kept and used by scanner.js. Loads when opened. |
+
+### Choices that are close together, shown bigger first (`magnify`)
+
+| File | What it is |
+| --- | --- |
+| [magnify.js](../src/magnify.js) | Choices that are close together, shown bigger first (roadmap item 870). A tap, or a look with eye gaze, that is near more than one thing opens a small window with those things on large buttons. Go back leaves the screen as it was. |
+
+### Hear a paper or a table one row at a time (`rowReader`)
+
+| File | What it is |
+| --- | --- |
+| [row-reader.js](../src/row-reader.js) | Hear a paper or a table one row at a time, with the names of its columns (roadmap item 877). Moving across a row says only that one part. Reading never answers a question about the paper. The first part is pure and is tested. |
 
 ### `way`
 

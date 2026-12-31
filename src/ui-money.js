@@ -92,7 +92,11 @@ function openMoneyPractice() {
       tr.firstChild.scope = "row";
       table.append(tr);
     }
-    body.replaceChildren(heading, table);
+    body.replaceChildren(
+      heading,
+      table,
+      rowReader(["The line", "The amount"], rows, i => table.querySelectorAll("tr")[i])
+    );
     /** One paystub question with its choices and why the right one is right. */
     M.paystubQuestions.forEach(([q, options, correct, why], i) => {
       const set = el("fieldset", undefined, "money-question"),

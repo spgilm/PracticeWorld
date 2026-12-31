@@ -1,6 +1,6 @@
 /**
  * keep-place.js — When a screen is drawn again after an action, the keyboard, screen reader and switch highlight stay on the
- * control that was used, and what changed is said out loud. Without this, every "Cast line" would throw people back to the title.
+ * control that was used, and what changed is said out loud. A control with an action id of its own is found by that, wherever it moved. Without this, every "Cast line" would throw people back to the title.
  * `keepPlace` is pure where it can be: `match` decides from plain lists, so it is tested without a browser.
  */
 const keepPlace = (() => {
@@ -17,13 +17,15 @@ const keepPlace = (() => {
   const bare = name => plain(name).replace(turns, "");
   /**
    * Which control on the new screen is the one that was used?
-   * @param {{name:string,nth:number}} was Its name, and which of the same-named controls it was.
-   * @param {Array<{name:string,disabled:boolean,group:number}>} now Controls in order. `group` numbers their containers.
+   * @param {{name:string,nth:number,id?:string}} was Its name, which of the same-named controls it was, and its action id if it has one.
+   * @param {Array<{name:string,disabled:boolean,group:number,id?:string}>} now Controls in order. `group` numbers their containers.
    * @returns {number} Position in `now`, or -1 to go to the title instead.
    */
   function match(was, now) {
     const same = test => now.map((c, i) => (test(c.name) ? i : -1)).filter(i => i >= 0);
-    let found = same(name => name === was.name);
+    // The same action, even in another place or with other words (873). An id that several controls share doesn't say which.
+    let found = was.id ? now.map((c, i) => (c.id === was.id ? i : -1)).filter(i => i >= 0) : [];
+    if (found.length !== 1) found = same(name => name === was.name);
     if (!found.length) found = same(name => plain(name) === plain(was.name));
     if (!found.length) found = same(name => bare(name) === bare(was.name));
     if (!found.length) return -1;
@@ -62,7 +64,7 @@ const keepPlace = (() => {
     if (!root || !control || !root.contains(control) || !control.matches(CONTROLS)) return null;
     const name = nameOf(control),
       twins = [...root.querySelectorAll(CONTROLS)].filter(c => nameOf(c) === name);
-    return { title: titleOf(root), name, nth: twins.indexOf(control), lines: linesOf(root) };
+    return { title: titleOf(root), name, nth: twins.indexOf(control), id: control.dataset.action, lines: linesOf(root) };
   }
   /** Call after the new screen is drawn. */
   function find(root, place) {
@@ -73,7 +75,7 @@ const keepPlace = (() => {
       controls[
         match(
           place,
-          controls.map(c => ({ name: nameOf(c), disabled: !!c.disabled, group: parents.indexOf(c.parentElement) }))
+          controls.map(c => ({ name: nameOf(c), disabled: !!c.disabled, group: parents.indexOf(c.parentElement), id: c.dataset.action }))
         )
       ] || null
     );

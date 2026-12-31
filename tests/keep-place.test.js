@@ -13,6 +13,14 @@ test("a button that changes its words is still the same button",()=>{
   assert.equal(match({name:"Plant sunflower",nth:0},list("Plant basil","Water sunflower")),1);
   assert.equal(match({name:"Display Plant",nth:0},list("Move Plant left","Remove Plant","Display Lamp")),1);
 });
+test("an action with an id keeps the focus when it moves and its words change (873)",()=>{
+  /** Buttons with an action id each. */
+  const acts=(...pairs)=>pairs.map(([id,name])=>({id,name,disabled:false,group:0}));
+  assert.equal(match({id:"wait",name:"Wait here",nth:0},acts(["go","Wait here"],["help","Ask Omar"],["wait","Keep waiting"])),2);
+  // When several share the id, the words decide, as before. When the action is gone, new choices don't get the focus.
+  assert.equal(match({id:"add",name:"Add milk",nth:0},acts(["add","Add bread"],["add","Add milk"])),1);
+  assert.equal(match({id:"wait",name:"Wait here",nth:0},acts(["go","Get on"],["help","Ask Omar"])),-1);
+});
 test("a control that can't be used hands over to its neighbor in the same group",()=>{
   assert.equal(match({name:"Cast line",nth:0},list("!Cast line","Reel in","Take a break")),1);
   const apart=[{name:"Cast line",disabled:true,group:0},{name:"Take a break",disabled:false,group:1}];

@@ -360,7 +360,7 @@ function openPageHelp() {
     const more = el("div", undefined, "vs-actions");
     if (free)
       more.append(
-        button("Start this page fresh", () => {
+        button("Put this page in its usual order", () => {
           const here = idsHere(),
             counts = Object.fromEntries(Object.entries(myUse.load()).filter(([id]) => here.has(id)));
           undo = myUse.page(page);
@@ -384,7 +384,7 @@ function openPageHelp() {
     if (undo) {
       const line = el("p", undefined, "helper-line");
       line.append(
-        el("span", "This page started fresh."),
+        el("span", "This page is in its usual order."),
         button("Undo", () => {
           const was = undo;
           undo = null;

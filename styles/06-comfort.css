@@ -63,6 +63,40 @@ html.theme-contrast{--hc-ink:#000000;--hc-paper:#ffffff;--hc-link:#0000c4;--hc-o
 .scan-now{outline:6px solid #a3007a!important;outline-offset:3px!important}
 .dwell-ring{--fill:0;position:fixed;z-index:2147483000;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;pointer-events:none;display:grid;place-items:center;font:700 1.6rem/1 system-ui,sans-serif;color:#1b2150;background:radial-gradient(closest-side,#fff 62%,transparent 63%),conic-gradient(#a20a79 calc(var(--fill)*1turn),#fff 0);box-shadow:0 0 0 3px #1b2150}
 body.dwell-on :is(button,select,summary){min-height:56px}
+/* The way back out of a row (862), a control that waits for a fresh look (867), and the note about a second look (869) */
+.scan-back{position:fixed;z-index:2147483000;left:50%;bottom:16px;transform:translateX(-50%);max-width:calc(100% - 32px);padding:14px 22px;border-radius:var(--look-radius);background:var(--look-surface);color:var(--look-ink);font-weight:800;font-size:1.1rem;text-align:center;box-shadow:var(--look-shadow)}
+.dwell-ring.is-waiting{background:rgba(255,255,255,.85);box-shadow:none;border:4px dashed #1b2150}
+.gaze-note{position:fixed;z-index:2147483000;left:50%;top:84px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);margin:0;padding:12px 18px;border-radius:var(--look-radius);background:var(--look-ink);color:var(--look-surface);font-weight:800;text-align:center}
+/* A place to rest the eyes above the answers (866). It is part of the box around them, so looking at it picks nothing. */
+body.dwell-rest :is(.lesson-choices,.kit-choices,.word-choices,.hobby-keys>.hobby-buttons)::before{content:"Rest your eyes here";box-sizing:border-box;flex:1 0 100%;grid-column:1/-1;display:grid;place-items:center;min-height:88px;margin-bottom:8px;border:3px dashed var(--look-calm);border-radius:var(--look-radius);background:var(--look-paper);color:var(--look-calm);font-weight:700;text-align:center}
+/* The finer choices, with a speed to try (865) */
+.steady-page{display:grid;gap:12px;margin-top:14px}
+.steady-page h3{margin:12px 0 0}
+.steady-page>p{margin:0}
+.steady-check{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 14px;border:2px solid var(--look-line);border-radius:var(--look-radius);background:var(--look-surface);font-weight:700;text-align:left;cursor:pointer}
+.steady-check input{flex:none;width:26px;height:26px;margin:0}
+.steady-page .setting-fold{margin:0}
+.pw-workspace .steady-page .setting-fold>:not(summary){margin:12px 14px}
+.speed-trial>button{display:block;width:calc(100% - 28px)}
+.speed-sample{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.pw-workspace .speed-sample>button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-width:0;min-height:88px;margin:0;padding:8px 4px}
+.speed-sample .pick-pic{font-size:1.7rem}
+.pw-workspace .speed-sample>.speed-stop{grid-column:1/-1;min-height:56px}
+.speed-sample>[hidden]{display:none}
+/* Choices that are close together, shown bigger first (870) */
+.pick-bigger{width:min(94vw,560px);padding:20px;border:0;border-radius:20px;background:var(--look-surface);color:var(--look-ink);text-align:center}
+.pick-bigger::backdrop{background:rgba(14,14,62,.6)}
+.pick-bigger h2{margin:0 0 14px}
+.bigger-list{display:grid;gap:18px;margin-bottom:22px}
+.pick-bigger .bigger-list>button{min-height:96px;margin:0;padding:14px 18px;border:3px solid var(--look-main);border-radius:var(--look-radius);background:var(--look-surface);color:var(--look-ink);font-size:1.3rem;font-weight:800;overflow-wrap:anywhere}
+.pick-bigger .bigger-back{min-height:56px;margin:0}
+/* Hear a paper one row at a time (877), and where things are in a picture (876) */
+.row-reader{text-align:left}
+.pw-workspace .row-reader>:not(summary){margin-inline:14px}
+.row-said{min-height:2.8em;font-weight:700}
+.is-read,tr.is-read>*{outline:4px solid var(--look-main);outline-offset:-4px}
+.trip-places:empty{display:none}
+.trip-places{font-weight:700}
 .setting-group{margin-top:1rem}
 
 /* Offline note and voice download (item 95) */

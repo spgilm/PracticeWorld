@@ -46,7 +46,7 @@ test("a break stays, and open time is now without anything to mark (705, 710)",a
 });
 test("a new order is tried first, looked at move by move, and only then used (706, 707)",async({page})=>{
   await start(page); const usual=await order(page); const d=await today(page); await d.locator("summary").click(); await press(d,"Change the order"); await expect(control(d,"See what changes")).toBeDisabled();
-  await press(d,"Lunch earlier","Lunch earlier","Do laundry later"); await expect(control(d,"Do laundry later")).toBeFocused(); await expect(heard(page)).toContainText("Do laundry is number 7 of 8");
+  await press(d,"Lunch earlier","Lunch earlier","Do laundry later"); await expect(control(d,"Do laundry later")).toBeFocused(); await expect(heard(page)).toContainText(/Do laundry is now between .+ and .+\. 7 of 8\./);
   await press(d,"See what changes"); await expect(d.locator(".is-moved")).toHaveCount(2); await expect(d.getByRole("region",{name:"Now"}).locator("li").first()).toHaveText("Get dressed"); expect(await order(page)).toEqual(usual);
   await press(d,"Look at one at a time"); await expect(d.locator(".vs-progress")).toHaveText("Change 1 of 2"); await press(d,"Yes, move it","No, leave it there");
   await expect(d.getByRole("heading",{name:"One change"})).toBeFocused(); await expect(d.locator(".is-moved")).toContainText("Lunch"); await press(d,"Don’t change anything"); expect(await order(page)).toEqual(usual);

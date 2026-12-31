@@ -225,10 +225,14 @@ test("Undo restores a deleted board in place and never replaces a newer edit",as
   const before=await saved(page);
   await press("My words","Delete Board 0");
   const undo=board.locator(".undo-note .undo-go");
-  await expect(undo).toBeFocused();
-  await page.keyboard.press("Enter");
+  // The focus goes to the board that took its place, and Undo waits at the bottom.
+  await expect(undo).toBeVisible(); await expect(key("Edit Board 1")).toBeFocused();
+  await undo.focus(); await page.keyboard.press("Enter");
   expect(await saved(page)).toEqual(before);
   await expect(key("Edit Board 0")).toBeFocused();
+  // The last one hands over to the one before it, also when the note is closed. With none left, the box for a new word is next.
+  await press("Delete Board 1"); await expect(key("Edit Board 0")).toBeFocused(); await press("Close this note"); await expect(key("Edit Board 0")).toBeFocused();
+  await press("Delete Board 0"); await expect(board.locator("#talk-word")).toBeFocused(); await undo.focus(); await page.keyboard.press("Enter"); await expect(key("Edit Board 0")).toBeFocused();
   await press("Delete Board 0");
   await page.evaluate(()=>aacBoards.save([{name:"New",cells:[{text:"Home",pic:"🏠"}]}]));
   const newer=await saved(page);

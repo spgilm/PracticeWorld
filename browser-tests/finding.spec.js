@@ -171,7 +171,7 @@ test("keep a picture still, look at the next order, and start a page fresh witho
   await named(page.locator("#screen"),"Use my order").click();
   expect((await shown(page)).slice(0,2)).toEqual(["stories-out","elevator"]);
   // Fresh here only.
-  box=await pageHelp(page); await named(box,"Change these pictures").click(); await named(box,"Start this page fresh").click();
+  box=await pageHelp(page); await named(box,"Change these pictures").click(); await named(box,"Put this page in its usual order").click();
   await page.keyboard.press("Escape");
   // The page is drawn again once the window has closed.
   await expect.poll(async()=>(await shown(page)).slice(0,4)).toEqual(usual.slice(0,4));

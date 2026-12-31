@@ -21,10 +21,12 @@ const practiceDoors = (() => {
       "openDSP"
     ],
     personalRooms: ["openPersonal"],
+    hobbyRooms: ["openRecreation"],
     leisure: ["openLeisure"],
     stickerBook: ["openStickerBook"],
     avatarStudio: ["openAvatarEditor"],
     comfort: ["openLookPreview", "openSoundCheck", "openMyTiles"],
+    steadyHelp: ["openSteadyHelp", "openShortcuts"],
     depth: ["openScenarioFollowup"],
     storyMaker: ["openStoryMaker", "openSharedStory"],
     phone: ["openPracticePhone"],

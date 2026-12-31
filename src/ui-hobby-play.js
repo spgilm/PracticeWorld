@@ -4,7 +4,10 @@
  */
 const hobbyPlay = (() => {
   "use strict";
-  const voices = new WeakMap();
+  // For each picture: its voice, how to change its words, and who is told when they change.
+  const voices = new WeakMap(),
+    tellers = new WeakMap(),
+    hearing = new WeakMap();
   const NS = "http://www.w3.org/2000/svg";
   const still = () => reduceMotion || matchMedia("(prefers-reduced-motion: reduce)").matches;
   /** A picture to touch. `label` says what it shows. */
@@ -167,6 +170,18 @@ const hobbyPlay = (() => {
     if (voice) card.append(voiceControls(voice, "Read aloud"));
     card.append(back);
   }
+  /** Where an area of the picture is, in words: "top left", "middle", "bottom right". The picture is 720 by 436. */
+  function sideOf({ x, y, w, h }) {
+    const across = ["left", "middle", "right"][Math.min(2, Math.floor((x + w / 2) / 240))],
+      down = ["top", "", "bottom"][Math.min(2, Math.floor((y + h / 2) / 146))];
+    return (down + " " + across).trim();
+  }
+  /** Every part of the picture that does something, with where it is (876). Scenery isn't in it. */
+  const placesOf = targets =>
+    (targets.length === 1 ? "There is 1 thing to pick. " : "There are " + targets.length + " things to pick. ") +
+    targets
+      .map(t => (sideOf(t)[0].toUpperCase() + sideOf(t).slice(1) + ": " + (t.name || t.tag) + ".").replace(/([.?!”])\.$/, "$1"))
+      .join(" ");
   /** What a focused picture keeps bright: people, signs, symbols, marked things and every word. */
   const KEEP = "[data-player],[data-person],[data-sign],[data-symbol],[data-keep],text";
   let views = 0;
@@ -299,6 +314,8 @@ const hobbyPlay = (() => {
         `<text x="${(l.x + l.right) / 2}" y="${l.y + 37}" font-size="26" font-weight="700" fill="#1f2456" text-anchor="middle">${words.replace(/&/g, "&amp;").replace(/</g, "&lt;")}</text>`;
     return layer(art);
   }
+  /** Whether a step has the same answers as before, in any order. */
+  const sameChoices = (before, targets) => before.length === targets.length && targets.every(t => before.includes(t.id));
   /**
    * Pair each large touch area in a travel scene with a real button in the same order.
    * A target without a `tag` can be touched and has no label in the picture.
@@ -412,7 +429,29 @@ const hobbyPlay = (() => {
       close = !close;
       paint(false);
     });
-    row.append(closer, meanings);
+    // A hint takes the place of the question. This brings the question back, and then the hint again, until the step changes (880).
+    let asked = "",
+      hint = "",
+      fresh = true;
+    const recall = button("The question again", () => tellers.get(stage)(recall.dataset.shows === "hint" ? asked : hint), "trip-tool");
+    recall.dataset.scan = "true";
+    recall.hidden = true;
+    /** Each time the words change: the first words of a step are its question, and what comes after that is a hint. */
+    hearing.set(stage, words => {
+      if (fresh) [asked, hint, fresh] = [words, "", false];
+      else if (words !== asked) hint = words;
+      recall.hidden = !hint;
+      recall.dataset.shows = words === asked ? "question" : "hint";
+      recall.textContent = words === asked ? "The last hint" : "The question again";
+    });
+    row.append(closer, recall, meanings);
+    // For someone who can't see the picture: what is in it to pick, and where. It is only said when asked for.
+    let reach = [];
+    const places = el("p", undefined, "trip-places"),
+      tellPlaces = button("Where things are in the picture", () => (places.textContent = placesOf(reach)));
+    tellPlaces.dataset.scan = "true";
+    places.setAttribute("role", "status");
+    keys.append(tellPlaces, places);
     /**
      * Draw the step: its room view, or the close view of the same things if it has one and the player asked for it (895).
      * Only a new step, not a different view of the same one, can show what changed.
@@ -427,7 +466,9 @@ const hobbyPlay = (() => {
       read.hidden = !signs.length;
       read.textContent = signs.length > 1 ? "Read the signs" : "Read the sign";
       const focus = keys.querySelector("button:focus")?.dataset.action;
-      const previous = [...keys.querySelectorAll("button")].map(b => b.dataset.action);
+      const previous = [...keys.querySelectorAll("[data-action]")].map(b => b.dataset.action);
+      reach = targets;
+      places.textContent = "";
       // A round can be a question, and "?." would be read as a stumble.
       svg.setAttribute("aria-label", label.replace(/([?!])\./g, "$1") + (art === near ? " Close view." : ""));
       /** An invisible place to tap over each part of the picture that does something. */
@@ -490,15 +531,14 @@ const hobbyPlay = (() => {
       });
       const group = hobbyPlay.group("In the picture", ...buttons);
       keys.querySelector(".hobby-buttons")?.remove();
-      keys.append(group);
-      if (focus) {
-        const same = previous.length === targets.length && targets.every((target, i) => target.id === previous[i]);
-        (same ? buttons.find(b => b.dataset.action === focus) : buttons[0])?.focus();
-      }
+      tellPlaces.before(group);
+      // The same answers, perhaps in another order or with other words: the focus stays on the same one (873). New answers begin at the first.
+      if (focus) ((sameChoices(previous, targets) && buttons.find(b => b.dataset.action === focus)) || buttons[0])?.focus();
     }
     /** `near` is the close view of the same step, with the same answers in the same places. */
     return (label, room, targets, line = "", near = "") => {
       shown = { label, room, targets, line, near };
+      fresh = true;
       paint(true);
     };
   }
@@ -663,12 +703,42 @@ const hobbyPlay = (() => {
     keys.append(el("summary", "Play with buttons"));
     keys.open = pressedBy.buttons();
     dialog.append(playSpread([stage, say], [side, keys]));
+    goBetween(dialog, keys);
+    /** Shows and says the words under the picture. */
     function tell(words, hint = "") {
       // Keep a time like 2 PM together on one line. The voices get the words as they are.
       say.textContent = words.replace(/(\d) (?=[AP]M\b)/g, "$1\u00a0");
       voices.get(stage)?.update(words + " " + hint);
+      hearing.get(stage)?.(words);
     }
+    tellers.set(stage, tell);
     return { dialog, stage, side, keys, tell };
+  }
+  /**
+   * The keyboard shortcut that goes from an answer to the tools and back (871). It remembers the tool used last and the answer by its
+   * id, so it finds the same answer after a visit to Quiet or a new drawing of the buttons.
+   */
+  function goBetween(dialog, keys) {
+    const TOOLS = ".trip-row,.window-tools";
+    let tool = null,
+      answer = null;
+    dialog.addEventListener("focusin", ({ target }) => {
+      if (target.closest(TOOLS)) tool = target;
+      else if (target.closest(".hobby-buttons")) answer = target;
+    });
+    /** Whether a button is still there to go to. */
+    const there = node => node?.isConnected && node.getClientRects().length > 0 && !node.disabled;
+    dialog.addEventListener("go-between", () => {
+      if (!document.activeElement?.closest(TOOLS)) {
+        // The tools under the picture come before Talk and Quiet at the top.
+        const first = [".trip-row button", ".window-tools button"].flatMap(where => [...dialog.querySelectorAll(where)]).find(there);
+        return (there(tool) ? tool : first)?.focus();
+      }
+      // The answers are in a part that may be closed.
+      keys.open = true;
+      const all = [...dialog.querySelectorAll(".hobby-buttons button")].filter(b => there(b) && !b.closest(TOOLS));
+      (there(answer) ? answer : all.find(b => b.dataset.action && b.dataset.action === answer?.dataset.action) || all[0])?.focus();
+    });
   }
   /** Buttons in a group with a name of its own. */
   function group(name, ...buttons) {
@@ -724,6 +794,9 @@ const hobbyPlay = (() => {
     conversation,
     answerRow,
     pickRound,
+    sideOf,
+    placesOf,
+    sameChoices,
     bubble,
     person,
     caller,

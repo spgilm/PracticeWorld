@@ -172,7 +172,13 @@ function kitReading({ K, actions, screen, note, live, finish, decide }) {
       authoredLineButton("Read it aloud", () => kit.paper.title + ". " + kit.paper.lines.map(l => l.slice(1).join(": ")).join(". ") + ".")
     );
     scene.append(el("p", kit.about), ...(kit.note ? [note(kit.note)] : []));
-    words.append(ask, paper, said, nav);
+    // The same paper by ear, one row at a time (877). Reading it never answers.
+    const reader = rowReader(
+      kit.paper.columns || ["The line", "It says"],
+      kit.paper.lines.map(l => l.slice(1, 3)),
+      i => paper.querySelectorAll(".kit-line")[i]
+    );
+    words.append(ask, paper, said, nav, reader);
     show();
     h.focus();
   }

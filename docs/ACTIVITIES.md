@@ -121,8 +121,8 @@ Keep this list under review. For an intentional change, read the diff from `node
 | play/hobbies · Hobbies | `music-maker` | Beat maker | `musicMaker.openMusicMaker()` |
 | play/hobbies · Hobbies | `golf` | Miniature golf | `miniGolf.openMiniGolf()` |
 | play/hobbies · Hobbies | `photo` | Photography walk | `photography.openPhotographyWalk()` |
-| play/hobbies · Hobbies | `gallery` | Artwork gallery | `start.openRecreation("gallery")` |
-| play/hobbies · Hobbies | `music` | Write a melody | `start.openRecreation("music")` |
+| play/hobbies · Hobbies | `gallery` | Artwork gallery | `hobbyRooms.openRecreation("gallery")` |
+| play/hobbies · Hobbies | `music` | Write a melody | `hobbyRooms.openRecreation("music")` |
 | play/hobbies · Hobbies | `movement` | Move my way | `movement.openMovement()` |
 | play/make · Make things | `paint` | Paint studio | `paintStudio.openPaint()` |
 | play/make · Make things | `comic` | Comic maker | `comic.openComicMaker()` |

@@ -177,7 +177,7 @@ const lostPhoneTrip = (() => {
         return {
           words: "You talk with your phone, and now it’s gone. You’re at the library desk.",
           choices: [
-            ["strip", "My strip", "Take out my picture strip"],
+            ["strip", "Pictures", "Show pictures on paper"],
             ["paper", "Write it", "Write it down"],
             ["hands", "Show it", "Show it with my hands"]
           ],

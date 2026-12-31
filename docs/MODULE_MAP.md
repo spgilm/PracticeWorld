@@ -6,8 +6,8 @@ Sizes are what a visitor downloads: without comments, and after compression. The
 
 | At the start | Files | Size | Compressed |
 | --- | --- | --- | --- |
-| Scripts | 88 (joined into 4) | 610.9 KB | 197.8 KB |
-| Styles | 13 (joined into 1) | 329.9 KB | 62.6 KB |
+| Scripts | 88 (joined into 4) | 611.5 KB | 198.3 KB |
+| Styles | 13 (joined into 1) | 332.9 KB | 63.2 KB |
 
 | Group | Loads first | Files | Size | Compressed |
 | --- | --- | --- | --- | --- |
@@ -17,13 +17,17 @@ Sizes are what a visitor downloads: without comments, and after compression. The
 | **adventures** | – | [adventures.js](../src/adventures.js), [ui-adventure.js](../src/ui-adventure.js) | 22.0 KB | 7.0 KB |
 | **leisure** | – | [town-leisure.js](../src/town-leisure.js), [ui-leisure.js](../src/ui-leisure.js) | 11.5 KB | 3.7 KB |
 | **personalRooms** | – | [ui-personal.js](../src/ui-personal.js) | 8.4 KB | 3.0 KB |
+| **hobbyRooms** | – | [ui-hobby-rooms.js](../src/ui-hobby-rooms.js) | 7.6 KB | 2.9 KB |
 | **stickerBook** | – | [ui-sticker-book.js](../src/ui-sticker-book.js) | 1.1 KB | 0.6 KB |
 | **avatarStudio** | – | [ui-avatar-studio.js](../src/ui-avatar-studio.js) | 7.7 KB | 2.6 KB |
 | **comfort** | – | [ui-comfort.js](../src/ui-comfort.js) | 6.4 KB | 2.6 KB |
+| **steadyHelp** | picks | [ui-steady-help.js](../src/ui-steady-help.js) | 6.5 KB | 2.6 KB |
+| **magnify** | – | [magnify.js](../src/magnify.js) | 2.8 KB | 1.3 KB |
+| **rowReader** | – | [row-reader.js](../src/row-reader.js) | 1.7 KB | 0.8 KB |
 | **way** | – | [way-finder.js](../src/way-finder.js), [ui-way-finder.js](../src/ui-way-finder.js) | 3.6 KB | 1.5 KB |
 | **search** | picks, way | [search-index.js](../src/search-index.js), [search-help.js](../src/search-help.js), [search-list.js](../src/search-list.js), [search-moments.js](../src/search-moments.js), [ui-search-help.js](../src/ui-search-help.js), [ui-search.js](../src/ui-search.js) | 112.9 KB | 34.1 KB |
 | **searchPeople** | – | [search-people.js](../src/search-people.js) | 17.1 KB | 3.6 KB |
-| **pageHelp** | picks | [page-help.js](../src/page-help.js), [ui-page-help.js](../src/ui-page-help.js) | 10.8 KB | 4.1 KB |
+| **pageHelp** | picks | [page-help.js](../src/page-help.js), [ui-page-help.js](../src/ui-page-help.js) | 10.8 KB | 4.0 KB |
 | **linkCode** | – | [link-code.js](../src/link-code.js) | 1.2 KB | 0.6 KB |
 | **switchKeyboard** | – | [switch-keyboard.js](../src/switch-keyboard.js), [ui-switch-keyboard.js](../src/ui-switch-keyboard.js) | 8.1 KB | 3.4 KB |
 | **storyMaker** | player, linkCode | [story-maker.js](../src/story-maker.js), [ui-story-maker.js](../src/ui-story-maker.js) | 17.7 KB | 6.4 KB |
@@ -34,7 +38,7 @@ Sizes are what a visitor downloads: without comments, and after compression. The
 | **health** | picks | [body-map.js](../src/body-map.js), [health-cards.js](../src/health-cards.js), [food-labels.js](../src/food-labels.js), [calm-plan.js](../src/calm-plan.js), [ui-health.js](../src/ui-health.js) | 37.7 KB | 12.7 KB |
 | **picks** | – | [ui-pick-row.js](../src/ui-pick-row.js) | 0.9 KB | 0.4 KB |
 | **paint** | – | [paint.js](../src/paint.js) | 16.5 KB | 6.6 KB |
-| **hobbyBase** | – | [hobby-rules.js](../src/hobby-rules.js), [ui-hobby-play.js](../src/ui-hobby-play.js) | 31.1 KB | 11.5 KB |
+| **hobbyBase** | – | [hobby-rules.js](../src/hobby-rules.js), [ui-hobby-play.js](../src/ui-hobby-play.js) | 33.5 KB | 12.3 KB |
 | **fishing** | hobbyBase | [ui-fishing.js](../src/ui-fishing.js) | 7.9 KB | 3.4 KB |
 | **miniGolf** | hobbyBase, picks | [ui-golf.js](../src/ui-golf.js) | 9.6 KB | 3.8 KB |
 | **bowling** | hobbyBase, picks | [ui-bowling.js](../src/ui-bowling.js) | 9.5 KB | 4.0 KB |
@@ -94,7 +98,7 @@ Sizes are what a visitor downloads: without comments, and after compression. The
 | **townArt** | – | [town-art.js](../src/town-art.js) | 25.5 KB | 9.6 KB |
 | **street** | placeSounds, games, picks, stories, mainStreet | [street.js](../src/street.js), [street-art.js](../src/street-art.js), [town-people.js](../src/town-people.js), [weather.js](../src/weather.js), [town-map.js](../src/town-map.js), [ride-booking.js](../src/ride-booking.js), [ui-street.js](../src/ui-street.js), [ui-town-map.js](../src/ui-town-map.js) | 56.5 KB | 19.4 KB |
 | **rights** | picks, games, townArt, travelRoutes | [voting.js](../src/voting.js), [decide.js](../src/decide.js), [home-choice.js](../src/home-choice.js), [letter-builder.js](../src/letter-builder.js), [work-supports.js](../src/work-supports.js), [ui-rights.js](../src/ui-rights.js) | 43.2 KB | 14.9 KB |
-| **kits** | picks, games, townArt | [kit.js](../src/kit.js), [kits-home.js](../src/kits-home.js), [kits-town.js](../src/kits-town.js), [kits-people.js](../src/kits-people.js), [kits-health.js](../src/kits-health.js), [kits-work.js](../src/kits-work.js), [kits-phone.js](../src/kits-phone.js), [kits-support.js](../src/kits-support.js), [kits-choice.js](../src/kits-choice.js), [kit-areas.js](../src/kit-areas.js), [ui-kit-kinds.js](../src/ui-kit-kinds.js), [ui-kits.js](../src/ui-kits.js) | 199.6 KB | 62.5 KB |
+| **kits** | picks, games, townArt, rowReader | [kit.js](../src/kit.js), [kits-home.js](../src/kits-home.js), [kits-town.js](../src/kits-town.js), [kits-people.js](../src/kits-people.js), [kits-health.js](../src/kits-health.js), [kits-work.js](../src/kits-work.js), [kits-phone.js](../src/kits-phone.js), [kits-support.js](../src/kits-support.js), [kits-choice.js](../src/kits-choice.js), [kit-areas.js](../src/kit-areas.js), [ui-kit-kinds.js](../src/ui-kit-kinds.js), [ui-kits.js](../src/ui-kits.js) | 199.7 KB | 62.6 KB |
 | **skillsTried** | stories | [skills-tried.js](../src/skills-tried.js), [ui-skills-tried.js](../src/ui-skills-tried.js) | 5.1 KB | 2.3 KB |
 | **celebrations** | picks | [celebrations.js](../src/celebrations.js), [ui-celebrations.js](../src/ui-celebrations.js) | 11.4 KB | 4.9 KB |
 | **movement** | musicMaker | [movement.js](../src/movement.js), [ui-movement.js](../src/ui-movement.js) | 7.4 KB | 2.9 KB |
@@ -121,11 +125,11 @@ Sizes are what a visitor downloads: without comments, and after compression. The
 | **interview** | picks | [interview-studio.js](../src/interview-studio.js), [interview.js](../src/interview.js), [ui-interview.js](../src/ui-interview.js) | 25.4 KB | 8.6 KB |
 | **travelRoutes** | – | [travel.js](../src/travel.js) | 4.8 KB | 1.9 KB |
 | **travel** | stories, travelRoutes | [ui-travel.js](../src/ui-travel.js) | 9.7 KB | 3.7 KB |
-| **practice** | – | [money.js](../src/money.js), [ui-money.js](../src/ui-money.js), [meeting.js](../src/meeting.js), [ui-meeting.js](../src/ui-meeting.js), [feelings.js](../src/feelings.js), [ui-feelings.js](../src/ui-feelings.js) | 22.2 KB | 7.7 KB |
+| **practice** | rowReader | [money.js](../src/money.js), [ui-money.js](../src/ui-money.js), [meeting.js](../src/meeting.js), [ui-meeting.js](../src/ui-meeting.js), [feelings.js](../src/feelings.js), [ui-feelings.js](../src/ui-feelings.js) | 22.3 KB | 7.7 KB |
 | **stepVideo** | – | [video-store.js](../src/video-store.js), [ui-step-video.js](../src/ui-step-video.js) | 4.7 KB | 2.0 KB |
-| **dayPlan** | – | [day-changes.js](../src/day-changes.js), [ui-day-edit.js](../src/ui-day-edit.js), [ui-day-steps.js](../src/ui-day-steps.js), [ui-day-changes.js](../src/ui-day-changes.js) | 40.2 KB | 12.0 KB |
+| **dayPlan** | – | [day-changes.js](../src/day-changes.js), [ui-day-edit.js](../src/ui-day-edit.js), [ui-day-steps.js](../src/ui-day-steps.js), [ui-day-changes.js](../src/ui-day-changes.js) | 40.1 KB | 12.0 KB |
 | **staffNotes** | – | [staff-notes.js](../src/staff-notes.js), [ui-staff-notes.js](../src/ui-staff-notes.js) | 5.2 KB | 2.2 KB |
-| **setup** | – | [backup.js](../src/backup.js), [ui-backup.js](../src/ui-backup.js), [saved-things.js](../src/saved-things.js), [ui-saved-things.js](../src/ui-saved-things.js), [share-setup.js](../src/share-setup.js), [ui-share-setup.js](../src/ui-share-setup.js), [setup-wizard.js](../src/setup-wizard.js), [ui-setup-wizard.js](../src/ui-setup-wizard.js) | 23.2 KB | 7.9 KB |
+| **setup** | – | [backup.js](../src/backup.js), [ui-backup.js](../src/ui-backup.js), [saved-things.js](../src/saved-things.js), [ui-saved-things.js](../src/ui-saved-things.js), [share-setup.js](../src/share-setup.js), [ui-share-setup.js](../src/ui-share-setup.js), [setup-wizard.js](../src/setup-wizard.js), [ui-setup-wizard.js](../src/ui-setup-wizard.js) | 23.2 KB | 8.0 KB |
 | **tour** | – | [tour.js](../src/tour.js), [ui-tour.js](../src/ui-tour.js) | 2.8 KB | 1.4 KB |
 | **buildNotes** | – | [build-notes.js](../src/build-notes.js) | 3.5 KB | 1.5 KB |
 | **visit** | buildNotes | [visit.js](../src/visit.js), [ui-visit.js](../src/ui-visit.js) | 5.4 KB | 2.4 KB |
