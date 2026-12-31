@@ -10,6 +10,8 @@ For whoever works on this next. It says how things are **now**. What each sessio
 2. Fetch main. Someone else may have worked on it an hour ago.
 3. Go on from **Pick up here**, just below. The longer list is **Next**, at the end of this page.
 
+**Who made it.** Sean started PracticeWorld. Claude and ChatGPT have built most of it since, at his direction, and the pages for visitors say so (a test checks). It's a portfolio project for fun, not a product, so don't write as if it's about to launch. ChatGPT's commits go in under Sean's name, so end their messages with "Made by ChatGPT".
+
 **Where things stand, December 31, 2026.** Items 1–500 are built, except the ones that need a person ([list](roadmap/after-500.md)). The whole app was then looked over: every screen in pictures, every button pressed, the code and the documents. [The review](REVIEW-2026-12-23.md) says what was found, what was fixed and what is still weak. On December 23 the layout was rebuilt from [an evaluation for people with IDD](UX-EVALUATION-2026-12-23.md): one menu that never moves, and four pictures on every page with the rest under See more. What someone uses most comes first the next time they open the app. Fishing, mini golf, bowling, the photography walk, My pet, Make a mosaic and Potted plants are played by touching the picture.
 
 | In the app | | |

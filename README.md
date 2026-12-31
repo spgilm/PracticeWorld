@@ -6,6 +6,12 @@
 
 [![Watch the 80-second tour on the case study page. It has no sound, and a transcript is below it.](media/video/tour.jpg)](https://practiceworld.onrender.com/case-study.html#tour)
 
+## Who made it
+
+Sean Gilmore started PracticeWorld and built the first version, which was small and rough. Then he handed the building to two AI assistants, **Claude** and **ChatGPT**. Nearly everything here now is their work, at his direction: he decides what it's for and what comes next, tries it and says what isn't good enough yet. They share the code through [one page of notes](docs/TOGETHER.md), and [the case study](https://practiceworld.onrender.com/case-study.html#made) says more. In the commit history ChatGPT's work is under Sean's name.
+
+It's a portfolio project, made for fun and to show what's possible. It isn't a product.
+
 ## What's in it
 
 | For the person | For staff and supporters |

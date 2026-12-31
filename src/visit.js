@@ -56,7 +56,7 @@ const guidedVisit = (() => {
       id: "tests",
       title: "How it's kept working",
       text: "More than {unitTests} unit tests and {browserTests} browser tests run on every change. The live site only updates when they pass.",
-      made: "The case study explains the design, the accessibility work and the choices behind it.",
+      made: "Sean Gilmore started PracticeWorld and decides what comes next. Two AI assistants, Claude and ChatGPT, built most of what you see. The case study says who did what.",
       file: ".github/workflows/test.yml"
     }
   ]);

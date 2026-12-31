@@ -4,6 +4,7 @@ The short version for visitors is the [What's new](https://practiceworld.onrende
 
 ## December 31, 2026
 
+- **Who made it.** Sean Gilmore started PracticeWorld and built the first version. Claude and ChatGPT have built most of it since, at his direction. The case study, About, Credits, the README and the last stop of the guided visit now say so.
 - **Follow a day at work.** Compare two busy moments, ask about a task or try one step with a clue. A job can interest you only if you get the help you need.
 - **Practice applications.** Check different hours and preview jobs without changing your search. Choose what to copy from a sample resume. Review one answer at a time. If nobody replies, you can follow up once, save the job or move on.
 - **Interview day.** Meet two people, use an example without speaking and come back to a question or skip it. Interview studio has picture notes and room to compare two takes.

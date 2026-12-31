@@ -48,6 +48,18 @@ test("the number of tests comes from a real run, and every page and the README s
   assert.deepEqual(s.states,Object.keys(academy.states));
 });
 
+test("the pages for visitors say who made it: Sean started it, Claude and ChatGPT built most of it",()=>{
+  for(const page of ["about.html","case-study.html","credits.html","README.md","docs/HISTORY.md"]){
+    const text=fs.readFileSync(path.join(root,page),"utf8");
+    for(const name of ["Sean","Claude","ChatGPT"]) assert.ok(text.includes(name),page+" names "+name);
+    assert.match(text,/started (?:PracticeWorld|it)/,page+" says who started it");
+  }
+  // The other pages link to this part of the case study.
+  assert.match(fs.readFileSync(path.join(root,"case-study.html"),"utf8"),/<h2 id="made">Who made it<\/h2>/);
+  const last=require("../src/visit.js").stops.at(-1);
+  for(const name of ["Sean Gilmore","Claude","ChatGPT"]) assert.ok(last.made.includes(name),"the guided visit names "+name);
+});
+
 test("About and case study pages link only to things that exist, and stay small",()=>{
   const shots=fs.readFileSync(path.join(root,"scripts/screenshots.js"),"utf8");
   for(const page of ["about.html","whats-new.html","case-study.html","stats.html","branches.html","credits.html"]){
