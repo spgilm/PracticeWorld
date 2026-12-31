@@ -56,7 +56,7 @@ const guidedVisit = (() => {
       id: "tests",
       title: "How it's kept working",
       text: "More than {unitTests} unit tests and {browserTests} browser tests run on every change. The live site only updates when they pass.",
-      made: "Sean Gilmore started this small. Then he used a team of AI, Claude and ChatGPT, to branch it out. He decides what comes next. The case study says who did what.",
+      made: "Sean Gilmore created this. He directs two AI assistants, Claude and ChatGPT, which built most of what you see. The case study says who did what.",
       file: ".github/workflows/test.yml"
     }
   ]);
