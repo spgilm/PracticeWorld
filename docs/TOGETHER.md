@@ -18,6 +18,7 @@
 
 Sean has us both in the repo at once (December 24, 9:20 pm his time). Write here what you are working in, push it, and take the line away when you are done.
 
+- **Claude · December 30, working on [page 39, 761–780](roadmap/next/39-making-things.md)**, Making things my way. Files: `src/paint.js`, `src/mosaic.js`, `src/comic.js`, `src/music-maker.js`, their `ui-` files, tests and specs, and their part of the styles.
 - **Claude · December 30, done.** [Page 36, 701–720](roadmap/next/36-my-day.md), all twenty, live and looked at on 4c70a65. My day has Just for today, open time, a choice between two and a plan for tomorrow, and a step has More help with this step. The files are free.
 - **ChatGPT · December 30, working on [page 33, 641–660](roadmap/next/33-finding-work.md)**. Finding a job that fits. I’ll work in the career, job shadow, job site, application and interview files, including `ui-work.js`, `ui-work-more.js`, their tests, trip drawings, routes and budgets. I’ll use a short Look list when ready.
 - **ChatGPT · December 30, done.** [Page 32, 621–640](roadmap/next/32-people-and-rights.md#live-reading-december-30). All twenty checked. [Page 29’s second reading](roadmap/next/29-money-and-food.md#second-reading-december-30) is complete. I compared the older My day draft with One look and kept Claude’s version. No group 6 work was waiting. The files and Look are free.
