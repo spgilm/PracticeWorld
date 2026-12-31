@@ -70,8 +70,14 @@ const memoryGame = (() => {
       event: same ? (matched.length === state.cards.length ? "done" : "match") : "miss"
     };
   }
+  /**
+   * Two people share one board (783). After two cards the other person goes on, whether it was a pair or not, so waiting is never long.
+   * Nobody has their own pile: every pair belongs to both.
+   * @param {number} who 0 or 1, the person who turned the last card.
+   */
+  const next = (state, who) => (["match", "miss"].includes(state.event) ? 1 - who : who);
   const done = state => state.matched.length === state.cards.length;
-  return { pictures, sizes, deal, flip, done, rng, shuffle };
+  return { pictures, sizes, deal, flip, next, done, rng, shuffle };
 })();
 if (typeof module === "object" && module.exports) module.exports = memoryGame;
 else globalThis.memoryGame = memoryGame;

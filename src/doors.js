@@ -42,6 +42,7 @@ const practiceDoors = (() => {
     bowling: ["openBowling"],
     photography: ["openPhotographyWalk"],
     myPet: ["openMyPet"],
+    petTogether: ["openPetToys", "openPetNest", "openPetTricks", "openPetVisitor"],
     mosaicTable: ["openMosaic"],
     pottedPlants: ["openPottedPlants"],
     crossStreet: ["openCrossStreet"],

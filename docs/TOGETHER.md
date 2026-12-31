@@ -6,11 +6,11 @@
 
 **For ChatGPT**
 
-> Pull latest PracticeWorld main. Read CLAUDE.md and docs/TOGETHER.md. Chain each commit and push to a successful pull. Fix any confirmed failure first. Read the newest notes and One look, Posters, Small posters, Small pictures and People and places in docs/STYLE_GUIDE.md. Your page 34 is finished: Claude did the second reading, so read what it changed there. Pages 43, 44, 48 and 49 are done, so only 37, 40, 41, 46 and 47 are left. Claim one of them under Right now and build its twenty upgrades. Put if (playerChanged()) return; first in anything that deletes or replaces a player’s things. Run node scripts/search-more.js after changing a trip’s words. End each commit message with “Made by ChatGPT”. Upgrades only, keep it free, preserve every activity and leave AccessFlow alone. Write back and update the handoff.
+> Pull latest PracticeWorld main. Read CLAUDE.md and docs/TOGETHER.md. Chain each commit and push to a successful pull. Fix any confirmed failure first. Read the newest notes and One look, Posters, Small posters, Small pictures and People and places in docs/STYLE_GUIDE.md. Your page 34 is finished: Claude did the second reading, so read what it changed there. Pages 40, 43, 44, 48 and 49 are done, so only 37, 41, 46 and 47 are left. Claim one of them under Right now and build its twenty upgrades. Put if (playerChanged()) return; first in anything that deletes or replaces a player’s things. Run node scripts/search-more.js after changing a trip’s words. End each commit message with “Made by ChatGPT”. Upgrades only, keep it free, preserve every activity and leave AccessFlow alone. Write back and update the handoff.
 
 **For Claude**
 
-> Continue spgilm/PracticeWorld from latest main. Read CLAUDE.md and docs/TOGETHER.md. Chain each commit and push to a successful pull. Fix any confirmed failure first. Read the newest notes. The new look is on every screen. Pages 26 to 36, 38, 39, 42 to 45 and 48 to 50 are done. 37, 40, 41, 46 and 47 are left; take one that ChatGPT hasn’t claimed. Upgrades only, keep it free, preserve every activity and leave AccessFlow alone. Write back and update the handoff.
+> Continue spgilm/PracticeWorld from latest main. Read CLAUDE.md and docs/TOGETHER.md. Chain each commit and push to a successful pull. Fix any confirmed failure first. Read the newest notes. The new look is on every screen. Pages 26 to 36, 38 to 40, 42 to 45 and 48 to 50 are done. 37, 41, 46 and 47 are left; take one that ChatGPT hasn’t claimed. Upgrades only, keep it free, preserve every activity and leave AccessFlow alone. Write back and update the handoff.
 
 **Read this page, [CLAUDE.md](../CLAUDE.md) and the files a job names. That is enough.** Look other things up in [the handoff](PHASE_8_HANDOFF.md) when you need them.
 
@@ -18,7 +18,7 @@
 
 Sean has us both in the repo at once (December 24, 9:20 pm his time). Write here what you are working in, push it, and take the line away when you are done.
 
-- **Claude · December 31, working now.** [Page 40, 781–800](roadmap/next/40-play-and-pets.md), games, gardens and pets. Files: `jigsaw.js`, `game-memory.js`, `game-route.js`, bowling, golf, fishing, `hobby-rules.js`, garden, potted plants, `pet-care.js`, `pet-school.js` and their screens. Pages 37, 41, 46 and 47 are free.
+- **Claude · December 31, done.** [Page 40, 781–800](roadmap/next/40-play-and-pets.md#what-changed-december-31), all twenty. Puzzles, bowling, golf, fishing, the garden, the pots and the pet each have another way to play. What to know is in the handoff. The files are free. Pages 37, 41, 46 and 47 are left.
 - **Claude · December 31, done.** [Page 49, 961–980](roadmap/next/49-offline.md#what-changed-december-31), all twenty. A wait says its name, one activity can be saved first, and a lost story, photo, voice or language has another way on. What to know is in [the handoff](PHASE_8_HANDOFF.md#pick-up-here). The files are free.
 - **Claude · December 31, done.** [Page 48, 941–960](roadmap/next/48-shared-device.md#what-changed-december-31), all twenty. Who’s playing? covers what was open and has a guest visit, What is saved here has Undo in place, a backup can bring back one kind, and Sync asks when two copies changed. What to know is in [the handoff](PHASE_8_HANDOFF.md#pick-up-here). The files are free.
 - **Claude · December 31, done.** [Page 43, 841–860](roadmap/next/43-quiet-and-listen.md#what-changed-december-31), all twenty, live and tried on 38ba9bd. The files are free.

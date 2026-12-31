@@ -382,19 +382,22 @@ A file named `ui-….js` draws screens. The others hold rules, words or pictures
 
 | File | What it is |
 | --- | --- |
-| [ui-fishing.js](../src/ui-fishing.js) | Fishing at the lake: tap the water, wait for a fish as long as you like, and pull it in. The rules are in hobby-rules.js. |
+| [fish-look.js](../src/fish-look.js) | A closer look at a fish (790): what to look for on each one, and what two of them have in common. The words follow the drawings in ui-fishing.js. The names and facts are in hobby-rules.js. |
+| [ui-fishing.js](../src/ui-fishing.js) | Fishing at the lake: tap the water, wait for a fish as long as you like, and pull it in. A catch can be looked at up close, next to another fish (790). The rules are in hobby-rules.js and fish-look.js. |
 
 ### Mini golf (`miniGolf`)
 
 | File | What it is |
 | --- | --- |
-| [ui-golf.js](../src/ui-golf.js) | Mini golf: six holes seen from above. Tap where the ball should go. The rules are in hobby-rules.js. |
+| [golf-ways.js](../src/golf-ways.js) | Mini golf from another place (788): a second spot to start from on every hole, and what is between it and the flag. How the ball rolls is in hobby-rules.js. The course is drawn in ui-golf.js. |
+| [ui-golf.js](../src/ui-golf.js) | Mini golf: six holes seen from above. Tap where the ball should go. Someone can start a hole from another place (788) and keep a still line of their last shot (789). The rules are in hobby-rules.js and golf-ways.js. |
 
 ### Bowling (`bowling`)
 
 | File | What it is |
 | --- | --- |
-| [ui-bowling.js](../src/ui-bowling.js) | Bowling: tap the pins you want to hit. Alone, or taking turns with Morgan. The rules are in hobby-rules.js. |
+| [bowling-ways.js](../src/bowling-ways.js) | More ways to bowl: one set of pins to try again and again (786), and a turn that two friends share (787). How the ball and the pins move is in hobby-rules.js. The lane is in ui-bowling.js. |
+| [ui-bowling.js](../src/ui-bowling.js) | Bowling: tap the pins you want to hit. Alone, taking turns with Morgan, or sharing each turn (787), and one set of pins to practice on (786). The rules are in hobby-rules.js and bowling-ways.js. |
 
 ### Photography walk (`photography`)
 
@@ -408,6 +411,13 @@ A file named `ui-….js` draws screens. The others hold rules, words or pictures
 | File | What it is |
 | --- | --- |
 | [ui-my-pet.js](../src/ui-my-pet.js) | A companion room with things to touch and the same actions available as native buttons. |
+
+### More with my pet (`petTogether`)
+
+| File | What it is |
+| --- | --- |
+| [pet-together.js](../src/pet-together.js) | Time with a pet beyond the everyday care: two toys to pick from (796), a place of its own to rest (797), hand signs for tricks and a short routine (798, 799), and a visitor who asks for nothing (800). |
+| [ui-pet-together.js](../src/ui-pet-together.js) | Four windows from My pet: two toys to offer (796), a place of its own to rest (797), hand signs for tricks with a short routine (798, 799), and a visitor who sits quietly (800). The choices and drawings are in pet-together.js. |
 
 ### `mosaic`
 
@@ -426,7 +436,7 @@ A file named `ui-….js` draws screens. The others hold rules, words or pictures
 | File | What it is |
 | --- | --- |
 | [potted-plants.js](../src/potted-plants.js) | Potted plants: what each of the five pots needs next, what Walt says, and how the plants look. What grows is kept in personal-world.js for this visit. The window is in ui-potted-plants.js. |
-| [ui-potted-plants.js](../src/ui-potted-plants.js) | Potted plants: five pots on a bench. Tap one to plant, water and pick. Words and drawings are in potted-plants.js. |
+| [ui-potted-plants.js](../src/ui-potted-plants.js) | Potted plants: five pots on a bench. Tap one to plant, water and pick. The pots can change places (794), and when Walt says no there is something else to offer (795). Words and drawings are in potted-plants.js. |
 
 ### `crossStreet`
 
@@ -719,7 +729,7 @@ A file named `ui-….js` draws screens. The others hold rules, words or pictures
 | File | What it is |
 | --- | --- |
 | [garden.js](../src/garden.js) | A garden that grows between visits (roadmap item 177). Growth comes from dates, and only ever goes up. Nothing dies: when you are away, a neighbor waters. All of it stays on this device. |
-| [ui-garden.js](../src/ui-garden.js) | My garden: plant, water, pick, then keep, share or sell (roadmap item 177). |
+| [ui-garden.js](../src/ui-garden.js) | My garden: plant, water, pick, then keep, share or sell (roadmap item 177). Each bed can have a plan for what comes next, and be looked at in every season. |
 
 ### Comic maker (`comic`)
 

@@ -28,6 +28,35 @@ const pottedPlants = (() => {
         : stage === 1
           ? "The " + id + " is ready. Tap it to pick it."
           : "You picked " + plants[id].some + ". It’s in your basket.";
+  /**
+   * Moves a pot one place along the bench (794). Only the places change: what grows in each pot goes along with it.
+   * @param {string[]} order The pots from left to right.
+   * @param {number} by -1 for left, 1 for right.
+   */
+  function move(order, id, by) {
+    const from = order.indexOf(id),
+      to = from + by;
+    if (from < 0 || to < 0 || to >= order.length) return order;
+    const next = order.filter(x => x !== id);
+    next.splice(to, 0, id);
+    return next;
+  }
+  /** Where a pot stands, in words. */
+  const place = (order, id) => {
+    const at = order.indexOf(id);
+    return (
+      "The " +
+      id +
+      " is pot " +
+      (at + 1) +
+      " of " +
+      order.length +
+      ". " +
+      (at ? "The " + order[at - 1] + " is on its left." : "It is the first one on the left.")
+    );
+  };
+  /** What else someone can offer Walt when he said no to `id`: up to three other things in the basket (795). */
+  const instead = (harvests, id) => ids.filter(x => x !== id && harvests[x]).slice(0, 3);
   /** A tip from Walt: first what is ready, then what is dry, then what is empty. */
   function tip(garden) {
     const ready = ids.find(id => garden[id] === 2),
@@ -183,6 +212,6 @@ const pottedPlants = (() => {
     cue(stage);
   /** What someone picked, for the basket: 60 by 60. */
   const picked = id => `<g transform="translate(30 32) scale(1.5)">${picture[id]}</g>`;
-  return { plants, ids, next, label, state, after, tip, art, picked };
+  return { plants, ids, next, label, state, after, move, place, instead, tip, art, picked };
 })();
 if (typeof module === "object" && module.exports) module.exports = pottedPlants;

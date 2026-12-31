@@ -11,10 +11,27 @@ function openMyPet() {
     picker = el("details", undefined, "setting-fold pet-picker"),
     pick = hobbyPlay.group("Choose a pet"),
     details = el("div"),
-    commands = hobbyPlay.group("Things to do");
+    commands = hobbyPlay.group("Things to do"),
+    more = el("details", undefined, "setting-fold pet-more");
   title.tabIndex = -1;
   picker.append(el("summary", "Choose a pet"), pick);
-  side.append(title, picker, details);
+  /** Something they did in another window can teach a trick or move the bed. It shows here when that window closes. */
+  const back = () => {
+    pet = petCare.load();
+    refresh();
+  };
+  // Four more things to do together (ui-pet-together.js). Each opens on top of this window.
+  more.append(
+    el("summary", "More with my pet"),
+    hobbyPlay.group(
+      "More with my pet",
+      button("Offer two toys", () => openPetToys(back)),
+      button("A place to rest", () => openPetNest(back)),
+      button("Tricks with hand signs", () => openPetTricks(back)),
+      button("A quiet visitor", () => openPetVisitor(back))
+    )
+  );
+  side.append(title, picker, details, more);
   keys.append(commands);
   /** This picture includes the pet and three large objects that can be touched. */
   function draw() {
@@ -22,19 +39,27 @@ function openMyPet() {
     svg.setAttribute("viewBox", "0 0 720 360");
     svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
     if (pet.kind) {
+      // The bed stands where someone put it. In the left corner it takes the brush's place, so the brush goes to the right.
+      const [bx, by] = petCare.nests[pet.nest] || petCare.nests.shelf,
+        brushAt = bx < 200 ? 536 : 0;
       const tools = document.createElementNS("http://www.w3.org/2000/svg", "g");
       tools.innerHTML =
         (room.away
-          ? '<rect data-pet-tool="pet" x="562" y="134" width="144" height="146" fill="transparent"/>'
+          ? `<rect data-pet-tool="pet" x="${bx - 62}" y="${by - 186}" width="144" height="146" fill="transparent"/>`
           : '<rect data-pet-tool="pet" x="378" y="124" width="176" height="184" fill="transparent"/>') +
-        '<g data-pet-tool="brush"><rect x="36" y="245" width="132" height="100" rx="18" fill="#fff6df" stroke="#1b2150" stroke-width="3"/><path d="M64 310L125 266" stroke="#ac4906" stroke-width="16" stroke-linecap="round"/><rect x="95" y="258" width="50" height="27" rx="8" fill="#c78f61" stroke="#1b2150" stroke-width="3"/><path d="M102 285v13m12-13v13m12-13v13m12-13v13" stroke="#1b2150" stroke-width="4"/></g>' +
+        `<g data-pet-tool="brush" transform="translate(${brushAt} 0)">` +
+        '<rect x="36" y="245" width="132" height="100" rx="18" fill="#fff6df" stroke="#1b2150" stroke-width="3"/><path d="M64 310L125 266" stroke="#ac4906" stroke-width="16" stroke-linecap="round"/><rect x="95" y="258" width="50" height="27" rx="8" fill="#c78f61" stroke="#1b2150" stroke-width="3"/><path d="M102 285v13m12-13v13m12-13v13m12-13v13" stroke="#1b2150" stroke-width="4"/></g>' +
         '<g data-pet-tool="play"><rect x="178" y="245" width="132" height="100" rx="18" fill="#fff6df" stroke="#1b2150" stroke-width="3"/><circle cx="244" cy="295" r="34" fill="#e03e31" stroke="#1b2150" stroke-width="3"/><path d="M220 271Q258 295 220 319M268 271Q230 295 268 319" fill="none" stroke="#fff" stroke-width="6"/></g>';
       svg.append(tools);
       // The bed goes behind the pet and the ball, so a resting pet lies in it.
       const bed = document.createElementNS("http://www.w3.org/2000/svg", "g");
       bed.dataset.petTool = "rest";
       bed.innerHTML =
-        '<rect x="540" y="282" width="168" height="72" fill="transparent"/><ellipse cx="624" cy="320" rx="80" ry="27" fill="#6a5abf" stroke="#1b2150" stroke-width="4"/><ellipse cx="624" cy="312" rx="66" ry="17" fill="#d3b4f2"/>';
+        `<rect x="${bx - 84}" y="${by - 38}" width="168" height="72" fill="transparent"/><ellipse cx="${bx}" cy="${by}" rx="80" ry="27" fill="#6a5abf" stroke="#1b2150" stroke-width="4"/>` +
+        `<ellipse cx="${bx}" cy="${by - 8}" rx="66" ry="17" fill="${pet.nest ? "#ffcf4a" : "#d3b4f2"}"/>` +
+        (pet.nest
+          ? `<path d="M${bx - 32} ${by - 21}V${by + 5}M${bx} ${by - 24}V${by + 8}M${bx + 32} ${by - 21}V${by + 5}" stroke="#d9541e" stroke-width="4" stroke-linecap="round"/>`
+          : "");
       svg.querySelector(".scene-people").before(bed);
     }
     /** Tapping the picture: a tool is used, the pet is petted, or a pet is chosen. */
@@ -86,6 +111,7 @@ function openMyPet() {
     // Only the kind of pet chosen is pressed.
     for (const b of pick.querySelectorAll("button")) b.setAttribute("aria-pressed", String(b.dataset.kind === (pet.kind || "")));
     commands.hidden = !pet.kind;
+    more.hidden = !pet.kind;
     keys.hidden = !pet.kind;
     const prior = details.contains(document.activeElement),
       focused = document.activeElement?.id;

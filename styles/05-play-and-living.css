@@ -103,6 +103,11 @@ dialog[open]:has(>.sticker-card),body:has(>.sticker-card){padding-bottom:11rem}
 .memory-card.is-open{background:var(--look-surface);color:var(--look-ink)}
 .memory-card.is-matched{background:#caf9d3;border-color:#087e3a}
 .memory-back{font-size:1.8rem}
+/* Two people, one board: whose turn it is, and a way to pass (783). */
+.memory-turn{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 16px;margin:.6rem 0;padding:8px 14px;border-radius:var(--look-radius);background:var(--look-main-soft)}
+.memory-turn[hidden]{display:none}
+.memory-turn strong{font-size:1.15rem}
+.memory-turn[data-person="2"]{background:#ffe9b0;color:#1b2150}
 .memory-icon{width:2.2rem;height:2.2rem}
 .find-list{display:flex;flex-wrap:wrap;gap:.4rem 1rem;padding:0;list-style:none}
 .find-list li{display:flex;align-items:center;gap:.3rem;padding:.2rem .6rem;border-radius:999px;background:var(--look-warm-soft);color:var(--look-ink)}
@@ -125,6 +130,9 @@ dialog[open]:has(>.sticker-card),body:has(>.sticker-card){padding-bottom:11rem}
 .route-road-line{stroke:#fed65e;stroke-width:6}
 .high-contrast-play .route-road-edge,.high-contrast-play .route-road-surface{stroke:#000}
 @media (forced-colors:active){.route-road-edge{stroke:CanvasText}}
+/* A closed square, and the squares someone can pick for a stop. */
+.route-grid .route-row .route-cell.is-closed{background:repeating-linear-gradient(45deg,#ffcf4a 0 10px,#fff6df 10px 20px)}
+.route-grid.is-picking .route-cell.kind-empty{border:3px dashed #1b2150}
 .route-cell.is-hint{outline:4px dashed #e1412f;outline-offset:-4px}
 .sort-items,.sort-bins{display:flex;flex-wrap:wrap;gap:.5rem;margin:.8rem 0}
 .sort-items{display:grid;grid-template-columns:repeat(auto-fill,minmax(9.4rem,1fr))}

@@ -21,7 +21,9 @@ For whoever works on this next. It says how things are **now**. What each sessio
 
 ## Pick up here
 
-**December 31, 2026.** Pages 34, 43, 44, 48 and 49 are done. Pages 37, 40, 41, 46 and 47 are free ([Right now](TOGETHER.md#right-now)).
+**December 31, 2026.** Pages 34, 40, 43, 44, 48 and 49 are done. Pages 37, 41, 46 and 47 are free ([Right now](TOGETHER.md#right-now)).
+
+**[Page 40](roadmap/next/40-play-and-pets.md#what-changed-december-31), Games, gardens and pets.** `routeGame.arrives(state)` knows about a stop and a closed square; `isConnected(level, roads)` still only looks at the road. More ways to play sit in small files next to each game: `bowling-ways.js`, `golf-ways.js`, `fish-look.js`. `hobbyRules.onTheWay` lists what is on a straight golf line. `course(hole, start, key)` draws a second picture of a hole; give each its own `key`. The bed of the pet stands at `petCare.nests[pet.nest]`, and `hobbyArt` draws it with `state.bed`. The four pet windows are the group `petTogether`; each takes a function to call when it closes. `hobbyPlay.open(title, class, {poster})` gives a window without a tile its picture. A deep route waits up to four seconds for the next thing to press, so it can go through a window that is still loading.
 
 **[Page 49](roadmap/next/49-offline.md#what-changed-december-31), When the connection drops.** Open a picture of the menu through its tile (`playCorner.tiles`), and the wait and the retry note know its name. A long job of your own gets one with `practiceLoader.busy(job, text, stop, name)`. `practiceDoors.bring` gives `false` when something didn’t open. `practiceLoader.filesOf(group)` lists what a group needs, and `practiceOffline.ask("lacking", null, {paths})` says what isn’t saved. The window and the extra help are the group `offline`, which the service worker saves with the first files. In `sw.js`, the first set has a place of its own, and `offline-first.json` says which one counts, so never write into it. `offline-list.json` is what should be saved, and `missing()` compares it with what is there. For a story’s own list, call `storyPacks.sayReady(place, id)`.
 

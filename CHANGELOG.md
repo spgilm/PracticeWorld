@@ -18,6 +18,9 @@ The short version for visitors is the [What's new](https://practiceworld.onrende
 - **Delete, and change your mind.** In What is saved here, Undo stays next to what you deleted until you close the window. Delete just one painting or comic, or several kinds at once. See where the space goes.
 - **Backups that ask first.** Bring back one kind and leave the rest. The window says which photos aren’t in the file, and looks again if something here changed.
 - **Your account, your choice.** Tick what goes to your account. When two devices disagree, you pick which copy to keep. Signing out works without internet, too.
+- **Another way to play.** Do the edge of a puzzle first, or put a pale picture under it. Share one memory board with someone. Add a stop to the bus route, or close a square and find another way. Practice one set of pins, share a turn with Morgan, start a golf hole from another place and look closer at a fish.
+- **A garden with plans.** Write down what comes next in a bed, share some of a harvest and keep the rest, and see a plant in every season. Potted plants can change places, and Walt gets a second offer.
+- **More with my pet.** Offer two toys, pick a place for its bed, use hand signs for tricks, make a short routine or invite a quiet visitor. Your pet can always say no.
 - **When the connection drops.** Check one activity and save it before a trip. A wait says what is opening. Without internet, stories say whether they are ready, and a note offers something else that is saved. A photo that can’t load becomes a drawing, and a translation that can’t load is offered again.
 - **Hear where things are.** A trip can tell what is in the picture and on which side. A payslip and your own pay stub can be heard one row at a time. After a hint, the question can come back.
 - **Always the newest version.** If PracticeWorld was left open on a phone, it opens the newest version when someone comes back to Home.

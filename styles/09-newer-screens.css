@@ -812,10 +812,10 @@ body.large .chapter-words{grid-column:1/3}
 /* The course and the lane are taller than wide. The whole picture fits on the screen, so nobody has to scroll to aim. */
 :is(.golf-play,.bowling-play) .hobby-stage{max-width:min(30rem,62vh)}
 .golf-play .hobby-stage>svg,.photo-walk .hobby-stage>svg{cursor:crosshair}
-body:is(.simple-play,.text-first,.high-contrast-play) :is(.photo-walk,.my-pet-play) .hobby-stage>svg{display:none}
+body:is(.simple-play,.text-first,.high-contrast-play) :is(.photo-walk,.my-pet-play,.pet-together-play) .hobby-stage>svg{display:none}
 /* Buttons may break a word anywhere, which makes min-content almost nothing. break-word keeps "Choose" whole. */
 .my-pet-play .pet-picker .hobby-buttons>button{flex:1 1 6rem;overflow-wrap:break-word}
-:is(:is(.my-pet-play,.mosaic-play) .hobby-side .setting-fold,.story-topics)>:not(summary){margin-inline:12px}
+:is(:is(.my-pet-play,.mosaic-play,.golf-play,.potted-play) .hobby-side .setting-fold,.jigsaw-more,.story-topics)>:not(summary){margin-inline:12px}
 .my-pet-play .pet-picker button svg{display:block;width:100%;max-width:5rem;height:auto;margin:auto}
 .my-pet-play .hobby-stage [data-pet-tool],.my-pet-play .hobby-stage .scene-pet{cursor:pointer}
 .photo-actions{min-height:5.5rem;align-items:center;justify-content:center}
@@ -828,6 +828,13 @@ body:is(.simple-play,.text-first,.high-contrast-play) :is(.photo-walk,.my-pet-pl
 .pw-workspace .mosaic-designs .hobby-buttons>button{flex:1 1 6rem;padding:8px;overflow-wrap:break-word}
 .mosaic-designs button svg{display:block;width:100%;max-width:8rem;height:auto;margin:0 auto 6px;border-radius:6px}
 /* Potted plants: what was picked, one line each. */
+/* Hand signs for tricks (798): a picture of the hand over the trick's name. */
+.pet-signs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8rem),1fr));gap:10px;margin:12px 0}
+.pw-workspace .pet-signs .pet-sign{display:flex;flex-direction:column;align-items:center;gap:2px;margin:0;padding:10px 8px;text-align:center;overflow-wrap:break-word}
+.pet-sign svg{display:block;width:5.5rem;max-width:100%;height:auto}
+.pet-sign small{font-weight:600}
+.pet-together-play .hobby-stage>svg{cursor:default}
+.pw-workspace .pet-more[hidden]{display:none}
 .potted-play .hobby-stage{max-width:40rem}
 .potted-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:6px 0}
 .potted-row>svg{width:44px;height:44px;flex:none}
@@ -868,6 +875,15 @@ body:is(.simple-play,.text-first,.high-contrast-play) :is(.photo-walk,.my-pet-pl
 .bowl-scores :is(th,td):first-child{padding-inline:4px}
 .bowl-scores .is-total{font-weight:800}
 .fish-big{display:block;width:100%;max-width:19rem;margin:0 auto}
+/* Two fish side by side (790). On a very narrow screen, or with large text, one is under the other. */
+.fish-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8.5rem),1fr));gap:12px;margin:8px 0}
+.fish-two figure{display:flex;flex-direction:column;align-items:center;gap:4px;margin:0;padding:10px;border-radius:var(--look-radius);background:var(--look-main-soft);text-align:center;font-weight:700}
+.fish-two svg{display:block;width:100%;max-width:15rem;height:auto}
+/* Mini golf: the two places to start, as small pictures of the hole (788). */
+.golf-starts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8rem),1fr));gap:10px;margin:8px 0 14px}
+.pw-workspace .golf-starts .golf-start{display:flex;flex-direction:column;align-items:center;gap:4px;margin:0;padding:8px;text-align:center;overflow-wrap:break-word}
+.golf-starts svg{display:block;width:100%;max-width:10rem;height:auto}
+.golf-starts small{font-weight:600}
 .fish-book ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,8.5rem),1fr));gap:12px;margin:0;padding:8px 14px;list-style:none}
 .fish-book li{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;font-weight:650}
 .fish-book li svg{width:100%;max-width:8rem;height:auto}
@@ -898,9 +914,14 @@ body:is(.no-play-motion,.reduce-motion) .is-biting .lake-float{animation:none}
 .paint-print{width:100%;height:auto}
 /* Jigsaw puzzles */
 .jigsaw-board{display:grid;grid-template-columns:repeat(var(--across),minmax(0,1fr));max-width:42rem;margin:10px auto;border:3px solid #1b2150;background:#eaf0f3}
-.pw-workspace .jigsaw-space{position:relative;margin:0;padding:0;min-width:0;min-height:0;aspect-ratio:1/1;border:1px dashed #74a5c0;border-radius:0;background:none;box-shadow:none;opacity:1}
+.pw-workspace .jigsaw-space{position:relative;margin:0;padding:0;min-width:0;min-height:0;aspect-ratio:var(--cell,1/1);border:1px dashed #74a5c0;border-radius:0;background:none;box-shadow:none;opacity:1}
 .jigsaw-space.is-full{border-color:transparent}
-.jigsaw-space .jigsaw-art{position:absolute;inset:-22%;width:144%;height:144%;pointer-events:none}
+.jigsaw-space .jigsaw-art{position:absolute;inset:calc(-1*var(--past-y,22%)) auto auto calc(-1*var(--past-x,22%));width:calc(100% + 2*var(--past-x,22%));height:calc(100% + 2*var(--past-y,22%));max-width:none;pointer-events:none}
+/* The whole picture, very pale, under the empty spaces (782). Placed pieces are drawn on top of it. */
+.jigsaw-board{position:relative}
+.jigsaw-under{position:absolute;inset:0;width:100%;height:100%;max-width:none;margin:0;object-fit:fill;opacity:.34;pointer-events:none}
+.pw-workspace :is(.jigsaw-under,.jigsaw-piece,.jigsaw-more button)[hidden]{display:none}
+.jigsaw-more{max-width:42rem;margin:12px auto}
 .jigsaw-board.is-done{border-color:#1557b0;box-shadow:0 0 0 4px #fed353}
 .jigsaw-tray{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:42rem;margin:10px auto}
 .pw-workspace .jigsaw-piece{width:clamp(56px,17vw,96px);height:clamp(56px,17vw,96px);min-height:48px;margin:0;padding:2px;border:2px solid transparent;border-radius:12px;background:#fff;touch-action:pan-x}
@@ -977,6 +998,15 @@ body:not(.high-contrast-play) .pw-workspace .checkers-board button{border-radius
 .garden-bed svg,.garden-seeds svg{width:100%;max-width:9rem;height:auto}
 .garden-bed .day-actions{margin-top:auto}
 .pw-workspace .garden-seeds button{display:flex;flex-direction:column;align-items:center;gap:4px;margin:0;padding:10px}
+.garden-next{font-weight:700}
+.garden-more{width:100%;margin-top:6px}
+.garden-more>summary{min-height:44px;padding:10px 0;font-weight:650;cursor:pointer}
+/* How many to share and how many stay (792). */
+.garden-split{padding:12px;border-radius:var(--look-radius);background:var(--look-main-soft);font-size:1.25rem;font-weight:800;text-align:center}
+/* One bed in the four seasons (793): four pictures of the same size, two by two on a phone. */
+.garden-year{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8.5rem),1fr));gap:12px;margin:12px 0;padding:0;list-style:none}
+.garden-year li{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}
+.garden-year svg{display:block;width:100%;max-width:11rem;height:auto}
 .garden-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 0;border-top:1px solid var(--look-line)}
 .garden-row strong{flex:1 1 9rem}
 /* Comic maker */

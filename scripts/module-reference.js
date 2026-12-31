@@ -45,6 +45,7 @@ const GROUPS = {
   bowling: "Bowling",
   photography: "Photography walk",
   myPet: "My pet",
+  petTogether: "More with my pet",
   jigsaw: "Jigsaw puzzles",
   words: "Word and picture games",
   together: "Play together",

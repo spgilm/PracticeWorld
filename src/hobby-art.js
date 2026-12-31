@@ -123,19 +123,21 @@ const hobbyArt=(()=>{
  // ---- The pet room ----
  const nap=line("M0 0H13L0 15H13M20 -20H30L20 -8H30","#5d4eac",3.4);
  /** state: {animals: [{art, x, y, size}], action}. The art comes from pet-care.js. */
- function pets({animals=[],action=null},phase,season){
+ function pets({animals=[],action=null,bed=null},phase,season){
+  // Where the middle of the bed is. A pet that has its own place has a blanket there, too (797).
+  const [bx,by]=bed||[624,320];
   const back=room("#caf0df","#a0d8c0","#eabc7a","#d4a159")+windowAt(286,34,phase,season)+
    // Cat tree, shelf of supplies, food and water bowls.
    at(30,70,rect(56,20,20,220,"#d9a256",4)+repeat(12,i=>line(`M57 ${34+i*17}L75 ${28+i*17}`,"#bb812e",2))+rect(6,0,120,22,"#75bea5",9)+rect(24,96,104,18,"#75bea5",9)+rect(0,170,70,66,"#75bea5",10)+circle(35,206,20,"#4d8672")+rect(-8,232,150,16,"#5fa991",6)+line("M112 114V150","#4f839e",2)+circle(112,156,7,"#ea493e"))+
    at(536,48,rect(0,70,160,10,wood,2)+rect(0,140,160,10,wood,2)+rect(12,24,34,46,"#fd6035",4)+rect(18,34,22,14,paper,2)+rect(54,34,30,36,"#35abdb",4)+circle(112,52,18,"#f8c11f")+circle(112,52,7,"#caf0df")+rect(14,104,50,36,"#bb80ff",4)+line("M92 138L128 106","#ea493e",7)+circle(130,104,6,"#fffaf0"))+
    oval(470,322,206,30,"#fd8564")+oval(470,322,176,23,"#ffad93")+
-   at(560,276,oval(64,44,78,24,"#6a5abf")+oval(64,36,66,17,"#d3b4f2"));
+   at(bx-64,by-44,oval(64,44,78,24,"#6a5abf")+oval(64,36,66,17,"#d3b4f2")+(bed?path("M14 32Q64 12 114 32L122 50Q64 74 6 50Z","#ffcf4a")+line("M30 27L23 56M64 22V63M98 27L105 56","#d9541e",4):""));
   const front=at(196,318,path("M0 0H56L48 22H8Z","#148ef0")+oval(28,0,28,6,"#985221"))+at(262,322,path("M0 0H50L43 20H7Z","#ea493e")+oval(25,0,25,5,"#52ddfe"));
-  const things={play:circle(556,316,15,"#ea493e")+line("M544 308Q556 316 545 326M568 308Q556 316 567 326","#fffaf0",2.4),brush:"",rest:at(664,216,nap)}[action]||"";
+  const things={play:circle(556,316,15,"#ea493e")+line("M544 308Q556 316 545 326M568 308Q556 316 567 326","#fffaf0",2.4),brush:"",rest:at(bx+40,by-104,nap)}[action]||"";
   return {back,front:animals.map(a=>`<g class="${action==="play"?"anim-hop":""}">${at(a.x,a.y,a.art,a.size||1.5)}</g>`).join("")+things+front};
  }
  /** Where one chosen pet sits, or where the three visitors wait. */
- const petSpot=action=>action==="rest"?{x:624,y:272}:{x:470,y:268};
+ const petSpot=(action,[x,y]=[624,320])=>action==="rest"?{x,y:y-48}:{x:470,y:268};
  const visitors={cat:{x:104,y:134,size:.86},dog:{x:464,y:268,size:1.35},rabbit:{x:624,y:276,size:1.1}};
 
  // ---- The art studio ----

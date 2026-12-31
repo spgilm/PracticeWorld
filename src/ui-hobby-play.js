@@ -719,8 +719,8 @@ const hobbyPlay = (() => {
    * The window: the picture and its message on one side, what to do on the other.
    * @returns {{dialog:HTMLDialogElement, stage:HTMLElement, side:HTMLElement, tell:(words:string, hint?:string)=>void, keys:HTMLDetailsElement}}
    */
-  function open(title, cls) {
-    const dialog = dayWorkspace.open(title),
+  function open(title, cls, options) {
+    const dialog = dayWorkspace.open(title, options),
       stage = el("div", undefined, "hobby-stage"),
       side = el("div", undefined, "hobby-side"),
       say = el("p", undefined, "hobby-say"),

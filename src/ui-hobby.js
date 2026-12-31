@@ -68,15 +68,18 @@ const hobbyStage = (() => {
     shine.innerHTML = hobbyArt.mirrorShine(mirror);
     glass.after(shine);
   }
-  /** The pet room with the chosen pet, or with three pets to meet. */
+  /** The pet room with the chosen pet, or with three pets to meet. The bed stands where someone put it. */
   function petRoom(kind, action) {
-    const size = petCare.stage(petCare.load().careDays.length);
+    const saved = petCare.load(),
+      size = petCare.stage(saved.careDays.length),
+      bed = (kind && petCare.nests[saved.nest]) || undefined;
     const animals = kind
-      ? [{ art: petCare.art(kind, size, action === "rest"), ...hobbyArt.petSpot(action), size: 1.6 }]
+      ? [{ art: petCare.art(kind, size, action === "rest"), ...hobbyArt.petSpot(action, bed), size: 1.6 }]
       : Object.keys(hobbyArt.visitors).map(k => ({ art: petCare.art(k, "older"), ...hobbyArt.visitors[k] }));
     return stage("pets", [{ name: "Player", doing: action === "brush" ? "petbrush" : kind ? undefined : "wave" }], {
       animals,
-      action: kind ? action : null
+      action: kind ? action : null,
+      bed
     });
   }
   /** What a town event looks like. */
