@@ -184,7 +184,7 @@ dialog.skills-practice>.visit-card.in-window{flex:none;width:calc(100% - 16px);m
 .visit-card a{color:#fff;font-weight:700;padding:.7rem .4rem;text-underline-offset:3px}
 .visit-card :focus-visible{outline-color:#ffd66b}
 /* Tabbing never leaves the focused button hidden behind the card. */
-html:has(body>.visit-card),dialog:has(>.visit-card){scroll-padding-bottom:17rem}
+html:has(body>.visit-card),html:has(.long-mark),dialog:has(>.visit-card){scroll-padding-bottom:17rem}
 /* Where there is room the card is a low bar, so the screen it talks about stays in view. */
 .visit-card{container:visit/inline-size}
 body:not(.large,.letters-wider) .visit-card{max-width:68rem}
