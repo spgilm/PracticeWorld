@@ -30,7 +30,7 @@ test("a color comes from the picture, by touch or from the list, and nothing cha
   // A tap on empty paper is no color. A tap on the middle of the flower is yellow.
   await pageOf(d).click({position:{x:15,y:15}}); await expect(d.locator(".paint-stage~[role=status]")).toHaveText("Tap something with a color.");
   const box=await pageOf(d).boundingBox(); await pageOf(d).click({position:{x:box.width/3,y:box.height/2}}); await expect(d.locator(".paint-stage~[role=status]")).toHaveText("Your next color is yellow. You are drawing now.");
-  await expect(d.getByRole("button",{name:"Yellow",exact:true})).toHaveAttribute("aria-pressed","true"); await expect(d.getByRole("button",{name:"Draw",exact:true})).toHaveAttribute("aria-pressed","true"); await expect(pageOf(d)).toHaveAccessibleName("1 flower.");
+  await expect(d.locator(".paint-colors [aria-pressed=true]")).toContainText("Yellow"); await expect(d.locator('.paint-tools [data-value="line"]')).toHaveAttribute("aria-pressed","true"); await expect(pageOf(d)).toHaveAccessibleName("1 flower.");
 });
 test("a stamp moves with the arrow keys or a tap, and Put it back or Undo returns it (762)",async({page})=>{
   const d=await flower(page), at=()=>pageOf(d).locator('[data-mark="0"]>g').getAttribute("transform"), first=await at(); await unfold(d,"More ways to paint"); await press(d,"Move a stamp or a shape"); await expect(d.locator(".paint-way")).toContainText("Which one?"); await press(d,"Flower 1");

@@ -306,7 +306,7 @@ const paintKit = (() => {
     // Moving the same stamp again, one press after the other, is one move. So one Undo puts it back where it was.
     const before = it.t === "move" && last?.t === "move" && last.i === it.i ? h.doc.items.slice(0, -1) : h.doc.items;
     if (before.length >= MOST_ITEMS) return h;
-    if (it.t === "line") it.p = thin(it.p);
+    if ("p" in it) it.p = thin(it.p);
     return { doc: { ...h.doc, items: [...before, it] }, undone: [] };
   }
   /** Undo: takes the last mark off and keeps it so Redo can bring it back. */

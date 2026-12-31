@@ -117,7 +117,8 @@ const cutHeads=()=>{
   const root=[...document.querySelectorAll("dialog[open]")].pop()||document.querySelector("main"), out=[];
   for(const svg of root.querySelectorAll("svg:has(.scene-person)")){
     const box=svg.getBoundingClientRect(), frame=svg.parentElement.getBoundingClientRect();
-    if(!box.width||getComputedStyle(svg).display==="none") continue;
+    // A comic can show only what someone holds up close (774). That is the one picture without a head on purpose.
+    if(!box.width||getComputedStyle(svg).display==="none"||svg.dataset.near==="hands") continue;
     const top=Math.max(box.top,getComputedStyle(svg.parentElement).overflow==="hidden"?frame.top:-1e9);
     for(const person of svg.querySelectorAll(".scene-person")){ const r=person.getBoundingClientRect(); if(r.height&&r.top<top-2) out.push(person.dataset.character+" in "+(svg.dataset.setting||"?")+" by "+Math.round(top-r.top)+"px"); }
   }

@@ -8,6 +8,9 @@ function comicCloseUp(svg, b) {
   const folk = [...svg.querySelectorAll(".scene-person")],
     who = folk[b.close === "two" ? 1 : b.close === "hands" ? b.who.findIndex(comicKit.holds) : 0];
   if (!who) return svg;
+  // Only this person is in the frame. Someone taller beside them would be there without a head.
+  for (const other of folk) if (other !== who) other.remove();
+  svg.dataset.near = b.close;
   const [x, y, size] = who
       .getAttribute("transform")
       .match(/-?[\d.]+/g)

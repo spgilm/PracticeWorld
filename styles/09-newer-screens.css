@@ -335,7 +335,6 @@ body.no-play-motion .scene-person .avatar-mouth-open{animation:none}
 .song-bars span:nth-child(1){height:45%}.song-bars span:nth-child(2){height:72%}.song-bars span:nth-child(3){height:100%}
 .song-bars .is-on{background:var(--look-ink)}
 .pw-workspace .song-parts button{flex:1 1 8rem;margin:0}
-.pw-workspace .song-parts [aria-pressed="true"]{background:var(--look-ink);color:var(--look-surface);border-color:var(--look-ink)}
 .pw-workspace .song-parts .is-waiting{border-style:dashed}
 .song-tuner{margin-top:14px}
 .song-tuner>div{padding:0 12px}
