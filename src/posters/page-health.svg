@@ -1,0 +1,19 @@
+<!-- A heart with a stethoscope. How to draw one: docs/STYLE_GUIDE.md#posters -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect width="400" height="300" fill="#ffd9cf"/>
+<circle cx="200" cy="140" r="150" fill="#ffc2b4"/>
+<path d="M0 246Q200 210 400 246V300H0Z" fill="#f7a08e"/>
+<path d="M200 262L84 146Q44 92 88 56Q136 28 176 66L200 92L224 66Q264 28 312 56Q356 92 316 146Z" fill="#e5432f"/>
+<path d="M200 262L316 146Q356 92 312 56Q290 42 266 46Q312 104 262 168T200 262Z" fill="#b92c1b"/>
+<path d="M104 86Q122 62 148 72" fill="none" stroke="#ff9d8c" stroke-width="13" stroke-linecap="round"/>
+<path d="M98 152H150L168 118L194 186L214 138L226 152H262" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<g fill="none" stroke="#1b2150" stroke-width="12" stroke-linecap="round">
+<path d="M276 8V46Q276 82 308 82T340 46V8"/>
+<path d="M308 82V178Q308 214 338 214"/>
+</g>
+<circle cx="276" cy="8" r="8" fill="#6fd6cd"/>
+<circle cx="340" cy="8" r="8" fill="#6fd6cd"/>
+<circle cx="350" cy="214" r="27" fill="#1b2150"/>
+<circle cx="350" cy="214" r="16" fill="#6fd6cd"/>
+<path d="M350 198A16 16 0 0 1 358 228Q362 210 350 198Z" fill="#37a199"/>
+</svg>

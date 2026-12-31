@@ -53,6 +53,12 @@ test("a color variable has a twin for each job it is used for",()=>{
   assert.match(css,/color:var\(--ink-words\);border:1px solid var\(--ink-line\);background:var\(--ink-surface\)/); assert.doesNotMatch(css,/--gap/);
 });
 
+test("a shared value that points to another one has twins too",()=>{
+  // --ink is --look-ink. Without its own twins, words that use it stayed dark on a dark window.
+  const css=D.make(":root{--ink:var(--deep);--deep:#142b50;--gap:var(--space);--space:4px}.a{color:var(--ink)}");
+  assert.match(css,/--ink-words:var\(--deep-words\)/); assert.match(css,/\.a\{color:var\(--ink-words\)\}/); assert.doesNotMatch(css,/--gap/);
+});
+
 test("the whole sheet is sound and small enough to fetch when asked for",()=>{
   assert.doesNotMatch(dark,/undefined|NaN|\{\s*\}/);
   assert.equal(dark.split("{").length,dark.split("}").length);

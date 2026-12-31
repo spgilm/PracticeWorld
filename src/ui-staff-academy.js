@@ -623,7 +623,7 @@ function showStaffAcademy(courseId, assignment, part) {
     );
     if (practiceLanguage.current() !== "en") words.append(el("p", staffT("The activity is in English."), "vs-note"));
     words.append(start);
-    box.append(pictureTiles.figure(pictureTiles.scenes[walk.tile]), words, after);
+    box.append(pictureTiles.figure(walk.tile), words, after);
     return box;
   }
   /** This state’s rules for the course, with their sources and the date they were checked. */

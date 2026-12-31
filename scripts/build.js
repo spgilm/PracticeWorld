@@ -63,6 +63,7 @@ const assets = [
         .map(name => "src/states/" + name)
     : []),
   ...staticFiles("src/symbols"),
+  ...staticFiles("src/posters"),
   ...staticFiles("src/icons"),
   ...staticFiles("src/fonts"),
   ...staticFiles("screenshots"),

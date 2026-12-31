@@ -12,8 +12,8 @@
  */
 function resetPracticeSession() {
   stopSpeech();
-  marketGame = marketPlay.start();
-  cafeGame = cafePlay.start();
+  marketGame = null;
+  cafeGame = null;
   avatarDraft = null;
   avatarPaused = false;
   learnerChat = null;

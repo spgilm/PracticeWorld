@@ -102,14 +102,7 @@ function searchQuestions({ ask, set, found, shown, meaning, kinds, empty, count,
     const picks = el("div", undefined, "find-picks");
     // A picture for each thing the word can mean. Pressing the same one again takes it back.
     meaning.picks.forEach((pick, i) =>
-      picks.append(
-        findPick(
-          pick.label,
-          pictureTiles.figure(pictureTiles.scenes[pick.scene]),
-          () => set({ meant: ask.meant === i ? null : i }),
-          ask.meant === i
-        )
-      )
+      picks.append(findPick(pick.label, pictureTiles.figure(pick.scene), () => set({ meant: ask.meant === i ? null : i }), ask.meant === i))
     );
     out.push(el("p", meaning.ask, "find-ask"), picks);
   }
@@ -162,7 +155,7 @@ function searchTwins(pair, ask, set, go, shown) {
   for (const { entry, does } of both) {
     const card = el("section");
     card.append(
-      pictureTiles.figure(pictureTiles.scenes[entry.scene.slice(1)] || ["street"]),
+      pictureTiles.figure(entry.scene.slice(1)),
       el("h3", entry.title),
       el("p", does),
       button("Open " + entry.title, () => go(entry), "vs-primary")

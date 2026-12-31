@@ -37,6 +37,8 @@ A file named `ui-….js` draws screens. The others hold rules, words or pictures
 | [places-outdoors.js](../src/places-outdoors.js) | Outdoor scenes (street, crossing, bus stop, park, garden, yard) for every time of day and season. Pure: it returns SVG markup with no ids, remote images or player text. places-art.js wraps it in an <svg>. |
 | [hobby-art.js](../src/hobby-art.js) | Scenes for hobbies and outings: the lake, mini golf, the music room, the gallery, the wardrobe, the pet room, the art studio, the bowling lane and the town square with bunting. |
 | [places-art.js](../src/places-art.js) | Shared original environments. No IDs, remote images or player text in SVG markup. |
+| [town-banner.js](../src/town-banner.js) | The town at the top of Home, drawn like a poster: bold shapes, few colors and one light. It follows the hour and the season. Pure: it returns SVG markup, 720 by 360, without ids or player text. The people are added by sceneWithPeople. |
+| [posters.js](../src/posters.js) | Which activities have a poster of their own, and the color of the bar with its name. The picture is src/posters/<name>.svg: one clear thing in a few bold colors, so someone who doesn't read can tell what it is. A page of the menu is "page-" and its id. |
 | [character-props.js](../src/character-props.js) | What people in scenes do with their hands: wave, or hold something that fits the place. Pure SVG strings in the standing figure's coordinates (240 by 680). ui-character.js draws them. |
 | [clothes.js](../src/clothes.js) | What people wear: tops, pants, shorts, skirts, shoes and socks, and how someone stands when their hands are free. Pure SVG strings in the standing figure's coordinates (240 by 680). |
 | [front-door.js](../src/front-door.js) | Front door: who is visiting, and where they land. Pure. |
@@ -46,8 +48,6 @@ A file named `ui-….js` draws screens. The others hold rules, words or pictures
 | [keep-place.js](../src/keep-place.js) | When a screen is drawn again after an action, the keyboard, screen reader and switch highlight stay on the control that was used, and what changed is said out loud. Without this, every "Cast line" would throw people back to the title. |
 | [downtown.js](../src/downtown.js) | Nine-position fictional street, direct building approaches and voluntary invitations. Entry requires proximity; pause blocks movement. |
 | [avatar.js](../src/avatar.js) | Allowlisted fictional appearance model and explicit device-local persistence. Sanitize stored input and never store names or participant records. |
-| [cafe-play.js](../src/cafe-play.js) | Independent free-play snack assembly. Ingredients, drinks and serving history are fictional and do not debit the wallet or consume pantry stock. |
-| [market-play.js](../src/market-play.js) | Connected free play: basket, cupboard, picnic and companion state. Fictional goods only. Checkout validates all conditions before debiting the shared wallet. |
 | [aac-boards.js](../src/aac-boards.js) | The words on the Talk board: about 60 core words colored by word type (a modified Fitzgerald key), quick words, feelings, senses, whole phrases, phrases for places, and boards people make themselves. People learn where a word is. |
 | [symbols.js](../src/symbols.js) | Picture symbols for My day: activity, step and person-made picture keys mapped to bundled Mulberry AAC symbol files in src/symbols (CC BY-SA 4.0, Steve Lee; see src/symbols/LICENSE.md). Pure data. |
 | [display.js](../src/display.js) | Look-and-feel settings and the supporter setup lock, saved in this browser. Themes: standard, match my device, calm (softer colors, no movement), dark and high contrast. Plus reduce motion, bigger buttons and the reading options from Settings. |
@@ -57,7 +57,6 @@ A file named `ui-….js` draws screens. The others hold rules, words or pictures
 | [day.js](../src/day.js) | My day schedule domain: the AccessFlow visual schedule (Now/Next, First/Then and picture steps) Pure data and rules; ui-day.js owns rendering and storage access. What someone changes just for today is in day-changes.js. |
 | [story-list.js](../src/story-list.js) | Made by scripts/story-list.js. Story ids and titles by group, for Home, links and search. |
 | [deep-link.js](../src/deep-link.js) | Links that open the app straight to one screen, so a visitor can be pointed at the best parts: #go=story:bus-late, #go=place:cafe, #go=game:garden, #go=course:seizure, #go=page:staff, #go=page:at-home, #go=open:paint, #go=demo, #go=tour, #go=visit. |
-| [build-notes.js](../src/build-notes.js) | "How it's built" notes: short callouts that explain the engineering behind a screen, each pointing at its source file and tests. {name} placeholders are filled from build-stats.json when it is available. |
 | [reading.js](../src/reading.js) | Reading level and choice count for stories. - Pictures first: big pictures, each sentence on its own line, and screens are read aloud on their own. - Short lines: each sentence on its own line. |
 | [come-back.js](../src/come-back.js) | Practice comes back later (roadmap item 119). After a story, "Try this today" offers another one that practices the same thing: about 2 days later, then 7, then 21. It is one offer a day at most, "Not now" hides it, and nothing is ever late or lost. |
 | [interests.js](../src/interests.js) | Favorite things. Picking some moves matching stories, games and events up the lists and into "Try this today". Tags are data: each interest names the things it fits. |
@@ -101,7 +100,7 @@ A file named `ui-….js` draws screens. The others hold rules, words or pictures
 | [ui-profiles.js](../src/ui-profiles.js) | The "Who's playing?" screen. Big picture buttons, no passwords. Switching is blocked while the supporter setup lock is on or the demo is running. |
 | [ui-simple-home.js](../src/ui-simple-home.js) | Simple Home: three huge buttons (My day, Talk, Play) and nothing else. "See more" shows the usual Home. Saved per player. It can't be changed while setup is locked. |
 | [ui-event-banner.js](../src/ui-event-banner.js) | "This week in town" on Home. The event itself opens from ui-chapters.js. |
-| [ui-offline.js](../src/ui-offline.js) | "Use without internet": a small note when the connection drops, and the voice download (roadmap item 95). |
+| [ui-offline.js](../src/ui-offline.js) | "Use without internet": a small note when the connection drops, and the voice download (roadmap item 95). It also gets the newest version when someone comes back to a page that was left open. |
 | [ui-everything.js](../src/ui-everything.js) | "See everything": one long list of all there is, with the older groups of activities at the end. The short pages (ui-pages.js) are the way in for most people. This list is for someone who would rather see it all at once, and it can be their Home (Settings). |
 | [ui-pages.js](../src/ui-pages.js) | The pages of the main menu: Home, Practice, Play, Town and Staff, and the smaller pages inside them. What is on each page comes from topics.js. This file draws it, keeps the menu bar and the Back button right, and makes the phone's own Back button work. |
 | [app.js](../src/app.js) | Starts the app and holds what the whole page shares: the state of each screen, Home, the drawing of the page and a few small helpers (el, button, panel, announce). It loads last. |
@@ -297,6 +296,8 @@ A file named `ui-….js` draws screens. The others hold rules, words or pictures
 
 | File | What it is |
 | --- | --- |
+| [cafe-play.js](../src/cafe-play.js) | Independent free-play snack assembly. Ingredients, drinks and serving history are fictional and do not debit the wallet or consume pantry stock. |
+| [market-play.js](../src/market-play.js) | Connected free play: basket, cupboard, picnic and companion state. Fictional goods only. Checkout validates all conditions before debiting the shared wallet. |
 | [ui-cafe-play.js](../src/ui-cafe-play.js) | Illustrated ingredient stacking. Loaded the first time the café or the market opens (src/doors.js); the plate itself lives in app.js. Native controls commit state before optional animation; restore focus after redraw. |
 | [ui-market-play.js](../src/ui-market-play.js) | Supermarket, cupboard, picnic and companion play renderer. Calls the shared wallet and pet model; scene transitions preserve fictional session inventory. |
 
@@ -1067,6 +1068,12 @@ A file named `ui-….js` draws screens. The others hold rules, words or pictures
 | [tour.js](../src/tour.js) | "Show me around": a short guided tour of Home. Pure step data. |
 | [ui-tour.js](../src/ui-tour.js) | The guided tour overlay: highlight ring plus a small dialog with Back, Next and Skip. |
 
+### `buildNotes`
+
+| File | What it is |
+| --- | --- |
+| [build-notes.js](../src/build-notes.js) | "How it's built" notes: short callouts that explain the engineering behind a screen, each pointing at its source file and tests. {name} placeholders are filled from build-stats.json when it is available. |
+
 ### The guided visit for employers (`visit`)
 
 | File | What it is |
@@ -1175,6 +1182,7 @@ None of these run on the site. They build it, check it, or make lists and media.
 | [pack-pictures.py](../scripts/pack-pictures.py) | pack-pictures.py: make PNG pictures smaller without changing one pixel. The browser writes PNG files quickly and not tightly. |
 | [picture-font.py](../scripts/picture-font.py) | picture-font.py: draws the app's small pictures (emoji) in one style, as a color font. Every phone draws emoji in its own way. With this font they look the same everywhere, in flat colors like the scenes. |
 | [picture-list.js](../scripts/picture-list.js) | Lists every small picture (emoji) the app draws, so scripts/picture-font.py can put them all in the picture font. By hand: node scripts/picture-list.js prints the list as JSON. |
+| [posters.js](../scripts/posters.js) | Shows every poster on one page, and lists the activities that don't have one yet. |
 | [press-everything.js](../scripts/press-everything.js) | Opens every screen and presses every button on it, one at a time, on a phone-sized page. |
 | [rule-recheck.js](../scripts/rule-recheck.js) | Yearly rule re-check (roadmap item 100). |
 | [save-when-ready.sh](../scripts/save-when-ready.sh) | Saves what a workflow made (pictures, video, voices) to main, but only on top of a commit that passed its checks. Commits made here start no checks of their own, so Render deploys them at once. |

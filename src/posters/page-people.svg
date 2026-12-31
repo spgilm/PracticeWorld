@@ -1,0 +1,34 @@
+<!-- Two people talk to each other. How to draw one: docs/STYLE_GUIDE.md#posters -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect width="400" height="300" fill="#37b3a4"/>
+<path d="M0 0H400V84Q200 150 0 84Z" fill="#5cc9bb"/>
+<path d="M0 252Q200 214 400 252V300H0Z" fill="#1c8578"/>
+<path d="M52 26H172Q190 26 190 44V86Q190 104 172 104H146L122 128L120 104H52Q34 104 34 86V44Q34 26 52 26Z" fill="#fff"/>
+<path d="M112 88L86 64Q74 44 94 40Q106 40 112 52Q118 40 130 40Q150 44 138 64Z" fill="#e5432f"/>
+<path d="M236 44H346Q364 44 364 62V98Q364 116 346 116H292L268 138L268 116H236Q218 116 218 98V62Q218 44 236 44Z" fill="#ffcf4a"/>
+<g fill="#1b2150">
+<circle cx="262" cy="80" r="9"/>
+<circle cx="291" cy="80" r="9"/>
+<circle cx="320" cy="80" r="9"/>
+</g>
+<g>
+<path d="M30 300Q30 234 86 226H130Q186 234 186 300Z" fill="#5b3a8e"/>
+<path d="M130 226Q186 234 186 300H140Q160 260 130 226Z" fill="#43296e"/>
+<path d="M92 206H128V234Q110 248 92 234Z" fill="#a86f47"/>
+<path d="M70 172Q70 132 110 132T152 172Q152 216 111 218Q70 216 70 172Z" fill="#c68a5f"/>
+<path d="M62 190Q54 118 112 116Q166 118 160 172L150 176Q146 150 124 150Q92 150 78 168L76 210Q66 206 62 190Z" fill="#2a1c18"/>
+<path d="M118 184Q132 196 146 184Q140 200 130 200T118 184Z" fill="#fff"/>
+<circle cx="116" cy="170" r="4.5" fill="#1b1420"/>
+<circle cx="142" cy="170" r="4.5" fill="#1b1420"/>
+</g>
+<g>
+<path d="M214 300Q214 236 270 228H314Q370 236 370 300Z" fill="#f0523d"/>
+<path d="M314 228Q370 236 370 300H330Q346 262 314 228Z" fill="#c93426"/>
+<path d="M274 208H310V236Q292 250 274 236Z" fill="#4b2b1d"/>
+<path d="M250 176Q250 136 292 136T334 176Q334 220 292 222Q250 220 250 176Z" fill="#6b4029"/>
+<path d="M246 168Q246 122 292 122T338 168Q320 144 292 146T246 168Z" fill="#17120f"/>
+<path d="M258 188Q272 200 286 188Q280 204 271 204T258 188Z" fill="#fff"/>
+<circle cx="262" cy="174" r="4.5" fill="#120d0b"/>
+<circle cx="288" cy="174" r="4.5" fill="#120d0b"/>
+</g>
+</svg>

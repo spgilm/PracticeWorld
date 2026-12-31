@@ -726,7 +726,7 @@
       const on = auto.checked || focusAudio.checked,
         icon = listen.querySelector("svg");
       listen.classList.toggle("is-on", on);
-      listen.replaceChildren(...(icon ? [toolIcon(on ? "no" : "sound")] : []), on ? "Stop" : "Listen");
+      listen.replaceChildren(...(icon ? [menuIcon(on ? "no" : "sound")] : []), on ? "Stop" : "Listen");
       if (on) listen.setAttribute("aria-label", "Stop listening");
       else listen.removeAttribute("aria-label");
     };

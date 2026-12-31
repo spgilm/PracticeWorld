@@ -1,24 +1,34 @@
 /* 12-one-look.css · One look for the whole app: the shared values, and the parts every screen uses.
+   Since December 31, 2026 it looks like a set of town posters: strong flat color, one clear thing in each picture, solid buttons with
+   a darker lower edge, and no grey outlines.
    It loads last, so it wins over earlier rules of the same strength. It never uses !important, so High contrast still wins,
    and it never colors a drawing. Design: docs/superpowers/specs/2026-12-28-visual-overhaul-design.md
 
-   Use these values for every new rule. A new color that isn't one of them needs a reason. */
+   Use these values for every new rule. A new color that isn't one of them needs a reason.
+
+   What a shape means, everywhere:
+   - a filled block with a darker lower edge is a button
+   - a thin strong line around it, with a triangle, is a part that opens
+   - a soft line, or no line, is only a box that keeps things together */
 
 /* ---- The shared values ---- */
 :root{
- --look-ink:#13284a;            /* words, the top bar */
- --look-paper:#f7f5f0;          /* the page: a warm off-white */
+ --look-ink:#1b2150;            /* words, and dark bars */
+ --look-paper:#e6eff8;          /* the page: a pale sky */
  --look-surface:#ffffff;        /* cards, windows, light buttons */
- --look-calm:#44546a;           /* second-level words, such as notes */
- --look-line:#76849a;           /* edges of buttons and boxes: 3.5 to 1 on the page */
- --look-main:#0a6a5f;           /* the one main button on a screen, and links */
- --look-main-hover:#07544b;
- --look-main-soft:#e2f1ed;      /* chosen, pressed, current */
- --look-warm:#f2a48c;           /* highlights such as Now, always with ink words */
- --look-warm-soft:#fdebe4;
- --look-focus:#9c4a00;          /* the focus ring, 4px wide and 3px outside, so it sits on the page */
- --look-radius:14px;
- --look-shadow:0 1px 2px #13284a14,0 4px 14px #13284a12;
+ --look-calm:#434a76;           /* second-level words, such as notes */
+ --look-line:#5f72a6;           /* the lower edge of a button, and edges of fields: 4 to 1 on the page */
+ --look-seam:#c3d2e8;           /* a soft line around a box or between parts. Never the only sign that something is a control */
+ --look-key:#e3ecf8;            /* a button inside a white window or card */
+ --look-main:#1557b0;           /* the one main button on a screen, and links */
+ --look-main-hover:#0f4088;
+ --look-main-soft:#dbe8fb;      /* chosen, pressed, current */
+ --look-warm:#ffcf4a;           /* highlights such as Now, always with ink words */
+ --look-warm-soft:#fff1c9;
+ --key-fill:var(--look-surface);/* what a button is filled with: white on the page, pale blue in a white card (below) */
+ --look-focus:#a03400;          /* the focus ring, 4px wide and 3px outside, so it sits on the page */
+ --look-radius:18px;
+ --look-shadow:0 3px 0 #1b215014;
  --look-gap:12px;
  --look-text-s:1rem;            /* notes */
  --look-text-m:1.125rem;        /* body and buttons: 18 pixels */
@@ -42,7 +52,7 @@
 /* ---- The page ---- */
 body,body:not(.high-contrast-play){
  /* --look-paper, written out: the dark theme turns a written-out page color into its own page color, not a card color. */
- background:#f7f5f0;
+ background:#e6eff8;
  color:var(--look-ink);
  font-family:"Atkinson Hyperlegible","PracticeWorld Pictures",system-ui,sans-serif;
  font-size:var(--look-text-m);
@@ -62,16 +72,24 @@ html.theme-calm{--look-main:#4f6f73;--look-main-hover:#3f5b5e}
 
 /* ---- Buttons: one look for each of four jobs ----
    Plain game boards (.high-contrast-play) keeps its black and white, so these rules stay out of it.
-   Other buttons: light, with an edge. :where() keeps this weak, so a control with a look of its own (a game piece,
+   Other buttons: light and solid, with a darker lower edge, like a key. That edge shows where a button is without an outline
+   around everything. :where() keeps this weak, so a control with a look of its own (a game piece,
    a picture tile) keeps it. */
 :where(body:not(.high-contrast-play)) button{
- border:2px solid var(--look-line);
+ border:2px solid transparent;
+ border-bottom:4px solid var(--look-line);
  border-radius:var(--look-radius);
- background:var(--look-surface);
+ background:var(--key-fill);
  color:var(--look-ink);
  min-height:48px;
  font-weight:700;
 }
+/* On white, a button is a pale blue, so it stands out from the window or card it is in. */
+:where(dialog,.panel:not(.world-home),.vs-card,.vs-step-card,.vs-group,.mt-panel){--key-fill:var(--look-key)}
+/* A page box that holds cards has no fill of its own, and these boxes have a tint. There a button is white again. */
+:where(.panel:not(.world-home):has(.panel,.big-card,.vs-card,.vs-now,.vs-step-card,.vs-group,.mt-panel,.explore-section),
+ .vs-now,.vs-next,.vs-finish,.vs-card.is-done,.day-now,.step-peek,.scene-actions,.room-task,.context-offer,.hands-panel,.skill-helper,.scene-inventory,.life-dialog,.skill-dialog,.daily-destination,.learner-chat-scene,.learner-more,.player-turn,.cafe-play-welcome,.cafe-servings,.pet-play-scene,.market-container,
+ .academy-walk,.academy-state-rules,.story-path,.story-another,.my-stories-part,.my-stories-bar,.two-ways section,.question-card,.message-card,.change-ask,.speech-ask,.supporter-ask,.saved-all,.guide-card,.goal-card,.try-today,.phone-voicemail,.med-card,.advocacy-big,.coach-preview,.benefits-counselor,.street-news,.street-trip,.room-try,.garden-bed,.kit-done,.shift-before,.place-memory){--key-fill:var(--look-surface)}
 :where(body:not(.high-contrast-play)) button:hover{background:var(--look-main-soft);border-color:var(--look-main)}
 /* Chosen: a soft fill and a thick edge, so it shows without color too. */
 :where(body:not(.high-contrast-play)) button:is([aria-pressed="true"],[aria-selected="true"]){
@@ -82,7 +100,7 @@ html.theme-calm{--look-main:#4f6f73;--look-main-hover:#3f5b5e}
 /* The main step: the one filled button. Strong enough to win over the older main-button rules, never over a picture tile. */
 body:not(.high-contrast-play) :is(button.primary,button.vs-primary,.vs-page button.vs-primary,dialog.pw-workspace button.vs-primary):not(:disabled,.world-tile,.picture-tile,.spatial-tile){
  background:var(--look-main);
- border-color:var(--look-main);
+ border-color:var(--look-main) var(--look-main) var(--look-main-hover);
  color:var(--look-surface);
 }
 body:not(.high-contrast-play) :is(button.primary,button.vs-primary,.vs-page button.vs-primary,dialog.pw-workspace button.vs-primary):not(:disabled,.world-tile,.picture-tile,.spatial-tile):hover{
@@ -91,8 +109,8 @@ body:not(.high-contrast-play) :is(button.primary,button.vs-primary,.vs-page butt
 }
 /* On a My day card, Show steps is the main step, so Done is a light button beside it. */
 body:not(.high-contrast-play) .vs-page button.vs-done:not(:disabled){
- background:var(--look-surface);
- border-color:var(--look-line);
+ background:var(--key-fill);
+ border-color:transparent transparent var(--look-line);
  color:var(--look-ink);
 }
 /* Can't be pressed now: still easy to read, with a dashed edge instead of a faded one.
@@ -104,6 +122,9 @@ body:not(.high-contrast-play) :is(button,button.primary,button.vs-primary,.vs-pa
  color:var(--look-calm);
  cursor:default;
 }
+
+/* Plain game boards has no fills to show where a button is, so every button has a black line all around. */
+.high-contrast-play :is(button,footer .footer-links>a){border-color:#000}
 
 /* A choice chip with one short word or a number (hole 2, day 3) is still at least 48 pixels wide. */
 .pick-chip{min-width:48px;justify-content:center}
@@ -117,21 +138,21 @@ body:not(.high-contrast-play) :is(.pw-workspace .pick-chip,.quiet-picks button)[
  outline-offset:3px;
 }
 
-/* ---- Cards and windows: white, one thin edge, one soft shadow, one corner ----
+/* ---- Cards and windows: white on the pale page, one corner, no outline ----
    The page box uses the same selector as the older look in 03-picture-theme.css, so it is just as strong and wins by
    loading last. A plain ".panel" rule is weaker and never showed. Plain game boards and Home keep their own look. */
 body:not(.high-contrast-play) .panel:not(.world-home){
  background:var(--look-surface);
- border:1px solid var(--look-line);
+ border:1px solid transparent;
  border-radius:var(--look-radius);
  box-shadow:var(--look-shadow);
 }
-.vs-card{border-color:var(--look-line);border-radius:var(--look-radius);box-shadow:var(--look-shadow)}
+body:not(.high-contrast-play) .vs-card{border-color:transparent;border-radius:var(--look-radius);box-shadow:var(--look-shadow)}
 .big-card{border-color:var(--look-ink);border-radius:var(--look-radius);color:var(--look-ink)}
 dialog:is(.pw-workspace,.shared-aac,.audio-tools){
  background:var(--look-surface);
  color:var(--look-ink);
- border:1px solid var(--look-line);
+ border:1px solid transparent;
  border-radius:var(--look-radius);
  box-shadow:var(--look-shadow);
 }
@@ -140,50 +161,80 @@ dialog:is(.pw-workspace,.shared-aac,.audio-tools){
 body:not(.high-contrast-play) .panel:not(.world-home):has(:is(.panel,.big-card,.vs-card,.vs-now,.vs-step-card,.vs-group,.mt-panel,.explore-section)){background:transparent;border-color:transparent;box-shadow:none}
 :is(.big-card,.vs-card) :is(.panel,.big-card,.vs-card){border-color:transparent;box-shadow:none}
 
-/* The X that closes a window is a light button with an edge, like the other buttons. 03 keeps its size and round shape. */
-dialog .audio-tools-header button.dialog-exit{background:var(--look-surface);border:2px solid var(--look-line);color:var(--look-ink)}
-dialog .audio-tools-header button.dialog-exit:hover{background:var(--look-main-soft);border-color:var(--look-main)}
+/* The X that closes a window is dark and always in the same corner, so it is easy to find. 03 keeps its size and round shape. */
+body:not(.high-contrast-play) dialog .audio-tools-header button.dialog-exit{background:var(--look-ink);border:2px solid var(--look-ink);box-shadow:none;color:var(--look-surface)}
+body:not(.high-contrast-play) dialog .audio-tools-header button.dialog-exit:hover{background:var(--look-main);border-color:var(--look-main)}
 
 /* ---- Words ---- */
 .vs-note{color:var(--look-calm)}
 a{color:var(--look-main)}
 
-/* ---- Home: the welcome picture, what is happening now, and four big choices ---- */
-.town-hero{border-radius:var(--look-radius);background:var(--look-ink);box-shadow:var(--look-shadow)}
-.town-hero-copy h3{color:var(--look-main-soft)}
+/* ---- Home: the town, what is happening now, and four big choices ---- */
+.town-hero{border-radius:var(--look-radius);background:var(--look-ink);box-shadow:none}
+.town-hero-scene{-webkit-mask-image:none;mask-image:none}
+.town-hero-copy h3{color:var(--look-warm)}
 .town-hero-copy p{letter-spacing:-.01em}
-/* What is happening now is warm, so it stands apart from the choices under it. */
-#screen .now-strip-main{
- background:var(--look-warm-soft);
- border:2px solid var(--look-line);
+/* What is happening now is gold, so it stands apart from the choices under it. The arrow says that it opens something. */
+body:not(.high-contrast-play) #screen .now-strip-main{
+ position:relative;
+ padding-right:64px;
+ overflow:hidden;
+ background:var(--look-warm);
+ border:0;
  border-radius:var(--look-radius);
- box-shadow:var(--look-shadow);
+ box-shadow:none;
  color:var(--look-ink);
 }
-#screen .now-strip-main:hover{background:var(--look-surface);border-color:var(--look-main)}
+body:not(.high-contrast-play) #screen .now-strip-main::after{
+ content:"";
+ position:absolute;
+ right:22px;
+ top:50%;
+ width:14px;
+ height:14px;
+ border:solid var(--look-ink);
+ border-width:5px 5px 0 0;
+ transform:translateY(-50%) rotate(45deg);
+}
+body:not(.high-contrast-play) #screen .now-strip-main:hover{background:var(--look-warm-soft)}
 #screen .now-strip-pic{background:var(--look-surface)}
-.now-strip-next{color:var(--look-calm)}
-/* Now and Next: ink words on warm. */
+.now-strip-next{color:var(--look-ink)}
+/* Now and Next: ink words on gold. On the gold strip it is the other way round. */
 .vs-badge{background:var(--look-warm);color:var(--look-ink)}
-/* A picture to choose: the picture on top, its name on the white bar under it. */
-#screen .picture-tile{
- background:var(--look-surface);
- border:1px solid var(--look-line);
+body:not(.high-contrast-play) .now-strip .vs-badge{background:var(--look-ink);color:var(--look-surface)}
+/* A picture to choose is one solid block: the poster, and a bar in its own color with the name (src/posters.js). A picture without
+   a poster has the color of the page it is on. */
+body:not(.high-contrast-play) #screen .picture-tile{
+ background:var(--bar,var(--area-deep,var(--look-ink)));
+ border:0;
  border-radius:var(--look-radius);
- box-shadow:var(--look-shadow);
- color:var(--look-ink);
+ box-shadow:none;
+ color:var(--bar-words,var(--look-surface));
 }
-#screen .picture-tile:hover{background:var(--look-surface);border-color:var(--look-main);box-shadow:0 0 0 2px var(--look-main),var(--look-shadow)}
+body:not(.high-contrast-play) #screen .picture-tile .launch-label :is(strong,span){color:inherit}
+body:not(.high-contrast-play) #screen .picture-tile:hover{box-shadow:0 0 0 3px var(--look-surface),0 0 0 6px var(--bar,var(--area-deep,var(--look-ink)))}
 #screen .page-tiles .page-tile{border-radius:var(--look-radius)}
-#screen .picture-tile .launch-label span{color:var(--look-calm)}
+.picture-figure>.poster{display:block;width:100%;height:100%;object-fit:cover}
+/* A poster that couldn't load: the icon shows instead. */
+#screen .picture-figure.no-poster{display:grid;place-items:center;color:var(--look-ink);background:var(--look-paper)}
+#screen .picture-figure.no-poster>:is(.world-sticker,.tool-icon,.life-tool-icon,.action-symbol){display:block;width:auto;height:50%}
 @media(min-width:601px){#screen .page-tiles .launch-label{font-size:1.2rem}}
-.page-more>summary,#screen .page-link{
+/* See more opens the rest of the page: one dark bar, the same on every page. */
+body:not(.high-contrast-play) .page-more>summary{
+ background:var(--look-ink);
+ border:2px solid var(--look-ink);
+ border-radius:999px;
+ color:var(--look-surface);
+}
+body:not(.high-contrast-play) .page-more>summary:hover{background:var(--look-main)}
+body:not(.high-contrast-play) #screen .page-link{
  background:var(--look-surface);
- border:2px solid var(--look-line);
+ border:2px solid transparent;
+ border-bottom:4px solid var(--look-line);
  border-radius:var(--look-radius);
  color:var(--look-ink);
 }
-.page-more>summary:hover,#screen .page-link:hover{background:var(--look-main-soft);border-color:var(--look-main)}
+body:not(.high-contrast-play) #screen .page-link:hover{background:var(--look-main-soft)}
 
 /* ---- Story windows and picture trips ---- */
 :is(.mode-art,.downtown-art,.recreation-art,.practice-thumbnail,.role-scene){border-radius:var(--look-radius)}

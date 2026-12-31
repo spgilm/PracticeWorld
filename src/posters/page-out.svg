@@ -1,0 +1,27 @@
+<!-- A city bus comes toward you. How to draw one: docs/STYLE_GUIDE.md#posters -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect width="400" height="300" fill="#7fcbe6"/>
+<circle cx="66" cy="58" r="34" fill="#ffe38a"/>
+<path d="M0 104h44v-34h40v54h36V52h46v72h70V64h44v50h40V44h46v70h34v120H0Z" fill="#4aa3c7"/>
+<path d="M0 210H400V300H0Z" fill="#33375e"/>
+<path d="M0 210H400V222H0Z" fill="#c9d4de"/>
+<path d="M36 300L78 222H94L64 300ZM364 300L322 222H306L336 300Z" fill="#ffd361"/>
+<rect x="104" y="34" width="192" height="226" rx="26" fill="#e5432f"/>
+<path d="M244 34H270Q296 34 296 60V234Q296 260 270 260H226Q276 150 244 34Z" fill="#b92c1b"/>
+<rect x="138" y="46" width="124" height="30" rx="8" fill="#1b2150"/>
+<path d="M152 61h30M192 61h24M226 61h22" stroke="#ffcf4a" stroke-width="9" stroke-linecap="round"/>
+<path d="M118 88H196V166H118ZM204 88H282V166H204Z" fill="#cdeef8"/>
+<path d="M118 88H160L118 140ZM204 88H246L204 140Z" fill="#fff" opacity=".75"/>
+<path d="M140 166Q142 138 164 136Q186 138 188 166Z" fill="#1b2150"/>
+<circle cx="164" cy="122" r="15" fill="#8a5638"/>
+<path d="M147 118Q148 104 164 104T181 118Z" fill="#1b2150"/>
+<rect x="104" y="178" width="192" height="36" fill="#fff"/>
+<path d="M262 178H296V214H254Q262 196 262 178Z" fill="#d5dcec"/>
+<circle cx="130" cy="196" r="13" fill="#ffcf4a"/>
+<circle cx="270" cy="196" r="13" fill="#ffcf4a"/>
+<path d="M168 188h64v16h-64z" fill="#1b2150"/>
+<rect x="96" y="232" width="208" height="20" rx="8" fill="#1b2150"/>
+<rect x="118" y="252" width="36" height="26" rx="8" fill="#141832"/>
+<rect x="246" y="252" width="36" height="26" rx="8" fill="#141832"/>
+<path d="M104 96H82Q76 96 76 104V132H88V110H104ZM296 96H318Q324 96 324 104V132H312V110H296Z" fill="#1b2150"/>
+</svg>

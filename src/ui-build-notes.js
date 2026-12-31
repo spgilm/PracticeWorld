@@ -74,12 +74,12 @@ const buildNotesView = (() => {
     }
     observer?.observe(document.body, { childList: true, subtree: true });
   }
-  /** Draws the notes once, at the next frame, however many changes asked. */
+  /** Draws the notes once, at the next frame, however many changes asked. Their words load the first time. */
   function schedule() {
-    if (!queued) {
-      queued = true;
-      requestAnimationFrame(render);
-    }
+    if (queued) return;
+    queued = true;
+    if (typeof buildNotes !== "undefined") requestAnimationFrame(render);
+    else practiceDoors.load("buildNotes").then(ok => (ok ? render() : (queued = false)));
   }
   /** Takes every note off the screen. */
   function clear() {

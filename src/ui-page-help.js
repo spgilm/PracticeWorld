@@ -323,7 +323,7 @@ function openPageHelp() {
       keep.setAttribute("aria-pressed", String(pinned));
       words.append(keep);
     }
-    item.append(pictureTiles.figure(typeof tile.scene === "string" ? pictureTiles.scenes[tile.scene] || ["street"] : tile.scene), words);
+    item.append(pictureTiles.figure([tile.id, "page-" + tile.id].find(posters.has) || tile.scene), words);
     return item;
   }
   /** The first pictures of this page, and what can be changed about them. */

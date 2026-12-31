@@ -9,4 +9,9 @@ html.theme-dark :where(textarea){background-color:#131c2b}
 /* A pretend phone and the welcome picture stay calm frames instead of bright ones. */
 html.theme-dark .phone-frame{border-color:#3b5679}
 html.theme-dark .town-hero{background:#132442}
+/* At night the bar at the top has the deep color of each part, not the bright one. */
+html.theme-dark body:not(.high-contrast-play)>header{background:var(--area-deep)}
+/* What is cut out of a menu picture has the color behind it. */
+html.theme-dark .main-menu .tool-icon{--cut:#161d2a}
+html.theme-dark .main-menu button[aria-current] .tool-icon{--cut:var(--tone-surface)}
 }

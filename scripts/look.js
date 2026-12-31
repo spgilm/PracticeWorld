@@ -9,6 +9,7 @@
  *   press  what to press after that, in order: a selector, or the last words of a button
  *   waitFor         words that appear after the last press, e.g. "Tomas hasn’t started" after the clipper sample
  *   width, height   390 by 844 when left out    larger, contrast, dark   true or false
+ *   theme           "contrast" or "calm", the other two looks in Settings (contrast alone is Plain game boards)
  *   mobility        "wheelchair", "power-chair", "walker" or "crutches"
  *   arms            "short-arm" or "prosthetic-arm", with or without a chair
  *   pair            "wheelchair" or "power-chair" compares this trip with the same route seated
@@ -65,6 +66,7 @@ function clean(list) {
       asks.push({
         ...(a.pair ? { pair: a.pair } : {}),
         ...(a.expected ? { expected: a.expected } : {}),
+        ...(["contrast", "calm"].includes(a.theme) ? { theme: a.theme } : {}),
         picture,
         open: a.open,
         press: (Array.isArray(a.press) ? a.press : []).map(String).slice(0, 40),
@@ -240,7 +242,8 @@ async function picture(context, ask, folder) {
     });
   });
   // The app starts light, also on a dark device. Dark is a setting.
-  if (ask.dark) await page.addInitScript(() => localStorage.setItem("practiceworld.display.v1", JSON.stringify({ theme: "dark", on: [] })));
+  const theme = ask.theme || (ask.dark ? "dark" : "");
+  if (theme) await page.addInitScript(t => localStorage.setItem("practiceworld.display.v1", JSON.stringify({ theme: t, on: [] })), theme);
   if (ask.live) {
     await context.route("**/*", route => {
       const request = route.request();
@@ -355,6 +358,7 @@ function answer({ ask, seen, said, from, commit, incomplete }) {
     ask.larger && "Larger text",
     ask.contrast && "high contrast",
     ask.dark && "dark look",
+    ask.theme && ask.theme + " look",
     ask.listen && "Listen on",
     ask.mobility && (ask.mobility === "crutches" ? "the player uses crutches" : "the player uses a " + ask.mobility.replace("-", " ")),
     ask.arms && (ask.arms === "short-arm" ? "one shorter arm" : "a prosthetic arm")

@@ -1,0 +1,27 @@
+<!-- One hand gives money to another. How to draw one: docs/STYLE_GUIDE.md#posters -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect width="400" height="300" fill="#f4b52a"/>
+<circle cx="200" cy="150" r="134" fill="#ffd361"/>
+<g transform="translate(0 6)">
+<path d="M400 216L318 196L300 246L400 292Z" fill="#7b3fa0"/>
+<path d="M322 194L306 248L292 244L306 188Z" fill="#5c2b7c"/>
+<path d="M312 190Q270 176 236 184L168 200Q150 206 152 216Q155 226 172 224L222 218L176 232Q160 238 164 248Q168 257 184 253L232 240L200 254Q188 261 194 270Q200 277 214 270L262 252Q288 252 302 244Z" fill="#8a5638"/>
+<path d="M302 244Q288 252 262 252L214 270Q200 277 194 270Q246 254 262 238T310 214Z" fill="#6d4029"/>
+<path d="M300 192Q286 168 262 164Q246 162 246 174Q248 182 262 186L284 206Z" fill="#9a6343"/>
+<g transform="rotate(-9 200 140)">
+<g transform="rotate(10 130 150)">
+<rect x="118" y="96" width="168" height="80" rx="6" fill="#2c7a4b"/>
+<rect x="126" y="104" width="152" height="64" rx="3" fill="none" stroke="#bfe6c8" stroke-width="3"/>
+</g>
+<rect x="118" y="92" width="172" height="82" rx="6" fill="#3fa564"/>
+<rect x="127" y="101" width="154" height="64" rx="3" fill="none" stroke="#e2f7e6" stroke-width="3.5"/>
+<circle cx="212" cy="133" r="23" fill="#e2f7e6"/>
+<path d="M221 123q-4-6-10-6-9 0-9 7t10 8q11 1 11 9 0 8-11 8-8 0-11-6M212 111v44" fill="none" stroke="#22633b" stroke-width="5" stroke-linecap="round"/>
+</g>
+<path d="M0 62L84 92L72 166L0 164Z" fill="#17695f"/>
+<path d="M82 88L98 94L86 168L70 168Z" fill="#0f4d46"/>
+<path d="M94 96Q122 92 146 104L182 116Q196 122 192 132Q187 141 172 137L142 132Q150 146 140 158Q120 172 88 166Z" fill="#edb98f"/>
+<path d="M88 166Q120 172 140 158Q150 146 142 132L128 128Q132 146 90 152Z" fill="#d1966b"/>
+<path d="M178 118L189 122Q193 128 188 132Q180 132 176 128Z" fill="#fbe3cf"/>
+</g>
+</svg>

@@ -1,0 +1,27 @@
+<!-- Paint brushes and a palette. How to draw one: docs/STYLE_GUIDE.md#posters -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect width="400" height="300" fill="#a98be0"/>
+<circle cx="120" cy="250" r="190" fill="#bfa5ee"/>
+<path d="M0 254Q200 224 400 254V300H0Z" fill="#7d5cc0"/>
+<path d="M40 190Q36 96 150 82Q270 74 280 156Q282 192 246 192Q214 190 214 214Q218 256 164 268Q48 270 40 190Z" fill="#c98a55"/>
+<path d="M236 104Q278 120 280 156Q282 192 246 192Q214 190 214 214Q218 256 164 268Q120 270 90 256Q180 262 188 206Q196 170 232 168Q262 160 236 104Z" fill="#a66c38"/>
+<ellipse cx="118" cy="222" rx="21" ry="16" fill="#7d5cc0"/>
+<circle cx="86" cy="164" r="22" fill="#e5432f"/>
+<circle cx="128" cy="122" r="22" fill="#ffcf4a"/>
+<circle cx="188" cy="112" r="22" fill="#1fa39a"/>
+<circle cx="238" cy="142" r="18" fill="#2f86c9"/>
+<circle cx="162" cy="176" r="16" fill="#fff"/>
+<g transform="rotate(28 300 150)">
+<path d="M288 130H312L306 296H294Z" fill="#1b2150"/>
+<rect x="284" y="92" width="32" height="42" fill="#c7d0dc"/>
+<path d="M302 92h14v42h-14z" fill="#9aa8ba"/>
+<path d="M284 92Q276 48 300 14Q324 48 316 92Z" fill="#f0523d"/>
+<path d="M300 14Q324 48 316 92H302Q312 50 300 14Z" fill="#c93426"/>
+</g>
+<g transform="rotate(6 350 190)">
+<path d="M340 160H360L356 300H344Z" fill="#8a4b25"/>
+<rect x="337" y="128" width="26" height="36" fill="#c7d0dc"/>
+<path d="M337 128Q330 94 350 62Q370 94 363 128Z" fill="#ffcf4a"/>
+<path d="M350 62Q370 94 363 128H351Q360 94 350 62Z" fill="#e2a41c"/>
+</g>
+</svg>

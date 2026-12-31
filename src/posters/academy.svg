@@ -1,0 +1,20 @@
+<!-- A graduation cap on a stack of books. How to draw one: docs/STYLE_GUIDE.md#posters -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect width="400" height="300" fill="#5ea7e0"/>
+<circle cx="200" cy="120" r="140" fill="#86c0ee"/>
+<path d="M0 252Q200 222 400 252V300H0Z" fill="#2f73b0"/>
+<rect x="84" y="226" width="232" height="40" rx="10" fill="#e5432f"/>
+<path d="M270 226H306Q316 226 316 236V256Q316 266 306 266H250Q280 250 270 226Z" fill="#b92c1b"/>
+<path d="M108 236H316V256H108Z" fill="#fff4dc"/>
+<rect x="104" y="186" width="200" height="40" rx="10" fill="#1fa39a"/>
+<path d="M262 186H294Q304 186 304 196V216Q304 226 294 226H244Q272 210 262 186Z" fill="#12786f"/>
+<path d="M104 196H284V216H104Z" fill="#fff4dc"/>
+<path d="M136 122V166Q136 190 200 190T264 166V122Z" fill="#1b2150"/>
+<path d="M214 122H264V166Q264 190 200 190Q236 164 214 122Z" fill="#111535"/>
+<path d="M200 48L336 104L200 160L64 104Z" fill="#2b3478"/>
+<path d="M200 48L336 104L200 160Q262 104 200 48Z" fill="#1b2150"/>
+<path d="M200 104L96 120V172" fill="none" stroke="#ffcf4a" stroke-width="7" stroke-linejoin="round"/>
+<path d="M84 170H108L114 210H78Z" fill="#ffcf4a"/>
+<path d="M96 170H108L114 210H96Z" fill="#e2a41c"/>
+<circle cx="200" cy="104" r="8" fill="#ffcf4a"/>
+</svg>

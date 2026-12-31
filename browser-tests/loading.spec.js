@@ -38,3 +38,35 @@ test("the journal shows what it can, and says what is waiting",async({page})=>{
   await page.evaluate(()=>openSkillsPractice("work")); const d=page.locator("dialog.skills-practice"); await d.getByRole("button",{name:"My stories",exact:true}).click();
   await expect(d.locator(".journal-hidden")).toHaveText("1 line is saved, but can’t show right now. The story didn’t load."); await expect(d.getByRole("button",{name:/^Delete this line/})).toHaveCount(1);
 });
+
+test("a page that was left open gets the newest version when someone comes back to Home, never in the middle of something",async({page})=>{
+  const old="a".repeat(40), newer="b".repeat(40);
+  await page.clock.install();
+  await page.goto(url);
+  await page.locator("#screen .page-tile").first().waitFor();
+  // Search is here before the pretend version is set, because a version says where the rest of the app comes from.
+  await page.evaluate(()=>openSearch()); await expect(page.locator("dialog[open]")).toBeVisible();
+  await page.evaluate(()=>document.querySelector("dialog[open]").close());
+  /** Leaves the page for some minutes, or comes back to it. */
+  const away=async minutes=>{
+    await page.evaluate(()=>{ Object.defineProperty(document,"hidden",{configurable:true,get:()=>globalThis.isAway}); globalThis.isAway=true; document.dispatchEvent(new Event("visibilitychange")); });
+    await page.clock.fastForward(minutes*60000);
+    await page.evaluate(()=>{ globalThis.isAway=false; document.dispatchEvent(new Event("visibilitychange")); });
+  };
+  await page.route("**/src/build-info.js",route=>route.fulfill({contentType:"text/javascript",body:'globalThis.practiceBuild={commit:"'+newer+'"};'}));
+  // `stillHere` is gone once the page has opened again.
+  await page.evaluate(commit=>{ globalThis.practiceBuild={...globalThis.practiceBuild,commit}; globalThis.stillHere=true; },old);
+  await away(5);
+  await page.waitForTimeout(300);
+  expect(await page.evaluate(()=>globalThis.stillHere),"a short break changes nothing").toBe(true);
+  await page.evaluate(()=>openSearch());
+  await expect(page.locator("dialog[open]")).toBeVisible();
+  const asked=page.waitForResponse("**/src/build-info.js");
+  await away(30); await asked;
+  await page.waitForTimeout(300);
+  expect(await page.evaluate(()=>globalThis.stillHere),"an open window stays").toBe(true);
+  await page.evaluate(()=>document.querySelector("dialog[open]").close());
+  await away(30);
+  await expect.poll(()=>page.evaluate(()=>globalThis.stillHere===undefined).catch(()=>false)).toBe(true);
+  await expect(page.locator("#screen .page-tile").first()).toBeVisible();
+});

@@ -1,0 +1,25 @@
+<!-- A person speaks up with a megaphone. How to draw one: docs/STYLE_GUIDE.md#posters -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect width="400" height="300" fill="#ffcf4a"/>
+<path d="M400 0V300H250Z" fill="#f4b52a"/>
+<g fill="none" stroke="#e5432f" stroke-width="13" stroke-linecap="round">
+<path d="M344 60l36-22M356 104h40M344 148l36 22"/>
+</g>
+<path d="M20 300Q20 222 86 212H132Q196 222 196 300Z" fill="#1760a8"/>
+<path d="M132 212Q196 222 196 300H146Q168 252 132 212Z" fill="#0f4276"/>
+<path d="M90 186H132V220Q112 238 90 220Z" fill="#a86f47"/>
+<path d="M66 146Q66 98 112 98T160 146Q160 198 113 200Q66 198 66 146Z" fill="#c68a5f"/>
+<path d="M56 190Q34 90 112 80Q170 82 166 142Q150 118 122 118Q90 120 82 146L80 206Q62 206 56 190Z" fill="#6f3818"/>
+<path d="M36 214Q24 150 66 116L80 150L78 214Q58 226 36 214Z" fill="#6f3818"/>
+<circle cx="142" cy="146" r="5" fill="#1b1420"/>
+<path d="M140 168Q152 166 158 160Q160 178 148 180Q140 178 140 168Z" fill="#7d1f17"/>
+<path d="M176 138L316 40V176L176 152Z" fill="#e5432f"/>
+<path d="M176 146L316 116V176L176 152Z" fill="#b92c1b"/>
+<ellipse cx="316" cy="108" rx="22" ry="69" fill="#fff"/>
+<ellipse cx="316" cy="108" rx="13" ry="48" fill="#7d1f17"/>
+<rect x="160" y="132" width="26" height="28" rx="8" fill="#1b2150"/>
+<path d="M206 154L222 157L230 204Q230 214 220 214T208 206Z" fill="#1b2150"/>
+<path d="M176 300L196 244L198 206Q190 186 200 178Q212 176 218 188L240 186Q252 190 246 202L234 226L222 300Z" fill="#c68a5f"/>
+<path d="M222 300L234 226L246 202Q238 204 226 204Q214 220 204 300Z" fill="#a86f47"/>
+<path d="M164 300L186 246L238 254L232 300Z" fill="#1760a8"/>
+</svg>

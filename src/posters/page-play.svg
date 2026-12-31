@@ -1,0 +1,28 @@
+<!-- Two hands hold a game controller. How to draw one: docs/STYLE_GUIDE.md#posters -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect width="400" height="300" fill="#8b4fc4"/>
+<circle cx="200" cy="132" r="150" fill="#a26bd8"/>
+<path d="M0 238Q200 196 400 238V300H0Z" fill="#6a35a3"/>
+<g fill="#ffcf4a">
+<path d="M62 44l8 18 19 2-14 13 4 19-17-9-17 9 4-19-14-13 19-2z"/>
+<path d="M338 30l6 13 14 2-10 10 2 14-12-7-13 7 3-14-10-10 14-2z"/>
+</g>
+<circle cx="322" cy="104" r="9" fill="#ff8a5c"/>
+<circle cx="92" cy="124" r="7" fill="#6fd6cd"/>
+<path d="M104 104Q112 88 140 88H260Q288 88 296 104L330 216Q338 252 312 256Q292 258 278 232L262 204H138L122 232Q108 258 88 256Q62 252 70 216Z" fill="#fff"/>
+<path d="M200 88H260Q288 88 296 104L330 216Q338 252 312 256Q292 258 278 232L262 204H200Q250 160 200 88Z" fill="#dfe3f2"/>
+<path d="M134 126h18v18h18v18h-18v18h-18v-18h-18v-18h18z" fill="#1b2150"/>
+<circle cx="262" cy="122" r="12" fill="#f0523d"/>
+<circle cx="288" cy="146" r="12" fill="#ffcf4a"/>
+<circle cx="236" cy="146" r="12" fill="#1fa39a"/>
+<circle cx="262" cy="170" r="12" fill="#2f86c9"/>
+<rect x="180" y="118" width="40" height="13" rx="6.5" fill="#1b2150"/>
+<path d="M0 300V244L52 208Q70 176 94 168Q112 166 110 182L92 204Q124 214 122 234Q120 260 92 272L64 300Z" fill="#8a5638"/>
+<path d="M64 300L92 272Q120 260 122 234Q104 252 78 250L30 300Z" fill="#6d4029"/>
+<path d="M0 300V236L44 206L80 262L58 300Z" fill="#f0523d"/>
+<path d="M44 206L80 262L68 280L30 216Z" fill="#c93426"/>
+<path d="M400 300V244L348 208Q330 176 306 168Q288 166 290 182L308 204Q276 214 278 234Q280 260 308 272L336 300Z" fill="#8a5638"/>
+<path d="M336 300L308 272Q280 260 278 234Q296 252 322 250L370 300Z" fill="#6d4029"/>
+<path d="M400 300V236L356 206L320 262L342 300Z" fill="#c93426"/>
+<path d="M356 206L320 262L332 280L370 216Z" fill="#a3281a"/>
+</svg>

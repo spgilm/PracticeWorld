@@ -209,7 +209,7 @@ function turnValue(value, job, variables) {
   });
 }
 
-/** Selectors whose colors belong to a picture or to the header, which is dark in every theme. */
+/** Selectors whose colors belong to a picture or to the header, which styles/dark.css colors itself. */
 const KEEP = [
   /(^|[\s>+~(])(svg|img|video|canvas|picture|path|circle|rect|text)([.:#[][^\s>+~]*)?$/,
   /\.(vs-pic|now-strip-pic|own-photo|swatch|color-dot|qr|talk-cell)\b[^\s>+~]*$/,
@@ -267,16 +267,22 @@ function make(css) {
   const rules = tree(css);
   const variables = new Set();
   /** Goes through every rule to find the colors that have a name. */
-  (function look(list) {
+  const look = list => {
     // Looks for shared values that hold a color, also inside rules for one screen size.
     for (const r of list) {
       if (r.rules) look(r.rules);
       else
         // A line that starts with two dashes makes a shared value.
         for (const line of split(r.body, ";"))
-          if (/^--[\w-]+\s*:/.test(line) && line.match(COLOR)) variables.add(line.split(":")[0].trim());
+          if (/^--[\w-]+\s*:/.test(line) && (line.match(COLOR) || [...line.matchAll(/var\((--[\w-]+)/g)].some(m => variables.has(m[1]))))
+            variables.add(line.split(":")[0].trim());
     }
-  })(rules);
+  };
+  // Again until nothing new turns up: a shared value can point to another one, such as --ink to --look-ink.
+  for (let known = -1; known < variables.size;) {
+    known = variables.size;
+    look(rules);
+  }
   /** Every rule that has a dark twin, inside the same screen-size conditions. */
   const write = list =>
     list

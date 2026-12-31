@@ -1,0 +1,29 @@
+<!-- A work badge with a face, on a cord. How to draw one: docs/STYLE_GUIDE.md#posters -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect width="400" height="300" fill="#f4b52a"/>
+<path d="M0 0H400V96Q200 168 0 96Z" fill="#ffcf5c"/>
+<path d="M0 256H400V300H0Z" fill="#d6931a"/>
+<path d="M128 0L190 70H210L272 0H246L200 52L154 0Z" fill="#1760a8"/>
+<path d="M210 70L272 0H246L200 52Z" fill="#0f4276"/>
+<rect x="184" y="60" width="32" height="26" rx="6" fill="#8fa1b8"/>
+<rect x="104" y="80" width="192" height="196" rx="20" fill="#fff"/>
+<path d="M250 80H276Q296 80 296 100V256Q296 276 276 276H214Q276 190 250 80Z" fill="#e1e8f4"/>
+<rect x="172" y="92" width="56" height="12" rx="6" fill="#1b2150"/>
+<rect x="124" y="118" width="96" height="104" rx="10" fill="#6fd6cd"/>
+<path d="M130 222Q132 188 158 184H186Q212 188 214 222Z" fill="#e5432f"/>
+<path d="M160 172H184V190Q172 200 160 190Z" fill="#6d4029"/>
+<path d="M148 152Q148 128 172 128T196 152Q196 180 172 181T148 152Z" fill="#8a5638"/>
+<path d="M145 150Q142 122 172 121T199 150Q190 136 172 137T145 150Z" fill="#1b1420"/>
+<path d="M163 164Q172 172 181 164Q178 174 172 174T163 164Z" fill="#fff"/>
+<circle cx="163" cy="153" r="3" fill="#1b1420"/>
+<circle cx="181" cy="153" r="3" fill="#1b1420"/>
+<g fill="#1b2150">
+<rect x="234" y="128" width="46" height="13" rx="6.5"/>
+<rect x="234" y="152" width="34" height="13" rx="6.5"/>
+</g>
+<rect x="234" y="184" width="46" height="38" rx="8" fill="#37a06a"/>
+<path d="M244 203l8 9 17-19" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<g fill="#1b2150">
+<path d="M126 238h8v22h-8zM140 238h5v22h-5zM152 238h10v22h-10zM168 238h5v22h-5zM180 238h8v22h-8zM196 238h5v22h-5zM208 238h10v22h-10zM226 238h5v22h-5zM238 238h8v22h-8zM252 238h5v22h-5zM264 238h10v22h-10z"/>
+</g>
+</svg>

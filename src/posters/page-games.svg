@@ -1,0 +1,32 @@
+<!-- Two dice and a playing card. How to draw one: docs/STYLE_GUIDE.md#posters -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect width="400" height="300" fill="#12867b"/>
+<circle cx="260" cy="70" r="150" fill="#27a397"/>
+<path d="M0 240Q200 206 400 240V300H0Z" fill="#0b625a"/>
+<g transform="rotate(12 286 130)">
+<rect x="222" y="26" width="130" height="188" rx="14" fill="#fff"/>
+<path d="M312 26H338Q352 26 352 40V200Q352 214 338 214H280Q346 130 312 26Z" fill="#dfe6f3"/>
+<path d="M287 158L247 118Q230 92 252 78Q274 72 287 92Q300 72 322 78Q344 92 327 118Z" fill="#e5432f"/>
+<path d="M236 52l9-11 9 11-9 12zM320 188l9-11 9 11-9 12z" fill="#e5432f"/>
+</g>
+<g transform="rotate(-13 122 172)">
+<rect x="54" y="102" width="132" height="132" rx="24" fill="#ffcf4a"/>
+<path d="M150 102H162Q186 102 186 126V210Q186 234 162 234H104Q180 190 150 102Z" fill="#e2a41c"/>
+<g fill="#1b2150">
+<circle cx="88" cy="136" r="13"/>
+<circle cx="152" cy="136" r="13"/>
+<circle cx="120" cy="168" r="13"/>
+<circle cx="88" cy="200" r="13"/>
+<circle cx="152" cy="200" r="13"/>
+</g>
+</g>
+<g transform="rotate(9 238 222)">
+<rect x="190" y="174" width="98" height="98" rx="19" fill="#f0523d"/>
+<path d="M262 174H270Q288 174 288 193V253Q288 272 269 272H226Q284 240 262 174Z" fill="#c93426"/>
+<g fill="#fff">
+<circle cx="216" cy="200" r="10"/>
+<circle cx="239" cy="223" r="10"/>
+<circle cx="262" cy="246" r="10"/>
+</g>
+</g>
+</svg>

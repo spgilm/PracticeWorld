@@ -9,15 +9,15 @@
 .vs-badge {display:inline-block;margin:0 0 .5rem;padding:.2em .8em;border-radius:999px;background:var(--look-warm);color:var(--look-ink);font-weight:800;font-size:1.05rem}
 .vs-badge-small {font-size:.875rem;padding:.15em .6em;margin:0;vertical-align:.15em}
 /* What is happening now is warm, the same as on Home. */
-.vs-now {margin:0 0 18px;padding:clamp(12px,2.5vw,20px);border-radius:var(--look-radius);background:var(--look-warm-soft);border:1px solid var(--look-line);box-shadow:var(--look-shadow);min-width:0}
-button.vs-now-main {display:flex;align-items:center;gap:clamp(12px,3vw,24px);width:100%;margin:0 0 12px;padding:clamp(10px,2.4vw,18px);background:var(--look-surface);color:var(--look-ink);border:2px solid var(--look-line);border-radius:var(--look-radius);text-align:left}
+.vs-now {margin:0 0 18px;padding:clamp(12px,2.5vw,20px);border-radius:var(--look-radius);background:var(--look-warm-soft);border:1px solid var(--look-seam);box-shadow:var(--look-shadow);min-width:0}
+button.vs-now-main {display:flex;align-items:center;gap:clamp(12px,3vw,24px);width:100%;margin:0 0 12px;padding:clamp(10px,2.4vw,18px);background:var(--key-fill);color:var(--look-ink);border:2px solid transparent;border-bottom:4px solid var(--look-line);border-radius:var(--look-radius);text-align:left}
 button.vs-now-main:hover {background:var(--look-main-soft);border-color:var(--look-main)}
 .vs-now-text {display:flex;flex-direction:column;gap:.25rem;min-width:0}
 .vs-now-text strong {font-size:clamp(1.45rem,4.6vw,2.2rem);line-height:1.15;overflow-wrap:anywhere}
 .vs-hint {font-weight:600;color:var(--look-calm)}
 .vs-empty {font-size:1.2rem;font-weight:700;margin:.25rem 0 .75rem}
 .vs-support {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 12px}
-button.vs-support-button {display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.3rem;margin:0;min-height:72px;padding:.5em .25em;text-align:center;border:2px solid var(--look-line);background:var(--look-surface);color:var(--look-ink)}
+button.vs-support-button {display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.3rem;margin:0;min-height:72px;padding:.5em .25em;text-align:center;border:2px solid transparent;border-bottom:4px solid var(--look-line);background:var(--key-fill);color:var(--look-ink)}
 /* A break, help and other ways to talk are other buttons: each has a picture and words, so none needs a color of its own. */
 button.vs-support-button:hover {background:var(--look-main-soft);border-color:var(--look-main)}
 .vs-next {display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin:0 0 10px;padding:.6rem .8rem;border-radius:var(--look-radius);background:var(--look-paper);color:var(--look-ink);font-weight:700;min-width:0}
@@ -26,7 +26,7 @@ button.vs-open {width:100%;margin:0;text-align:center}
 .vs-page .vs-views {margin:0 0 14px}
 .vs-warning {padding:.6rem .8rem;border-radius:var(--look-radius);background:var(--look-warm-soft);border:2px solid var(--look-warm);color:var(--look-ink);font-weight:600}
 .vs-list {display:grid;gap:12px;margin:0 0 14px}
-.vs-card {padding:12px;border-radius:var(--look-radius);background:var(--look-surface);border:1px solid var(--look-line);box-shadow:var(--look-shadow);min-width:0;scroll-margin-block:1rem}
+.vs-card {padding:12px;border-radius:var(--look-radius);background:var(--look-surface);border:1px solid var(--look-seam);box-shadow:var(--look-shadow);min-width:0;scroll-margin-block:1rem}
 /* Done: a line through the name and a quieter card. */
 .vs-card.is-done {background:var(--look-paper);box-shadow:none}
 .vs-card.is-done .vs-pic-lg {opacity:.6}
@@ -51,7 +51,7 @@ button.vs-edit-toggle {width:100%;margin:0 0 14px;text-align:center}
 .vs-library-item {display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;padding:.35rem .4rem;border-radius:calc(var(--look-radius) - 4px);background:var(--look-paper);min-width:0}
 .vs-library-label {flex:1 1 8rem;font-weight:700;min-width:0;overflow-wrap:anywhere}
 .vs-library-item button {margin:0;min-width:5.5rem;text-align:center}
-.vs-make {margin:14px 0;padding:12px;border-radius:var(--look-radius);background:var(--look-surface);border:1px solid var(--look-line)}
+.vs-make {margin:14px 0;padding:12px;border-radius:var(--look-radius);background:var(--look-surface);border:1px solid var(--look-seam)}
 .vs-make-steps {padding-left:1.4rem;margin:0 0 .5rem}
 .vs-make-steps li {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:.5rem;margin:0 0 .4rem}
 .vs-make > button {width:100%;margin:.35rem 0 0;text-align:center}
@@ -64,7 +64,7 @@ button.vs-edit-toggle {width:100%;margin:0 0 14px;text-align:center}
 .vs-dots span {flex:1;height:10px;box-sizing:border-box;border:1px solid var(--look-line);border-radius:999px;background:var(--look-surface)}
 .vs-dots .is-past {background:var(--look-main-soft);border:2px solid var(--look-main)}
 .vs-dots .is-current {background:var(--look-main);border-color:var(--look-main)}
-.vs-step-card {display:grid;justify-items:center;gap:.5rem;padding:clamp(14px,4vw,28px);border-radius:var(--look-radius);background:var(--look-surface);border:1px solid var(--look-line);box-shadow:var(--look-shadow);text-align:center}
+.vs-step-card {display:grid;justify-items:center;gap:.5rem;padding:clamp(14px,4vw,28px);border-radius:var(--look-radius);background:var(--look-surface);border:1px solid var(--look-seam);box-shadow:var(--look-shadow);text-align:center}
 .vs-step-label {margin:0;font-size:clamp(1.5rem,5.5vw,2.3rem);font-weight:800;line-height:1.2;overflow-wrap:anywhere;color:var(--look-ink)}
 .vs-step-nav > button {min-height:60px;font-size:1.15rem}
 .vs-finish {margin:14px 0 0;padding:12px;border-radius:var(--look-radius);background:var(--look-main-soft);border:0;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
@@ -77,7 +77,7 @@ button.vs-edit-toggle {width:100%;margin:0 0 14px;text-align:center}
 .vs-checklist li.is-current {border-color:var(--look-main);background:var(--look-main-soft)}
 /* My day when plans change (701–720). What is different today, in a quiet box above the views. */
 .day-top:empty,.step-help:empty {display:none}
-.day-now {margin:0 0 14px;padding:12px;border-radius:var(--look-radius);background:var(--look-paper);border:1px solid var(--look-line)}
+.day-now {margin:0 0 14px;padding:12px;border-radius:var(--look-radius);background:var(--look-paper);border:1px solid var(--look-seam)}
 .day-now h3 {margin:0 0 .5rem;font-size:1.15rem}
 .day-now ul {display:grid;gap:8px;margin:0;padding:0;list-style:none}
 .day-now li {display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .7rem;min-width:0;font-weight:700}
@@ -107,7 +107,7 @@ button.vs-edit-toggle {width:100%;margin:0 0 14px;text-align:center}
 .day-said {font-size:1.2rem;font-weight:700;line-height:1.4}
 .day-changes > .vs-pic-xxl {margin:0 auto 10px;display:grid}
 .day-order {display:grid;gap:8px;margin:0;padding:0;list-style:none}
-.day-order li {display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:6px 8px;border:1px solid var(--look-line);border-radius:var(--look-radius);background:var(--look-surface);min-width:0}
+.day-order li {display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:6px 8px;border:1px solid var(--look-seam);border-radius:var(--look-radius);background:var(--look-surface);min-width:0}
 .day-order li > span:not(.vs-pic) {flex:1 1 6rem;min-width:0;font-weight:700;overflow-wrap:anywhere}
 .day-order .vs-pic.has-symbol {width:2.6rem;height:2.6rem}
 .day-order button {margin:0;min-width:48px;min-height:48px;text-align:center;justify-content:center}
@@ -115,7 +115,7 @@ button.vs-edit-toggle {width:100%;margin:0 0 14px;text-align:center}
 .day-both {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .day-both h4 {margin:0 0 .4rem;text-align:center}
 .day-both ol {display:grid;gap:6px;margin:0;padding:0;list-style:none}
-.day-both li {display:grid;justify-items:center;gap:2px;padding:8px 4px;border:1px solid var(--look-line);border-radius:var(--look-radius);background:var(--look-surface);text-align:center;font-weight:600;overflow-wrap:anywhere;min-width:0}
+.day-both li {display:grid;justify-items:center;gap:2px;padding:8px 4px;border:1px solid var(--look-seam);border-radius:var(--look-radius);background:var(--look-surface);text-align:center;font-weight:600;overflow-wrap:anywhere;min-width:0}
 .day-both li.is-moved {border:3px solid var(--look-main);background:var(--look-main-soft)}
 .day-both .vs-pic.has-symbol {width:2.6rem;height:2.6rem}
 /* More help with this step. */
@@ -157,7 +157,7 @@ button.vs-support-button .vs-pic.has-symbol {width:2.4rem;height:2.4rem}
 dialog.pw-workspace .skills-groups {grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr))}
 /* Staff academy: key points, state rules with sources, and quick-check feedback. */
 .staff-academy .academy-points {display:grid;gap:.4rem;padding-left:1.2rem;line-height:1.45}
-.staff-academy .academy-state-rules {margin:12px 0;padding:12px;border-radius:var(--look-radius);background:var(--look-paper);border:1px solid var(--look-line)}
+.staff-academy .academy-state-rules {margin:12px 0;padding:12px;border-radius:var(--look-radius);background:var(--look-paper);border:1px solid var(--look-seam)}
 .staff-academy .academy-state-rules h4 {margin:0 0 .4rem}
 .staff-academy .academy-state-rules ul {display:grid;gap:.4rem;padding-left:1.2rem;line-height:1.45;overflow-wrap:anywhere}
 .staff-academy .academy-sources a {overflow-wrap:anywhere}
@@ -179,7 +179,7 @@ button.mt-tool .vs-pic.has-symbol {width:3rem;height:3rem}
 /* Picked: the shared chosen look, a soft fill and a thick edge, so it shows without color too. */
 button.mt-tool[aria-pressed="true"],button.mt-choice[aria-pressed="true"] {background:var(--look-main-soft);border:3px solid var(--look-main);color:var(--look-ink)}
 button.mt-tool[aria-pressed="true"] .vs-pic.has-symbol,button.mt-choice[aria-pressed="true"] .vs-pic.has-symbol {background:var(--look-surface);border-radius:calc(var(--look-radius) - 4px)}
-.mt-panel {padding:14px;border-radius:var(--look-radius);background:var(--look-surface);border:1px solid var(--look-line);box-shadow:var(--look-shadow);margin:0 0 14px;min-width:0}
+.mt-panel {padding:14px;border-radius:var(--look-radius);background:var(--look-surface);border:1px solid var(--look-seam);box-shadow:var(--look-shadow);margin:0 0 14px;min-width:0}
 .mt-panel h3 {margin:0 0 .5rem}
 .mt-group h4 {margin:.8rem 0 .4rem}
 .mt-choices {display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,8rem),1fr));gap:8px}
@@ -193,7 +193,7 @@ button.mt-choice {margin:0;text-align:center;justify-content:center;overflow-wra
 .mt-now {font-weight:800;font-size:1.15rem;margin:0 0 .4rem}
 .mt-timer {font-size:clamp(3rem,16vw,5.5rem);font-weight:800;text-align:center;margin:.3rem 0;font-variant-numeric:tabular-nums;color:var(--look-ink)}
 .mt-wheel {display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,8rem),1fr));gap:8px;padding:0;list-style:none}
-.mt-wheel li {padding:.8rem;border-radius:var(--look-radius);border:2px solid var(--look-line);background:var(--look-surface);text-align:center;font-weight:700;overflow-wrap:anywhere}
+.mt-wheel li {padding:.8rem;border-radius:var(--look-radius);border:2px solid var(--look-seam);background:var(--look-surface);text-align:center;font-weight:700;overflow-wrap:anywhere}
 .mt-wheel li.is-spinning {background:var(--look-warm-soft);border-color:var(--look-warm)}
 .mt-wheel li.is-picked {background:var(--look-main-soft);border:3px solid var(--look-main);color:var(--look-ink)}
 .mt-wheel-edit ol {padding-left:1.4rem}
@@ -220,7 +220,7 @@ button.mt-choice {margin:0;text-align:center;justify-content:center;overflow-wra
 /* The snack is built on a wooden café counter top that matches the café scene above it. */
 body:not(.high-contrast-play) .cafe-counter{background:linear-gradient(180deg,#ede3d1 0 26%,#b77954 26% 31%,#d9b48c 31% 100%);box-shadow:0 4px 0 #9c6646}
 /* Town · Explore: grouped sections that read top to bottom (where you are, walking, things to do, where to go, your things). */
-.explore-section{margin:0 0 16px;padding:clamp(10px,2.4vw,18px);border-radius:var(--look-radius);background:var(--look-surface);border:1px solid var(--look-line);box-shadow:var(--look-shadow)}
+.explore-section{margin:0 0 16px;padding:clamp(10px,2.4vw,18px);border-radius:var(--look-radius);background:var(--look-surface);border:1px solid var(--look-seam);box-shadow:var(--look-shadow)}
 .explore-section>h3{margin:0 0 10px}
 .explore-where{font-size:clamp(1.15rem,3.4vw,1.45rem);font-weight:800;margin:0 0 4px}
 .explore-hero .avatar-location-preview{margin:10px 0 0}
@@ -291,7 +291,7 @@ body:not(.high-contrast-play) .cafe-counter{background:linear-gradient(180deg,#e
 /* Interview studio. */
 .interview-questions{display:grid;gap:8px}
 .interview-questions .is-current{outline:3px solid var(--look-main)}
-.interview-card{margin-top:14px;padding:14px;border-radius:var(--look-radius);background:var(--look-surface);border:1px solid var(--look-line)}
+.interview-card{margin-top:14px;padding:14px;border-radius:var(--look-radius);background:var(--look-surface);border:1px solid var(--look-seam)}
 .interview-card h4{margin:0 0 8px;font-size:1.15rem}
 .interview-starters{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
 .interview-starters button{margin:0}
@@ -300,7 +300,7 @@ body:not(.high-contrast-play) .cafe-counter{background:linear-gradient(180deg,#e
 .interview-feedback:empty{display:none}
 .interview-feedback ul{margin:6px 0 0}
 .interview-summary li{margin-bottom:12px}
-.interview-strengths fieldset{display:flex;flex-wrap:wrap;gap:8px;border:1px solid var(--look-line);border-radius:var(--look-radius);margin:0 0 12px}
+.interview-strengths fieldset{display:flex;flex-wrap:wrap;gap:8px;border:1px solid var(--look-seam);border-radius:var(--look-radius);margin:0 0 12px}
 .interview-check{display:inline-flex;align-items:center;gap:6px;padding:8px 10px;border-radius:calc(var(--look-radius) - 4px);background:var(--look-surface);border:2px solid var(--look-line);min-height:48px}
 .interview-check:has(input:checked){background:var(--look-main-soft);border-color:var(--look-main)}
 .interview-strengths textarea{width:100%;font:inherit}
@@ -313,7 +313,7 @@ body:not(.high-contrast-play) .cafe-counter{background:linear-gradient(180deg,#e
 .money-stub caption{text-align:left;font-weight:700;padding:6px 0}
 .money-stub th,.money-stub td{border:1px solid var(--look-line);padding:8px;text-align:left}
 .money-stub tr:last-child{font-weight:800;background:var(--look-main-soft)}
-.money-question{border:1px solid var(--look-line);border-radius:var(--look-radius);margin:0 0 12px;display:flex;flex-wrap:wrap;gap:8px}
+.money-question{border:1px solid var(--look-seam);border-radius:var(--look-radius);margin:0 0 12px;display:flex;flex-wrap:wrap;gap:8px}
 .money-question legend{font-weight:700}
 .money-question .lesson-feedback{flex-basis:100%}
 .money-budget{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:10px}
@@ -331,7 +331,7 @@ body:not(.high-contrast-play) .cafe-counter{background:linear-gradient(180deg,#e
 /* Two buses side by side (527), a missed connection (528) and the way back (530). */
 .travel-compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;margin:8px 0}
 .travel-compare>h4{grid-column:1/-1;margin:0}
-.travel-option{border:1px solid var(--look-line);border-radius:var(--look-radius);background:var(--look-surface);padding:10px 12px}
+.travel-option{border:1px solid var(--look-seam);border-radius:var(--look-radius);background:var(--look-surface);padding:10px 12px}
 .travel-option h4,.travel-option p{margin:0 0 6px}
 .travel-option button[aria-pressed=true]{font-weight:800}
 .high-contrast-play .travel-option button[aria-pressed=true]{outline:4px solid currentColor;outline-offset:2px}

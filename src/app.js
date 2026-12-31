@@ -31,8 +31,9 @@ let rec = recreation.start(),
   personalWords = [],
   personalDraft = [];
 // The café, the market and the older town activities. Their screens load when they are opened (src/doors.js).
-let cafeGame = cafePlay.start(),
-  marketGame = marketPlay.start(),
+// The café and the market start when someone opens one. Their rules come with them (the snacks group in src/loader.js).
+let cafeGame = null,
+  marketGame = null,
   leisure = null,
   leisureCache = {},
   adventure = null;
@@ -252,8 +253,8 @@ function panel(title) {
  */
 function isPracticePaused() {
   return (
-    marketGame.paused ||
-    cafeGame.paused ||
+    marketGame?.paused ||
+    cafeGame?.paused ||
     avatarPaused ||
     learnerPaused ||
     learnerChat?.paused ||
@@ -540,7 +541,7 @@ for (const [selector, kind] of [
   ["#back-page", "back"],
   ["#pause", "pause"]
 ])
-  document.querySelector(selector).prepend(toolIcon(kind));
+  document.querySelector(selector).prepend(menuIcon(kind));
 rec = { ...rec, access: savedPlayAccess(rec.access) };
 applyPlayPreferences();
 document.getElementById("audio-stop").addEventListener("click", stopRecreationTone);

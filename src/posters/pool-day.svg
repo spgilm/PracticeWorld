@@ -1,0 +1,41 @@
+<!-- A swimmer with a yellow cap waves from the pool. How to draw one: docs/STYLE_GUIDE.md#posters -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect width="400" height="300" fill="#10a3b5"/>
+<path d="M0 0H400V54H0Z" fill="#f7e7c6"/>
+<path d="M0 54H400V72H0Z" fill="#d9c08e"/>
+<path d="M0 72H400V130Q300 116 200 128T0 122Z" fill="#0b8597"/>
+<g fill="none" stroke="#7fe0e6" stroke-width="7" stroke-linecap="round">
+<path d="M14 168q16-12 32 0"/>
+<path d="M300 130q18-12 36 0t36 0"/>
+<path d="M12 262q14-12 28 0"/>
+<path d="M336 266q12-12 24 0t24 0"/>
+</g>
+<g stroke-width="0">
+<path d="M0 208H400V222H0Z" fill="#fff"/>
+<g fill="#e5432f">
+<path d="M0 208H34V222H0ZM68 208H102V222H68ZM300 208H334V222H300ZM366 208H400V222H366Z"/>
+</g>
+</g>
+<g fill="none" stroke="#dfe9ee" stroke-width="10" stroke-linecap="round">
+<path d="M304 112V34Q304 16 320 16T336 34V58"/>
+<path d="M356 112V34Q356 16 372 16T388 34V58"/>
+</g>
+<path d="M309 84H351M309 104H351" stroke="#b9cbd3" stroke-width="8"/>
+<g>
+<path d="M74 150Q62 132 68 112L62 86Q60 76 67 75Q74 74 76 84L80 100L79 74Q79 64 87 64Q94 64 95 74L96 98L101 74Q103 65 110 67Q117 69 115 79L111 103L121 86Q126 78 132 82Q138 87 134 95L118 134Q114 146 116 156L138 206Q120 226 100 220Z" fill="#7a4a32"/>
+<path d="M118 134Q114 146 116 156L138 206Q130 218 118 220L98 158Q98 142 118 134Z" fill="#643b27"/>
+<path d="M98 238Q106 186 160 182H232Q288 186 296 238Z" fill="#7a4a32"/>
+<path d="M134 184Q150 236 142 240H252Q244 236 260 184Q238 200 196 200T134 184Z" fill="#f0523d"/>
+<path d="M176 158H218V190Q196 206 176 190Z" fill="#643b27"/>
+<path d="M146 118Q146 72 196 70Q248 72 248 118Q248 172 197 174Q146 172 146 118Z" fill="#7a4a32"/>
+<path d="M142 112Q140 56 197 54Q254 56 252 112Q226 96 197 96T142 112Z" fill="#ffcf4a"/>
+<path d="M197 54Q254 56 252 112Q238 102 222 99Q224 74 197 54Z" fill="#e9a91c"/>
+<path d="M148 114H246" stroke="#1b2a4a" stroke-width="6"/>
+<rect x="152" y="104" width="40" height="25" rx="12" fill="#1b2a4a"/>
+<rect x="202" y="104" width="40" height="25" rx="12" fill="#1b2a4a"/>
+<path d="M160 112q8-5 16-2M210 112q8-5 16-2" stroke="#7fd4f0" stroke-width="5" stroke-linecap="round" fill="none"/>
+<path d="M176 144Q197 164 219 144Q197 152 176 144Z" fill="#fff" stroke="#3a2018" stroke-width="3" stroke-linejoin="round"/>
+</g>
+<path d="M78 236q26-18 52 0t52 0 52 0 52 0 40 0V300H78Z" fill="#10a3b5"/>
+<path d="M78 238q26-18 52 0t52 0 52 0 52 0 40 0" fill="none" stroke="#c6f4f5" stroke-width="8" stroke-linecap="round"/>
+</svg>

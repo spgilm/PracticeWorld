@@ -1,0 +1,24 @@
+<!-- A phone with a message and a lock. How to draw one: docs/STYLE_GUIDE.md#posters -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect width="400" height="300" fill="#6f7fe0"/>
+<circle cx="120" cy="120" r="140" fill="#8c9af0"/>
+<path d="M0 256Q200 226 400 256V300H0Z" fill="#4353b8"/>
+<g transform="rotate(5 200 150)">
+<rect x="126" y="14" width="150" height="272" rx="24" fill="#141832"/>
+<rect x="137" y="32" width="128" height="226" rx="10" fill="#eef4ff"/>
+<path d="M226 32H255Q265 32 265 42V248Q265 258 255 258H204Q256 160 226 32Z" fill="#d3dff5"/>
+<rect x="180" y="20" width="42" height="6" rx="3" fill="#4a5590"/>
+<circle cx="201" cy="272" r="7" fill="#4a5590"/>
+<rect x="149" y="52" width="76" height="34" rx="14" fill="#1fa39a"/>
+<path d="M160 69h54" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+<rect x="178" y="98" width="76" height="34" rx="14" fill="#ffcf4a"/>
+<path d="M190 115h52" stroke="#1b2150" stroke-width="7" stroke-linecap="round"/>
+<rect x="149" y="144" width="58" height="34" rx="14" fill="#1fa39a"/>
+<path d="M160 161h36" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+</g>
+<path d="M280 176V152Q280 118 312 118T344 152V176H326V154Q326 137 312 137T298 154V176Z" fill="#8fa1b8"/>
+<rect x="258" y="170" width="108" height="92" rx="16" fill="#f0523d"/>
+<path d="M330 170H350Q366 170 366 186V246Q366 262 350 262H308Q352 220 330 170Z" fill="#c93426"/>
+<circle cx="312" cy="208" r="12" fill="#fff"/>
+<path d="M306 212H318L322 240H302Z" fill="#fff"/>
+</svg>

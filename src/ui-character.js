@@ -356,7 +356,7 @@ function sceneWithPeople(setting, cls, people = [], when, state) {
   const svg = placeArt.draw(setting, cls, when, state);
   // People stand on the floor, so a cropped scene keeps the floor (feet, wheels) and trims the ceiling.
   if (people.length) svg.setAttribute("preserveAspectRatio", "xMidYMax slice");
-  const spots = hobbyArt.spots(svg.dataset.setting, people.length, state) || [[262, 120], [372, 126], [482, 122]];
+  const spots = (setting === "banner" ? townBanner.spots : hobbyArt.spots(svg.dataset.setting, people.length, state)) || [[262, 120], [372, 126], [482, 122]];
   const floor = svg.querySelector(".scene-people") || svg;
   people.slice(0, spots.length).forEach((person, i) => {
     // A person is a cast name, or {name, feeling, doing} for a face and something to do with their hands.

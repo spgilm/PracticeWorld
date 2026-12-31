@@ -1,0 +1,34 @@
+<!-- A house with a warm window and a green door. How to draw one: docs/STYLE_GUIDE.md#posters -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect width="400" height="300" fill="#ffb15e"/>
+<circle cx="318" cy="78" r="46" fill="#fff0b8"/>
+<path d="M0 150Q90 108 190 146T400 130V300H0Z" fill="#f28b45"/>
+<path d="M0 236H400V300H0Z" fill="#2f8f5b"/>
+<path d="M0 262Q200 236 400 266V300H0Z" fill="#1d6b46"/>
+<g>
+<rect x="42" y="176" width="14" height="74" fill="#6f3818"/>
+<circle cx="49" cy="150" r="44" fill="#37a06a"/>
+<path d="M49 106A44 44 0 0 1 66 190Q84 146 49 106Z" fill="#1f7a4c"/>
+</g>
+<rect x="252" y="42" width="30" height="66" fill="#8f2c17"/>
+<rect x="246" y="36" width="42" height="14" fill="#6f1f0e"/>
+<path d="M104 134H308V252H104Z" fill="#fff4dc"/>
+<path d="M250 134H308V252H250Z" fill="#e8cfa6"/>
+<path d="M206 34L334 142H78Z" fill="#d6402b"/>
+<path d="M206 34L334 142H262Z" fill="#a92c1a"/>
+<rect x="128" y="158" width="62" height="56" rx="4" fill="#1b2150"/>
+<rect x="134" y="164" width="50" height="44" fill="#ffd968"/>
+<path d="M159 164v44M134 186h50" stroke="#1b2150" stroke-width="5"/>
+<path d="M134 208v-16q8-10 16 0v16z" fill="#e5432f"/>
+<path d="M214 252V176Q214 152 238 152T262 176V252Z" fill="#12786f"/>
+<path d="M238 152Q262 152 262 176V252H240Q252 200 238 152Z" fill="#0c544e"/>
+<circle cx="224" cy="208" r="5" fill="#ffcf4a"/>
+<path d="M206 252H270V262H206Z" fill="#c9a77f"/>
+<g fill="#f0523d">
+<circle cx="128" cy="232" r="8"/>
+<circle cx="146" cy="228" r="8"/>
+<circle cx="164" cy="232" r="8"/>
+<circle cx="182" cy="228" r="8"/>
+</g>
+<path d="M118 238h76v14h-76z" fill="#1f7a4c"/>
+</svg>

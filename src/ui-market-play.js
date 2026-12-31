@@ -14,6 +14,7 @@ let marketRoom = "shop",
 function openMarketPlay(room = "shop", origin = mode) {
   marketOrigin = origin;
   marketRoom = room;
+  marketGame ||= marketPlay.start();
   if (room === "pet") {
     marketGame = { ...marketGame, pet: personal.pet, petPose: personal.petAction || "rest", petToy: null };
   }

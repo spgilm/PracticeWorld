@@ -1,0 +1,28 @@
+<!-- A tent under the mountains and the stars. How to draw one: docs/STYLE_GUIDE.md#posters -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect width="400" height="300" fill="#1b2f6b"/>
+<path d="M0 0H400V110Q200 190 0 110Z" fill="#141f52"/>
+<circle cx="316" cy="62" r="34" fill="#fff0b8"/>
+<circle cx="302" cy="54" r="30" fill="#141f52"/>
+<g fill="#fff0b8">
+<circle cx="58" cy="44" r="4"/>
+<circle cx="122" cy="26" r="3"/>
+<circle cx="180" cy="60" r="4"/>
+<circle cx="232" cy="30" r="3"/>
+<circle cx="372" cy="118" r="3"/>
+<circle cx="24" cy="104" r="3"/>
+<circle cx="92" cy="86" r="3"/>
+</g>
+<path d="M0 216L92 104L160 184L246 82L400 230V300H0Z" fill="#4a5fae"/>
+<path d="M92 104L160 184L130 230L92 104ZM246 82L400 230H282Q292 150 246 82Z" fill="#36488f"/>
+<path d="M92 104L68 134L88 128L100 142L116 132ZM246 82L212 122L234 116L250 134L270 116L284 118Z" fill="#fff"/>
+<path d="M0 232Q200 196 400 232V300H0Z" fill="#1d6b46"/>
+<g fill="#12503a">
+<path d="M34 256l-26 0 14-26h-9l15-26h-8l16-30 16 30h-8l15 26h-9l14 26zM370 262l-28 0 15-28h-9l16-28h-9l17-32 17 32h-9l16 28h-9l15 28z"/>
+</g>
+<path d="M198 138L314 272H82Z" fill="#f0723a"/>
+<path d="M198 138L314 272H246Q250 196 198 138Z" fill="#c9511c"/>
+<path d="M198 170L246 272H150Z" fill="#ffd968"/>
+<path d="M198 170L180 272H150Z" fill="#fff0b8"/>
+<path d="M198 138L190 126M198 138L208 126" stroke="#fff4dc" stroke-width="6" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,28 @@
+<!-- A guitar with music notes. How to draw one: docs/STYLE_GUIDE.md#posters -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect width="400" height="300" fill="#ef7f9a"/>
+<path d="M0 0H400V110Q200 40 0 110Z" fill="#f79db2"/>
+<path d="M0 256Q200 230 400 256V300H0Z" fill="#c9507a"/>
+<g transform="rotate(38 200 150)">
+<rect x="186" y="-70" width="28" height="190" fill="#4d2a06"/>
+<path d="M200-70h14v190h-14z" fill="#321a02"/>
+<path d="M178-104H222L216-66H184Z" fill="#8a4b25"/>
+<g fill="#ffcf4a">
+<circle cx="176" cy="-94" r="6"/>
+<circle cx="178" cy="-78" r="6"/>
+<circle cx="224" cy="-94" r="6"/>
+<circle cx="222" cy="-78" r="6"/>
+</g>
+<path d="M200 84Q250 78 252 120Q250 144 262 156Q290 186 268 224Q246 252 200 252T132 224Q110 186 138 156Q150 144 148 120Q150 78 200 84Z" fill="#f4a62a"/>
+<path d="M200 84Q250 78 252 120Q250 144 262 156Q290 186 268 224Q246 252 200 252Q262 200 236 156T200 84Z" fill="#cf7e10"/>
+<circle cx="200" cy="146" r="25" fill="#321a02"/>
+<rect x="168" y="206" width="64" height="14" rx="5" fill="#4d2a06"/>
+<path d="M192-66V206M200-66V206M208-66V206" stroke="#fff4dc" stroke-width="2.5"/>
+<path d="M186-40h28M186-16h28M186 8h28M186 32h28M186 56h28" stroke="#c9a77f" stroke-width="3.5"/>
+</g>
+<g fill="#fff">
+<path d="M56 58V18L104 8V46A14 11 0 1 1 94 36V24L66 30V60A14 11 0 1 1 56 50Z"/>
+<path d="M324 232V184L336 182V232A14 11 0 1 1 324 222Z"/>
+</g>
+<path d="M336 182Q356 188 358 208Q348 200 336 200Z" fill="#fff"/>
+</svg>

@@ -85,6 +85,32 @@ What changes:
 
 **Done on December 30.** How it works now is in the [style guide](../../STYLE_GUIDE.md#people-and-places).
 
+## The fourth part: town posters (December 31)
+
+After three parts Sean said that it still looked the same, and he was right. We had made it tidy, not better to look at: the same off-white page, the same thin outlines around everything, the same small scenes with people standing in a room on every picture. He asked for all of it to be redone. I showed him Home as it was beside Home as it could be, and he chose the new one.
+
+**The idea: a set of travel posters for one small town.** Each picture shows one clear thing in a few bold, flat colors, on a solid block with its name.
+
+Why it is easier to use, not only nicer:
+
+- **One thing in each picture.** The old tiles showed two people in a place, and the same place stood for five activities. A guitar, a heart with a stethoscope or a bus can't be mixed up.
+- **Color helps to find it again.** Each poster has its own color, each part of the app has one, and each button of the menu has one. Color is always an extra: the name and the picture say the same.
+- **You can see what is a button.** Blocks with a darker lower edge are for pressing. Boxes lost their outlines, so they no longer look like buttons.
+- **Larger pictures and larger names** on the same four tiles.
+
+What stays: four pictures at a time, the menu and the tools in the same places, the easy-to-read letters, 48-pixel controls, nothing that moves by itself, and every look in Settings (Dark, High contrast, Calm, Simplify scenery, Fewer pictures, Plain game boards).
+
+In this order, each part live as it is ready:
+
+1. Home, the menu, the tools, buttons, boxes and colors on every screen, and the pages' own posters. **Done December 31.**
+2. A poster for every activity (`node scripts/posters.js` says which are left).
+3. The scenes inside stories, picture trips and games.
+4. My day, the talk board, the avatar studio and the staff pages.
+
+**Not chosen: keeping the scenes and only changing the colors.** That is what part one did. **Not chosen: photos.** They would need people's consent, they show one way to look, and they are heavy.
+
+How to draw one is in the [style guide](../../STYLE_GUIDE.md#posters).
+
 ## How we split it
 
 - Claude writes the shared values and restyles the frame, Home and the common parts, then checks them live on a phone and a laptop.

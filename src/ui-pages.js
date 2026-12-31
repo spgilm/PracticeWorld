@@ -105,6 +105,7 @@ const mainPages = (() => {
     b.dataset.tile = id;
     return pictureTiles.dress(b, typeof scene === "string" && !pictureTiles.has(scene) ? ["street"] : scene, {
       icon: toolIcon(icon),
+      poster: T.find(id) || id === "practice" || id === "play" ? "page-" + id : id,
       // Home has more on it than pictures, so its pictures are lower.
       low: now === "home"
     });
@@ -161,7 +162,7 @@ const mainPages = (() => {
     return { shown, rest: items.filter(item => !shown.includes(item)) };
   }
   const link = (label, open) => button(label, open, "page-link");
-  const topicTile = t => ({ id: t.id, label: t.title, scene: t.scene, icon: t.icon, open: () => show(t.id) });
+  const topicTile = t => ({ id: t.id, label: t.title, scene: "page-" + t.id, icon: t.icon, open: () => show(t.id) });
   const townTile = () => ({ id: "town", label: "Go to town", scene: "town", icon: "town", open: () => show("town") });
   /** The row of small buttons at the end of See more, on Practice and Play. */
   function under(key) {
@@ -338,6 +339,8 @@ const mainPages = (() => {
       if (b.dataset.page === here) b.setAttribute("aria-current", "page");
       else b.removeAttribute("aria-current");
     }
+    // Which part of the app this is, for its color (11-pages.css). Town and the staff page have one of their own.
+    document.body.dataset.area = here !== "day" && ["town", "staff"].includes(now) ? now : here;
     const way = back(),
       button = document.getElementById("back-page");
     button.hidden = !way;

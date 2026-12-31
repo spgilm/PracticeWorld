@@ -91,7 +91,7 @@ const practiceLoader = (() => {
       "src/ui-practice-phone.js"
     ],
     jobTasks: ["src/job-tasks.js", "src/ui-job-tasks.js"],
-    snacks: ["src/ui-cafe-play.js", "src/ui-market-play.js"],
+    snacks: ["src/cafe-play.js", "src/market-play.js", "src/ui-cafe-play.js", "src/ui-market-play.js"],
     musicMaker: ["src/music-maker.js", "src/ui-music-maker.js"],
     health: ["src/body-map.js", "src/health-cards.js", "src/food-labels.js", "src/calm-plan.js", "src/ui-health.js"],
     picks: ["src/ui-pick-row.js"],
@@ -303,6 +303,8 @@ const practiceLoader = (() => {
       "src/ui-setup-wizard.js"
     ],
     tour: ["src/tour.js", "src/ui-tour.js"],
+    // The words of the "How it's built" notes. They load when someone turns the notes on, or takes the visit.
+    buildNotes: ["src/build-notes.js"],
     visit: ["src/visit.js", "src/ui-visit.js"],
     account: ["src/ui-account.js"],
     demo: ["src/demo-data.js"],
@@ -357,6 +359,7 @@ const practiceLoader = (() => {
     phone: ["games", "talk"],
     jobTasks: ["games", "townArt"],
     movement: ["musicMaker"],
+    visit: ["buildNotes"],
     musicMaker: ["picks"],
     apartment: ["picks", "paint"],
     paintStudio: ["picks", "paint"],

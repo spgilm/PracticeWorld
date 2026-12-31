@@ -1,0 +1,28 @@
+<!-- A wheel with colors to spin. How to draw one: docs/STYLE_GUIDE.md#posters -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect width="400" height="300" fill="#d6456f"/>
+<path d="M0 0H400V120Q200 200 0 120Z" fill="#e8678c"/>
+<path d="M168 300L188 214H212L232 300Z" fill="#7a1f3d"/>
+<path d="M200 214H212L232 300H200Z" fill="#5c1430"/>
+<circle cx="200" cy="146" r="122" fill="#fff"/>
+<g transform="translate(200 146)">
+<path d="M0 0V-108A108 108 0 0 1 93.5-54Z" fill="#ffcf4a"/>
+<path d="M0 0L93.5-54A108 108 0 0 1 93.5 54Z" fill="#1fa39a"/>
+<path d="M0 0L93.5 54A108 108 0 0 1 0 108Z" fill="#5b3a8e"/>
+<path d="M0 0V108A108 108 0 0 1-93.5 54Z" fill="#2f86c9"/>
+<path d="M0 0L-93.5 54A108 108 0 0 1-93.5-54Z" fill="#f0523d"/>
+<path d="M0 0L-93.5-54A108 108 0 0 1 0-108Z" fill="#37a06a"/>
+<g fill="#fff">
+<path d="M-46-74l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z"/>
+<circle cx="46" cy="-64" r="0"/>
+<path d="M-66-10h9v9h9v9h-9v9h-9v-9h-9v-9h9z"/>
+<path d="M40 66V34L66 27V59A9 7 0 1 1 60 53V40L46 44V66A9 7 0 1 1 40 60Z"/>
+</g>
+<path d="M46-84L62-62L46-40L32-62Z" fill="#c93426"/>
+<path d="M52-10H84V8Q84 20 72 20H64Q52 20 52 8ZM84-5h5q5 0 5 6t-5 6h-6" fill="#fff"/>
+<path d="M-60 62l16-14 16 14v18h-32z" fill="#fff"/>
+</g>
+<circle cx="200" cy="146" r="22" fill="#1b2150"/>
+<circle cx="194" cy="140" r="7" fill="#4a5590"/>
+<path d="M182 6H218L200 52Z" fill="#1b2150"/>
+</svg>

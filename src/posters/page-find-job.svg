@@ -1,0 +1,18 @@
+<!-- A magnifying glass over a work bag. How to draw one: docs/STYLE_GUIDE.md#posters -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect width="400" height="300" fill="#ff9f5a"/>
+<path d="M0 0H400V70Q200 150 0 70Z" fill="#ffb97f"/>
+<path d="M0 248H400V300H0Z" fill="#d9702c"/>
+<path d="M132 96V72Q132 48 156 48H224Q248 48 248 72V96H226V76Q226 70 220 70H160Q154 70 154 76V96Z" fill="#4d2a06"/>
+<rect x="54" y="92" width="272" height="172" rx="20" fill="#8a4b25"/>
+<path d="M276 92H306Q326 92 326 112V244Q326 264 306 264H226Q306 190 276 92Z" fill="#6a3516"/>
+<path d="M54 112Q54 92 74 92H306Q326 92 326 112V150Q190 206 54 150Z" fill="#a65c2f"/>
+<path d="M280 92H306Q326 92 326 112V150Q300 162 268 169Q288 130 280 92Z" fill="#844520"/>
+<rect x="172" y="158" width="38" height="32" rx="7" fill="#ffcf4a"/>
+<path d="M298 226L348 282" stroke="#141832" stroke-width="28" stroke-linecap="round"/>
+<circle cx="250" cy="172" r="72" fill="#1b2150"/>
+<circle cx="250" cy="172" r="56" fill="#cdeef8"/>
+<path d="M250 116A56 56 0 0 0 196 158Q236 148 278 124Q266 116 250 116Z" fill="#fff" opacity=".85"/>
+<path d="M250 138l11 22 24 4-17 17 4 24-22-11-22 11 4-24-17-17 24-4z" fill="#e5432f"/>
+<path d="M250 138l11 22 24 4-17 17 4 24-22-11z" fill="#b92c1b"/>
+</svg>

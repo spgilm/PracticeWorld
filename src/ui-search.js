@@ -271,7 +271,7 @@ function openSearch(text = "", { back = false, where = false } = {}) {
     const b = button("", () => go(entry), "find-result"),
       words = el("span", undefined, "find-words");
     b.dataset.find = entry.type + ":" + entry.id;
-    const scene = entry.scene.startsWith("@") ? pictureTiles.scenes[entry.scene.slice(1)] : entry.scene ? entry.scene.split(",") : null;
+    const scene = entry.scene.startsWith("@") ? entry.scene.slice(1) : entry.scene ? entry.scene.split(",") : null;
     if (scene) b.append(pictureTiles.figure(scene));
     words.append(el("span", entry.title, "find-title"));
     if (entry.note) words.append(el("span", entry.note, "find-note"));

@@ -1,0 +1,20 @@
+<!-- An open book with a light bulb over it. How to draw one: docs/STYLE_GUIDE.md#posters -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect width="400" height="300" fill="#8a63c4"/>
+<circle cx="200" cy="104" r="120" fill="#a37fd9"/>
+<path d="M0 256Q200 230 400 256V300H0Z" fill="#5f3d97"/>
+<path d="M200 184Q128 150 46 172V268Q128 246 200 278Z" fill="#fff"/>
+<path d="M200 184Q272 150 354 172V268Q272 246 200 278Z" fill="#dfe6f3"/>
+<path d="M200 184V278" stroke="#1b2150" stroke-width="5"/>
+<path d="M36 182V280Q124 262 200 290Q276 262 364 280V182" fill="none" stroke="#e5432f" stroke-width="12" stroke-linejoin="round"/>
+<g fill="none" stroke="#9aa8ca" stroke-width="7" stroke-linecap="round">
+<path d="M72 194Q124 184 172 202M72 218Q124 208 172 226M228 202Q276 184 328 194M228 226Q276 208 328 218"/>
+</g>
+<path d="M200 24Q250 26 252 74Q252 98 232 114Q226 120 226 132H174Q174 120 168 114Q148 98 148 74Q150 26 200 24Z" fill="#ffd968"/>
+<path d="M200 24Q250 26 252 74Q252 98 232 114Q226 120 226 132H204Q244 80 200 24Z" fill="#f4b52a"/>
+<rect x="176" y="132" width="48" height="12" rx="6" fill="#1b2150"/>
+<rect x="182" y="147" width="36" height="12" rx="6" fill="#1b2150"/>
+<g stroke="#ffd968" stroke-width="9" stroke-linecap="round">
+<path d="M118 34L104 24M106 78H88M282 34L296 24M294 78H312"/>
+</g>
+</svg>

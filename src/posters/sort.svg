@@ -1,0 +1,40 @@
+<!-- A shirt over two laundry baskets. How to draw one: docs/STYLE_GUIDE.md#posters -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect width="400" height="300" fill="#5b3a8e"/>
+<path d="M0 226H400V300H0Z" fill="#43296e"/>
+<circle cx="200" cy="96" r="104" fill="#7450ab"/>
+<g transform="translate(0 4)">
+<g transform="translate(30 38) scale(.85)">
+<path d="M150 28L176 14Q200 34 224 14L250 28L284 64L258 88L246 78V150H154V78L142 88L116 64Z" fill="#fff"/>
+<path d="M224 14L250 28L284 64L258 88L246 78V150H204Q236 80 224 14Z" fill="#d5dcec"/>
+<path d="M176 14Q200 34 224 14L230 18Q200 48 170 18Z" fill="#f0523d"/>
+<path d="M176 74h48M176 96h48" stroke="#f0523d" stroke-width="10"/>
+</g>
+<g>
+<path d="M44 196Q60 160 84 182Q98 148 124 172Q150 156 156 196Z" fill="#cfe8f7"/>
+<path d="M96 196Q104 168 128 176Q146 168 156 196Z" fill="#fff"/>
+<path d="M28 194H172L156 282Q154 290 146 290H54Q46 290 44 282Z" fill="#ffcf4a"/>
+<path d="M118 194H172L156 282Q154 290 146 290H104Q122 246 118 194Z" fill="#e2a41c"/>
+<rect x="20" y="186" width="160" height="20" rx="10" fill="#ffe08a"/>
+<g fill="#9a6a08">
+<rect x="58" y="224" width="12" height="42" rx="6"/>
+<rect x="82" y="224" width="12" height="42" rx="6"/>
+<rect x="106" y="224" width="12" height="42" rx="6"/>
+<rect x="130" y="224" width="12" height="42" rx="6"/>
+</g>
+</g>
+<g>
+<path d="M244 196Q262 156 288 180Q308 150 330 176Q354 164 358 196Z" fill="#1b2a4a"/>
+<path d="M296 196Q304 166 328 178Q348 168 358 196Z" fill="#2f4a80"/>
+<path d="M228 194H372L356 282Q354 290 346 290H254Q246 290 244 282Z" fill="#1fa39a"/>
+<path d="M318 194H372L356 282Q354 290 346 290H304Q322 246 318 194Z" fill="#12786f"/>
+<rect x="220" y="186" width="160" height="20" rx="10" fill="#6fd6cd"/>
+<g fill="#0a4b46">
+<rect x="258" y="224" width="12" height="42" rx="6"/>
+<rect x="282" y="224" width="12" height="42" rx="6"/>
+<rect x="306" y="224" width="12" height="42" rx="6"/>
+<rect x="330" y="224" width="12" height="42" rx="6"/>
+</g>
+</g>
+</g>
+</svg>

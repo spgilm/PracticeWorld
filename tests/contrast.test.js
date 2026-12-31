@@ -24,7 +24,7 @@ test("high contrast text is at least 7 to 1, and the focus ring at least 3 to 1 
 });
 
 test("standard text colors are at least 4.5 to 1 on every tile and paper color",()=>{
-  const inks=["--ink","--muted","--sea","--pw-ink","--world-ink"], papers=["--pw-paper","--world-sky","--world-lilac","--world-mint","--world-sun","--world-rose"];
+  const inks=["--look-ink","--look-calm","--look-main"], papers=["--look-surface","--world-sky","--world-lilac","--world-mint","--world-sun","--world-rose"];
   for(const ink of inks) for(const paper of papers) assert.ok(ratio(tokens[ink],tokens[paper])>=4.5,ink+" on "+paper+": "+ratio(tokens[ink],tokens[paper]).toFixed(2));
 });
 

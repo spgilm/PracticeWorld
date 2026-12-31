@@ -289,6 +289,14 @@ const placeArt=(()=>{
   const kind=Object.hasOwn(aliases,setting)?aliases[setting]:setting;
   const outdoor=outdoorArt.kinds.includes(kind);
   const sky=when||globalThis.practiceSky?.now()||{phase:"day",season:"none"};
+  // The poster of the town, at the top of Home.
+  if(kind==="banner"){
+   const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
+   svg.setAttribute("viewBox","0 0 720 360");svg.setAttribute("aria-hidden","true");svg.classList.add(...cls.split(" "));
+   Object.assign(svg.dataset,{setting:kind,phase:sky.phase,season:sky.season});
+   svg.innerHTML=townBanner.draw(sky.phase,sky.season)+'<g class="scene-people"></g>';
+   return svg;
+  }
   if(hobbyArt.kinds.includes(kind)){
    const svg=document.createElementNS("http://www.w3.org/2000/svg","svg"), {back,front}=hobbyArt.draw(kind,state,sky);
    svg.setAttribute("viewBox","0 0 720 360");svg.setAttribute("preserveAspectRatio","xMidYMid slice");

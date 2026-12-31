@@ -58,7 +58,7 @@ color:var(--look-surface)}
 background:var(--look-main)}
 .panel{
 background:var(--look-surface);
-border:1px solid var(--look-line);
+border:1px solid var(--look-seam);
 border-radius:var(--look-radius);
 padding:clamp(1rem,3vw,2rem);
 margin:1rem 0;
@@ -82,7 +82,7 @@ text-align:center;
 min-height:64px}
 .message{
 min-height:64px;
-border:2px solid var(--look-line);
+border:2px solid var(--look-seam);
 border-radius:var(--look-radius);
 padding:12px;
 background:var(--look-paper)}
@@ -354,7 +354,7 @@ transition:none!important}
 
 /* 05 · Room tasks, avatars and furniture */
 .room-task{
-border:1px solid var(--look-line);
+border:1px solid var(--look-seam);
 border-radius:var(--look-radius);
 padding:12px;
 margin-top:10px;
@@ -405,7 +405,7 @@ dialog.audio-tools::backdrop{
 background:rgba(20,30,40,.55)}
 .audio-tools{
 background:var(--look-surface);
-border:1px solid var(--look-line);
+border:1px solid var(--look-seam);
 border-radius:var(--look-radius);
 padding:12px;
 margin:12px 0}
@@ -436,7 +436,7 @@ background:var(--look-main-soft);
 border:3px solid var(--look-main)}
 
 .context-offer{
-border:2px solid var(--look-line);
+border:2px solid var(--look-seam);
 background:var(--look-main-soft);
 padding:14px;
 border-radius:var(--look-radius);

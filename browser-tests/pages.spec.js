@@ -43,9 +43,9 @@ test("Home has five main choices, and they fit on one phone screen",async({page}
   await page.goto(url);
   await expect(page.locator("#screen .page-tile")).toHaveText(["Practice","Play","Go to town","Pick something for me"]);
   await expect(page.locator(".now-strip-main")).toContainText("Get dressed");
-  const room=await page.evaluate(()=>({tiles:[...document.querySelectorAll("#screen .page-tile")].pop().getBoundingClientRect().bottom,staff:[...document.querySelectorAll("#screen .page-link")].pop().getBoundingClientRect().bottom,menu:document.querySelector(".main-menu").getBoundingClientRect().top}));
+  const room=await page.evaluate(()=>({tiles:[...document.querySelectorAll("#screen .page-tile")].pop().getBoundingClientRect().bottom,more:document.querySelector("#screen .page-more>summary").getBoundingClientRect().bottom,menu:document.querySelector(".main-menu").getBoundingClientRect().top}));
   expect(room.tiles).toBeLessThan(room.menu);
-  expect(room.staff).toBeLessThan(room.menu+4);
+  expect(room.more).toBeLessThan(room.menu+4);
   // What isn't a main choice waits under See more, and is only drawn when someone asks.
   await expect(page.locator(".page-more-body>*")).toHaveCount(0);
   await expect(page.locator(".page-more>summary")).toHaveText("See more");

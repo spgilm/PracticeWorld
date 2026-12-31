@@ -21,7 +21,7 @@ const light=hex=>{ const [r,g,b]=rgb(hex).map(linear); return 0.2126*r+0.7152*g+
 /** The contrast between two colors. */
 const ratio=(a,b)=>{ const [hi,lo]=[light(a),light(b)].sort((x,y)=>y-x); return (hi+0.05)/(lo+0.05); };
 
-const names=["--look-ink","--look-paper","--look-surface","--look-calm","--look-line","--look-main","--look-main-hover","--look-main-soft",
+const names=["--look-ink","--look-paper","--look-surface","--look-calm","--look-line","--look-seam","--look-key","--look-main","--look-main-hover","--look-main-soft",
   "--look-warm","--look-warm-soft","--look-focus","--look-radius","--look-shadow","--look-gap",
   "--look-text-s","--look-text-m","--look-text-l","--look-text-xl","--look-text-xxl"];
 
@@ -41,6 +41,8 @@ test("words, edges and the focus ring pass contrast on every surface",()=>{
   for(const button of ["main","main-hover"]) at("surface",button,4.5);
   for(const paper of ["paper","surface"]){ at("main",paper,4.5); at("line",paper,3); }
   for(const paper of ["paper","surface","main-soft"]) at("focus",paper,3);
+  // A button is a filled block with a darker lower edge. The edge shows where it is, also on the block itself.
+  at("ink","key",7); at("line","key",3);
 });
 
 test("the new look leaves the themes and pictures alone",()=>{
@@ -63,10 +65,20 @@ test("buttons grow with their words",()=>{
 
 test("the frame uses the shared values, and where I am shows without color too",()=>{
   const frame=fs.readFileSync(path.join(root,"styles/11-pages.css"),"utf8");
-  assert.match(frame,/body:not\(\.high-contrast-play\)>header\{background:var\(--look-ink\)\}/);
+  // The bar at the top has the color of the part someone is in. The words in it are on plates of their own, so any color works.
+  assert.match(frame,/body:not\(\.high-contrast-play\)>header\{background:var\(--area\)\}/);
+  assert.match(frame,/\.brand\{[^}]*background:var\(--look-ink\); color:#fff/);
+  assert.match(/\.header-tools button\{([^}]*)\}/.exec(frame)[1],/background:var\(--look-surface\); color:var\(--look-ink\)/);
+  for(const part of ["day","practice","play","town","staff"]){
+    const deep=new RegExp("body\\[data-area="+part+"\\]\\{--area:#[0-9a-f]{6}; --area-deep:(#[0-9a-f]{6})\\}").exec(frame);
+    assert.ok(deep&&ratio(deep[1],value("--look-paper"))>=7,part+": the page's name is easy to read in its color");
+  }
   assert.match(frame,/\.main-menu\{[^}]*background:var\(--look-surface\)/);
   const current=/\.main-menu button\[aria-current\]\{([^}]*)\}/.exec(frame)[1];
-  assert.match(current,/background:var\(--look-ink\)/,"navy, so teal stays for the one main action");
+  assert.match(current,/background:var\(--tone,var\(--look-ink\)\)/,"a filled block in the button's own color");
+  const tones=[...frame.matchAll(/\.main-menu \[data-page=\w+\]\{--tone:(#[0-9a-f]{6})\}/g)].map(m=>m[1]);
+  assert.equal(new Set(tones).size,5,"five buttons, five colors");
+  for(const tone of tones) assert.ok(ratio(tone,"#ffffff")>=4.5,tone+" carries white words");
   assert.match(current,/text-decoration:underline/,"an underline shows where I am without color");
 });
 
@@ -95,7 +107,7 @@ test("the page box rules are as strong as the older look's, so they win by loadi
   assert.ok(theme.includes(old+" {"),"03 changed its page box selector; match it here");
   const box=rules.find(([s])=>s===old);
   assert.ok(box,"12-one-look needs a page box rule with the same selector as 03");
-  assert.match(box[1],/border:1px solid var\(--look-line\)/);
+  assert.match(box[1],/border:1px solid transparent/,"white on the pale page shows without a line");
   assert.match(box[1],/border-radius:var\(--look-radius\)/);
   assert.match(box[1],/box-shadow:var\(--look-shadow\)/);
 });
@@ -113,14 +125,16 @@ test("never a box in a box: a page box that holds cards goes flat, and a card in
 
 test("a My day card has one filled button: Done is light beside Show steps",()=>{
   const done=rules.find(([s])=>/button\.vs-done:not\(:disabled\)/.test(s));
-  assert.match(done[1],/background:var\(--look-surface\)/);
+  assert.match(done[1],/background:var\(--key-fill\)/);
 });
 
 test("Home and the story windows use the shared values, and their cues show without color",()=>{
   /** What the rule with this selector says. */
   const rule=selector=>{ const r=rules.find(([s])=>s===selector); assert.ok(r,selector); return r[1]; };
-  assert.match(rule("#screen .now-strip-main"),/background:var\(--look-warm-soft\)/);
-  assert.match(rule("#screen .picture-tile"),/border-radius:var\(--look-radius\)/);
+  assert.match(rule("body:not(.high-contrast-play) #screen .now-strip-main"),/background:var\(--look-warm\)/);
+  const tile=rule("body:not(.high-contrast-play) #screen .picture-tile");
+  assert.match(tile,/border-radius:var\(--look-radius\)/);
+  assert.match(tile,/background:var\(--bar,/); assert.match(tile,/color:var\(--bar-words,/);
   const card=rule(".lessons .practice-card");
   assert.match(card,/background:var\(--look-main-soft\)/);
   assert.match(card,/border-left:5px solid/,"a thick edge marks the box, not only its color");
@@ -154,7 +168,7 @@ const ruleIn=(text,selector)=>{
 
 test("Settings: one box for each group, the rows inside are not boxes, and a ticked row shows without color",()=>{
   const comfort=fs.readFileSync(path.join(root,"styles/06-comfort.css"),"utf8");
-  assert.match(ruleIn(comfort,"#play-preferences"),/border:1px solid var\(--look-line\)/);
+  assert.match(ruleIn(comfort,"#play-preferences"),/border:1px solid var\(--look-seam\)/);
   const row=ruleIn(comfort,"body:not(.high-contrast-play) #play-preferences label");
   assert.match(row,/border:0/,"a row is not a box inside its group's box");
   assert.match(row,/padding:10px 8px/,"the row stays one big target");
@@ -164,10 +178,10 @@ test("Settings: one box for each group, the rows inside are not boxes, and a tic
   const pages=fs.readFileSync(path.join(root,"styles/11-pages.css"),"utf8");
   assert.match(ruleIn(pages,".setting-fold"),/border:1px solid var\(--look-line\)/);
   assert.match(ruleIn(pages,"#sound-tools"),/border:1px solid var\(--look-line\)/);
-  // Every window's X is a light button with an edge.
-  const exit=rules.find(([s])=>s==="dialog .audio-tools-header button.dialog-exit");
-  assert.match(exit[1],/background:var\(--look-surface\)/);
-  assert.match(exit[1],/border:2px solid var\(--look-line\)/);
+  // Every window's X is dark, so it stands out from the other buttons and is easy to find.
+  const exit=rules.find(([s])=>s==="body:not(.high-contrast-play) dialog .audio-tools-header button.dialog-exit");
+  assert.match(exit[1],/background:var\(--look-ink\)/);
+  assert.match(exit[1],/color:var\(--look-surface\)/);
 });
 
 test("games and hobbies: a picked choice has the shared chosen look and its check mark, and the footer buttons match the rest",()=>{
@@ -176,10 +190,10 @@ test("games and hobbies: a picked choice has the shared chosen look and its chec
   assert.match(picked,/background:var\(--look-main-soft\)/);
   assert.match(picked,/border:3px solid var\(--look-main\)/);
   assert.match(pictures,/\[aria-pressed="true"\]::before\{content:""/,"the check mark stays, so a picked choice shows without color");
-  assert.match(ruleIn(pictures,"#screen .play-choice:where(:not(.world-tile))"),/border:2px solid var\(--look-line\)/);
+  assert.match(ruleIn(pictures,"#screen .play-choice:where(:not(.world-tile))"),/border-bottom:4px solid var\(--look-line\)/);
   const play=fs.readFileSync(path.join(root,"styles/05-play-and-living.css"),"utf8");
   const footer=/footer \.footer-links>a,footer \.footer-links>button\{([^}]*)\}/.exec(play)[1];
-  assert.match(footer,/border:2px solid var\(--look-line\)/);
+  assert.match(footer,/border-bottom:4px solid var\(--look-line\)/);
   assert.match(footer,/border-radius:var\(--look-radius\)/);
   for(const on of ['.build-notes-switch[aria-pressed="true"]','footer .footer-links>.build-notes-switch[aria-pressed="true"]'])
     assert.match(ruleIn(play,on),/border:3px solid var\(--look-main\)/,on);
@@ -221,10 +235,22 @@ test("a picked control is never a dark fill: dark means where I am",()=>{
   assert.deepEqual(dark,[]);
 });
 
-test("the older color names hold the shared values, so a rule that still uses one matches",()=>{
-  const all=require("../scripts/styles.js").read(root), value=name=>new RegExp("(?:[{;\\s])"+name+":\\s*(#[0-9a-f]{6})").exec(all)[1];
-  for(const [old,now] of [["--ink","--look-ink"],["--pw-ink","--look-ink"],["--world-ink","--look-ink"],["--muted","--look-calm"],["--sea","--look-main"],["--pw-sea","--look-main"],["--pw-line","--look-line"]])
-    assert.equal(value(old),value(now),old+" and "+now);
+test("the older color names point to the shared values, so a rule that still uses one matches",()=>{
+  const all=require("../scripts/styles.js").read(root);
+  for(const [old,now] of [["--ink","--look-ink"],["--world-ink","--look-ink"],["--muted","--look-calm"],["--sea","--look-main"],["--edge","--look-seam"],["--lift","--look-shadow"],["--world-edge","--look-line"]])
+    assert.ok(new RegExp("[{;\\s]"+old+":var\\("+now+"\\)").test(all),old+" and "+now);
+  assert.doesNotMatch(all,/--pw-(ink|sea|line|paper)/);
+});
+
+test("a shape says what it is: a button is a block with a lower edge, a fold has a line, a box has a soft line or none",()=>{
+  const button=rules.find(([s,b])=>s===":where(body:not(.high-contrast-play)) button"&&/background/.test(b));
+  assert.match(button[1],/border:2px solid transparent;\s*border-bottom:4px solid var\(--look-line\)/);
+  assert.match(button[1],/background:var\(--key-fill\)/);
+  // The strong line around a box is for what someone can use: a field, a fold, a cell of a table, a word on the talk board.
+  const usable=/input|select|textarea|label|talk-|vs-dots|check\b|fold|summary|sound-tools|say-it|story-help|learner-more|catalog-section|aac-settings|academy-setup|chapter-arc|vs-group|state-find|high-contrast|stage-control|\b(td|th)\b|map-tile|object-card|dialog-exit|player-pic|theme-|panel :is|pw-workspace,/;
+  const boxed=everyRule.filter(([s,b])=>/border:[123]px solid var\(--look-line\)/.test(b)&&!usable.test(s)).map(([s])=>s);
+  assert.deepEqual(boxed,[]);
+  assert.match(rules.find(([s])=>/^\.high-contrast-play :is\(button/.test(s))[1],/border-color:#000/,"plain mode has a black line around every button");
 });
 
 test("no hard colored edge under a box, and no answer colored by its place in the row",()=>{

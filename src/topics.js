@@ -16,7 +16,6 @@ const pageTopics = (() => {
     {
       id: "at-home",
       title: "At home",
-      scene: "my-home",
       icon: "home",
       tiles: [
         ["stories-home", STORIES],
@@ -34,7 +33,6 @@ const pageTopics = (() => {
     {
       id: "people",
       title: "People",
-      scene: "people-feelings",
       icon: "talk",
       tiles: [
         ["stories-people", STORIES],
@@ -52,7 +50,6 @@ const pageTopics = (() => {
     {
       id: "health",
       title: "Health and safety",
-      scene: "health-visits",
       icon: "heart",
       tiles: [
         ["stories-health", STORIES],
@@ -70,7 +67,6 @@ const pageTopics = (() => {
     {
       id: "at-work",
       title: "At work",
-      scene: "skills",
       icon: "bag",
       tiles: [
         ["stories-work", STORIES],
@@ -88,7 +84,6 @@ const pageTopics = (() => {
     {
       id: "out",
       title: "Out and about",
-      scene: "out-in-town",
       icon: "bus",
       tiles: [
         ["stories-out", STORIES],
@@ -106,7 +101,6 @@ const pageTopics = (() => {
     {
       id: "money",
       title: "Money",
-      scene: "pay-basics",
       icon: "bank",
       tiles: [
         ["stories-money", STORIES],
@@ -124,7 +118,6 @@ const pageTopics = (() => {
     {
       id: "find-job",
       title: "Find a job",
-      scene: "openInterviewStudio",
       icon: "note",
       tiles: [
         ["stories-job", STORIES],
@@ -142,7 +135,6 @@ const pageTopics = (() => {
     {
       id: "phone",
       title: "Phone and online",
-      scene: "phone-safety",
       icon: "phone",
       tiles: [
         ["stories-phone", STORIES],
@@ -160,7 +152,6 @@ const pageTopics = (() => {
     {
       id: "rights",
       title: "My rights",
-      scene: "advocacy",
       icon: "yes",
       tiles: [
         ["stories-rights", STORIES],
@@ -179,7 +170,6 @@ const pageTopics = (() => {
     {
       id: "getting-help",
       title: "Getting help",
-      scene: "broken-talker",
       icon: "help",
       tiles: [
         ["stories-help", STORIES],
@@ -199,14 +189,12 @@ const pageTopics = (() => {
     {
       id: "games",
       title: "Games",
-      scene: "together",
       icon: "play",
       tiles: ["memory", "find", "jigsaw", "together", "sort", "route", "words", "lemonade", "cafe-snack", "grocery-game"]
     },
     {
       id: "hobbies",
       title: "Hobbies",
-      scene: "fishing",
       icon: "bowling",
       // Two ways to make music: boxes that go round and round, and notes one at a time.
       tiles: ["fishing", "bowling", "music-maker", "golf", "photo", "gallery", "music", "movement"]
@@ -214,21 +202,18 @@ const pageTopics = (() => {
     {
       id: "make",
       title: "Make things",
-      scene: "paint",
       icon: "pen",
       tiles: ["paint", "comic", "make-story", "scene-maker", "album", "stickers", "art-studio"]
     },
     {
       id: "pets",
       title: "Pets and garden",
-      scene: "pet-school",
       icon: "pet",
       tiles: ["my-garden", "pet-school", "pet-play", "pet-room", "garden-beds", "dog-walk"]
     },
     {
       id: "tales",
       title: "Adventures",
-      scene: ["library", "Kofi/book", "Player/wave"],
       icon: "book",
       tiles: [
         "chapters",

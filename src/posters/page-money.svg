@@ -1,0 +1,29 @@
+<!-- A wallet with money and coins. How to draw one: docs/STYLE_GUIDE.md#posters -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect width="400" height="300" fill="#3fa87a"/>
+<circle cx="292" cy="80" r="130" fill="#5cc394"/>
+<path d="M0 244Q200 214 400 244V300H0Z" fill="#23704f"/>
+<g transform="rotate(-7 200 110)">
+<rect x="96" y="42" width="196" height="110" rx="8" fill="#2c7a4b"/>
+<rect x="108" y="54" width="172" height="86" rx="4" fill="none" stroke="#bfe6c8" stroke-width="4"/>
+</g>
+<g transform="rotate(4 200 110)">
+<rect x="100" y="56" width="196" height="110" rx="8" fill="#8fd6a4"/>
+<rect x="112" y="68" width="172" height="86" rx="4" fill="none" stroke="#fff" stroke-width="4"/>
+<circle cx="198" cy="104" r="26" fill="#fff"/>
+<path d="M208 94q-4-7-11-7-10 0-10 8t11 9q12 1 12 10t-12 9q-9 0-12-7M198 80v50" fill="none" stroke="#22633b" stroke-width="6" stroke-linecap="round"/>
+</g>
+<path d="M64 128Q64 112 80 112H318Q334 112 334 128V254Q334 270 318 270H80Q64 270 64 254Z" fill="#8a4b25"/>
+<path d="M278 112H318Q334 112 334 128V254Q334 270 318 270H238Q306 200 278 112Z" fill="#6a3516"/>
+<path d="M76 126H322" stroke="#c98a55" stroke-width="5" stroke-dasharray="12 9"/>
+<path d="M344 168H278Q258 168 258 190T278 212H344Q350 212 350 204V176Q350 168 344 168Z" fill="#b9703a"/>
+<circle cx="284" cy="190" r="11" fill="#ffcf4a"/>
+<g>
+<circle cx="104" cy="258" r="30" fill="#e2a41c"/>
+<circle cx="100" cy="254" r="30" fill="#ffcf4a"/>
+<circle cx="100" cy="254" r="20" fill="none" stroke="#c98a08" stroke-width="5"/>
+<circle cx="160" cy="268" r="24" fill="#a9b4c4"/>
+<circle cx="157" cy="265" r="24" fill="#dfe6ef"/>
+<circle cx="157" cy="265" r="15" fill="none" stroke="#93a1b5" stroke-width="4"/>
+</g>
+</svg>

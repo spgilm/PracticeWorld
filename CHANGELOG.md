@@ -4,6 +4,8 @@ The short version for visitors is the [What's new](https://practiceworld.onrende
 
 ## December 31, 2026
 
+- **A new look, part one.** Home opens with a bright drawing of the town that follows the hour and the season. Practice, Play and their pages have a new picture each, with one clear thing on it and the name on a block of color. Buttons are solid, with a darker lower edge, and the boxes around them lost their outlines. Each part of the app has its own color. The menu, the tools and the four pictures are where they were. Dark, High contrast, Calm, Simplify scenery and Fewer pictures all have the new look or their own.
+- **Always the newest version.** If PracticeWorld was left open on a phone, it opens the newest version when someone comes back to Home.
 - **Find something, easier.** Start with pictures or a face. If you type “locked out”, it asks of what. It finds a moment inside a trip, tells two that sound alike apart, and comes back to the same place when you close an activity.
 - **Show me the way.** Find can show where a picture is in the menu, or lead you there one press at a time.
 - **Help with this page.** Keep a picture in its place, see what comes first next time, look at a few pictures at a time, or go back to where you were. In Everything, show one part or mark your place.

@@ -42,6 +42,7 @@ let cafeOrigin = "home";
  */
 function openCafePlay(origin = mode) {
   cafeOrigin = origin;
+  cafeGame ||= cafePlay.start();
   mode = "cafe-play";
   render();
   focusTitle();

@@ -21,21 +21,39 @@ The dark theme is a separate file, `dark.css`, that the build makes from these t
 
 A later rule wins over an earlier one of the same strength, so don't move rules between files. Add new ones at the end of the last file that fits. CSS layers were considered and left out: many later rules rely on being more specific than earlier ones, and layers would change which rule wins.
 
-## One look (December 28, 2026)
+## One look (December 28, and the bold colors of December 31, 2026)
 
 Every screen uses the shared values in `12-one-look.css`. [The design](superpowers/specs/2026-12-28-visual-overhaul-design.md) says why, and lists the twelve rules that make the app easy to use for adults with IDD.
 
-- **Use a shared value, never a new color.** Words `var(--look-ink)`, second-level words `var(--look-calm)`, the page `#f7f5f0`, cards and windows `var(--look-surface)`, edges `var(--look-line)`, the main step `var(--look-main)`, chosen `var(--look-main-soft)`, highlights `var(--look-warm)` and `var(--look-warm-soft)`. One corner, `var(--look-radius)`, and one shadow, `var(--look-shadow)`. Colors that belong to a drawing or a game stay as they are.
-- **Four jobs for a button.** Other buttons are light with an edge. Chosen has a soft fill and a thick edge, and a check mark where the button has room for one. A dark fill means "where I am" (the menu and tabs), never "picked". The main step is the one filled teal button in a group (`vs-primary` or `primary`). A button that can't be pressed stays readable, with a dashed edge.
+- **Use a shared value, never a new color.** Words `var(--look-ink)`, second-level words `var(--look-calm)`, the page `#e6eff8`, cards and windows `var(--look-surface)`, the main step `var(--look-main)`, chosen `var(--look-main-soft)`, highlights `var(--look-warm)`. One corner, `var(--look-radius)`, and one shadow, `var(--look-shadow)`. Colors that belong to a drawing or a game stay as they are.
+- **A shape says what it is.** A filled block with a darker lower edge is a button (`border:2px solid transparent; border-bottom:4px solid var(--look-line)`). A thin strong line with a triangle is a part that opens. A soft line (`var(--look-seam)`) or no line is only a box. Don't put a strong line around something nobody can press.
+- **A button's fill is `var(--key-fill)`.** It is white on the page and pale blue in a white window or card. A tinted box that holds buttons goes on the list in `12-one-look.css`, so its buttons are white again.
+- **Four jobs for a button.** Other buttons are light, with the lower edge. Chosen has a soft fill and a thick edge, and a check mark where the button has room for one. A dark fill means "where I am" (the menu and tabs) or See more, never "picked". The main step is the one filled blue button in a group (`vs-primary` or `primary`). A button that can't be pressed stays readable, with a dashed edge.
+- **Each part of the app has a color,** on the bar at the top and in the names of its pages (`--area` and `--area-deep` in `11-pages.css`, set by `frame()` in `src/ui-pages.js`). Each button of the menu has one too (`--tone`). The color is an extra. The name, the picture and the underline say the same thing.
 - **No box in a box.** A page box that holds cards goes flat, so the cards keep their edges. A card inside a card loses its edge and shadow by itself.
 - **A new rule has to be as strong as the old one it replaces.** Loading last only wins a tie. The older look styles every page box with `body:not(.high-contrast-play) .panel:not(.world-home)` in `03-picture-theme.css`, so `12-one-look.css` uses that same selector. Before you count on a rule, search the earlier files for a stronger one on the same thing.
 - **`12-one-look.css` never uses `!important` and never names a theme.** High contrast wins with `!important`, and the dark theme skips any rule that names a theme. Calm changes the values instead (`html.theme-calm{--look-main:…}`).
-- **The page color is written out** (`#f7f5f0`, not a variable), so the dark theme turns it into its page color.
+- **The page color is written out** (`#e6eff8`, not a variable), so the dark theme turns it into its page color.
 - **No color because of a place in the row.** Three answers are the same kind of thing, so they look the same. Talk board words keep theirs, because those group words by kind.
 - **A button that can't be pressed** is white with a dashed edge, except on a game board (`.checkers-board`, `.pairs-board`, `.jigsaw-board`), where it is part of the picture. A new board with real buttons in it goes on that list in `12-one-look.css`.
 - **What keeps its own colors:** drawings, game boards and pieces, play money, receipts and other paper props, toy phones, emergency red, the read-aloud highlight and the tour's orange ring.
-- **The older names** (`--ink`, `--muted`, `--sea`, `--pw-…`, `--world-ink`) hold the same values as the `--look-` ones. Use the `--look-` names in new rules.
+- **The older names** (`--ink`, `--muted`, `--sea`, `--edge`, `--world-ink`) point to the `--look-` ones. Use the `--look-` names in new rules.
 - `tests/one-look.test.js` checks the values, their contrast and these rules, and `tests/dark-theme.test.js` checks every words-and-fill pair in the dark theme too.
+
+## Posters
+
+A picture to choose is a poster: one clear thing in a few bold colors, on a block with its name. Someone who doesn't read can tell what it is from across a table. They are in `src/posters/`, one file each, and `src/posters.js` has the color of each bar.
+
+- **One subject.** Draw the thing the activity is about, large, in the middle. At most two small things beside it. If you need a word to understand the picture, draw something else.
+- **400 by 300.** The sides and the top can be cut off by a few pixels, and Home cuts more from the top and bottom. Keep what matters between 40 and 360 across and 40 and 260 down.
+- **Flat and bold.** Two or three shades for the background, then the subject in strong colors that stand out from it. Light comes from the upper left: a lighter shape there, a darker one on the right. No outlines, no gradients, no words, no thin lines.
+- **Adults do these things.** Hands and faces have real and different skin tones. No cartoon animals that talk, no toys unless the activity is about them.
+- **The first line of the file says what is on it.** One shape per line after that, so a change is easy to read.
+- **The bar** has a dark color taken from the picture (or gold with dark words). Give the first four on a page four different colors, because people learn to find an activity by its color. `posters.bar()` picks white or dark words, and a test wants 7 to 1.
+- `node scripts/posters.js` lists the activities that don't have one yet. `node scripts/posters.js sheet.html` makes a page with all of them, to look at side by side.
+- **Look at it small.** In Find it is 80 pixels wide. If you can't tell what it is there, take something out.
+
+Simplify scenery and Plain game boards show the small icon instead, and Fewer pictures shows only the names.
 
 ## Small pictures
 

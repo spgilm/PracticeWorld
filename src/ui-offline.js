@@ -1,4 +1,5 @@
-/** ui-offline.js — "Use without internet": a small note when the connection drops, and the voice download (roadmap item 95). */
+/** ui-offline.js — "Use without internet": a small note when the connection drops, and the voice download (roadmap item 95).
+ * It also gets the newest version when someone comes back to a page that was left open. */
 (() => {
   "use strict";
   let note = null;
@@ -24,6 +25,27 @@
   addEventListener("online", show);
   addEventListener("load", show);
   addEventListener("practice-offline", show);
+
+  /**
+   * A phone can keep this page open for days, and then nobody sees what is new. When someone comes back to Home after 20 minutes
+   * or more, and the site has a newer version, the page opens again. Never in the middle of something: only on Home, with no window open.
+   */
+  let left = 0;
+  document.addEventListener("visibilitychange", async () => {
+    if (document.hidden) {
+      left = Date.now();
+      return;
+    }
+    const mine = globalThis.practiceBuild?.commit;
+    if (!mine || !left || Date.now() - left < 20 * 60 * 1000) return;
+    try {
+      const text = await (await fetch("src/build-info.js", { cache: "no-cache" })).text(),
+        newest = /commit:\s*"([0-9a-f]{40})"/.exec(text)?.[1];
+      if (newest && newest !== mine && mode === "home" && !document.querySelector("dialog[open]")) location.reload();
+    } catch {
+      /* No internet. The version that is here keeps working. */
+    }
+  });
 
   /** What is saved on this device, and the voice download. */
   function openOffline() {

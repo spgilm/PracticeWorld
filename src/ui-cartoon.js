@@ -21,9 +21,11 @@ function worldMorgan(){
 /** The top of Home and of Start playing: the town right now, at this hour and in this season, with the player and two neighbors in it. */
 function townHero(){
   const card=el("section",undefined,"town-hero"), copy=el("div",undefined,"town-hero-copy");
-  const scene=sceneWithPeople("street","town-hero-scene",[{name:"Player",doing:"wave"},{name:"Morgan",doing:"cup"},{name:"Priya"}]);
+  const scene=sceneWithPeople("banner","town-hero-scene",[{name:"Player",doing:"wave"},{name:"Morgan",doing:"cup"},{name:"Priya"}]);
   copy.append(el("h3","Welcome to PracticeWorld"),el("p","What would you like to do?"));
   card.append(scene,copy);
+  // The bar with the tools has the color of the sky, so it is one picture from the top of the screen.
+  document.body.style.setProperty("--sky",townBanner.sky(scene.dataset.phase));
   // Only someone who picked what they celebrate sees decorations (celebrations.js).
   try { if((localStorage.getItem("practiceworld.holidays.v1")||"").includes('"picks":["')) practiceLoader.loadGroup("celebrations").then(()=>decorateTown(scene)).catch(()=>{}); } catch {}
   return card;
@@ -38,6 +40,24 @@ function worldQuickTile(label,fn,kind,tone,activity){
   return b;
 }
 
+/** Solid icons for the menu and the tools at the top. `cut` is what is cut out of the shape, in the color behind it (11-pages.css). */
+function menuIcon(key){
+  const shapes={
+    home:'<path d="M3 11.5L12 3l9 8.5V21H3z"/><path class="cut" d="M9.5 21v-6.5h5V21z"/>',
+    day:'<circle cx="12" cy="12" r="5"/><path d="M12 1.8v2.4M12 19.8v2.4M1.8 12h2.4M19.8 12h2.4M4.8 4.8l1.7 1.7M17.5 17.5l1.7 1.7M19.2 4.8l-1.7 1.7M6.5 17.5l-1.7 1.7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>',
+    practice:'<rect x="4" y="3" width="16" height="19" rx="3"/><rect class="cut" x="8" y="1" width="8" height="5" rx="2"/><path class="cut-line" d="M8 14l3 3 5.5-6" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>',
+    play:'<path d="M7 6h10q4.5 0 5.3 6T20 19q-2.3.7-4.4-3.8H8.4Q6.3 19.7 4 19 .9 18 1.7 12T7 6z"/><path class="cut-line" d="M7.5 8.7v4.6M5.2 11h4.6" stroke-width="2.2" stroke-linecap="round"/><circle class="cut" cx="17.3" cy="9.8" r="1.5"/><circle class="cut" cx="15" cy="12.6" r="1.5"/>',
+    talk:'<path d="M3 6q0-3 3-3h12q3 0 3 3v8q0 3-3 3h-7l-5 5v-5q-3 0-3-3z"/><circle class="cut" cx="8" cy="10" r="1.5"/><circle class="cut" cx="12" cy="10" r="1.5"/><circle class="cut" cx="16" cy="10" r="1.5"/>',
+    find:'<circle cx="10.3" cy="10.3" r="6" fill="none" stroke="currentColor" stroke-width="3"/><path d="M15 15l6 6" stroke="currentColor" stroke-width="3.8" stroke-linecap="round"/>',
+    sound:'<path d="M2.5 9H7l6-5v16l-6-5H2.5z"/><path d="M16 8.5q3 3.5 0 7M19 5.5q5.2 6.5 0 13" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/>',
+    no:'<circle cx="12" cy="12" r="10"/><path class="cut-line" d="M8 8l8 8M16 8l-8 8" stroke-width="2.8" stroke-linecap="round"/>',
+    quiet:'<path d="M20.5 3Q4.5 3 4 13.5q0 6 6 6Q20.5 19.5 20.5 3z"/><path class="cut-line" d="M8.5 16Q11 11.5 15.5 8.5" fill="none" stroke-width="1.8" stroke-linecap="round"/><path d="M3.5 21.5L7.5 17" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>',
+    adjust:'<path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/><circle cx="8" cy="6" r="3.4"/><circle cx="16" cy="12" r="3.4"/><circle cx="9" cy="18" r="3.4"/><circle class="cut" cx="8" cy="6" r="1.4"/><circle class="cut" cx="16" cy="12" r="1.4"/><circle class="cut" cx="9" cy="18" r="1.4"/>'
+  };
+  const svg=toolIcon(key);
+  if(shapes[key]) svg.innerHTML='<g fill="currentColor">'+shapes[key]+"</g>";
+  return svg;
+}
 /** Matching line icons for the permanent tool row. */
 function toolIcon(key) {
   const paths={

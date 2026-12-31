@@ -1,0 +1,13 @@
+<!-- A question and an answer in two speech bubbles. How to draw one: docs/STYLE_GUIDE.md#posters -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect width="400" height="300" fill="#f5876a"/>
+<path d="M0 0H400V120Q200 190 0 120Z" fill="#fba288"/>
+<path d="M0 258Q200 232 400 258V300H0Z" fill="#cf5a3c"/>
+<path d="M58 34H226Q250 34 250 58V138Q250 162 226 162H132L88 204L92 162H58Q34 162 34 138V58Q34 34 58 34Z" fill="#fff"/>
+<path d="M206 34H226Q250 34 250 58V138Q250 162 226 162H176Q236 100 206 34Z" fill="#dfe6f3"/>
+<path d="M116 78Q118 58 142 58T168 80Q168 94 152 102Q142 108 142 118" fill="none" stroke="#1b2150" stroke-width="14" stroke-linecap="round"/>
+<circle cx="142" cy="138" r="9" fill="#1b2150"/>
+<path d="M210 128H344Q368 128 368 152V218Q368 242 344 242H330L334 280L292 242H210Q186 242 186 218V152Q186 128 210 128Z" fill="#1fa39a"/>
+<path d="M322 128H344Q368 128 368 152V218Q368 242 344 242H292Q352 190 322 128Z" fill="#12786f"/>
+<path d="M242 186L268 212L316 160" fill="none" stroke="#fff" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

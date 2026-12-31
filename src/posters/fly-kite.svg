@@ -1,0 +1,35 @@
+<!-- A red and yellow kite over green hills. How to draw one: docs/STYLE_GUIDE.md#posters -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect width="400" height="300" fill="#1c7fb8"/>
+<path d="M0 0H400V92Q300 128 190 104T0 128Z" fill="#12629a"/>
+<path d="M0 206Q120 168 230 196T400 178V300H0Z" fill="#58b4d9"/>
+<g fill="#eaf7fd">
+<path d="M22 176q4-24 30-22 10-22 36-14 22-6 28 16 22 0 22 20Z"/>
+<path d="M286 70q4-18 24-16 10-16 30-8 18-2 20 14 16 2 16 10Z" opacity=".9"/>
+</g>
+<path d="M0 250Q96 200 210 234T400 214V300H0Z" fill="#2f8f5b"/>
+<path d="M0 276Q130 238 260 262T400 252V300H0Z" fill="#1d6b46"/>
+<path d="M184 194Q176 214 146 202" fill="none" stroke="#fff" stroke-width="3.5"/>
+<g transform="translate(222 104) rotate(24)">
+<path d="M0-96L64-6L0 100L-64-6Z" fill="#f0523d"/>
+<path d="M0-96L64-6L0-6Z" fill="#ffcf4a"/>
+<path d="M0-6L64-6L0 100Z" fill="#c93426"/>
+<path d="M0-96L-64-6L0-6Z" fill="#ff8a5c"/>
+<path d="M0-96V100M-64-6H64" stroke="#7d1f17" stroke-width="4"/>
+</g>
+<path d="M182 196q22 14 6 34t10 36" fill="none" stroke="#fff" stroke-width="4"/>
+<g fill="#ffcf4a">
+<path d="M186 214l-20-10v20zM186 214l20-10v20z"/>
+<path d="M190 246l-19-9v19zM190 246l19-9v19z"/>
+</g>
+<g transform="translate(86 214)">
+<path d="M10 30L2 66H14L20 44L27 66H39L30 30Z" fill="#1b2a4a"/>
+<path d="M6 2Q20-6 34 2L34 36H6Z" fill="#ffcf4a"/>
+<path d="M30 6L52-14L60-8L38 18Z" fill="#ffcf4a"/>
+<circle cx="58" cy="-13" r="6" fill="#7a4a32"/>
+<path d="M8 6L36-10L42-3L16 18Z" fill="#e9b32f"/>
+<circle cx="42" cy="-10" r="6" fill="#7a4a32"/>
+<circle cx="19" cy="-14" r="13" fill="#7a4a32"/>
+<path d="M6-16Q6-32 20-31Q34-30 33-14Q26-24 6-16Z" fill="#2a1c18"/>
+</g>
+</svg>
