@@ -21,7 +21,7 @@ function openLessons(audience, practice = false) {
   /** The lessons menu: a tab for lessons and a tab for scenarios. */
   function menu(previous) {
     stopSpeech();
-    const list = el("div");
+    const list = el("div", undefined, "lesson-list");
     const bar = pageChoices(
       "Lesson type",
       [

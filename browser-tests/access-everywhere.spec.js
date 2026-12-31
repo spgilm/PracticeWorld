@@ -81,7 +81,8 @@ test("the dark theme recolors the page and leaves pictures alone",async({page})=
   expect(await page.evaluate(()=>[...document.querySelectorAll("body *")].filter(n=>/invert|hue-rotate/.test(getComputedStyle(n).filter)).length)).toBe(0);
   await page.evaluate(()=>dayWorkspace.openMyDay());
   const plate=page.locator(".vs-pic.has-symbol").first();
-  await expect(plate).toHaveCSS("background-color","rgb(255, 255, 255)");
+  // The drawing is on a white circle, in front of a color.
+  await expect(plate).toHaveCSS("background-image",/rgb\(255, 255, 255\)/);
   // The choice is remembered, and the page never shows its light colors first.
   await page.reload();
   await expect(page.locator("html")).toHaveClass(/theme-dark/);

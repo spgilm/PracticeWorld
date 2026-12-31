@@ -17,11 +17,12 @@ test("home pages use all-ages wording",async({page})=>{
 test("place cards and practice thumbnails show people of different ages",async({page})=>{
   await page.goto(url);
   await page.evaluate(()=>mainPages.show("all"));
-  await page.getByText("Staff training — play as a support professional").click();
-  const residence=page.getByRole("button",{name:"Explore the staff residence",exact:true});
-  await expect(residence.locator(".scene-person")).toHaveCount(2);
-  await expect(residence.locator('.scene-person[data-age="older"]')).toHaveCount(1);
-  await expect(residence.locator('.scene-person [class*="avatar-mouth-open"]')).toHaveCount(0);
+  // Each place on Main Street has someone in it. They are drawn when they come near the screen.
+  const places=page.locator(".street-places");
+  await places.scrollIntoViewIfNeeded();
+  await expect(places.locator('.scene-person[data-age="older"]').first()).toBeAttached();
+  await expect(places.locator('.scene-person:not([data-age="older"])').first()).toBeAttached();
+  await expect(places.locator('.scene-person [class*="avatar-mouth-open"]')).toHaveCount(0);
   await press(page,"Practice real situations");
   const dialog=page.getByRole("dialog",{name:"Practice real situations"});
   await expect(dialog.locator(".lesson-entry .scene-person").first()).toBeVisible();

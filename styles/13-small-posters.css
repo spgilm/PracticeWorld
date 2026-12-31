@@ -14,12 +14,12 @@
  --tint-lilac:#c3a0ee;
  --tint-green:#97d980;
 }
-:is(.goal-grid,.pick-row,.kit-list,.sort-items,.lesson-choices,.find-picks,.wind-steps,.pet-choices,.advocacy-grid,.paint-starts,.vs-list,.academy-tools,.tip-list,.mt-tools,.mt-choices)>:nth-child(6n+1){--tint:var(--tint-sky)}
-:is(.goal-grid,.pick-row,.kit-list,.sort-items,.lesson-choices,.find-picks,.wind-steps,.pet-choices,.advocacy-grid,.paint-starts,.vs-list,.academy-tools,.tip-list,.mt-tools,.mt-choices)>:nth-child(6n+2){--tint:var(--tint-gold)}
-:is(.goal-grid,.pick-row,.kit-list,.sort-items,.lesson-choices,.find-picks,.wind-steps,.pet-choices,.advocacy-grid,.paint-starts,.vs-list,.academy-tools,.tip-list,.mt-tools,.mt-choices)>:nth-child(6n+3){--tint:var(--tint-coral)}
-:is(.goal-grid,.pick-row,.kit-list,.sort-items,.lesson-choices,.find-picks,.wind-steps,.pet-choices,.advocacy-grid,.paint-starts,.vs-list,.academy-tools,.tip-list,.mt-tools,.mt-choices)>:nth-child(6n+4){--tint:var(--tint-teal)}
-:is(.goal-grid,.pick-row,.kit-list,.sort-items,.lesson-choices,.find-picks,.wind-steps,.pet-choices,.advocacy-grid,.paint-starts,.vs-list,.academy-tools,.tip-list,.mt-tools,.mt-choices)>:nth-child(6n+5){--tint:var(--tint-lilac)}
-:is(.goal-grid,.pick-row,.kit-list,.sort-items,.lesson-choices,.find-picks,.wind-steps,.pet-choices,.advocacy-grid,.paint-starts,.vs-list,.academy-tools,.tip-list,.mt-tools,.mt-choices)>:nth-child(6n){--tint:var(--tint-green)}
+:is(.goal-grid,.pick-row,.kit-list,.sort-items,.lesson-choices,.lesson-list,.find-picks,.wind-steps,.pet-choices,.advocacy-grid,.paint-starts,.vs-list,.academy-tools,.tip-list,.mt-tools,.mt-choices,.label-shelf,.pet-picker .hobby-buttons,.market-object-grid,.cafe-ingredient-grid,.cafe-drinks)>:nth-child(6n+1){--tint:var(--tint-sky)}
+:is(.goal-grid,.pick-row,.kit-list,.sort-items,.lesson-choices,.lesson-list,.find-picks,.wind-steps,.pet-choices,.advocacy-grid,.paint-starts,.vs-list,.academy-tools,.tip-list,.mt-tools,.mt-choices,.label-shelf,.pet-picker .hobby-buttons,.market-object-grid,.cafe-ingredient-grid,.cafe-drinks)>:nth-child(6n+2){--tint:var(--tint-gold)}
+:is(.goal-grid,.pick-row,.kit-list,.sort-items,.lesson-choices,.lesson-list,.find-picks,.wind-steps,.pet-choices,.advocacy-grid,.paint-starts,.vs-list,.academy-tools,.tip-list,.mt-tools,.mt-choices,.label-shelf,.pet-picker .hobby-buttons,.market-object-grid,.cafe-ingredient-grid,.cafe-drinks)>:nth-child(6n+3){--tint:var(--tint-coral)}
+:is(.goal-grid,.pick-row,.kit-list,.sort-items,.lesson-choices,.lesson-list,.find-picks,.wind-steps,.pet-choices,.advocacy-grid,.paint-starts,.vs-list,.academy-tools,.tip-list,.mt-tools,.mt-choices,.label-shelf,.pet-picker .hobby-buttons,.market-object-grid,.cafe-ingredient-grid,.cafe-drinks)>:nth-child(6n+4){--tint:var(--tint-teal)}
+:is(.goal-grid,.pick-row,.kit-list,.sort-items,.lesson-choices,.lesson-list,.find-picks,.wind-steps,.pet-choices,.advocacy-grid,.paint-starts,.vs-list,.academy-tools,.tip-list,.mt-tools,.mt-choices,.label-shelf,.pet-picker .hobby-buttons,.market-object-grid,.cafe-ingredient-grid,.cafe-drinks)>:nth-child(6n+5){--tint:var(--tint-lilac)}
+:is(.goal-grid,.pick-row,.kit-list,.sort-items,.lesson-choices,.lesson-list,.find-picks,.wind-steps,.pet-choices,.advocacy-grid,.paint-starts,.vs-list,.academy-tools,.tip-list,.mt-tools,.mt-choices,.label-shelf,.pet-picker .hobby-buttons,.market-object-grid,.cafe-ingredient-grid,.cafe-drinks)>:nth-child(6n){--tint:var(--tint-green)}
 
 /* ---- The top of a window ----
    The same picture and color as the tile that opens it (pictureTiles.crown), so someone can see that this is the right place.
@@ -35,10 +35,16 @@ body:not(.high-contrast-play) dialog>.audio-tools-header{
  background:var(--bar,var(--look-ink));
  color:var(--bar-words,#fff);
 }
-/* The story library keeps its bar in view and has a little less room at the sides (09). */
-@media(max-width:740px){body:not(.high-contrast-play) dialog.skills-practice>.audio-tools-header{margin-inline:calc(-1*max(2px,var(--side) - 8px))}}
+/* The story library on a phone keeps its bar in view, and its parts have their own room at the sides instead of the window (09).
+   A bar that reached over the window's own room slid sideways in Safari's engine. */
+@media(max-width:740px){
+ dialog.skills-practice[open]{padding-inline:0}
+ dialog.skills-practice>:is(.audio-tools-header,.one-hand-foot){margin-inline:var(--side)}
+ body:not(.high-contrast-play) dialog.skills-practice>.audio-tools-header{margin-inline:0}
+ .skills-practice-body{margin-inline:max(2px,var(--side) - 8px)}
+}
 body:not(.high-contrast-play) dialog>.audio-tools-header h2{color:inherit}
-.window-poster{flex:0 1 auto;min-width:24px;width:72px;height:54px;border-radius:10px;object-fit:cover}
+.window-poster{flex:0 1 auto;min-width:0;width:72px;height:54px;border-radius:10px;object-fit:cover}
 @media(max-width:479px){
  /* A phone: a smaller picture and a little less space, so most names fit on two lines. */
  .window-poster{width:46px;height:48px}
@@ -48,6 +54,11 @@ body:not(.high-contrast-play) dialog>.audio-tools-header h2{color:inherit}
  body:not(.high-contrast-play,.large,.letters-wider,.big-buttons) dialog>.audio-tools-header h2{font-size:1.05em;line-height:1.15}
  /* The words need the room more than the picture does. */
  :is(html.large-text,body:is(.large,.letters-wider,.big-buttons)) .window-poster{display:none}
+}
+@media(max-width:379px){
+ body:not(.high-contrast-play,.large,.letters-wider,.big-buttons) dialog>.audio-tools-header{gap:6px}
+ body:not(.high-contrast-play,.large,.letters-wider,.big-buttons) dialog>.audio-tools-header h2{font-size:1em}
+ .window-tools{gap:4px}
 }
 @media(max-width:359px){.window-poster{display:none}}
 body.text-first .window-poster{display:none}
@@ -65,7 +76,7 @@ body:not(.high-contrast-play) :is(.goal-tile,.pw-workspace .has-pictures .pick-c
 }
 :is(.goal-tile,.has-pictures .pick-chip,.label-food,.pet-choices button,.find-pick)>:not(:first-child){padding-inline:8px}
 /* The picture on a white circle, in front of its color. */
-body:not(.high-contrast-play) :is(.goal-tile>.goal-pic,.has-pictures .pick-pic,.label-food>.fix-pic){
+body:not(.high-contrast-play) :is(.goal-tile>.goal-pic,.goal-tile>.vs-pic,.has-pictures .pick-pic,.label-food>.fix-pic){
  align-self:stretch;
  display:grid;
  place-items:center;
@@ -76,6 +87,14 @@ body:not(.high-contrast-play) :is(.goal-tile>.goal-pic,.has-pictures .pick-pic,.
  background:radial-gradient(circle 2rem at 50% 50%,var(--look-surface) 97%,transparent) var(--tint,var(--tint-sky));
 }
 body:not(.high-contrast-play) :is(.pet-choices .pet-thumb,.find-pick>.find-face){background:var(--tint,var(--tint-sky))}
+
+/* A step or an activity to pick has a picture symbol instead: a black line drawing, always on white. */
+body:not(.high-contrast-play) .goal-tile>.vs-pic{width:auto;height:auto;padding:0;border-radius:0}
+.goal-tile>.vs-pic.has-symbol>img{width:3rem;height:3rem}
+/* Pets to choose, and food on the shelf and at the café: the drawing itself on its color. */
+body:not(.high-contrast-play) .pet-picker .hobby-buttons>button:has(>svg){display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:0 0 10px;border-width:0 0 4px;overflow:hidden}
+body:not(.high-contrast-play) .my-pet-play .pet-picker button>svg{max-width:none;height:5.5rem;margin:0 0 6px;background:var(--tint,var(--tint-sky))}
+body:not(.high-contrast-play) :is(.market-object-grid,.cafe-ingredient-grid,.cafe-drinks)>button>svg:first-child{border-radius:12px;background:var(--tint,var(--tint-sky))}
 
 /* ---- A row with a picture beside its words ---- */
 body:not(.high-contrast-play) .lessons .lesson-entry:is(:has(>.kit-pic),:has(>.practice-thumbnail)){padding:0 14px 0 0;border-width:0 0 4px;overflow:hidden}
@@ -95,6 +114,15 @@ body:not(.high-contrast-play) :is(.kit-pic,.has-pictures .pick-pic).is-face{over
 .is-face>svg{display:block;width:100%;height:100%;max-height:5rem}
 body:not(.high-contrast-play) .pw-workspace .wind-step{padding:0 16px 0 0;border-width:0 0 4px;overflow:hidden}
 body:not(.high-contrast-play) .lessons .lesson-entry>.practice-thumbnail{align-self:stretch;width:7.5rem;height:auto;min-height:4.6rem;border-radius:0}
+
+/* A lesson has one of our line icons. It gets the same square, with the icon in dark ink. */
+body:not(.high-contrast-play) .lessons .lesson-entry:has(>svg.tool-icon){padding:0 14px 0 0;border-width:0 0 4px;overflow:hidden}
+body:not(.high-contrast-play) dialog.lessons .lesson-entry>svg.tool-icon{flex:none;align-self:stretch;box-sizing:border-box;width:64px;height:auto;min-height:60px;margin:0;padding:15px;background:var(--tint,var(--tint-sky));color:var(--look-ink)}
+/* On a small phone, and with larger text, the words need the room more than the drawing does. */
+@media(max-width:479px){
+ :is(html.large-text,body:is(.large,.letters-wider,.big-buttons)):not(.high-contrast-play) .lessons .lesson-entry>.practice-thumbnail{width:62px}
+ :is(html.large-text,body:is(.large,.letters-wider,.big-buttons)) .lessons .lesson-entry:is(:has(>.kit-pic),:has(>.practice-thumbnail)){gap:.6rem;padding-right:8px}
+}
 
 /* ---- A place or a person's day: the drawing fills the top of the card ---- */
 body:not(.high-contrast-play) .main-street-place{gap:0;padding:0 0 10px;border-width:0 0 4px;overflow:hidden}
@@ -127,6 +155,7 @@ body:not(.high-contrast-play) .tip-card .tip-pic{
 }
 /* The three ways in: the poster, and what is behind it. */
 body:not(.high-contrast-play) .front-door-choice:has(>.door-poster){grid-template-columns:7.5rem minmax(0,1fr);gap:2px 14px;padding:0 14px 0 0;border-width:0 0 4px;overflow:hidden}
+@media(max-width:479px){:is(html.large-text,body:is(.large,.letters-wider,.big-buttons)):not(.high-contrast-play) .front-door-choice:has(>.door-poster){grid-template-columns:64px minmax(0,1fr);column-gap:10px;padding-right:8px}}
 .door-poster{grid-row:1/3;width:100%;height:100%;min-height:5.4rem;object-fit:cover}
 .front-door-choice:has(>.door-poster)>:nth-child(2){align-self:end;padding-top:10px}
 .front-door-choice:has(>.door-poster)>:last-child{align-self:start;padding-bottom:10px}
